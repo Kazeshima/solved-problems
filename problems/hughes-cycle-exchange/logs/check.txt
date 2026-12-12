@@ -1,0 +1,23 @@
+Ma-Zhang-Hughes, Proposition 5
+  six degrees [2, 2, 2, 2, 2, 2]
+  chosen mask VUVVUVVUUVVVU via adjacent
+  cuts (2, 4, 5), new mask VUUVVVVUUVVVU
+  new output 0011010011010, degree 3
+Cycles of periods 1..5, all relative offsets, positive lengths of total 2..11, all four boundaries
+  parameters 825
+  masks_with_ends 244320
+  eligible_outputs 91680
+  eligible_minima 130980
+  two_free_triples 18272
+  sparse 109920
+  adjacent 16720
+  interior 4340
+Matched factors on 2 letters, total 0..8, including empty sources and all four boundaries
+  qualifying_pairs 3135
+  qualifying_nonreversible_pairs 2854
+  masks_with_ends 177940
+Matched factors on 3 letters, total 0..6, including empty sources and all four boundaries
+  qualifying_pairs 6832
+  qualifying_nonreversible_pairs 6054
+  masks_with_ends 205468
+All checks passed.

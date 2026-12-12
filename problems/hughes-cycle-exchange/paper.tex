@@ -1,0 +1,636 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (Exact block exchange for shuffles along a cycle)
+ /Subject (Hughes Conjecture 2 and block exchanges in shuffle masks)
+ /Author (Automated research contribution)}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{10645C}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{muted}{HTML}{4F6270}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\linespread{1.05}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Formal languages\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Formal languages\hfil
+  Block exchanges on a cycle}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{9pt}\noindent
+  \pdfdest name {sec#1} xyz\pdfoutline goto name {sec#1}{#1. #2}%
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\result}[1]{\par\addvspace{6pt}\noindent{\color{accent}\sffamily\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\V}{\mathsf{V}}
+\newcommand{\W}{\operatorname{word}}
+\newcommand{\cost}{\operatorname{sw}}
+\newcommand{\best}{\operatorname{opt}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\alphab}{\operatorname{alph}}
+\newcommand{\ord}{\preceq}
+\newcommand{\gap}{\medskip\par}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries FORMAL LANGUAGES
+  \hfill 12 DECEMBER 2026}\par\vspace{8pt}
+\noindent{\bfseries\color{ink}\fontsize{22}{26}\selectfont
+  Exact block exchange for\\shuffles along a cycle\par}
+\vspace{5pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+Consider two finite words following a common cyclic order of distinct
+letters. Their lengths, starting points and number of turns around
+the cycle are arbitrary. We prove that every shuffle of insertion
+degree \(d>1\) has a minimum mask whose adjacent block exchange gives
+degree exactly \(d-1\). At degrees two and three every minimum mask works.
+An example of Ma, Zhang and Hughes shows that this threshold is sharp.
+Our method relaxes the source lengths, finds the closest cheaper mask,
+then corrects both lengths by flipping a single interval.
+We also reduce a possible gap for arbitrary words to a pair of factors
+with the same alphabet and matching ends. The proofs are checked in Lean 4.
+
+\sect{1}{The two questions}
+Let \(u\) be the inserted word and \(v\) the base word. A \emph{mask}
+assigns tags \(\U,\V\) to the letters of a word \(w\) so that its two
+tagged subsequences read \(u,v\), respectively. Thus \(w\) is a shuffle,
+and a string of tags determines \(w\) when the sources are fixed.
+An insertion in \(k\) slots writes \(u=A_1\cdots A_k\),
+\(v=B_0\cdots B_k\) and emits \(B_0A_1B_1\cdots A_k B_k\).
+Empty pieces are allowed. Its least positive slot count is
+\[
+  d(w)=\max\{1,\ \min_{h\text{ emitting }w}
+         \#(\text{maximal }\U\text{-runs in }h)\}.
+\]
+Indeed each inserted piece contributes at most one run, and the runs
+give such a factorization. A \emph{minimum mask} attains the inner minimum.
+
+Hughes [1, \S11, Conjecture 2] asks whether these degrees always form
+an initial interval for each fixed pair. Ma, Zhang and Hughes [2, \S10]
+ask a stronger question. For each \(w\) of degree \(d>1\), can one
+choose a minimum mask, then interchange an entire internal \(\V\)-run
+with an entire adjacent \(\U\)-run, so the resulting word has degree
+\(d-1\)? The displayed mask loses one run, but a different labelling of
+the new output might lose more. We call the exchange \emph{exact} if
+the displayed mask is again minimum.
+
+\newpage
+\sect{2}{A finite condition and the results}
+Place an arrow \(a\to b\) for each adjacent pair of letters \(ab\) in
+either word. Say that \((u,v)\) is \emph{reversible} if these arrows
+define a partial injection. In full, for any two arrows,
+\[
+   a\to b,\quad c\to d\qquad\Longrightarrow\qquad
+   (a=c\ \Longleftrightarrow\ b=d).
+\]
+In particular, take distinct letters \(c_0,\dots,c_{p-1}\), \(p\ge1\),
+and read \(u,v\) from \(c_{i\bmod p}\) at any two starting indices
+for any finite lengths. This includes all pairs of alternating binary
+words on the same two letters. The finite condition also allows
+different components of the arrow graph.
+
+\result{Theorem 1}
+For every reversible pair and every output of degree \(d>1\), some
+minimum mask admits an exact exchange. Thus every degree from \(1\)
+through \(d\) occurs for that pair. For \(d=2,3\) one may start from
+\emph{any} minimum mask.
+
+\lead{Boundary tags}
+Set \(n=|u|+|v|\). Adjoin tags \(h_0=L,\ h_{n+1}=R\) to the real tags
+\(h_1,\ldots,h_n\), without consuming letters. Write \(\bar b\) for
+the opposite tag. At each cut \(i\) with \(0\le i\le n\), put
+\[
+ s_i(h)=[h_i\ne h_{i+1}],\qquad C(h)=\sum_{i=0}^n s_i(h).
+\]
+A cut with \(s_i=1\) is a \emph{turn}. Costs have parity \([L\ne R]\).
+With \(L=R=\V\) cost is twice the number of inserted runs.
+
+For any three consecutive turns \(x<y<z\), exchange the constant
+blocks on \((x,y]\) and \((y,z]\), moving the letters with their tags.
+The projections are unchanged, and the three turns are replaced by
+the single turn \(x+z-y\). This follows since the second tag agrees
+with \(h_x\) and the first with \(h_{z+1}\). With both boundaries
+\(\V\) these are exactly the allowed exchanges of \S1.
+
+\result{Theorem 2}
+For a reversible pair with any fixed boundaries, every output of
+minimum cost \(r\ge3\) has a minimum mask admitting a three-turn
+exchange whose new output has minimum cost \(r-2\). For \(r\le6\)
+every minimum mask admits one.
+
+If either source is empty, the cost is at most two. Theorem 2 implies
+Theorem 1 by the ordinary boundaries and iteration.
+
+\newpage
+\sect{3}{Which turns can change?}
+Assume the sources nonempty. Extend the finite arrows to an injection
+\(f\) of the alphabet into itself. Start with the identity and impose
+each arrow \(a\to b\) by transposing the current value \(f(a)\) and \(b\)
+in the codomain. If the arrow already holds this does nothing.
+Otherwise no earlier arrow has source \(a\) or target \(b\), and
+injectivity protects every earlier value.
+
+Starting at the first letter of each source, follow \(f\) indefinitely.
+The resulting streams \(g_\U,g_\V\), indexed from zero, have the given
+prefixes. Throughout the proof we need only the following equivalence,
+valid also for \(a=b\), and for all nonnegative indices,
+\[
+  g_a(i+1)=g_b(j+1)\quad\Longleftrightarrow\quad
+  g_a(i)=g_b(j). \tag{1}
+\]
+We may therefore advance or cancel a common shift of any size.
+
+A \emph{path} is any sequence of \(n\) tags with the given boundaries.
+We temporarily allow paths to read beyond either source. Put
+\(m_b(h,i)=\#\{1\le j\le i:h_j=b\}\) and \(m(h)=m_\U(h,n)\).
+The two heads at cut \(i\) are
+\[
+  H_b(h,i)=g_b(m_b(h,i)),\qquad b\in\{\U,\V\}.
+\]
+Position \(i+1\) emits the head of tag \(h_{i+1}\) and advances it.
+A cut is \emph{free} when the two heads agree. Denote the free set
+by \(E(h)\). A path \(q\) is \emph{compatible} with \(h\) if their
+turn indicators agree outside \(E(h)\), including the boundary cuts.
+
+\result{Lemma 3}
+Compatible paths have the same output, free set and terminal heads
+with their original tags. Among paths with the same count \(m(h)\),
+compatibility is equivalent to equality of outputs.
+
+\lead{Proof}
+Compare paths ordering each pair of heads by the preceding tag first,
+then its opposite. Initially the ordered pairs agree. Given agreement
+at cut \(i<n\), the emitted letters agree precisely when the cut is
+free or the turn indicators agree. Then the unchosen heads also
+agree, and (1) gives equal advanced heads. This proves the induction
+both from compatibility and from equality of outputs.
+
+At cut \(n\), compatibility forces the same last real tag unless the
+heads coincide, since \(R\) is fixed. Thus terminal heads agree tag
+by tag. Conversely equal counts already force those terminal heads
+to agree tag by tag, so at a nonfree terminal cut the same last tag
+and turn are forced.\done
+
+\newpage
+\sect{4}{Relaxing the source lengths}
+Fix a minimum path \(h\) for the given sources and output. Write
+\(r=C(h)\ge3,\ m=m(h),\ E=E(h)\). By Lemma 3, \(r\) is the
+least cost among compatible paths with count \(m\).
+
+\lead{Flips}
+Complementing all tags on \((a,b]\), \(0\le a<b\le n\), toggles
+just the two turn indicators at \(a,b\). If both cuts lie in \(E\),
+a flip of a compatible path \(q\) stays compatible. Its cost changes by
+\[
+  2-2s_a(q)-2s_b(q).
+\]
+Its count of tag \(e\) changes by the \emph{gain}
+\[
+  G_q^e(a,b)=\#\{\bar e\text{ on }(a,b]\}
+                    -\#\{e\text{ on }(a,b]\}.
+\]
+Gains are differences of prefix sums with increments \(+1,-1\).
+
+\lead{Few free turns}
+Call a turn at a free cut a \emph{free turn}. A path with at most
+one free turn in total is minimum for
+its own projections and output. Indeed a competitor must retain all
+nonfree turns, and a strict decrease costs at least two by parity.
+If \(h\) has at most one free turn, choose three consecutive turns
+including that one if present. Outside the three turns' enclosing
+interval the exchange preserves both turn status and heads, since it
+uses the same counts on the interval. Within it just one turn
+survives, at a possibly new location. The exchanged path is minimum.
+
+\lead{A nearest cheaper path}
+Now \(h\) has at least two free turns. Flipping between two gives
+a cheaper compatible path, possibly with the wrong source lengths.
+Among all compatible paths \(p\) of cost at most \(r-2\), minimize
+\[
+  \delta=|m(p)-m|.
+\]
+This is positive. Choose \(e\) so the count of \(e\) in \(p\) is
+\(\delta\) below its target. By Lemma 3 the terminal heads agree
+tag by tag. Hence in each stream two indices at distance \(\delta\)
+have the same letter. Cancelling back to zero and advancing by (1)
+shows that \(\delta\) is a period of each entire stream.
+
+\result{Spacing rule}
+For any compatible \(q\), if
+\(G_q^e(a,b)\in\{0,\delta,-\delta\}\), then \(a\in E\) if and only if
+\(b\in E\). Indeed the two heads advance by the same amount up to one
+period. Remove that excess, then cancel the common advance using (1).
+The rule holds for either choice of the tag \(e\).
+
+\newpage
+\sect{5}{One interval suffices}
+Keep \(p,e,\delta\) from \S4 and abbreviate \(G=G_p^e\).
+A window is a nonempty interval \((a,b]\) with both cuts in \(E\).
+
+\result{Lemma 4}
+Some window has gain at least \(\delta\).
+
+\lead{Proof}
+Suppose every window has gain below \(\delta\), and let \(M\)
+be the maximum of zero and these gains. Any window with a turn
+of \(p\) at either endpoint has gain at most zero. Its flip cannot
+increase cost, so a positive gain would improve the count error.
+
+In fact a window \((a,b]\) with turns at \emph{both} ends has
+\(G(a,b)\le -M\). This is clear for \(M=0\). Otherwise choose
+\((i,j]\) attaining \(M\). If the closed intervals \([a,b],[i,j]\)
+are disjoint, flip both. One flip saves two turns and the other adds
+at most two. The combined gain is at most \(M<\delta\), so again
+it cannot be positive. If the closed intervals meet, use
+\[
+  G(a,b)+G(i,j)=G(a,j)+G(i,b).
+\]
+Each term on the right is zero for an empty interval or nonpositive
+by the one-turn bound. This proves the claim. In all three cases
+for the number of endpoint turns,
+\[
+  2G(a,b)\le M\big(2-2s_a(p)-2s_b(p)\big). \tag{2}
+\]
+
+Decompose the positions where \(h\) and \(p\) differ into maximal
+consecutive intervals. Because the boundary tags agree, both ends
+of each interval are cuts where their turn indicators differ. These
+cuts must be free. Flipping the intervals changes \(p\) into \(h\),
+and no two intervals share a cut. Summing (2) gives
+\[
+   2\delta\le M\big(r-C(p)\big).
+\]
+If \(M=0\) this is impossible. Otherwise \(C(p)=r-2\). Indeed any
+smaller cost would, by parity, allow the flip attaining \(M\) while
+keeping cost at most \(r-2\), improving the error. Now
+\(2\delta\le 2M<2\delta\), a contradiction.\done
+
+\lead{Why the relaxation matters}
+The argument bounds a gain by the number of turns an interval
+consumes. The path \(p\) optimizes distance to the prescribed count,
+subject to saving two turns. A cheapest path without that distance
+condition would give no such bound.
+
+\newpage
+\sect{6}{Restoring the count}
+Choose a shortest interval \((a,c]\) beginning at \(a\in E\) with
+\(G(a,c)\ge\delta\), initially placing no restriction on the last cut.
+Lemma 4 ensures existence. Since each increment is \(1\) or \(-1\),
+the gain equals \(\delta\), so \(c\in E\) by spacing. Moreover
+\[
+    0<G(a,i)<\delta \qquad(a<i<c). \tag{3}
+\]
+The upper bound follows from shortest length. For the lower bound,
+a nonpositive value would force a later or equal cut \(j<c\) with
+\(G(a,j)=0\), on the way to \(\delta\). Spacing gives \(j\in E\),
+and \((j,c]\) would be shorter.
+
+Flip \(p\) on this interval to get \(H\). Its count is correct,
+its output agrees with that of \(h\), and
+\[
+   r\le C(H)\le C(p)+2\le r .
+\]
+Thus \(H\) is a minimum path turning at both \(a,c\), which are free.
+Both the first and last tags of \(p\) on this interval are \(\bar e\)
+by (3) and unit increments, including the case of one position.
+
+If there are no internal turns of \(H\), take \(a,c\) and one adjacent
+turn, possible since \(r\ge3\). Otherwise there are at least two
+internal turns, since the first and last tags agree. Let \(i,j\) be
+the first two. Writing \(A=i-a,\ B=j-i\), the gains to \(i,j\) in
+\(p\) are \(A,A-B\). Thus (3) yields
+\[
+  0<B<A<\delta.
+\]
+We have found three consecutive turns \(x<y<z\) in \(H\) with one
+of the following properties.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \(x\) is free and both lengths \(y-x,z-y\) are below \(\delta\).
+\item \(x,y\) are free, or \(y,z\) are free.
+\end{enumerate}
+In the first case use \(a,i,j\), in the second the adjacent pair
+\(a,c\) and the extra turn. The next lemma proves exactness for
+either choice. It also applies directly to any minimum mask with
+two consecutive free turns, since those two turns suffice to start
+the relaxation in \S4.
+
+\newpage
+\sect{7}{Excluding a cheaper competitor}
+\result{Lemma 5}
+For any minimum path \(H\) of the original output, with \(\delta\)
+defined as in \S4, either property in \S6 gives an exact exchange.
+
+\lead{Proof}
+Write \(T\) for the exchanged path. Suppose a path \(K\) of the
+same count and output as \(T\) is cheaper. By parity
+\(C(K)\le r-4\). Outside \([x,z]\), the free cuts and turns of
+\(T\) are those of \(H\). Thus \(K\) already satisfies every
+compatibility requirement of \(H\) there.
+
+We replace the tags of \(K\) on \((x,z]\) by at most two constant
+pieces, producing \(J\). The extra turns are at most three, counting
+both ends. Hence \(C(J)\le r-1\), actually \(C(J)\le r-2\) by parity.
+We will keep compatibility with \(H\) and make the count error
+strictly below \(\delta\), contradicting its definition. The absolute
+error is the same for either tag.
+
+\lead{Two short blocks}
+When \(x\) is free and \(A=y-x,\ B=z-y\) are below \(\delta\),
+put \(b=K_{z+1}\). Use \(b\) on \((x,y]\) and \(\bar b\) on \((y,z]\).
+This forces the turns \(y,z\), with no other required change.
+The new number of \(b\)'s is \(A\), within \(\max(A,B)<\delta\)
+of any old number between zero and \(A+B\).
+
+\lead{Free cuts \(x,y\)}
+Again let \(b=K_{z+1}\). Set \(i=x+\#\{b\text{ in } K\text{ on }(x,z]\}\).
+Choose the greatest free cut \(t\in[x,i]\). Then \(i-t<\delta\).
+Otherwise \((t,t+\delta]\) is constant in \(H\). Indeed if \(i<y\)
+it lies in the first block, and if \(i\ge y\) then \(t\ge y\).
+Spacing would make \(t+\delta\) free, contradicting maximality.
+
+Use \(b\) up to \(t\), then \(\bar b\) through \(z\). Cut \(z\)
+is a turn if \(t<z\), and free if \(t=z\). All discrepancies from
+the prescribed turns are confined to free cuts \(x,y,t\). The count
+error is \(i-t\).
+
+\lead{Free cuts \(y,z\)}
+Put \(b=\overline{K_x}\), use the same target \(i\), and take the
+least free cut \(t\in[i,z]\). If \(t-i\ge\delta\), then \(t\le y\)
+when \(i\le y\), and otherwise \(i>y\). Thus \((t-\delta,t]\)
+is constant and \(t-\delta\) free, impossible. The same two pieces
+now enforce the turn at \(x\) unless \(x=t\) is free. The error
+is \(t-i<\delta\).\done
+
+\newpage
+\sect{8}{Which minimum masks work directly?}
+Together \S\S4--7 prove the existence part of Theorem 2. We now
+keep the given minimum path \(h\) fixed. A \emph{free turn} means
+a cut in \(E(h)\) at which \(h\) turns.
+
+\result{Lemma 6}
+Any three consecutive turns \(x<y<z\) containing at least two
+free turns give an exact exchange.
+
+\lead{Proof}
+Adjacent free turns are covered by Lemma 5. Suppose \(x,z\) are
+free. The exchanged path \(T\) is the reflection of the tags of \(h\)
+on \((x,z]\). This describes the tag sequence only. Each source
+still emits its own letters in forward order.
+
+At any \(i\in[x,z]\), write \(i'=x+z-i\), and let \(A_i,B_i\)
+denote the two prefix counts of \(h\), in order \(\U,\V\).
+The counts of \(T\) at \(i'\) are
+\[
+  A'_{i'}=A_x+A_z-A_i,\qquad
+  B'_{i'}=B_x+B_z-B_i .
+\]
+Advance both by \(A_i+B_i\). Freeness at \(x\) and at \(z\)
+respectively gives, by (1),
+\[
+\begin{aligned}
+ g_\U(A_x+A_z+B_i)&=g_\V(B_x+A_z+B_i),\\
+ g_\V(B_x+B_z+A_i)&=g_\U(A_z+B_x+A_i).
+\end{aligned}
+\]
+Equality of the two left sides tests freeness of \(i'\) in \(T\).
+Cancelling \(A_z+B_x\) on the right tests freeness of \(i\) in
+\(h\). Thus the free cuts reflect exactly.
+
+Suppose a competitor of \(T\) has cost at most \(r-4\).
+Reflect its tags back on the same interval. The result is compatible
+with \(h\), since interior turn indicators and free cuts reflect together,
+both endpoint cuts are free, and the exterior constraints are unchanged.
+Reflection preserves both counts and adds at most two turns, those at
+the endpoints. This contradicts minimality of \(h\).\done
+
+\lead{A consequence of two free turns in the whole path}
+For any path whose only free turns are \(x,z\), a cheaper competitor
+must omit both and add no turns. All other turns are compulsory, and
+any saving is at least two. The initial boundary determines the tags
+from the turns. Hence the only possible cheaper competitor is the flip
+on \((x,z]\). It exists exactly when the interval has equally many
+tags of each kind, by Lemma 3.
+
+\newpage
+\sect{9}{The sharp degree threshold}
+\result{Lemma 7}
+A minimum path with \(r\ge3\) turns and at most two free turns
+admits an exact exchange.
+
+\lead{Proof}
+The cases of zero or one were proved in \S4. Suppose \(x<z\) are
+the only free turns. By the observation in \S8 their intervening
+tags have unequal counts. We may assume no triple contains both
+turns, by Lemma 6. Write
+\[
+  x<i<j<k\le z
+\]
+for four consecutive turns starting at \(x\), and set \(b=h_x\).
+The three blocks after \(x\) have tags \(\bar b,b,\bar b\).
+
+First try the triple \(x,i,j\), which puts the new turn at
+\(t=x+j-i\). If it is nonfree, only \(z\) remains a free turn and
+the exchange is exact. If \(k=z\), the interval \((t,z]\) has the
+single tag \(\bar b\). Even if \(t\) is free, the only possible flip
+between free turns changes counts, so again the exchange is exact.
+
+In the remaining case \(k<z\) and \(t\) is free. Cut \(x\) is still
+free in the exchanged path because its prefix counts are unchanged.
+From \(x\) to \(t\) only the head of \(b\) advances. Its values at
+those cuts must agree, since they both equal the unchanged other
+head. Thus \(j-i\) is a period of \(g_b\) by (1).
+
+Now try \(i,j,k\) in the \emph{original} path. At the new turn
+\(i+k-j\) the counts agree with those at the old turn \(k\) except
+for \(j-i\) fewer copies of \(b\). The heads therefore coincide
+tag by tag with their values at \(k\), which was nonfree. The only
+free turns are \(x,z\). Counts between them are unchanged by this
+internal exchange, and unequal as before. The observation in \S8
+proves exactness.\done
+
+\lead{Proof of the threshold}
+If the given minimum path admits no exact exchange, it has at least
+three free turns by Lemma 7. Their indices in the ordered list of turns
+are pairwise at least three apart by Lemma 6. Thus \(r\ge7\), proving
+the remaining assertion of Theorem 2. In particular with ordinary
+boundaries a failure needs \(2d\ge8\). The example on the next page
+shows that \(d=4\) is possible.\done
+
+\newpage
+\sect{10}{Finding a good mask}
+Given a minimum mask, compute the free cuts by following the two
+streams. For at most one free turn use \S4. Otherwise a dynamic
+program finds \(p\). At layer \(i\) retain a cheapest prefix for
+each pair consisting of its \(\U\)-count and its last tag, starting
+from count zero and \(L\). Extend by either tag, charging one for
+a turn. At a nonfree cut enforce the original turn indicator.
+At cut \(n\) make the same test and charge for the final tag \(R\)
+without incrementing the count.
+
+Each state contains everything needed to test and price the remaining
+steps. Retaining a cheapest prefix therefore gives the least cost at
+each terminal count. Select a count nearest \(m\) among those with
+cost at most \(r-2\), and trace back. Use prefix sums to test all
+intervals for \S6, flip a shortest one and return the indicated triple.
+This takes \(O(n^2)\) time and space with unit-cost index arithmetic
+and letter comparisons. The extension of \S3 can be built within the
+same bound on the at most \(n\) observed letters. If only the output
+is supplied, first find a minimum mask by the same state recurrence,
+this time enforcing the source lengths and emitted letters in place
+of turn constraints.
+
+\lead{A known obstruction at degree four}
+For the alternating pair of Ma, Zhang and Hughes [2, Proposition 5],
+take \(u=01010,\ v=01010101\). The following masks both emit
+\(0010110011010\).
+\[
+\begin{array}{ll}
+ \text{given in [2]}&\mathtt{UVVVVUVUUVVVU}\\
+ \text{selected by the algorithm}&\mathtt{VUVVUVVUUVVVU}
+\end{array}
+\]
+The output has degree four. All six exchanges of the first mask have
+degree two, as proved in [2]. In the second mask, exchange at cuts
+\(2,4,5\). The new mask \(\mathtt{VUUVVVVUUVVVU}\) emits
+\(0011010011010\), of degree three. The accompanying program also
+checks these minima directly over all \(\binom{13}{5}=1287\) masks.
+
+\lead{Scope}
+The binary periodic tests of [2, Proposition 13] include repetitions
+with repeated letters within one period, perturbations and particular
+choices of minimum mask. Our length and period are unrestricted under
+the distinct-letter condition. We make no claim for either extremal
+choice of mask in higher degrees. For example, the repeated block
+\(ABA\) from [2, Proposition 6] can create arrows \(A\to A,A\to B\),
+outside our hypothesis.
+
+\newpage
+\sect{11}{A reduction for arbitrary sources}
+Say a pair has the \emph{step property} at \(L,R\) if whenever \(r\ge3\)
+is an attained minimum cost, so is \(r-2\). We allow any new output.
+A pair of nonempty contiguous factors, one from each word, is
+\emph{matched} if their alphabets agree, their first letters agree,
+and their last letters agree.
+
+\result{Theorem 8}
+If some positive degree below an attained degree is missing, there
+is a matched pair of factors which is nonreversible and fails the
+step property for some boundaries. It may be chosen so all pairs of
+its factors of strictly smaller total length have the step property
+for all boundaries.
+
+\lead{Proof}
+A gap implies failure of the step property for the ordinary boundaries
+by iteration. Choose a failing factor pair of minimum total length,
+allowing arbitrary boundaries. It is nonreversible by Theorem 2.
+Take a minimum mask at a failing cost \(r\). Both sources are nonempty,
+and \(r\ge5\). Indeed, concatenating the source of \(L\) then the other
+one has cost one for opposite boundaries, two for equal boundaries.
+These are minimal by parity and use of both tags, covering \(r=3,4\).
+
+If first letters differ, the first tag is forced by the first output
+letter. Delete it and use that tag as left boundary on the remainder.
+The minimum cost is reduced by the fixed contribution of zero or one
+at the old boundary, since all competitors split there. The remainder
+therefore has cost at least three. By minimal length, obtain an output
+with cost two lower, then restore the first letter. Its tag is still
+forced, so the resulting minimum cost is \(r-2\), impossible.
+The last letter works the same way using the right boundary.
+
+If a letter occurs in only one source, choose one occurrence as a pivot
+of tag \(b\). Its ordinal among copies in the output fixes its ordinal
+in that source for every competitor. Its position then fixes the other
+source's prefix length as well. Split at the pivot, giving left and right
+subproblems with boundaries \((L,b)\) and \((b,R)\). All competing masks
+split into those two problems, and their solutions concatenate around
+the pivot, so the two minimum costs sum to \(r\). At least one is
+at least three. Lower it by two using minimal length and rejoin.
+The pivot retains both its position and ordinal, so the new minimum
+is again the sum, a contradiction. This proves matching.\done
+
+\lead{Corollary}
+If all matched factor pairs are reversible, there is no gap.
+In particular one may delete any set of letters private to their own
+source and check reversibility on the resulting pair. Matched factors
+survive intact and inherit the condition. This conclusion concerns
+degrees only.
+
+\newpage
+\sect{12}{Verification and limits}
+The unrestricted questions of \S1 remain open here. Theorem 8 permits
+new boundaries in the reduction. A reduced obstruction need not be an
+ordinary insertion-degree counterexample.
+
+\lead{Formal proof}
+The Lean 4.19.0 library uses the slot definition of insertion and the
+tagged mask correspondence from [3,4]. In \texttt{Hughes.Cycle}, the
+following declarations give entry points to the proofs.
+\[
+\begin{array}{ll}
+\text{Theorem 1}&\texttt{Reversible.exchange},\ \texttt{Reversible.interval}\\
+ &\texttt{Reversible.direct},\ \texttt{Wheel.exchange}\\
+\text{Theorem 2}&\texttt{Reads.exchange},\ \texttt{Reads.direct}\\
+ &\texttt{Reversible.streams},\ \texttt{empty\_small}\\
+\text{Lemmas 3--5}&\texttt{Coherent.minimum\_iff},\ \texttt{Near.augment}\\
+ &\texttt{Near.tight},\ \texttt{descent}\\
+\text{Lemmas 6--7}&\texttt{Triple.exact},\ \texttt{Only.direct},\ \texttt{three\_active}\\
+\text{Theorem 8}&\texttt{counterexample\_factor},\ \texttt{private\_interval}
+\end{array}
+\]
+The project includes an axiom audit and replay of the serialized
+declarations through the Lean kernel. The time bound and implementation
+in \S10 are separate from the formal proof. The independent program
+groups literal masks by output, testing the selection procedure on
+130,980 eligible minimum masks. It covers periods one through five,
+all relative phases, positive source lengths of total at most eleven
+and all four boundary choices. It also checks the factor criterion on
+binary pairs through total length eight and ternary pairs through six.
+
+\lead{Provenance}
+An automated assistant (OpenAI Codex) prepared this note, proofs and
+checks for \texttt{solved-problems}. The questions and the degree-four
+obstruction are credited above. No priority or peer review is claimed.
+
+\sect{13}{References}
+\noindent [1] C.\ E.\ Hughes.
+\emph{Undecidability of Adjacent Equality for Insertion, Shuffle,
+and Crossover Language Operations}. 2026.
+\link{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2},
+especially \S11, p.\ 9.
+
+\noindent [2] H.\ Ma, W.\ Zhang and C.\ E.\ Hughes.
+\emph{Block-exchange descent for insertion: commuting
+projections and minimum masks}. 2026.
+\link{https://arxiv.org/abs/2610.39941}{arXiv:2610.39941v2},
+especially \S\S6, 8 and 10.
+
+\noindent [3] \link{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-insertion}{\texttt{hughes-singleton-insertion}},
+\texttt{Singleton/Blocks.lean}. Local Lean dependency.
+
+\noindent [4] \link{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-no-gap}{\texttt{hughes-singleton-no-gap}},
+\texttt{NoGap/Mask.lean} and \texttt{Cost.lean}. Local Lean dependency.
+\end{document}

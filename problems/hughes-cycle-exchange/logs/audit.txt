@@ -1,0 +1,69 @@
+Hughes.Cycle.Near.augment {n : Nat} {h p : Path} {e : Bool} {E : Nat → Prop} {d : Int} (hn : Near n E h p e d) :
+  ∃ x y, Window n E x y ∧ d ≤ gain p e x y
+Hughes.Cycle.Near.tight {n : Nat} {h p : Path} {e : Bool} {E : Nat → Prop} {d : Int} (hn : Near n E h p e d)
+  (hs : Spaced n E h d) : ∃ x y, Tight n E p e d x y
+Hughes.Cycle.descent {n : Nat} {h : Path} {E : Nat → Prop} (hl : Least n E h) (hr : 3 ≤ turns n h)
+  (hs : ∀ (p : Path), Fits n E h p → ∀ (e : Bool), Spaced n E h (diff n h p e)) : ∃ w x y z, Witness n E h w x y z
+Hughes.Cycle.Coherent.minimum_iff {α : Type} {g : Streams α} {n : Nat} {h : Path} (hg : Coherent g) :
+  Minimal n g h ↔ Least n (free g h) h
+Hughes.Cycle.Coherent.exchange {α : Type} {g : Streams α} {n : Nat} {h : Path} (hg : Coherent g) (hm : Minimal n g h)
+  (hr : 3 ≤ turns n h) :
+  ∃ p x y z,
+    Ends n h p ∧
+      Balanced n h p ∧
+        SameOutput n g h p ∧
+          turns n p = turns n h ∧ Triple n p x y z ∧ Minimal n g (swap p x y z) ∧ turns n (swap p x y z) + 2 = turns n h
+Hughes.Cycle.Triple.exact {n x y z : Nat} {h : Path} {α : Type} {g : Streams α} (ht : Triple n h x y z)
+  (hg : Coherent g) (hm : Minimal n g h) (he : TwoFree (free g h) x y z) : Minimal n g (swap h x y z)
+Hughes.Cycle.Only.direct {n x z : Nat} {h : Path} {α : Type} {g : Streams α} (ho : Only n (free g h) h x z)
+  (hr : 3 ≤ turns n h) (hg : Coherent g) (hm : Minimal n g h) : ExactMove n g h
+Hughes.Cycle.three_active {n : Nat} {h : Path} {α : Type} {g : Streams α} (hg : Coherent g) (hm : Minimal n g h)
+  (hr : 3 ≤ turns n h) (hn : ¬ExactMove n g h) :
+  ∃ x y z, x < y ∧ y < z ∧ Active n g h x ∧ Active n g h y ∧ Active n g h z
+Hughes.Cycle.direct_small {n : Nat} {h : Path} {α : Type} {g : Streams α} (hg : Coherent g) (hm : Minimal n g h)
+  (hl : 3 ≤ turns n h) (hr : turns n h ≤ 6) : ExactMove n g h
+Hughes.Cycle.Reads.exchange {α : Type} {g : Streams α} {l r : Bool} {m : Hughes.Gap.Mask α} (hh : Reads g m)
+  (hg : Coherent g) (hm : Best l r m) (hc : 3 ≤ jumps l r m) :
+  ∃ s t,
+    Hughes.Gap.Same m s ∧
+      Best l r s ∧ BlockMove l r s t ∧ Best l r t ∧ jumps l r s = jumps l r m ∧ jumps l r t + 2 = jumps l r m
+Hughes.Cycle.Reads.direct {α : Type} {g : Streams α} {l r : Bool} {m : Hughes.Gap.Mask α} (hh : Reads g m)
+  (hg : Coherent g) (hm : Best l r m) (hc : 3 ≤ jumps l r m) (hd : jumps l r m ≤ 6) :
+  ∃ t, BlockMove l r m t ∧ Best l r t ∧ jumps l r t + 2 = jumps l r m
+Hughes.Cycle.From.exchange {α : Type} {g : Streams α} {u v : List α} (hf : From g u v) (hg : Coherent g) : Exchange u v
+Hughes.Cycle.PartialBijection.extend {α : Type} {s : List (α × α)} (hp : PartialBijection s) :
+  ∃ f, (∀ (a b : α), f a = f b → a = b) ∧ ∀ (c : α × α), c ∈ s → f c.fst = c.snd
+Hughes.Cycle.Reversible.streams {α : Type} {u v : List α} {a b : α} (hu : Reversible (a :: u) (b :: v)) :
+  ∃ g, Coherent g ∧ From g (a :: u) (b :: v)
+Hughes.Cycle.Reversible.exchange {α : Type} {u v : List α} (hh : Reversible u v) : Exchange u v
+Hughes.Cycle.Reversible.direct {α : Type} {m : Hughes.Gap.Mask α}
+  (hh : Reversible (Hughes.Gap.ins m) (Hughes.Gap.base m)) (hm : Best false false m)
+  (hc : 2 ≤ Hughes.Gap.starts false m) (hd : Hughes.Gap.starts false m ≤ 3) :
+  ∃ t,
+    BlockMove false false m t ∧
+      Hughes.Gap.ins t = Hughes.Gap.ins m ∧
+        Hughes.Gap.base t = Hughes.Gap.base m ∧
+          Hughes.Gap.starts false t + 1 = Hughes.Gap.starts false m ∧
+            Hughes.Exact (Hughes.Gap.starts false m - 1) (Hughes.Gap.ins m) (Hughes.Gap.base m) (Hughes.Gap.showWord t)
+Hughes.Cycle.Reversible.interval {α : Type} {n : Nat} {u v : List α} (hh : Reversible u v)
+  (ha : Hughes.Gap.Attained u v n) (k : Nat) : 0 < k → k ≤ n → Hughes.Gap.Attained u v k
+Hughes.Cycle.Wheel.exchange {α : Type} (c : Wheel α) (s t i j : Nat) : Exchange (c.word s i) (c.word t j)
+Hughes.Cycle.Wheel.interval {α : Type} {n : Nat} (c : Wheel α) (s t i j : Nat)
+  (ha : Hughes.Gap.Attained (c.word s i) (c.word t j) n) (k : Nat) :
+  0 < k → k ≤ n → Hughes.Gap.Attained (c.word s i) (c.word t j) k
+Hughes.Cycle.Obstruction.reduce {α : Type} {u v : List α} (hh : Obstruction u v) :
+  ∃ a b, a <:+: u ∧ b <:+: v ∧ Matched a b ∧ ¬Reversible a b ∧ Obstruction a b ∧ SmallerOK a b
+Hughes.Cycle.counterexample_factor {α : Type} {n k : Nat} {u v : List α} (ha : Hughes.Gap.Attained u v n) (hk : 0 < k)
+  (hkn : k ≤ n) (hn : ¬Hughes.Gap.Attained u v k) :
+  ∃ a b, a <:+: u ∧ b <:+: v ∧ Matched a b ∧ ¬Reversible a b ∧ Obstruction a b ∧ SmallerOK a b
+Hughes.Cycle.Hereditary.interval {α : Type} {n : Nat} {u v : List α} (hh : Hereditary u v)
+  (ha : Hughes.Gap.Attained u v n) (k : Nat) : 0 < k → k ≤ n → Hughes.Gap.Attained u v k
+Hughes.Cycle.private_interval {α : Type} {n : Nat} {u v : List α} {f : α → Bool}
+  (hk : ∀ (a : α), a ∈ u → a ∈ v → f a = true) (hr : Reversible (List.filter f u) (List.filter f v))
+  (ha : Hughes.Gap.Attained u v n) (k : Nat) : 0 < k → k ≤ n → Hughes.Gap.Attained u v k
+Internal unsafe compiler declaration List.mapTR.loop._at.Hughes.Gap.ink._spec_1
+Internal unsafe compiler declaration List.mapTR.loop._at.Hughes.Gap.showWord._spec_1
+Internal unsafe compiler declaration List.mapTR.loop._at.Hughes.Cycle.label._spec_1
+Audited 1793 theorems including 115 private. Of these, 849 in Cycle. Axioms used: [propext,
+ Quot.sound,
+ Classical.choice]

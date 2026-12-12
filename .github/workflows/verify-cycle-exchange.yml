@@ -1,0 +1,49 @@
+name: Verify exact block exchanges for shuffles along a cycle
+
+on:
+  push:
+    paths:
+      - 'problems/hughes-cycle-exchange/**'
+      - 'problems/hughes-singleton-insertion/**'
+      - 'problems/hughes-singleton-no-gap/**'
+      - '.github/workflows/verify-cycle-exchange.yml'
+  pull_request:
+    paths:
+      - 'problems/hughes-cycle-exchange/**'
+      - 'problems/hughes-singleton-insertion/**'
+      - 'problems/hughes-singleton-no-gap/**'
+      - '.github/workflows/verify-cycle-exchange.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/hughes-cycle-exchange
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check periodic masks, boundaries and matched factors
+        run: |
+          python -B check.py > "$RUNNER_TEMP/check.txt"
+          diff -u logs/check.txt "$RUNNER_TEMP/check.txt"
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run Replay.lean
