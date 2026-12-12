@@ -1,0 +1,4 @@
+Checked 1452 patches for disjoint interiors and complete central stars
+Fixed coordinates {'identity': 1452, 'half': 38, 'short': 16, 'long': 34}
+Orbits by size {1: 4, 2: 38, 4: 343}
+Number of geometric orbits 385

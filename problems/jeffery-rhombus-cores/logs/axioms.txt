@@ -1,0 +1,59 @@
+checked Rhombus.card_cores with [propext, Quot.sound, Classical.choice]
+Rhombus.Core (42 theorem declarations)
+Rhombus.Action (18 theorem declarations)
+Rhombus.Fixed (47 theorem declarations)
+checked Rhombus.count_formula with [propext, Quot.sound, Classical.choice]
+Rhombus.Burnside (14 theorem declarations)
+checked Rhombus.labelled_recurrence with [propext, Quot.sound, Classical.choice]
+checked Rhombus.recurrence with [propext, Quot.sound, Classical.choice]
+Rhombus.Recurrence (31 theorem declarations)
+checked Rhombus.all_columns with [propext, Quot.sound, Classical.choice]
+checked Rhombus.first_column_shift with [propext, Quot.sound, Classical.choice]
+checked Rhombus.first_column with [propext, Quot.sound, Classical.choice]
+Rhombus.Series (25 theorem declarations)
+checked Rhombus.reduced_columns with [propext, Quot.sound, Classical.choice]
+Rhombus.Poles (28 theorem declarations)
+checked Rhombus.mem_uniqueValues with [propext, Quot.sound, Classical.choice]
+checked Rhombus.even_bisection with [Quot.sound, propext, Classical.choice]
+checked Rhombus.even_formula with [propext, Quot.sound, Classical.choice]
+Rhombus.Coins (19 theorem declarations)
+Rhombus.Weights (28 theorem declarations)
+Rhombus.Sectors (23 theorem declarations)
+Rhombus.Unrestricted (23 theorem declarations)
+Rhombus.Triangle (36 theorem declarations)
+Rhombus.Penalty (16 theorem declarations)
+Rhombus.Long (22 theorem declarations)
+Rhombus.Expansion (21 theorem declarations)
+checked Rhombus.Corona.congruence with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.total_formula with [propext, Quot.sound, Classical.choice]
+Rhombus.Formula (20 theorem declarations)
+checked Rhombus.Corona.column_recurrence with [propext, Quot.sound, Classical.choice]
+Rhombus.CoronaRecurrence (22 theorem declarations)
+checked Rhombus.Corona.card_words with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.mem_words with [propext, Quot.sound, Classical.choice]
+Rhombus.Words (28 theorem declarations)
+checked Rhombus.Corona.patch_count with [propext, Quot.sound, Classical.choice]
+Rhombus.Patches (62 theorem declarations)
+Rhombus.PatchBurnside (8 theorem declarations)
+checked Rhombus.Corona.card_pals with [propext, Quot.sound, Classical.choice]
+Rhombus.Palindromes (48 theorem declarations)
+Rhombus.Axis (38 theorem declarations)
+Rhombus.Cuts (30 theorem declarations)
+Rhombus.Complement (16 theorem declarations)
+Rhombus.AxisAlgebra (22 theorem declarations)
+Rhombus.Half (17 theorem declarations)
+Rhombus.Square (38 theorem declarations)
+checked Rhombus.Corona.orbit_formula with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.four_one with [Quot.sound, propext, Classical.choice]
+Rhombus.Orbit (21 theorem declarations)
+Rhombus.Quasi (36 theorem declarations)
+checked Rhombus.Corona.orbit_recurrence with [propext, Classical.choice, Quot.sound]
+Rhombus.OrbitRecurrence (27 theorem declarations)
+checked Rhombus.Corona.closed_counts with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.patch_recurrence with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.patch_congruence with [propext, Quot.sound, Classical.choice]
+checked Rhombus.Corona.four_one_fixed with [propext, Quot.sound, Classical.choice]
+Rhombus.Counts (8 theorem declarations)
+Rhombus (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+834 theorem declarations passed, including 25 principal claims

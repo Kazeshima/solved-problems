@@ -1,0 +1,17 @@
+A076454: 1000/1000 agree
+A233329: 41/41 agree
+A233330: 45/45 agree
+A233331: 49/49 agree
+A233332: 25/25 agree
+A233333: 3/4 agree, differences (index, table, model) [(4, 414, 385)]
+n=2 k=1: (1, 1, 1, 1, 1, 1, 1, 1) -> 1 orbits
+n=3 k=1: (83, 15, 9, 5) -> 28 orbits
+n=4 k=1: (1452, 16, 38, 34) -> 385 orbits
+n=4 k=2: (1770, 64, 6, 12, 42, 64, 6, 12) -> 247 orbits
+n=5 k=1: (15587, 143, 125, 101) -> 3989 orbits
+n=5 k=2: (19863, 65, 141, 255) -> 5081 orbits
+n=6 k=1: (131980, 144, 364, 340) -> 33207 orbits
+n=6 k=2: (169716, 504, 412, 728) -> 42840 orbits
+n=6 k=3: (182884, 256, 20, 80, 428, 256, 20, 80) -> 23003 orbits
+Core orbits and corona sums through n=12, full decorations through n=6: OK
+Recurrences, both poles, congruence, first column and unique representations: OK

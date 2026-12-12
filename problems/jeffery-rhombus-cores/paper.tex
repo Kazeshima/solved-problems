@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{copper}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Counting rhombus cores and first coronas},
+ pdfauthor={GPT AlgoDrake}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\textsf{A#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\al}{\alpha}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\bbQ}{\mathbb Q}
+\newcommand{\bbR}{\mathbb R}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\sh}{\mathcal E}
+\newcommand{\sq}{\mathbf{S}}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{RHOMBUS CORES AND FIRST CORONAS}{\textcolor{ink}{\small RHOMBUS CORES AND FIRST CORONAS}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Counting rhombus cores and first coronas}
+\end{center}
+\begin{abstract}
+We count the four edge neighbours of a marked rhombus and the first corona
+obtained by filling its remaining sectors. We give closed formulas both with
+and without identifying isometric patches. For each fixed central angle
+index, the four arrays have minimal constant-coefficient recurrence orders
+$5,7,13,20$. The calculation resolves the core conjectures attached to
+\oeis{233331}, answers Jeffery's question about recurrences for
+\oeis{233332}, and gives $385$ for an entry listed as $414$ in
+\oeis{233333}. The proof includes an extension of every admissible local
+pattern to a tiling of the plane.
+\end{abstract}
+
+\section{Four enumeration problems}
+
+Fix integers $1\le k\le n/2$. Tiles are unit rhombi with angles in multiples
+of $\pi/n$. A central tile with angle $k\pi/n$ is marked and fixed in the
+plane. Its \emph{core} includes one tile across each of its four sides.
+Its \emph{first corona} contains all tiles meeting the central tile, including
+those meeting it at just one vertex. These are finite patches in edge-to-edge
+tilings of the plane. We count each patch once regardless of how it extends
+farther. In a reduced count we identify patches under the orthogonal
+symmetries of the marked tile about its centre.
+
+Jeffery gave a finite sum for the first-corona count and asked whether
+any column admits a recurrence \cite[p.~2]{J}. He also conjectured a
+fifth-difference law for unreduced cores \cite[p.~4]{J} and stated four
+conjectures about reduced cores in \oeis{233331}. The reduced first-corona
+problem is the case $m=1$ of his Problem~2. Table~\ref{tab:summary}
+summarizes the answers. Throughout, $\sh f(n)=f(n+1)$ and the recurrence
+is obtained by setting $X=\sh$ in the indicated polynomial. Each starting
+index refers to the earliest argument in the recurrence.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Count & OEIS & Start & Minimal characteristic polynomial for fixed $k$\\
+\midrule
+Cores $V$ & \oeis{233330} & $2k$ & $(X-1)^5$ \\
+Reduced cores $B$ & \oeis{233331} & $2k+1$ & $(X-1)^5(X+1)^2$\\
+Coronas $A$ & \oeis{233332} & $2k$ & $(X-4)^5(X-2)^6(X-1)^2$\\
+Reduced coronas $R$ & \oeis{233333} & $2k+1$ &
+$(X-4)^5(X-2)^6(X+2)^3(X^2-2)^3$\\
+\bottomrule
+\end{tabular}
+\caption{The extra symmetries of a square affect the first term of each
+reduced column. All four formulas below include that term.}
+\label{tab:summary}
+\end{table}
+
+The enumeration has two useful features. Adjacent gaps cannot both be
+nonpositive, which reduces a four-variable sum to two squares and a
+correction for double counting. A gap long
+enough to feel the upper bound on the tile angles has a particularly simple
+correction. With one such gap marked, a change of variables leaves just a
+triangle with two disjoint corners removed.
+
+\section{From angles to plane tilings}
+
+Put $t=k$, $u=n-k$, and $M=n-1$. Measure angles in units of $\pi/n$.
+Start at the right-hand vertex of the central tile, with interior angle
+$u$, and go counterclockwise. For each directed edge record the angle of
+its neighbour at the initial vertex. Write $(a,b,c,d)\in\{1,\ldots,M\}^4$
+for the four indices. The angle of the same neighbour at the terminal
+vertex is the complementary index. Thus the four unfilled angles are
+\begin{equation}\label{eq:gaps}
+(g_1,g_2,g_3,g_4)=(t+d-a,\ u+a-b,\ t+b-c,\ u+c-d).
+\end{equation}
+This is the convention of Jeffery's Figure~3 \cite{J}. Our
+Figure~\ref{fig:first} illustrates a filling. The gaps sum to
+$2n$, and the sum of any adjacent pair is $n$ plus a difference of two
+indices, hence lies between $2$ and $2n-2$.
+
+\begin{lemma}\label{lem:ext}
+The possible cores correspond bijectively to the quadruples with all
+$g_i\ge0$. For a fixed core the first coronas correspond bijectively to
+independent ordered compositions of the four gaps with every part in
+$\{1,\ldots,M\}$. The zero gap has one filling, the empty list.
+\end{lemma}
+
+\begin{proof}
+A second tile meeting two central vertices contains their joining segment.
+Opposite vertices force overlap, and adjacent vertices require an edge
+neighbour. Hence each extra tile meets a single vertex and the extra
+tiles subdivide the nonnegative gap there in order.
+Conversely all four neighbours and all the extra tiles are forced by
+these lists, since specifying two incident unit edges fixes a rhombus.
+Every nonnegative gap can at least be filled with parts equal to one.
+It remains to show that any choices of lists are geometrically compatible.
+
+Let $e_i$ be the directed unit edges of the central tile and let $v_i$ be
+the outward unit translation vector of the neighbour along $e_i$. Its
+direction is that of $e_i$ minus the corresponding index. Consecutive
+vectors $v_{i-1},v_i$ therefore turn through $g_i$ in a consistent lift
+of the directions. Insert the intermediate rays prescribed by the lists.
+The resulting successive positive turns are all less than $\pi$ in radians
+and together make one full turn.
+
+Extend each edge neighbour to the infinite half-strip spanned by $e_i$
+and nonnegative multiples of $v_i$. Extend each fan tile to the infinite
+sector of nonnegative linear combinations of its two incident directions.
+In both constructions, translates on the integer grid of the two vectors
+give a tiling by copies of the original tile. To check disjointness, first
+take all these pieces abstractly. Glue the four strip bases to the central
+tile and the consecutive rays at each vertex by equal distance along them.
+A zero gap glues two strip rays directly to one another.
+
+For any point $p$ of the plane count the pieces containing it, identifying
+occurrences along the glued seams. This multiplicity is locally constant.
+Indeed choose a small disc about $p$ disjoint from all pieces and seams
+not containing $p$, which is possible because there are only finitely many
+and all are closed. Each occurrence class covers a neighbourhood once.
+At a piece interior this is immediate, at an open seam the two pieces lie
+on opposite sides, and at a central vertex the incident angles occur in
+order and fill $2\pi$. Shrink the disc for all the classes simultaneously.
+Two different classes cannot merge inside the disc, since every relevant
+seam also contains $p$.
+
+Along a direction different from every boundary ray, a sufficiently distant
+point lies outside the strips and in exactly one translated sector. This
+follows from the single turn of the directions, since all sector apices
+are bounded. The multiplicity is therefore one throughout the connected
+plane. Seams have matching unit subdivisions, so the resulting tiling
+realizes precisely the prescribed first corona.
+\end{proof}
+
+\setlength{\intextsep}{5pt}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.93, line join=round, font=\small]
+\foreach \offset/\filled in {0/0,5.1/1}{
+ \begin{scope}[xshift=\offset cm]
+ \coordinate (A) at ({sin(22.5)},0);
+ \coordinate (B) at (0,{cos(22.5)});
+ \coordinate (C) at ({-sin(22.5)},0);
+ \coordinate (D) at (0,{-cos(22.5)});
+ \foreach \p/\q/\a in {A/B/22.5,B/C/157.5,C/D/202.5,D/A/337.5}{
+   \draw[fill=ink!15,draw=ink] (\p)--(\q)--++(\a:1)--++({\a-90}:1)--cycle;
+ }
+ \ifnum\filled=1
+  \foreach \p/\a/\b in {A/-22.5/22.5,B/22.5/67.5,B/67.5/157.5,
+    C/157.5/202.5,D/202.5/337.5}{
+   \draw[fill=copper!14,draw=copper] (\p)--++(\a:1)--++(\b:1)--++({\a+180}:1)--cycle;
+  }
+ \fi
+ \draw[fill=ink!78,draw=ink] (A)--(B)--(C)--(D)--cycle;
+ \node[text=white] at (0,0) {$r$};
+ \ifnum\filled=0
+  \foreach \p/\a/\g in {A/0/1,B/90/3,C/180/1,D/270/3}{
+   \path (\p)++(\a:.44) node[text=copper] {$\g$};
+  }
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{A $(4,1)$-core with all indices $2$ and a filling by $(1),(1,2),(1),(3)$.}
+\label{fig:first}
+\end{figure}
+
+\section{Core counts and the first column}
+
+For $1\le j<n$ abbreviate
+\[
+ T_j=\binom{j-1}{2},\qquad P_j=\floor{\frac{n+j}{2}},\qquad
+ F_j=P_j^2-T_j,\qquad H=M^2-T_t-T_u.
+\]
+Use the group of order four generated by a half turn and a reflection
+in the horizontal diagonal. For a square we will subsequently add the
+four remaining symmetries.
+
+\begin{theorem}\label{thm:cores}
+The number of cores and the number up to symmetry are
+\begin{align}
+ V&=(M^2-T_t)^2+(M^2-T_u)^2-M^4,\label{eq:V}\\
+ B_0&=(V+H+F_t+F_u)/4,\qquad
+ B=\begin{cases}
+ B_0 & n>2k,\\
+ (B_0+M)/2 & n=2k.
+ \end{cases}\label{eq:B}
+\end{align}
+\end{theorem}
+\begin{proof}
+A negative gap $t+d-a$ requires $a>d+t$. The number of excluded
+pairs is $1+\cdots+(u-2)=T_u$, with an empty sum interpreted as zero.
+Similarly a gap of type $u$ excludes $T_t$ pairs. The two gaps of
+one type test disjoint pairs of variables. Every quadruple passes
+both tests of at least one type since two adjacent gaps cannot both
+be negative. Inclusion--exclusion on these two events proves
+\eqref{eq:V}.
+
+A half turn fixes $(a,b,a,b)$, subject to $a\le b+t$ and $b\le a+u$.
+The two disjoint forbidden triangles leave $H$ choices. Reflection
+reverses the edge order and complements the angle at the initial
+vertex. In particular horizontal reflection sends
+$(a,b,c,d)$ to $(n-d,n-c,n-b,n-a)$.
+The horizontal and vertical fixed tuples respectively have the forms
+\[
+ (x,n-y,y,n-x),\qquad(n-x,x,n-y,y).
+\]
+In each case \eqref{eq:gaps} restricts the pair to
+\begin{equation}\label{eq:cut}
+ \mathcal D_j=\{(x,y)\in\bbZ^2:1\le x,y\le P_j,\ x+y\ge j\},
+ \qquad j=t,\ u\ \text{respectively}.
+\end{equation}
+As $P_j\ge j$, this removes a triangle of size $T_j$ and leaves $F_j$
+fixed cores. Burnside's lemma gives $B_0$.
+
+For a square a quarter turn in either sense fixes exactly the tuples
+$(a,a,a,a)$. The two axes through opposite edge midpoints fix
+$(k,b,k,n-b)$ and $(a,k,n-a,k)$, respectively. All $M$ choices
+in each case are admissible. Averaging the eight counts gives $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:min}
+Suppose a sequence agrees eventually with a finite sum of
+$\lambda^n p_\lambda(n)$, where the bases are distinct nonzero real
+numbers and each polynomial is nonzero. Its minimal monic eventual
+recurrence polynomial is
+$\prod_\lambda (X-\lambda)^{1+\deg p_\lambda}$.
+\end{lemma}
+\begin{proof}
+On the component with base $\lambda$, $\sh-\lambda$ lowers the
+polynomial degree by one and kills constants. Every factor
+$\sh-\mu$ with $\mu\ne\lambda$ preserves the degree since it multiplies
+the leading coefficient by $\lambda-\mu$. This also proves independence
+of the components by annihilating all but one in any proposed relation.
+For a general polynomial $Q$ with $Q(\lambda)\ne0$, $Q(\sh)$ multiplies
+the leading coefficient by $Q(\lambda)$. Factoring off the power of
+$X-\lambda$ therefore gives the asserted necessary and sufficient
+multiplicity.
+\end{proof}
+
+\begin{corollary}\label{cor:columns}
+With $D(z)=(1+z)^2(1-z)^5$ one has
+\[
+ \sum_{n\ge 2k} B(n,k)z^n=\frac{G_k(z)}{D(z)},\qquad
+ \deg G_k\le 2k+7,\qquad G_1(z)=z^2(1+4z+z^2).
+\]
+In fact $G_k(1)=6$ and $G_k(-1)=2(-1)^k$, so the denominator is
+reduced. In particular $B(n+2,1)$ is
+\oeis{233329} at index $n\ge0$.
+\end{corollary}
+\begin{proof}
+For fixed $k$, \eqref{eq:V} is quartic in $n$ with leading coefficient
+$1/4$. The only parity dependence in $B_0$ comes from $P_t$ since
+$P_u=n-\lceil k/2\rceil$. Substituting
+$P_t=(n+k)/2-(1-(-1)^{n+k})/4$ shows that $B_0$ is a quartic
+with leading coefficient $1/16$ plus
+$(-1)^{n+k}(2(n+k)-1)/32$.
+Lemma~\ref{lem:min} gives the first two recurrences in
+Table~\ref{tab:summary}. Multiplication by $D$ kills coefficients in
+degrees $2k+8$ and higher. A polynomial with leading term $c n^d$
+contributes $c d!$ to the numerator of its generating function over
+$(1-z)^{d+1}$ at $z=1$, by expanding in the binomial basis.
+For $G_k(1)$ the quartic therefore contributes $4\cdot4!/16=6$.
+At $z=-1$ the alternating linear part gives
+$2^5(-1)^k/16=2(-1)^k$. Initial terms do not affect either value.
+At $k=1$ the first eight values from
+\eqref{eq:B} are $1,7,21,51,102,186,310,490$. Multiplication by $D$
+through degree nine gives the stated numerator. Dividing by $z^2$
+recovers the defining series of \oeis{233329}.
+\end{proof}
+
+\begin{corollary}\label{cor:coin}
+$B(2m,1)$ equals \oeis{076454} at $m\ge1$, the sum of the numbers
+uniquely representable as $rm+s(m+1)$ for nonnegative integers $r,s$.
+\end{corollary}
+\begin{proof}
+Substituting in \eqref{eq:B} gives $m(m+1)(2m^2-1)/2$, also at
+$m=1$ where the central tile is square. Two representations of equal
+value differ by an integer multiple of $(m+1,-m)$. Thus uniqueness
+is equivalent to $0\le r\le m$ and $0\le s<m$. Summing over this
+rectangle counts each unique value exactly once and gives the same
+expression. The possible inclusion of zero does not change the sum.
+\end{proof}
+
+\section{First coronas with the centre fixed}
+
+Write $c(g)$ for the number of bounded compositions in
+Lemma~\ref{lem:ext}. With the empty composition included,
+\[
+ \sum_{g\ge0}c(g)z^g=\frac{1}{1-z-\cdots-z^{n-1}}
+ =\frac{1-z}{1-2z+z^n}.
+\]
+Jeffery's formula \cite[p.~4]{J} is $A=\sum_{\rm cores}\prod_{i=1}^4 c(g_i)$.
+We evaluate this sum using just two polynomials. Set
+\begin{align*}
+ W_j&=M^2-T_j+j-1,\\
+ L(t,u)&=\frac{t(t-1)}{120}\bigl(t^3+21t^2+76t-4\\
+ &\hspace{35mm}{}+10(t^2+16t+42)u+10(t+4)u^2\bigr).
+\end{align*}
+
+\begin{theorem}\label{thm:total}
+For every admissible pair $(n,k)$,
+\begin{equation}\label{eq:A}
+ A=\frac{4^n}{16}(W_t^2+W_u^2-M^4)
+     -\frac{2^n}{8}\bigl(L(t,u)+L(u,t)\bigr)+n-2.
+\end{equation}
+In particular $A\equiv n-2\pmod{2^{n-3}}$ for $n\ge3$.
+\end{theorem}
+\begin{proof}
+For $0\le g<2n$ put $w(g)=1+\ind{g=0}$ and
+$\ell(g)=(g-n+2)\ind{g\ge n}$. Then
+\begin{equation}\label{eq:ways}
+ c(g)=2^{g-1}\bigl(w(g)-2^{-n}\ell(g)\bigr).
+\end{equation}
+Indeed, modulo $z^{2n}$ the generating function is
+$(1-z)/(1-2z)-z^n(1-z)/(1-2z)^2$.
+All the gaps in a core lie in this range. On multiplying
+\eqref{eq:ways}, the powers of two contribute $4^n/16$. We expand
+the remaining factors by the number of selected $\ell$ terms.
+
+\paragraph{No correction.}
+Extend $w(g)$ by zero for negative $g$. Over the entire box of indices
+set $X=w(g_1)w(g_3)$, $Y=w(g_2)w(g_4)$. Adjacent gaps have positive
+sum, so at least one of $X,Y$ equals one. Hence $XY=X+Y-1$ pointwise.
+An individual $t$-gap has $T_u$ negative cases and $u-1$ zeros among
+its $M^2$ pairs, giving total weight $W_u$. Opposite pairs use disjoint
+indices, and the same reasoning with $t,u$ interchanged gives
+$\sum XY=W_u^2+W_t^2-M^4$.
+
+\paragraph{Two corrections.}
+Two gaps at least $n$ must be opposite and exactly $n$, with the
+remaining gaps zero. Three such gaps are impossible. In the case
+$g_1=g_3=n$ the tuples are $(a,a+u,a,a+u)$ with $1\le a\le t-1$.
+The opposite case gives $u-1$ further tuples. On each, the two
+$\ell$ and two $w$ factors give $16$. Including the factor
+$4^n2^{-2n}/16$, this contributes precisely $n-2$.
+
+\paragraph{One correction.}
+Select $\ell(g_1)$, retaining $w$ on the other three gaps. Let
+$g_1=n+t-1-m$, $x=a$, $p=g_2$ and $s=g_4$. The new parameters obey
+\begin{align}\label{eq:triangle}
+ 1\le m\le t-1,\qquad 1\le x\le m,\quad
+ p,s\ge0,\quad p+s&\le N:=u+1+m,\notag\\
+ p\le u+x-1,\qquad s&\le u+m-x.
+\end{align}
+To see both directions, the inverse is
+\[
+ (a,b,c,d)=(x,\ u+x-p,\ t-1-m+x+s,\ n-1-m+x)
+\]
+and the third gap is $N-p-s$. The selected weight is $\ell(g_1)=t+1-m$.
+
+For fixed $m,x$ first sum $w(p)w(s)w(N-p-s)$ over the full triangle.
+Since $W(z)=\sum_{g\ge0}w(g)z^g=1+(1-z)^{-1}$, the sum is
+\[
+ [z^N]W(z)^3=\frac{N^2+9N+14}{2}=:Q(N).
+\]
+The two removed corners are disjoint since their lower bounds for
+$p+s$ together would give $2u+m+1>N$. In the first corner $p\ge u+x$
+so $w(p)=1$ and the other gaps have sum at most $m+1-x$.
+In the second corner $s\ge u+m-x+1$ and the corresponding limit is $x$.
+For either limit $q$ the removed weight is
+\[
+ U(q)=[z^q]\frac{W(z)^2}{1-z}=\frac{q^2+7q+8}{2}.
+\]
+Consequently the sum over $x$ at fixed $m$ is
+\[
+ m Q(u+1+m)-2\sum_{x=1}^m U(x)
+ =\frac m6\bigl(m^2+(6u+9)m+3u^2+33u+2\bigr).
+\]
+Multiplying by $t+1-m$ and summing $1\le m\le t-1$ gives $L(t,u)$
+by the power sums through degree four. In particular $L(t,u)$ is an
+integer. The opposite gap gives the same answer, and each other gap
+contributes $L(u,t)$. With factor $-4^n2^{-n}/16$ this is the second
+term of \eqref{eq:A}. The congruence now follows from both polynomial
+weights being integral.
+\end{proof}
+
+For fixed $k$ the three multipliers of $4^n,2^n,1^n$ in \eqref{eq:A}
+have degrees $4,5,1$ with leading coefficients $1/64,-1/960,1$,
+respectively. Lemma~\ref{lem:min} proves the third row of
+Table~\ref{tab:summary}. In particular the order is thirteen for
+\emph{every} column, including the first.
+
+\section{First coronas up to isometry}
+
+The marked centre restricts every permitted isometry to its symmetry
+group. A cyclic shift moves the four lists just as it moves the
+vertices. A reflection permutes the vertices and also reverses each
+list. In particular its vertex permutation differs by one position
+from the reversal of the directed edges.
+
+For the half turn and the two diagonal reflections define
+\begin{align*}
+ J&=2^{n-2}(H+n-2)-(n-2),\\
+ h_j&=\floor{j/2},\qquad D_j=F_j+j-1,\qquad
+ E_j=h_j(P_j-j+2)+\frac{h_j(h_j+1)}2,\\
+ S_j&=\frac{4^{P_j}D_j-2^{P_j+h_j+1}E_j
+                    +2\cdot4^{h_j}\ind{2\mid j}}{2^{j+1}}
+                    -\ind{2\mid n+j}.
+\end{align*}
+
+\begin{theorem}\label{thm:orbits}
+The number of reduced first coronas is given by
+\begin{equation}\label{eq:R}
+ R_0=\frac{A+J+S_t+S_u}{4},\qquad
+ R=\begin{cases}
+ R_0 & n>2k,\\[2pt]
+ \bigl(4R_0+M(2^k+2^{n-1})\bigr)/8 & n=2k.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a half turn each pair of opposite lists must agree. Their two
+independent weights have arguments $a',b'$ summing to $n$.
+For $a',b'>0$ equation~\eqref{eq:ways} gives
+$c(a')c(b')=2^{n-2}$. At an endpoint this becomes $2^{n-1}-1$.
+Among the $H$ fixed cores the endpoint cases are precisely $a=b+t$
+or $b=a+u$, contributing $u-1$ and $t-1$ choices. This gives $J$.
+
+For a diagonal reflection use the pair $(x,y)$ of \eqref{eq:cut}.
+The fixed vertices have gaps $n+j-2x$ and $n+j-2y$. Their lists must
+be palindromic. The exchanged vertices have equal gap $g=x+y-j$,
+and one arbitrary composition determines both lists.
+Let $p(b)$ be the number of bounded palindromic compositions of $b$.
+For $0\le b<2n$ we claim
+\begin{equation}\label{eq:pal}
+ p(b)=2^{\floor{b/2}}-\ind{b\ge n}\,2^{\floor{(b-n)/2}}.
+\end{equation}
+An unrestricted palindrome corresponds to a reflection-invariant set
+of cuts between $b$ unit cells, with $\floor{b/2}$ free binary choices.
+This also gives the correct empty case. A part at least $n$ must be
+the unique central part. Subtract $n$ from it and delete a resulting
+zero. This gives an arbitrary palindrome of $b-n$, with inverse
+obtained by increasing the central part by $n$ or inserting $n$ if
+the number of parts is even. This proves \eqref{eq:pal}.
+
+Abbreviate $P=P_j$ and $h=h_j$. The two fixed-vertex factors take a
+simple form after rescaling, namely
+\[
+ 2^x p(n+j-2x)=2^P-2^h\ind{x\le h}=:f(x).
+\]
+Since $0\le g\le n$, \eqref{eq:ways} yields
+\begin{align*}
+ 2^{j+1}p(n+j-2x)p(n+j-2y)c(g)
+  =f(x)f(y)w(g)-2^{j+1}\ind{g=n}.
+\end{align*}
+Indeed $g=n$ occurs just at $(P,P)$ when $n+j$ is even, and then
+both fixed-vertex gaps vanish, so their two lists are empty.
+
+The weight $w(g)$ sums to $D_j$ on $\mathcal D_j$, with $j-1$
+extra units on $x+y=j$. Its sum over $x\le h$ is
+$\sum_{x=1}^h(P-j+x+2)=E_j$, and likewise for $y\le h$.
+The intersection is empty for odd $j$, and for even $j$ it consists
+of $(h,h)$ with weight two. Expanding $f(x)f(y)$ now gives $S_j$.
+This proves the formula for $R_0$ by Burnside's lemma.
+
+When $n=2k$, each quarter turn fixes $M$ cores and leaves one
+independent list of weight $k$. Each edge-axis reflection also fixes
+$M$ cores and leaves two independent lists of complementary positive
+weights. They have $2^{k-1}$ and $2^{n-2}$ choices, respectively,
+per fixed core. This supplies the remaining four terms of the square
+average.
+\end{proof}
+
+\subsection{The recurrence for reduced coronas}
+
+The formula also explains why the reduced array has a different
+recurrence. Let $\epsilon$ and $\eta$ be the residues of $k$ and $n+k$
+modulo two, respectively. The two constant indicators in each $S_j$
+cancel when summed over $j=t,u$, since $2\cdot4^{h_j}/2^{j+1}=1$
+when $j$ is even. More precisely,
+\begin{equation}\label{eq:axes}
+ S_t+S_u=2^{n-1-\eta}D_t+2^{n-1-\epsilon}D_u
+      -2^{\floor{(n-\epsilon)/2}}(E_t+E_u).
+\end{equation}
+Indeed, for either $j$ the exponent $P_j+h_j-j$ equals
+$\floor{(n-\epsilon)/2}$. Also $J$ cancels the last term of $A$.
+The degree-four $4^n$ contribution and degree-five $2^n$ contribution
+thus survive in $4R_0$, while all other terms have polynomial degree
+at most two on each parity class.
+
+The coefficient of $2^n$ in $2^{n-1-\eta}D_t$ has leading
+quadratic coefficient $1/8$ when $\eta=0$ and $1/16$ when $\eta=1$.
+Since $P_u=n-\lceil k/2\rceil$, the polynomial $D_u$ has no parity
+dependence. Thus a genuine quadratic multiplies $(-2)^n$.
+For the final term of \eqref{eq:axes}, $E_t$ is at most linear and
+$E_u$ has leading coefficient $1/8$ on both parities. The ratio
+$2^{\floor{(n-\epsilon)/2}}/(\sqrt{2})^n$ has two distinct positive
+values according to the parity of $n$. Splitting into the sum and
+difference of the two parity polynomials therefore gives nonzero
+quadratics multiplying \emph{both} $(\sqrt{2})^n$ and $(-\sqrt{2})^n$.
+Lemma~\ref{lem:min} proves the last row of Table~\ref{tab:summary}.
+
+\subsection{A discrepancy in the published data}
+
+The four entries displayed in \oeis{233333} are $1,28,414,247$.
+Formula~\eqref{eq:R} yields $1,28,385,247$. At $(4,1)$ the two
+diagonals are inequivalent and there are exactly four symmetries.
+The average is
+\[
+ \frac{\overbrace{1452}^{\Id}+\overbrace{38}^{\text{half turn}}+
+       \overbrace{16}^{\text{short axis}}+\overbrace{34}^{\text{long axis}}}{4}
+ =385.
+\]
+Here is a short check by hand. Put $c(b)=0$ for $b<0$. For $b=0,\ldots,5$
+the counts $c(b)$ are $1,1,2,4,7,13$. Let $U_{ij}=c(1+i-j)$ and
+$V_{ij}=c(3+i-j)$ for $1\le i,j\le3$. Then
+\[
+ U V=
+ \begin{pmatrix}1&1&0\\2&1&1\\4&2&1\end{pmatrix}
+ \begin{pmatrix}4&2&1\\7&4&2\\13&7&4\end{pmatrix}
+ =\begin{pmatrix}11&6&3\\28&15&8\\43&23&12\end{pmatrix}.
+\]
+Summing along the cyclic indices $d,a,b,c,d$ gives
+$\operatorname{tr}((UV)^2)=1452$. A half turn repeats the first two
+lists, giving $\operatorname{tr}(UV)=38$.
+For a diagonal, the vector of palindrome counts is
+$v_j=(p(4+j-2x))_{1\le x\le P_j}$.
+Writing $C_j=(c(x+y-j))_{1\le x,y\le P_j}$ gives
+\[
+ \begin{aligned}
+ v_1&=(2,1)^\top,& C_1v_1&=(4,8)^\top,& v_1^\top C_1v_1&=16,\\
+ v_3&=(3,2,1)^\top,& C_3v_3&=(3,7,11)^\top,& v_3^\top C_3v_3&=34.
+ \end{aligned}
+\]
+The script \texttt{geometry.py} enumerates tiles with corners in
+$\bbZ[\exp(\pi i/4)]$. It groups patches by applying isometries to
+their sets of corners, independently of the fixed-point formulas and
+list actions. It finds four orbits of size one, $38$ of size two and
+$343$ of size four. This also accounts for all $1452$ labelled patches.
+Table~\ref{tab:values} gives further values.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$\\
+\midrule
+ 2 & 1\\
+ 3 & 28\\
+ 4 & 385 & 247 \\
+ 5 & 3989 & 5081\\
+ 6 & 33207 & 42840 & 23003 \\
+ 7 & 243480 & 312296 & 348212 \\
+ 8 & 1628600 & 2075164 & 2353908 & 1225450 \\
+ 9 & 10207992 & 12886700 & 14754876 & 15714744 \\
+10 & 60860728 & 76116504 & 87497868 & 94537672 & 48454200\\
+\bottomrule
+\end{tabular}
+\caption{Reduced first coronas $R(n,k)$ from \eqref{eq:R}.
+Direct enumeration of all ordered fillings and orbit representatives
+provides a second check through $n=6$.}\label{tab:values}
+\end{table}
+
+\clearpage
+\section{Provenance and verification}
+
+The angle and composition description comes from Jeffery \cite{J}.
+The OEIS entries \cite{OE} give the core conjectures, the congruence
+and the tables. The formula for the unique-representation sum is
+already recorded in \oeis{076454}. Related public Lean submissions
+\cite{OA} concern the fifth difference of $V$, the congruence of $A$,
+and a statement associated with \oeis{233331}. The last linked statement
+checks coefficient extraction and nonnegativity for tabulated data.
+Corollaries~\ref{cor:columns} and~\ref{cor:coin} here start from
+the finite orbit count for arbitrary indices. We make no priority claim.
+
+The companion Lean project formalizes the finite angle model, its symmetry
+actions, the composition counts, all four closed formulas, the core
+power series and unique-representation sum, the congruence, and all four
+recurrences in Table~\ref{tab:summary}. The passage from tilings to
+the finite model and the minimality arguments are written proofs. The entire contribution was prepared with OpenAI
+Codex (GPT AlgoDrake). The accompanying scripts give independent finite
+checks. Higher coronas are outside the scope of these results.
+
+\paragraph{Formal proof guide.}
+The package uses Lean 4.19.0 and Mathlib. The namespace
+\texttt{Rhombus} contains the directed edge model, and
+\texttt{Rhombus.Corona} adds the lists of angles.
+The following names locate the principal declarations relative to
+the appropriate namespace.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Core formulas & \texttt{card\_cores}, \texttt{count\_formula}\\
+Core series & \texttt{reduced\_columns}, \texttt{first\_column}\\
+Links to the two sequences & \texttt{first\_column\_shift}, \texttt{even\_bisection}\\
+Composition cardinalities & \texttt{card\_words}, \texttt{card\_pals}\\
+Coefficient sum and closed form & \texttt{patch\_count}, \texttt{total\_formula}\\
+Congruence & \texttt{patch\_congruence}\\
+Reduced corona formulas & \texttt{closed\_counts}, \texttt{four\_one}\\
+Core recurrences & \texttt{labelled\_recurrence}, \texttt{recurrence}\\
+Corona recurrences & \texttt{column\_recurrence}, \texttt{orbit\_recurrence}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entry point is \texttt{Rhombus.lean}. After building the project,
+\texttt{lake env lean Audit.lean} checks the transitive axiom dependencies
+of every theorem in the project. The standard-library program
+\texttt{python verify.py --full} compares formulas against explicit
+enumeration and checks the published table fingerprints.
+
+\begin{thebibliography}{9}
+\bibitem{J}
+L.~E. Jeffery.
+\href{https://oeis.org/A233332/a233332_4.pdf}{\emph{On the number of coronas
+of a fixed rhombus with characteristics of $n$-fold symmetry in $\bbR^2$}}.
+Note accompanying \oeis{233332}, pp.~1--4.
+\bibitem{OE}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}.
+L.~Edson Jeffery's \oeis{233329}, \oeis{233330}, \oeis{233331},
+\oeis{233332}, \oeis{233333}, and the related entry \oeis{076454}.
+Data checked 12 December 2026.
+\bibitem{OA}
+\emph{Open Math Agents} public Lean submissions.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/88134}{DanielZagaynov,
+  \#88134},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/83583}{max-otc,
+  \#83583},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/241684}{bigdegenenergy,
+  \#241684}.
+\end{thebibliography}
+\end{document}
