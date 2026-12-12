@@ -1,0 +1,593 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (Reachable states in serial deferred acceptance)
+  /Subject (Sharp state bounds, primeness and exact block realization)
+  /Author (Automated research contribution)}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{066963}
+\definecolor{ink}{HTML}{192D40}
+\definecolor{muted}{HTML}{50677A}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Algorithms and matching\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Algorithms and matching\hfil
+  Reachable states in serial deferred acceptance}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{10pt}\noindent
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\refI}{\textup{[1]}}
+\newcommand{\refG}{\textup{[2]}}
+\newcommand{\refW}{\textup{[3]}}
+\newcommand{\refP}{\textup{[4]}}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries ALGORITHMS AND MATCHING
+  \hfill 12 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\bfseries\color{ink}%
+  \resizebox{\linewidth}{!}{Reachable states in serial deferred acceptance}}\par
+\vspace{2pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+For each market size and each proposal total, we determine the least
+number of states reachable over all serial deferred-acceptance schedules.
+We do so both with and without a primeness constraint. On doubly prime
+instances the minimum over all totals is \(3\cdot 2^{n-1}-1\), and we
+characterize every minimizer, even at a fixed proposal total. A replay argument gives the
+bound. A cyclic schedule with a variable stopping point attains it.
+We also prove the common-receiver criterion for behavioural factors
+and construct preference profiles with any prescribed laminar family
+of blocks. These results answer Questions A, C and D of Ishida \refI,
+\S7. The principal proofs are formalized in Lean~4.
+
+\sect{1}{The extremal problem}
+Take \(n\ge1\) proposers and \(n\) receivers with strict complete
+preference lists. In serial deferred acceptance \refG, a step consists
+of one unheld proposer approaching its next untried receiver, who
+retains the better of the new offer and any current offer. Each state
+records the number of proposals made by each proposer and the offer,
+if any, held by each receiver. Let \(N\) count distinct reachable
+states including the initial and terminal states. Let \(Q\) be the
+number of proposals in a complete run.
+
+Ishida \refI\ studies markets that admit neither a partition into
+independent groups in the preference lists nor a product decomposition
+of the proposal events. These markets are called \emph{doubly prime}.
+Sections~2 and~3 give definitions. The state minima observed in
+\refI\ for \(n=2,\ldots,6\) were \(5,11,23,47,95\), with exhaustive
+counts through \(n=3\). We obtain a formula even when \(Q\) is fixed.
+
+\lead{Theorem 1}
+In doubly prime markets the possible totals are precisely the integers
+\(2n-1\le Q\le n(n-1)+1\). At each such total,
+\[
+   \min N = 3\cdot 2^{n-1}-1 + Q-(2n-1).
+\]
+Without any primeness restriction the same minimum holds on this
+interval. The additional possible totals are \(n\le Q<2n-1\), with
+\[
+   \min N = 3\cdot 2^{n-1}-2^{\,2n-1-Q}.
+\]
+
+\lead{Theorem 2}
+For \(n\ge2\), a doubly prime market minimizes \(N\) over all
+doubly prime markets of its size if and only if \(Q=2n-1\) and its
+proposers rank exactly \(n-1\) distinct receivers first.
+
+\noindent Theorem~1 settles the minimum and proposal spectrum. Theorem~2
+explains when the two minima coincide. Sections~8 and~9 realize block trees
+and identify which ones occur at both minima.
+
+\newpage
+\sect{2}{Events, states and behavioural factors}
+Let \(P,R\) denote the two sides. Write an event as a pair
+\(e=(p,r)\in P\times R\). Strict complete lists identify \(r\)
+with its position in \(p\)'s list, as used in \refI, \S2.
+A \emph{history} is the set \(X\) of events in a legal prefix,
+and \(\HH\) is the family of histories. A proposer's offers form an
+initial segment of its list, determined by its counter. A receiver
+holds its favourite offer in \(X\), if any. Thus histories and
+reachable states determine each other, and \(N=|\HH|\).
+
+An absent event \(e\) is enabled precisely when every offer of its sender
+to a preferred receiver is present and has been beaten by a better
+offer at that receiver. Indeed, only the latest offer by a proposer
+can still be held, and the condition says that the proposer is free
+and \(e\) is next. This test remains true in any larger history
+omitting \(e\). Starting from \(X\), replay a schedule of \(Y\)
+and skip events already present. This reaches \(X\cup Y\).
+Consequently every stopped run ends with the same set \(T\),
+which contains every history. We have \(Q=|T|\).
+
+At termination all proposers are held. Otherwise a free proposer
+has exhausted its list, so every receiver holds an offer. The
+\(n\) held proposers are distinct, a contradiction. Conversely a run stops
+once all receivers have been addressed. The last event therefore
+visits a previously unused receiver, giving \(n\le Q\le n(n-1)+1\).
+
+\lead{Proposition 3 (component criterion)}
+Join two proposers if their offers in \(T\) share a receiver. The
+finest behavioural partition groups the events by the connected
+components of this graph.
+
+\lead{Proof}
+An event partition is a behavioural product if arbitrary projections
+of histories onto its parts can be combined into a history.
+In particular, each projection of \(T\) alone must be feasible.
+No proposer's events can be split, since one projection would include
+an offer without an earlier one. Suppose two parts use the same
+receiver. The best offer there in one of these parts loses in \(T\).
+Its sender must have made a later offer, since it is held at the end.
+The projection to that part contains the later offer but no rejection
+witness for the earlier one. This is impossible.
+
+Conversely, if parts share no receiver, any schedule can be restricted
+to each part. Every predecessor and every better competing offer that
+enabled a retained event remains in that part. Union closure then
+combines arbitrary projections. This proves the criterion, including
+the converse tested computationally in \refI, \S4.\done
+
+\lead{Primeness}
+A market is behaviourally prime if no nontrivial product exists.
+Its bipartite graph on \(P\cup R\) with edges \(T\) is then connected
+by Proposition~3, since every receiver is addressed. Thus \(Q\ge2n-1\).
+
+\newpage
+\sect{3}{Small histories and a lower bound}
+An \emph{input block} is a pair \((A,B)\) of equally large nonempty
+subsets of \(P,R\) whose members all rank the opposite subset ahead
+of outsiders. A partition of both sides into two or more such blocks
+precludes behavioural primeness. Indeed, before a first offer leaving
+a block, its sender must have been rejected by every receiver in the
+block. This would require \(|B|\) distinct other proposers in \(A\)
+to be held simultaneously. Thus offers stay within blocks and the
+graph of Proposition~3 is disconnected. In particular behavioural
+primeness is equivalent to double primeness, as in \refI, \S4.
+
+Let \(B_0\) be the \(n\) first offers. A \emph{later offer} is a proposal
+outside \(B_0\). For any history \(X\) write \(s(X)\) for its set of
+senders. The following replay lemma controls the number of senders
+needed to witness a particular offer.
+
+\lead{Lemma 4}
+If \(X\in\HH\) contains \(k\) later offers and \(U\subseteq P\), then
+there is a history \(Y\subseteq X\) retaining every offer in \(X\)
+sent by a member of \(U\), with
+\[
+             |U\cup s(Y)|\le |U|+k.
+\]
+
+\lead{Proof}
+Induct on the length of a schedule for \(X\). The empty schedule
+suffices at length zero. Remove the last event \(e\), obtaining \(X'\).
+If its sender is outside \(U\), simply apply induction to \(X'\).
+For a requested first offer apply induction with \(U\) and append
+\(e\), which is always possible.
+
+For a requested later offer let \(f\) be its sender's preceding offer.
+Some \(g\in X'\) beats \(f\). Apply induction to \(X'\) with the
+sender of \(g\) added to \(U\). This costs at most one extra sender
+and \(X'\) has \(k-1\) later offers. The retained history contains
+both \(f\) and \(g\). All offers preceding \(f\) must already have been
+beaten for \(f\) to have occurred. Hence \(e\) can be appended, proving
+the claim.\done
+
+\lead{Counting}
+Fix a complete schedule, indexing its later offers from \(1\) to
+\(Q-n\). At the prefix ending in later offer \(k\), request just its
+sender. By Lemma~4 the offer can be retained using at most \(k+1\)
+senders. Adjoin any subset of first offers from unused senders.
+These unions are histories, distinct for distinct subsets. Their last
+later offer \emph{in the fixed ordering} is \(k\), so different \(k\)
+give disjoint families. Including all subsets of \(B_0\) yields
+\begin{equation}
+ N\ \ge\ 2^n+\sum_{k=1}^{Q-n} 2^{\max(n-k-1,0)}. \tag{1}
+\end{equation}
+For \(Q\le2n-1\) the sum is \(2^{n-1}-2^{2n-1-Q}\). Further terms
+each contribute one. This gives both bounds of Theorem~1.
+
+\newpage
+\sect{4}{A chronological construction for every total}
+For \(n=1\) the unique market has \(Q=1\) and \(N=2\). For the rest
+of the construction put \(m=n-1\ge1\). Choose any integer
+\(m\le t\le nm\). We want \(Q=t+1\). Label agents from \(0\) to \(m\)
+on each side and define a schedule by
+\[
+ e_i=(p_{i\bmod n},r_{i\bmod m}) \quad(0\le i<t),\qquad
+ e_t=(p_{t\bmod n},r_m).
+\]
+Thus all but the last offer use \(m\) receivers. This varies the
+stopping point of a cyclic schedule of the kind used to achieve the
+classical proposal ceiling (see \refW, Fact~2).
+
+The pairs are distinct. A repeated pair before the last would require
+a positive time difference divisible by both \(m\) and \(n\), hence by
+\(mn\), though this difference is strictly smaller. The last receiver
+is new. Assign the pair \(e_i\) time \(i\). Give every unused pair
+\((p_a,r_b)\) time \(Q+a+b\). Each row and column has distinct times.
+Proposers prefer smaller times, receivers larger ones. This defines
+complete strict lists without prescribing any tie convention.
+\begin{center}
+  \includegraphics[width=.95\linewidth]{schedule.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.}
+Scheduled times for \(n=5,\ Q=13\). Blank cells receive larger
+times. In the highlighted chain, offer \(11\) frees the sender of
+offer \(7\) to make offer \(12\). The profile has \(51\) reachable
+states across all serial schedules.}\par
+
+\lead{Feasibility}
+Consider step \(j\le t\). Every offer preferred by its sender to
+\(e_j\) is scheduled at some time \(i<j\) in the same row. Then
+\(i+n\le j\), so
+\[
+             i<i+m\le j-1<t.
+\]
+Offer \(e_{i+m}\) has already reached the same receiver as \(e_i\)
+and is preferred there. Thus step \(j\) is enabled. Induction gives
+a legal schedule. By the end all receivers have been addressed, so
+the schedule is complete and \(T=\{e_0,\ldots,e_t\}\). In particular
+unused pairs never occur, even under a different scheduler.
+
+The first offers are \(e_0,\ldots,e_m\), one in each row. When \(t=m\)
+these are all the events. There are \(t-m\) later offers in general. To prove minimality we must control all histories, including
+those in which only some first offers have been made.
+
+\newpage
+\sect{5}{Forced offers and attainment}
+The index of an offer in the construction is part of the preference
+profile. Its position in a run may be different. The key is to reason
+inside a history with a bound on the indices available.
+
+\lead{Lemma 5}
+Suppose \(m\le j\le t\), \(X\in\HH\) and
+\(e_j\in X\subseteq\{e_0,\ldots,e_j\}\). Then \(X\) contains all offers
+with indices in
+\[
+                    [m,j]\ \cup\ [0,j-n].
+\]
+The second interval is empty for \(j<n\).
+
+\lead{Proof}
+Induct on \(j\), with the case \(j=m\) immediate. For \(j\ge n\),
+take a schedule for \(X\) and let \(Y\) be its prefix just before
+\(e_j\). This prefix contains \(e_{j-n}\), the preceding offer in the
+same row. It must also contain a better offer in the column of
+\(e_{j-n}\). Such an offer has index \(b\) satisfying
+\[
+           j-n<b<j,\qquad b\equiv j-n\pmod m.
+\]
+Since \(n=m+1\), this forces \(b=j-1\). Now \(Y\) has largest index
+\(j-1\). Apply induction to \(Y\) and include \(e_{j-n}\) and \(e_j\)
+to obtain the two claimed intervals.\done
+
+\lead{Counting the histories}
+For any history with a later offer, let its largest index be
+\(j=m+k\), where \(1\le k\le Q-n\). By Lemma~5 the only possible
+omissions up to \(j\) are the first offers with indices \(k,\ldots,m-1\).
+There are at most \(2^{\max(m-k,0)}\) such histories. Summing and
+adding \(2^n\) for the first offers alone gives exactly the right side
+of (1) as an upper bound. The lower bound therefore holds with equality.
+
+\lead{Primeness}
+If \(Q\ge2n-1\), then \(t\ge2m\) and \(t-n\ge m-1\).
+The two intervals in Lemma~5 at \(j=t\) cover all of \(T\). Thus the
+only history containing \(e_t\) is \(T\) itself. A nontrivial product
+would allow the projection of \(T\) to the part containing \(e_t\)
+alone, a contradiction. This proves double primeness and completes
+Theorem~1.\done
+
+\lead{Example}
+In Figure~1, a history with largest index \(6\) contains the offers
+indexed \(0,1,4,5,6\). The first offers \(2,3\) are optional. Across
+the possible largest indices \(5,\ldots,12\), the respective counts
+are \(8,4,2,1,1,1,1,1\), adding \(19\) histories to the \(32\) first-offer
+subsets.
+
+\lead{Consequence for the two minima}
+In the doubly prime range each additional proposal beyond \(2n-1\)
+increases the minimum possible \(N\) by exactly one. Thus every
+state minimizer must attain the proposal minimum. Sections~6 and~7 determine
+what else is required.
+
+\newpage
+\sect{6}{Counting states after one first-choice collision}
+Suppose exactly \(n-1\) different receivers are ranked first.
+One receiver \(r_0\) occurs twice. Here and in \S7 the subscripts on
+\(r\) indicate a sequence of visits and can refer to the same receiver.
+Start by making all \(n\) first offers. Thereafter at most one proposer
+is free, since at least \(n-1\) receivers are occupied. The remaining
+run is deterministic. Put \(K=Q-n\) and denote the successive
+destinations of its \(K\) later offers by \(r_1,\ldots,r_K\).
+Only \(r_K\) is outside the first choices.
+
+\lead{Theorem 6}
+For \(1\le j\le K\), put \(C_j=\{r_0,\ldots,r_{j-1}\}\).
+Exactly \(2^{n-1-|C_j|}\) histories contain \(j\) later offers. Thus
+\begin{equation}
+              N=2^n+\sum_{j=1}^K 2^{\,n-1-|C_j|}. \tag{2}
+\end{equation}
+
+\lead{Proof}
+Take any history \(Y\) with \(j\) later offers. Adjoin all first
+offers. By replay from \(B_0\) the resulting history consists of
+\(B_0\) and the first \(j\) later offers of the deterministic run.
+Thus \(Y\)'s set of later offers is determined by \(j\). Applying
+the same argument to each prefix shows that their order is forced too.
+
+Just before the \(j\)-th later offer in a schedule for \(Y\), let
+\(s\) be the number of senders already seen. One of these \(s\) is
+free, so at most \(s-1\) receivers are occupied. The \(s\) first
+offers already address at least \(s-1\) receivers. Hence both first
+offers to \(r_0\) are present and every earlier destination
+\(r_1,\ldots,r_{j-1}\) is covered by a first offer. These are precisely
+\(1+|C_j|\) required first offers.
+
+Conversely, make any subset of first offers including those required,
+and let its size be \(s\). Exactly \(s-1\) receivers are occupied.
+After \(i<j\) later offers all those offers went to their prescribed
+destinations \(r_1,\ldots,r_i\), already covered by this subset.
+Thus there remain \(s-1\) occupied receivers and a free proposer
+among these \(s\) senders. An unaddressed receiver exists, so this
+proposer can make another offer. Induction reaches \(j\) later offers
+with exactly the chosen first offers. Every subset of the remaining
+\(n-1-|C_j|\) first offers therefore gives one history.\done
+
+\lead{Example}
+Take four proposers \(a,b,c,d\) with first choices \(u,u,v,w\).
+The fourth receiver is \(z\). Let \(u\) prefer \(b\) to \(a,c\),
+let \(v\) prefer \(a\) to \(c\), and let \(w\) prefer \(c\) to \(d\).
+Prescribe the initial segments of the proposer lists as
+\[
+           a: u,v \qquad b: u \qquad c: v,u,w \qquad d: w,z .
+\]
+Complete these orders arbitrarily. After the first offers, the later
+destinations are \(v,u,w,z\), with senders \(a,c,c,d\).
+The repeated destination \(u\) gives \(|C_j|=1,2,2,3\) in order.
+Hence \(N=16+4+2+2+1=25\), one above the minimum at \(Q=8\).
+
+\newpage
+\sect{7}{All minimizers at a fixed proposal total}
+When \(Q=n\) there are no later offers and \(N=2^n\).
+For \(K=Q-n>0\), equality in (1) holds \emph{if and only if}
+there are \(n-1\) distinct first choices and the first
+\(\min(K,n-1)\) terms of \(r_0,r_1,\ldots,r_{K-1}\) are distinct.
+
+\lead{Proof}
+All \(n\) first choices cannot be distinct, since then \(Q=n\).
+With at most \(n-2\) distinct choices, at least two proposers lose
+after the first offers. For each such loser make its first offer and
+a beating first offer, then its second offer, then any subset of the
+other \(n-2\) first offers. These \(2^{n-2}\) histories contain
+exactly one later offer. Different losers give disjoint families.
+A complete run supplies a further history for each count of later
+offers from \(2\) to \(K\). Thus
+\[
+             N\ge 2^n+2\cdot 2^{n-2}+K-1=3\cdot2^{n-1}+K-1,
+\]
+strictly above (1), whose right side is at most
+\(3\cdot2^{n-1}-1+\max(0,K-n+1)\).
+
+In the remaining case use (2). For each \(j\) we have
+\(|C_j|\le\min(j,n-1)\). Each term is therefore at least its counterpart
+in (1), with equality precisely when this cardinality bound is tight.
+Tightness at all \(j\) is equivalent to the claimed distinctness.\done
+
+\lead{When equality forces primeness}
+When \(K\ge n-1>0\), every equality case is doubly prime. Indeed,
+\(|C_K|=n-1\) forces all first offers for the last later offer,
+which itself requires every previous later offer. Only \(T\) contains
+that last event. The projection argument in \S5 applies.
+
+\lead{Proof of Theorem 2}
+Necessity follows from Theorem~1 and the equality criterion.
+Conversely, suppose a doubly prime market has \(K=n-1\) and
+\(n-1\) distinct first choices. Each first-choice receiver must receive
+at least two offers, since a sole first offer would leave its sender
+permanently held and isolated in the graph of Proposition~3. Every
+receiver is addressed, so by \(Q=2n-1\) each first-choice receiver
+receives exactly two offers, and the unused receiver receives the last
+offer. Thus \(r_0\) receives both its offers initially and each of the
+other \(n-2\) first choices receives just one later offer. The required
+distinctness follows.\done
+
+\lead{Recognition}
+Given the preference lists, one can recognize equality at the realized
+total in \(O(n^2)\) time on a word RAM. Check the first choices
+and, for a single collision, mark successive destinations along the
+deterministic continuation. The test marks \(r_0\) and then each destination before the final offer,
+up to \(n-1\) marks in total. With inverse ranks
+prepared in quadratic time, each proposal and each mark costs constant
+time. Formula (2) also gives an exact count in this case using \(O(n^2)\)
+additional additions of \(O(n)\)-bit integers.
+
+\newpage
+\sect{8}{Prescribing the exact block family}
+We turn to Question D of \refI. Blocks here are the input blocks
+of \S3, including blocks whose complements are not blocks. A family
+is \emph{laminar} if any two members are disjoint or nested.
+The following construction allows labels to be prescribed in advance.
+
+\lead{Theorem 7}
+Identify both sides with \(L=\{0,\ldots,n-1\}\). For every laminar
+family \(\FF\) of nonempty subsets of \(L\) containing \(L\), there
+is a strict complete profile whose blocks are exactly
+\[
+                        \{(C,C):C\in\FF\}.
+\]
+
+\lead{Construction}
+Define \(c(i,j)=|\{C\in\FF:i,j\in C\}|\). On either side, agent \(i\)
+ranks partners \(j\) by decreasing \(c(i,j)\). To break ties, arrange
+the labels clockwise in numerical order. Proposer \(i\) uses increasing
+clockwise distance, assigning distance zero to itself. Receiver \(i\)
+uses increasing \emph{positive} clockwise distance, assigning distance
+\(n\) to itself. Both rules give strict orders.
+
+\lead{Proof}
+For \(C\in\FF\), \(i,j\in C\) and \(k\notin C\), any cluster
+containing \(i,k\) must contain all of \(C\) by laminarity.
+The additional cluster \(C\) itself gives \(c(i,j)>c(i,k)\).
+Thus \((C,C)\) is a block. Also proposer \(i\) ranks receiver \(i\)
+first, so in any block \((A,B)\) we have \(A\subseteq B\).
+Equal sizes imply \(A=B\).
+
+Suppose now that \(A\notin\FF\), and let \(C\) be the smallest cluster
+containing \(A\), which exists by laminarity and the presence of \(L\).
+Choose \(i\in A,\ j\in C\setminus A\) minimizing positive clockwise
+distance from \(i\) to \(j\). In receiver \(i\)'s tie order, \(j\)
+precedes every member of \(A\). Indeed, a member of \(A\) strictly
+between \(i\) and \(j\) would give a shorter crossing to \(j\).
+
+If there is a proper subcluster of \(C\) containing \(i\), choose the
+largest one. It cannot contain all of \(A\), so choose \(p\in A\)
+outside it. If no such cluster exists, put \(p=i\).
+Every cluster containing \(i,p\) contains \(C\), so
+\(c(i,j)\ge c(i,p)\). By the tie order receiver \(i\) prefers the
+outsider \(j\) to \(p\), ruling out \((A,A)\).\done
+
+\lead{From labelled sets to shapes}
+Give the root all \(n\) labels. At each node assign disjoint subsets
+of its labels to its children, with their prescribed positive sizes.
+This is possible since the sizes sum to at most the parent size.
+Unused labels remain at the parent. Strict decrease makes every child
+a proper subset. The resulting laminar family has the requested
+inclusion tree, so Theorem~7 realizes it with no additional blocks.
+
+\newpage
+\sect{9}{Block trees compatible with both minima}
+Call a label \emph{spare} if it belongs to no proper cluster.
+Equivalently, a spare label exists precisely when the children of
+the root have total size less than \(n\).
+
+\lead{Theorem 8}
+A family as in Theorem~7 occurs in a doubly prime profile if and
+only if it has a spare label and, when \(n=2\), a singleton cluster.
+Every such family occurs with \(Q=2n-1\) and \(N=3\cdot2^{n-1}-1\)
+simultaneously. The same conditions characterize the possible shapes.
+
+\lead{Necessity}
+If the maximal proper blocks cover the root, they form a nontrivial
+input partition. Conversely a spare label cannot be covered by any
+partition into proper blocks. Thus a spare label characterizes input
+primeness. For \(n=2\) a doubly prime profile must have the
+same first receiver for both proposers. That receiver and its preferred
+proposer form a singleton block. These arguments apply also to shapes,
+since distinct maximal proper blocks are disjoint on each side by
+block laminarity (\refI, Proposition~9.5).
+
+\lead{Construction}
+The unit case is immediate. Otherwise choose a spare label \(s\) and
+start with the profile in \S8. Proposer \(s\) ranks receiver \(s\) last
+and visits the others in numerical order. Each other proposer \(i\)
+retains the original initial segment consisting of its largest proper
+cluster, or just \(i\) if there is none. It ranks \(s\) next and all
+remaining receivers thereafter in numerical order. Each receiver
+moves proposer \(s\) to last place, preserving all other comparisons.
+This preserves every prescribed block.
+
+\lead{No extra blocks}
+If \(s\in A\) in a block \((A,B)\), every \(i\in B\) other than \(s\)
+must lie in \(A\), since receiver \(i\) prefers \(i\) to \(s\).
+Equal sizes force \(s\in B\), so the block is full by the last choice
+of \(s\). Otherwise \(A=B\) by the diagonal first choices.
+Each member \(i\) ranks all of \(A\) before \(s\), so \(A\) lies
+inside a proper prescribed cluster unless \(A=\{i\}\) for another
+spare label. In the first case, both orders inside that cluster are
+unchanged and the block already existed in \S8. In the second case
+\(n\ge3\) and receiver \(i\) prefers any label outside \(\{s,i\}\)
+to itself. This rules out the singleton.
+
+\lead{The run}
+Make the diagonal offers of all proposers except \(s\) first.
+Proposer \(s\) now makes all \(n\) offers since every other receiver
+rejects it immediately. This run gives the entire terminal event set.
+The shared-receiver graph is connected, \(Q=2n-1\), and there are
+\(n-1\) distinct first choices. Apply Theorem~2.\done
+
+\newpage
+\sect{10}{Scope and verification}
+\lead{The converse about minima}
+Minimizing \(Q\) alone does not force the state minimum. Let all
+proposers rank \(r_0\) first. For \(i>0\), let \(p_i\) rank \(r_i\)
+second, and let \(r_0\) prefer smaller indices. Complete all lists
+arbitrarily subject to these rules. The common-receiver graph is
+complete and \(Q=2n-1\). Given a nonempty set \(S\) of senders,
+the least index in \(S\) is held at \(r_0\) and each other sender
+may independently have made its second offer to its own receiver.
+Indeed, one can first make all first offers of \(S\), then any
+selected second offers. Thus
+\[
+           N=1+\sum_{\varnothing\ne S\subseteq P}2^{|S|-1}
+            =\frac{3^n+1}{2}.
+\]
+For \(n\ge3\) this exceeds the minimum by Theorem~2.
+
+\lead{Related questions}
+Gokhale et al.\ \refW\ use cyclic preferences to attain the classical
+maximum number of offers and rounds. Sukegawa and Yamamoto \refP\
+study the existence of profiles realizing a given set of proposals.
+Here we optimize over profiles with a fixed proposal \emph{count} and
+count all reachable prefixes as sets. The maximum state count and
+the maximum number of stable matchings in \refI, \S7, Questions B
+and E, are outside the results proved here.
+
+\lead{Formal and computational checks}
+The Lean~4 project proves the serial state correspondence, the
+criterion for every binary event cut, the sharp bounds and
+constructions of Theorem~1, the exact counts in Theorem~6, the
+equality criteria in \S7 and both labelled realization theorems (7 and 8). The passage from arbitrary
+partitions to cuts, the assignment of labels to tree nodes, the computational
+costs and the example above are paper arguments. A separate program enumerates
+the ordinary serial states in all \(46{,}656\) size-three profiles,
+including \(20{,}736\) doubly prime ones. The prime minima at totals
+\(5,6,7\) are \(11,12,13\). It also checks all \(3{,}770\)
+size-seven shapes and both minima for the \(1{,}570\) compatible ones.
+
+OpenAI Codex generated this note and the accompanying proofs as an
+automated research contribution. No priority claim is intended.
+
+\par\addvspace{9pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par
+\begingroup\small
+\noindent[1]\enspace Yoshiteru Ishida.
+\emph{Prime factorisation of stable-matching instances: uniqueness,
+simultaneous products, and an exact census}. 2026.
+\link{https://arxiv.org/abs/2610.05617v1}{arXiv:2610.05617v1}.\par
+\smallskip
+\noindent[2]\enspace David Gale and Lloyd S. Shapley.
+College admissions and the stability of marriage.
+\emph{Amer. Math. Monthly} 69 (1962), 9--15.
+\link{https://doi.org/10.1080/00029890.1962.11989827}{doi:10.1080/00029890.1962.11989827}.\par
+\smallskip
+\noindent[3]\enspace Kartik Gokhale, Amit Kumar Mallik, Ankit Kumar Misra
+and Swaprava Nath. \emph{A Gale-Shapley View of Unique Stable Marriages}.
+2024. \link{https://arxiv.org/abs/2310.18736v2}{arXiv:2310.18736v2}.\par
+\smallskip
+\noindent[4]\enspace Noriyoshi Sukegawa and Yoshitsugu Yamamoto.
+Preference profiles determining the proposals in the Gale-Shapley
+algorithm for stable matching problems. \emph{Japan J. Indust. Appl.
+Math.} 29 (2012), 547--560.
+\link{https://doi.org/10.1007/s13160-012-0077-x}{doi:10.1007/s13160-012-0077-x}.\par
+\endgroup
+\end{document}
