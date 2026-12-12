@@ -1,0 +1,35 @@
+First-choice split 44 example 35764 levels 1 30 766 18538 12127 3705 557 39 1
+First-choice split 53 example 35628 levels 1 38 784 18394 12109 3705 557 39 1
+First-choice split 431 example 35614 levels 1 23 380 18781 12127 3705 557 39 1
+First-choice split 332 example 35494 levels 1 17 230 18817 12127 3705 557 39 1
+First-choice split 422 example 35464 levels 1 21 232 18781 12127 3705 557 39 1
+First-choice split 521 example 35425 levels 1 35 413 18565 12109 3705 557 39 1
+First-choice split 62 example 34937 levels 1 66 794 17818 11965 3696 557 39 1
+First-choice split 611 example 34643 levels 1 65 501 17818 11965 3696 557 39 1
+First-choice split 71 example 31814 levels 1 128 909 15577 11044 3564 551 39 1
+First-choice split 8 example 24627 levels 1 255 1315 10985 8556 2984 493 37 1
+Conditional Lean data reproduced exactly
+Optimal prefixes in one orientation 3456 single deletions 27648
+Prefix states 19335 favourable orders 144 of 2880
+Three-row markets 46656 specified pair 216 maximum 2592
+Labelled frequencies 297957021179094384413294787160965120000000000 297957021179094384413294787160965120000000000 1241487588246226601722061613170688000000000
+Scores above 35746 in units of L/240 35764=240 35763=240 35752=1 35751=5 35750=18 35749=30 35748=30 35747=108
+Example 35763 levels 1 30 766 18538 12127 3705 557 38 1
+Example 35752 levels 1 30 766 18538 12127 3705 544 40 1
+Gap examples reproduced exactly
+Unrestricted witness 35764 [1, 30, 766, 18538, 12127, 3705, 557, 39, 1]
+Small capped profiles 20227 across 1000 lines by direct search
+Grids with fixed occupied and holder sets 258620
+Joint witnesses 17 with 230923 mixed states by direct search
+Named receivers 3 frontiers 530 rank bounds 18
+Named receivers 4 frontiers 704 rank bounds 18
+Colour patterns 537843 match the generating series
+Direct single-group and colour-cut checks 2873
+Direct projection checks 2082
+Four initials (2, 2, 2, 2) options 194481 low 1136
+Four initials (3, 2, 2, 1) options 148176 low 3966
+Four initials (3, 3, 1, 1) options 112896 low 4214
+Four initials (4, 2, 1, 1) options 95256 low 4234
+Four initials (5, 1, 1, 1) options 54432 low 4441
+Three initials, low bounds 60878 refined 1322 extensions 785548
+Two initials, named collapses 1293686 refined 932 extensions 205563

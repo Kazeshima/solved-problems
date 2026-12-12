@@ -1,0 +1,10 @@
+name = "ishida_eight_rows"
+version = "1.0.0"
+defaultTargets = ["EightRows"]
+
+[[require]]
+name = "ishida_state_maximum"
+path = "../ishida-state-maximum"
+
+[[lean_lib]]
+name = "EightRows"

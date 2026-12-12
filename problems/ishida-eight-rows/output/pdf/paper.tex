@@ -1,0 +1,1460 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (The state maximum on eight rows)
+  /Subject (The unrestricted maximum and sharp results for six first-choice partitions)
+  /Author (Automated research contribution)}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{226B61}
+\definecolor{ink}{HTML}{192D40}
+\definecolor{muted}{HTML}{50677A}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\linespread{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Algorithms and combinatorics\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Algorithms and combinatorics\hfil
+  Deferred acceptance on eight rows}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{10pt}\noindent
+  \pdfdest name {sec#1} xyz\pdfoutline goto name {sec#1}{#1. #2}%
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\refI}{\textup{[1]}}
+\newcommand{\refG}{\textup{[2]}}
+\newcommand{\refC}{\textup{[3]}}
+\newcommand{\step}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{accent}#1}\quad\ignorespaces}
+\newcommand{\nextsect}[2]{\sect{#1}{#2}}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries ALGORITHMS AND COMBINATORICS
+  \hfill 12 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\bfseries\color{ink}%
+  \resizebox{\linewidth}{!}{The state maximum on eight rows}}\par
+\vspace{2pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+In a strict, complete stable-matching market with eight proposers
+and eight receivers, the largest possible number of states
+reachable under serial proposer-oriented deferred acceptance is
+\(35\,764\). The next two values are \(35\,763\) and \(35\,752\).
+We classify and count the markets at the top eight levels and determine
+the six largest maxima conditioned on the first-choice partition. The main estimate bounds
+the number of states with at least four occupied receivers from short
+visible prefixes alone. It records which rows can still have long
+terminal runs after a restriction is enlarged. A finite search
+combines this estimate with exact counts in small capped markets.
+Lean checks the general estimate and several counting reductions.
+The finite upper bound uses separate programs.
+
+\sect{1}{The question and the answer}
+Fix a balanced market \(I\) with \(n\) proposers and \(n\) receivers,
+all preferences strict and complete. In the serial version of
+deferred acceptance \refG, a scheduler picks any free proposer
+to make the next offer. The receiver keeps its favourite offer so
+far. The state records each proposer's offer count and the offers
+held. Count distinct states reachable for this fixed market as
+the scheduler varies, including the initial and terminal states.
+Write \(N(I)\) for this number and \(M(n)=\max_I N(I)\).
+
+Ishida \refI, \S7, Question B, asks for \(M(n)\) without a
+primeness restriction. The question reports the first four values
+and a witness with \(232\) states for \(n=5\). The companion
+note \refC\ determines \(M(n)\) through seven and gives a general
+asymptotic estimate. Its Theorem 10 solves size eight under an
+additional hypothesis. A \emph{common leading triple} is a set of
+three receivers occupying the first three places of every row,
+in any order. We call proposers rows and a receiver named first
+by some row an \emph{initial}. The nonincreasing multiplicities
+of the initials give the first-choice partition.
+
+\lead{Theorem 1}
+The unrestricted maximum at size eight is \(35\,764\).
+All equality cases are those of \refC, Theorem 10, described
+in \S15 below. The six largest conditional maxima
+over first-choice partitions are
+\[
+\begin{array}{c|rrrrrr}
+ \text{partition} & 44&53&431&332&422&521\\ \hline
+ \max N &35764&35628&35614&35494&35464&35425 .
+\end{array}
+\]
+Every other partition has maximum below \(35\,400\).
+Here \(431\), for example, denotes \(4+3+1\).
+
+\nextsect{2}{Plan of the proof}
+Our new contribution is to remove the leading-triple hypothesis.
+We prove the following separation by a finite certificate.
+
+\lead{Proposition 2}
+For eight rows with no common leading triple, \(N(I)<35\,600\).
+For a first-choice partition other than \(44\) or \(53\) the bound
+improves to \(N(I)<35\,400\).
+
+Together with the common-triple maxima in \refC, this implies
+Theorem 1. In particular the best market with three distinct
+initials has \(35\,614\) states, and the best with first-choice
+partition different from \(44\) has \(35\,628\). The exact general
+sequence remains open. Its first eight entries now read
+\[
+  2,\quad 5,\quad 15,\quad 52,\quad 232,\quad 1091,\quad
+  6037,\quad 35764 .
+\]
+
+\step{Two ranges}
+The occupancy of a state is the number of receivers that have
+received an offer. This number never decreases. A state of
+occupancy at most three will be called low. Rows with an offer
+represent at most three initial groups. This observation reduces
+the low count to small markets, often with at most three
+receivers and no more than three offers per row. For higher
+occupancies the main difficulty is that almost all the lists
+can matter. We first bound a single occupancy \(h\) by a sum of
+functions of terminal rank vectors on restrictions of the rows.
+We then bound each summand by assigning the terminal partners
+subject to necessary conditions on only the visible beginnings
+of the lists.
+
+\step{Keeping the two counts compatible}
+Both estimates will refer to the same visible information. The
+first three places of each row are particularly useful. For example,
+when two initials are represented, the first receiver outside
+that pair can appear at place two or three. States using one
+such receiver can be counted separately. Its location on one row
+also constrains which terminal partners are possible at high
+occupancy. We allow independent choices of the hidden preferences
+for different upper bounds. Every true market still satisfies
+all the bounds used for its class.
+
+\step{Dependencies}
+We recall the needed counting principles from \refC\ in the
+next section. We use its numerical maxima through seven and its
+common-triple upper and lower bounds at eight as prior results.
+All claims of exactness at eight are computer-assisted.
+
+\nextsect{3}{Restricted runs and the occupied receivers}
+A history is the set of offers already made. Each row makes an
+initial segment of its list, so its counts determine the history.
+The held offers are determined column by column. Two histories
+thus give different states precisely when their count vectors
+differ. A row is a \emph{holder} if some receiver holds its offer.
+A \emph{cap} \(c_p\) limits row \(p\) to \(c_p\) offers. Once
+a cap is reached the row may make no further offer, even if free.
+
+For \(S\) a subset of the row set \(P\), write \(S+p=S\cup\{p\}\).
+Run to termination with caps \(c\) on \(S\) and zero elsewhere.
+Write \(q^c_p(S)\) for the final count of \(p\) and \(W^c(S)\)
+for the set of occupied receivers. Omit \(c\) when the active
+rows have their full lists. These quantities are well defined.
+In fact a terminal run contains every allowed history. Otherwise
+the first missing offer in its construction would be enabled,
+since all earlier offers of the row and all better offers
+witnessing their rejections are present. This also proves
+monotonicity under increasing the caps or enlarging \(S\).
+With unrestricted active rows each must end held. A free row
+having tried all \(n\) receivers would require \(n\) other rows
+to hold them. In particular \(|W(S)|=|S|\) and \(q_p(S)\le|S|\).
+
+\step{The grids of \refC, Theorem 3}
+For a history \(X\) under \(c\), let \(K\) consist of all holders
+and all rows at their cap. At fixed \(K\) the histories are in
+bijection with their vectors of counts on \(P\setminus K\).
+These vectors range over
+\[
+  \prod_{p\notin K}\{0,\ldots,q^c_p(K+p)-1\}.
+  \eqn{1}
+\]
+In particular, for full lists the number \(N_h\) of histories
+with occupancy \(h\) is
+\[
+  N_h=\sum_{|H|=h}\prod_{p\notin H}q_p(H+p).
+  \eqn{2}
+\]
+Here \(K\) equals the holder set \(H\).
+
+\lead{Lemma 3}
+Every history in the grid (1) has the occupied receivers
+\(W^c(K)\) and the holder set of the capped run on \(K\).
+
+\lead{Proof}
+Write \(H\) for the holders of \(X\). The history \(X\) is
+terminal with full caps on \(H\) and caps given by its current
+counts elsewhere. Thus the unrestricted run on \(H\) lies in
+\(X\) and respects \(c\). It lies in the capped run on \(K\).
+The latter lies in \(X\) since all of \(K\) are inactive there,
+by the same first-missing-offer argument. The two extreme
+histories both occupy \(|H|\) receivers, giving the first claim.
+
+Each member of \(H\) must be held in the intermediate run.
+Otherwise, since it belongs to \(K\), it has reached its cap
+there. Its offers would then be identical in that run and in
+\(X\), with all their rejections persisting. The intermediate
+run has exactly \(|H|\) holders by the first claim, proving
+equality of the sets.\done
+
+\step{Several filters at once}
+Suppose all caps are positive. Partition the rows into groups
+\(\mathcal G\). We call a group represented if some row in it
+has made a positive number of offers. Requiring all groups to
+be represented leaves
+\[
+  \prod_{G\in\mathcal G}\left(
+     \prod_{p\in G\setminus K} q^c_p(K+p)
+       -\ind_{\{G\cap K=\varnothing\}}\right)
+  \eqn{3}
+\]
+points of (1). Indeed every row of \(K\) is positive. For
+\(G\cap K=\varnothing\) exclude just the all-zero subvector
+in that group. By Lemma 3 we may impose any additional filter
+on occupied receivers by testing \(W^c(K)\) once per grid.
+
+\nextsect{4}{Clipping the longest rows}
+We develop the high-occupancy estimate for general \(n\).
+Fix \(1\le h\le n\). For \(|H|=h\) set
+\[
+  E_H=\{p\notin H:q_p(H+p)=h+1\},
+  \qquad a_p(S)=\min(h,q_p(S)).
+\]
+
+\lead{Lemma 4}
+As \(H\) varies over the \(h\)-sets and \(T\) over all subsets of
+\(E_H\), the map \((H,T)\mapsto H\cup T\) is injective.
+Moreover, writing \(K=H\cup T\), we have
+\[
+  \#\{p\in K:q_p(K)\le h\}\le h .
+  \eqn{4}
+\]
+
+\lead{Proof}
+The recovery argument is that of \refC, Lemma 8.
+If \(|K|=h\), then \(H=K\). Otherwise use (1) with unrestricted
+caps to take a history with holders \(H\), with \(h\) offers by
+each member of \(T\), and no offers by rows outside \(K\).
+By Lemma 3 its occupied set is \(W(H)\). Every row of \(T\) has
+been rejected by all \(h\) receivers there. The run on \(K\)
+contains this history, so its final holders on \(W(H)\) can only
+be the \(h\) rows of \(H\).
+
+The last receiver to become occupied in the terminal run on \(K\)
+gets exactly one offer. This follows because at that step all
+\(|K|\) rows are held. Every receiver in \(W(H)\) got at least
+two offers, so any receiver with a unique offer is outside
+\(W(H)\). Its sole bidder belongs to \(T\), and that bidder's
+first \(h\) choices recover \(W(H)\). The final holders there
+recover \(H\). Finally \(q_p(K)\ge q_p(H+p)=h+1\) for every
+\(p\in T\), proving (4).\done
+
+\step{First expansion}
+Call a set \(K\) usable when \(|K|\ge h\) and (4) holds.
+The factors of (2) are \(a_p(H+p)+\ind_{\{p\in E_H\}}\).
+Expand by the set \(T\) on which the second summand is chosen.
+Increasing \(H\) to \(K\) in the other factors and using Lemma 4
+gives
+\[
+ N_h\le \sum_{K\ {\rm usable}}\prod_{p\notin K}a_p(K+p)
+ \le \sum_{k=h}^n\binom nk h^{n-k}.
+ \eqn{5}
+\]
+For \(n=8\) the last bound sums to \(30\,841\) over \(h=4,\ldots,8\).
+Its five parts are \(21985,7741,1057,57,1\).
+
+\nextsect{5}{A rank bound on one occupancy}
+Choose a baseline \(b\in\{1,\ldots,h\}\). For a rank vector
+\(z=(z_i)_{i\in S}\) put
+\[
+ v_i(z)=\min(b,z_i),\qquad x_i(z)=(\min(h,z_i)-b)_+ .
+\]
+For \(k=|S|\ge h\) define
+\[
+ Q(z)=
+ \sum_{\substack{U\subseteq S,\ |U|\le k-h\\
+       |\{i\in S\setminus U:z_i\le h\}|\le h}}
+       \prod_{i\in U}x_i(z).
+ \eqn{6}
+\]
+Write \(q(S)\) for the terminal ranks on \(S\). For each \(k>h\)
+set \(t=n+1-k\) and
+\[
+  R(z)=b^{n-k}(Q(z)-1)_+
+       +\frac1t\sum_{i\in S}v_i(z)^t .
+ \eqn{7}
+\]
+Both functions are symmetric and nondecreasing in every rank.
+Increasing ranks can only admit further subsets in (6).
+
+\lead{Theorem 5}
+For any such \(h,b\),
+\[
+  N_h\le 1+\sum_{|S|>h}R(q(S)).
+  \eqn{8}
+\]
+
+\lead{Proof}
+Expand the first product in (5) as a product of sums
+\(a_p=v_p+x_p\). Write \(U\) for the rows choosing the excess
+\(x_p\) and set \(S=K\cup U\). The pair \(S,U\) determines the
+original indices. We may increase the excess ranks to \(q_p(S)\)
+and the remaining ranks to \(q_p(S+p)\). Since \(K=S\setminus U\)
+is usable, at most \(h\) members of \(S\setminus U\) can have
+\(q_p(S)\le h\). This is the second condition in (6).
+Adding the nonnegative terms of any other subsets allowed by
+(6) gives
+\[
+   N_h\le\sum_{|S|\ge h}Q(q(S))
+         \prod_{p\notin S}\min(b,q_p(S+p)).
+  \eqn{9}
+\]
+Bound the portion of the coefficient above one by replacing the
+product with \(b^{n-|S|}\). At \(|S|=h\), \(Q=1\), so this
+gives just the sum of the first terms of (7).
+
+It remains to bound one copy of each product. The term
+\(S=P\) gives one. For \(|S|<n\), the arithmetic-geometric
+mean inequality on the \((n-|S|)\)-th powers gives the upper
+bound
+\[
+ \frac{1}{n-|S|}\sum_{p\notin S}
+              \min(b,q_p(S+p))^{n-|S|}.
+\]
+Reindex by \((S+p,p)\). The resulting sum is exactly that of
+the second terms in (7).\done
+
+The two terms of \(R\) will be maximized together. This matters
+when a rank profile making many subsets eligible in (6) must
+have small ranks elsewhere. At eight rows and \(h\ge4\), \(t\)
+always divides \(12\). We scale (7) by \(12\) and round down
+only after summing and dividing. For \(h=8\) formula (8) gives one.
+
+\nextsect{6}{Which ranks can a visible prefix support?}
+From now on \(n=8\). Name a set \(W\) of three or four receivers
+containing the initials. The \emph{word} of a row is the longest
+initial segment of its list lying in \(W\), stopping just before
+the first unnamed receiver. Let \(\ell\) denote its length.
+In (8) every restriction to score has size \(k\ge5>|W|\).
+
+\step{Destinations}
+To each restriction \(S\) assign \(k\) distinct terminal
+destinations, one per row. Designate an occupied receiver \(L\)
+as having received a single offer. Such a choice always exists
+by the last-receiver argument of Lemma 4. In the search take
+each possible set of occupied named receivers containing the
+first choices of the rows in \(S\), using at most \(8-|W|\)
+unnamed destinations for the rest. The designated \(L\) may
+be named or unnamed. A named \(L\) cannot be first choice of
+more than one of these rows.
+
+\step{Ranks at fixed destinations}
+For each row with destination \(r\), keep the largest rank
+\(q\) that passes the following tests. If any row has no such
+rank, discard this assignment.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \(1\le q\le k\). If \(r\ne L\), then \(q\le k-1\).
+\item Every visible letter within the first \(q\) places must be
+occupied. A visit to \(L\) requires \(r=L\).
+\item A destination listed in the word requires its exact position.
+An unlisted named destination requires \(q\ge\ell+2\).
+An unnamed destination requires \(q\ge\ell+1\).
+\item For \(q\ge\ell+2\) there must be an occupied unnamed
+receiver distinct from \(L\) and \(r\).
+\end{enumerate}
+The first two conditions follow because the row can visit
+only occupied receivers, and only the row held at \(L\) can
+visit \(L\). The third follows from the visible word. For the
+fourth, the offer at \(\ell+1\) was made to an unnamed receiver
+and rejected. This proves necessity of every test. Thus for
+each true terminal vector there is a retained vector dominating
+it coordinatewise. We do not require a retained assignment to be
+realizable.
+
+\step{A small dynamic program}
+Except for \(L\), the occupied unnamed destinations are
+interchangeable. For fixed occupied set and \(L\), process the
+rows in order. A state records the set of occupied named slots
+already used and whether an unnamed \(L\), if any, has been
+assigned. The number of ordinary unnamed slots used is the
+number of processed rows less the recorded cardinality.
+Append one available destination and its best rank at each step.
+Keep only maximal sorted rank vectors at each state under
+coordinatewise comparison. Indeed the remaining choices are
+identical for two partial assignments at that state. Adjoining
+the same number preserves domination after sorting, as one sees
+by counting entries above any threshold. Since (7) is symmetric
+and increasing, these deletions preserve every required maximum.
+
+For each \(h\) use the smallest bound from \(b\in\{3,4,h\}\),
+taking the maximum of (7) over these assignment vectors at each
+restriction separately. Round down for this \(h\), then sum
+over \(h=4,\ldots,8\). Write \(H_W\) for the result. It bounds
+the total high count for all completions of the given words.
+
+\nextsect{7}{The small capped markets}
+We next bound the low count, by its represented initial groups.
+A state representing exactly a specified collection of groups
+can be counted on their rows alone. All other rows are absent.
+The rows that have made at least one offer form its \emph{support}.
+We call these rows positive.
+Every row in a low state has made at most three offers.
+
+\step{Promotion}
+In a capped market call an offer final if it is the last
+permitted offer on its row. At each receiver put all final
+offers ahead of all others, maintaining the relative order of
+the remaining offers. Every old history replays. Indeed a later
+offer requires better offers to have rejected each preceding
+one on its row. Each such preceding offer is nonfinal, and its
+better witnesses stay better. Hence promotion can only increase
+the count for any condition on the offered pairs. The order
+among final offers has no effect on reachability.
+
+\step{Five types per initial}
+Use three receiver labels in cyclic order \(A,B,C\).
+For a row starting at \(A\), the five possible initial
+segments and caps are
+\[
+\begin{array}{c|ccccc}
+ \text{type} &0&1&2&3&4\\ \hline
+ \text{word} &A&AB&AC&ABC&ACB\\
+ \text{cap} &1&2&2&3&3 .
+\end{array}
+\]
+Rotate for other initials. A key gives all five multiplicities
+for each of the three initials. The table value \(V\) is the
+largest count with every nonempty group represented, over
+promoted priorities. With just two initial groups \(A,B\) also
+tabulate \(\Delta\), the largest count with both groups represented
+and \(C\) occupied. These two maxima may use different priorities.
+Use (3) and Lemma 3 for both counts.
+
+If three initials are represented in a low history, no receiver
+outside those three is occupied. Take the longest initial segments
+on the three receivers. Their table value \(V\) bounds all such
+histories. The following reduction handles two represented groups.
+
+\nextsect{8}{One outside colour at a time}
+For a pair of initials \(A,B\), each row in their groups has a
+first receiver outside that pair, called its \emph{colour}.
+After interchanging \(A,B\) where necessary, the row is one
+of the following forms, where \(c,d\) are different outsiders.
+\[
+ \begin{array}{c|ccc}
+       & X &Y &Z\\ \hline
+ \text{first three}& A B c & A c B & A c d .
+ \end{array}
+\]
+When both groups are represented, the low histories can use at
+most one colour. Thus \(Z\) can go only to its second position.
+For a set \(D\) of allowed colours, merge its members into \(C\)
+and stop each row before its first forbidden offer. In the
+order of \S7 the five counts at \(A\) become
+\[
+ (y+z-y_D-z_D,\ x-x_D,\ z_D,\ x_D,\ y_D).
+ \eqn{10}
+\]
+Here \(x,y,z\) count all three kinds at \(A\), and subscripts
+restrict to \(D\). At \(B\) take the same expression with the
+roles of \(A,B\) exchanged, then reverse directions by swapping
+types \(1,2\) and \(3,4\).
+
+\step{Replay after merging}
+Keep the original priorities at \(A,B\). At \(C\), preserve the
+relative order of offers within each original colour. Interleave
+the orders arbitrarily. Each original low history using only
+allowed colours replays under this change, since within a single
+history all visits to \(C\) refer to one receiver. The count
+vectors stay distinct. After the merge, promote the final offers.
+Consequently \(V_D\) bounds the count using no colour or one
+colour in \(D\), and \(\Delta_D\) bounds the count actually using
+a colour in \(D\). Both extrema are evaluated by (10).
+
+Let \(F\) be the total number with both groups represented.
+For any partition of the colours into nonempty classes \(D_j\),
+\[
+ F\le\min_j\left(V_{D_j}+\sum_{i\ne j}\Delta_{D_i}\right).
+ \eqn{11}
+\]
+Indeed use the \(j\)-th term to pay also for all states without
+a colour. We use singletons and binary cuts. With all colours
+merged, if the secondary choices are known only to include at
+least \(u\) deviations from \(B\) at \(A\) and \(v\) deviations
+from \(A\) at \(B\), a further upper bound is obtained by allowing
+every \(Z\) to continue as \(Y\) and maximizing \(V\) over all
+deviation counts at least \(u,v\). Increasing the caps permits
+every previous history before promotion.
+
+\nextsect{9}{Uniform bounds and four or more initials}
+For a support of size \(s\) with one first choice, fix the
+highest-priority row on this support at that receiver. Remove
+the winner and receiver. The remaining rows are free to continue
+through their shortened lists. Indeed one may start by making
+all first offers, and conversely deleting the first offers
+projects every continuation to a legal history. Unused receivers
+can be removed by \refC, \S3. Hence the total on a group of
+size \(j\), including the empty history, is at most
+\[
+ L(j)=1+\sum_{s=1}^j\binom js M(s-1),\qquad M(0)=1.
+\]
+At \(j=8\) this gives \(25\,568\), using \refC, Theorem 1.
+
+\step{One represented group in low histories}
+For a uniform bound \(D_j\) on histories occupying at most two
+receivers, take the maximum over partitions
+\((a_i)\) of \(j\) of the expression
+\[
+ 1+\sum_i\frac{3^{a_i}-1}{2}
+ +\sum_{i<l}\sum_{s=1}^{a_i}\sum_{t=1}^{a_l}\binom{a_i}s\binom{a_l}t
+    (2^{s+t}-2^{s-1}-2^{t-1}-1).
+ \eqn{12}
+\]
+For a single represented group, removal of its first winner
+leaves at most two counter possibilities per remaining positive
+row. For two represented groups, only second offers to the
+opposing initial are possible. Even if all rows are allowed
+this offer, one must exclude subsets in which just one side
+moves and includes its first winner. There are \(2^{s-1}\)
+and \(2^{t-1}\) such subsets. Nor can the two first winners
+alone move, since neither could start. This proves (12).
+
+After removing one first winner in a low history, again use
+\(D_j\). With \(C_j=1+\sum_{s=1}^j\binom js D_{s-1}\), this gives
+\[
+\begin{aligned}
+  (D_0,\ldots,D_6)&=(1,2,5,14,41,138,472),\\
+  (C_0,\ldots,C_7)&=(1,2,5,15,51,187,731,3014).
+\end{aligned}
+\]
+Thus \(1+\sum_i(C_{a_i}-1)\) bounds low histories representing
+at most one group. In particular it counts the empty history once.
+
+\step{At least five initials}
+For every pair and triple of groups add the largest \(V\)
+in the table for its group sizes. This is valid by \S\S7--8,
+including the merger of all colours for a pair. With the high
+bound \(30\,841\), the largest resulting total is \(34\,340\),
+at \(41111\).
+
+\step{Four initials}
+Complete the first three positions of every row within the four
+initials, retaining the segment before the first outsider. For
+each triple use the new prefix ending just before the omitted
+initial, truncated at length three. It extends every permitted
+original prefix in this triple. For each pair, the completed
+lists give a lower bound for each of the two deviation counts,
+since any changed second choice was originally an outsider.
+Apply the last bound of \S8 to that pair.
+
+There are six ordered possibilities for the second and third
+letters at a fixed initial. It suffices to enumerate multisets
+of size \(a_i\) from these six possibilities at each initial.
+Summing the estimates for zero through three represented groups
+gives
+\[
+ \begin{array}{c|r|r|r}
+    &\prod_i\binom{a_i+5}5 & \text{low bound}&
+           \text{with high bound}\\ \hline
+  2222&194481&1136&31977\\
+  3221&148176&3966&34807\\
+  3311&112896&4214&35055\\
+  4211&95256&4234&35075\\
+  5111&54432&4441&35282
+ \end{array}
+\]
+
+\nextsect{10}{Three initials}
+Let \(A,B,C\) be the actual initials and \(W=\{A,B,C\}\).
+The five types at each initial in \S7 are now the exact visible
+words. Exclude the common-triple case, in which every word has
+length three. For every other key use \(V\) for the histories
+with all three represented, and \(1+\sum_i(C_{a_i}-1)\) for
+those with at most one represented.
+
+\step{The pair bound}
+Consider the pair \(A,B\). Use (11) for the two classes
+consisting of \(C\) and of all outsiders to \(W\). In the
+directions of (10) let the vector for the first class at one
+of \(A,B\) be \(r=(r_0,\ldots,r_4)\), using the opposite
+initial as the positive direction. This is exactly the visible
+type vector in these directions. For the other class use
+\[
+     (r_2+r_4,\ r_3,\ 0,\ r_1,\ r_0).
+     \eqn{13}
+\]
+Indeed if the original second letter was \(C\), stop at one.
+If the third was \(C\), stop at two. A row exiting \(W\) at
+its third letter can now use that colour. For a row exiting at
+its second letter, allow the opposite initial next, even when
+it would really be stopped. Also use the all-colour upper bound
+with the same number \(r_0+r_2+r_4\) of deviations, letting
+all \(Z\) continue as \(Y\). Take the smaller bound. Apply the
+same construction to each of the three pairs.
+
+\step{Naming one more receiver}
+First add \(H_W\) to the low bound. When this fails to bring
+the total below \(35\,400\), name an outsider \(D\) that
+appears in one of the first three positions. Such a choice
+exists because a common triple has been excluded. To obtain all
+possible enlarged words from an old word \(w\), keep \(w\)
+unchanged or append \(D\) followed by any ordered subset of
+\(W\) missing from \(w\). Equal old words need only be extended
+as a multiset. Require some \(D\) in the first three positions.
+This includes the true enlargement, since the first letter
+after \(w\) either stays unnamed or is \(D\). Use the largest
+resulting \(H_{W\cup\{D\}}\). The low bound still uses the
+original key.
+
+\nextsect{11}{Two initials}
+Now the two groups have sizes \(a\ge b>0\). The letters \(A,B\)
+denote the initials. If every second offer is to the opposite
+initial, \refC, Lemma 5 and equation (10), give the upper bound
+\[
+ \begin{split}
+ P(a,b)&=L(a)+L(b)-1+\sum_{i=1}^a\sum_{j=1}^b
+              \binom ai\binom bj F(i,j),\\
+ F(i,j)&=\sum_{s=0}^{i+j-2}\left[
+    \binom{i+j}{s+2}-\binom{i-1}{s+2}-\binom{j-1}{s+2}\right]M(s).
+ \end{split}
+\]
+The values at \(44,53,62,71\) are \(28066,27898,27303,26098\).
+Set this class aside along with the common-triple case.
+
+\step{Colour data}
+At each colour \(c\) record a nonzero six-tuple
+\[
+     (X_{Ac},Y_{Ac},Z_{Ac},X_{Bc},Y_{Bc},Z_{Bc})
+\]
+of multiplicities as in \S8. A pattern is an unordered multiset
+of at most six such tuples of total size eight. The sums on the
+two sides are \(a,b\). Order the tuples by decreasing size,
+breaking ties in decreasing lexicographic order. All rows
+contribute to exactly one tuple. The common-triple case here
+is one tuple with no \(Z\). These tests remove the prescribed
+classes without losing any others.
+
+For each pattern begin with the single-colour classes of (11),
+the one-group bound from \S9 and the smallest \(H_W\) over
+\(W=\{A,B,c\}\) for the actual colours \(c\). Formula (10)
+gives the exact words for this named set. If necessary use
+all binary cuts in (11), the one-group refinement of \S12
+and the projection of \S13.
+
+\step{A fourth name}
+For the patterns still in question, name the two largest colour
+classes \(C,D\), using the tie convention above. With only one
+colour \(C\), there must be a \(Z\) row. Take \(D\) to be its
+third receiver. For an \(X\) or \(Y\) row of a named colour,
+keep its three letters or append the missing name. For a
+\(Z\) at \(C\), starting with \(AC\), the possibilities are
+\(AC,ACD,ACDB\), and similarly after the two interchanges
+of names. For an unnamed colour use only \(AB\) for \(X\)
+and \(A\) for \(Y,Z\) on this side. When there is just one
+colour require \(D\) somewhere among the first three places.
+Take the largest four-name estimate over all these completions,
+then the smaller of this and the preceding three-name bound.
+
+\nextsect{12}{One represented initial in a two-initial market}
+The rough bound \(C_a+C_b-1\) ignores which colours the rows
+can visit. Here is a refinement using the six-tuples of \S11.
+We work with one initial \(A\). Let \(p\) be the strongest
+positive row at \(A\). All stronger rows are absent. With
+\(R\) the set of all weaker rows, let \(T\subseteq R\) be those
+that have made at least two offers. Each row of \(R\setminus T\)
+can be absent or have made only its first offer. Delete \(p,A\).
+Rows in \(T\) use at most two further receivers in total.
+
+\step{Fixed residual support}
+Let \(d(T)\) bound the number of possibilities for the rows of
+\(T\), and set \(d(\varnothing)=1\). Partition nonempty \(T\)
+by the receivers in the second position. Three or more such
+groups give zero. With only one group, at least the winner
+there cannot move on. We may use \(2^{|T|-1}\).
+If the group is \(X\) rows alone, every third offer must be
+to the same colour. With \(m_c\) the positive counts by colour,
+a better bound is
+\[
+  1+\sum_c(2^{m_c}-1)-2^{\min_c m_c-1}.
+  \eqn{14}
+\]
+Indeed the winner is unavailable, and removing one row from a
+smallest class leaves the largest total.
+
+With two groups, any third offer must go to the other group's
+receiver. In each group call a row willing if that offer is
+allowed. Call the rest stopped. If the two receivers are \(B,c\),
+the willing rows are \(X_c\) in the group at \(B\) and \(Y_c\)
+in the group at \(c\). If the two receivers are colours \(c,d\),
+allow all the \(Z\) rows of either group to go to the other,
+regardless of their unknown third positions. This relaxation
+keeps every permissible move.
+
+Write \(w_i,u_i\) for the willing and stopped counts in group
+\(i=1,2\). Use
+\[
+ d(T)= 2^{w_1+w_2}
+    - \sum_{i:\,u_i=0} 2^{w_i-1}
+    - \ind_{\{u_1=u_2=0\}} .
+ \eqn{15}
+\]
+Indeed each state is determined by the subset making a third
+offer. For a group with no stopped rows the subsets in which
+it alone moves and includes its first winner are forbidden.
+When neither group has a stopped row the two winners alone
+cannot move. This proves (15).
+
+\step{Maximizing over the initial priority}
+Let \(s(U)\) bound the one-group count on a set \(U\), including
+the empty history. Put \(s(\varnothing)=1\) and
+\[
+ s(U)=\max_{p\in U}\left[
+    s(U-p)+\sum_{T\subseteq U-p}2^{|U-p|-|T|}d(T)\right].
+ \eqn{16}
+\]
+Here \(U-p=U\setminus\{p\}\). For a fixed strongest row \(p\)
+of \(U\), the first term covers its absence. If present it wins
+and all of \(U-p\) are the weaker rows. The discussion above
+bounds this second term. Applying (16) to each side and subtracting
+one to correct for the empty history gives the refined bound.
+
+\nextsect{13}{Projecting histories onto two receivers}
+We need one further upper bound for the low histories representing
+both \(A,B\). Cap every \(X,Y\) at three and every \(Z\) at two.
+Promote all final offers as in \S7. In particular any \(Y\)
+making a third offer has priority at its destination over every
+nonfinal bidder. Call these \(Y\) rows the returning set \(J\).
+If nonempty they all have one colour \(c\), by low occupancy.
+
+\step{For fixed \(J\)}
+Delete offers outside \(A,B\). This gives a legal history on
+the two receivers. Every rejected offer retained in a row still
+has its better witness in the same column. The projected lists
+have cap two for \(X\) and \(J\), one otherwise. Both initial
+groups are represented. Write \(K\) for the inactive set in
+this projection. Then \(J\subseteq K\).
+Using (3), the number of projected histories at \(K\) is at most
+\[
+   \prod_{G=A,B}
+   \left(2^{|X_G\setminus K|}-\ind_{\{G\cap K=\varnothing\}}\right),
+   \eqn{17}
+\]
+where \(A,B\) also denote the row groups.
+Indeed the width of an outside row is at most its cap,
+and the only possible two-offer rows outside \(K\) are \(X\).
+
+\step{Recovering outside offers}
+Each projected history has two distinct holders \(H\subseteq K\).
+Every member of \(J\) has visited its colour and may finish
+held at the opposite initial. Any \emph{additional} outside
+visitor must be in \(K\setminus(H\cup J)\). Indeed it has
+exhausted its projected cap before its outside visit, after
+having been rejected at each projected receiver it visited.
+Deleting other columns does not change the holders of either
+initial. A choice of outside visitors determines the original
+counts because each can visit only its own colour.
+
+If \(J=\varnothing\), the extension count at these holders is
+therefore at most
+\[
+   1+\sum_c (2^{|(K\setminus H)_c|}-1),
+   \eqn{18}
+\]
+where the subscript selects rows of a colour. If \(J\ne\varnothing\),
+the bound instead is
+\[
+     2^{|(K\setminus(H\cup J))_c|}-1 .
+   \eqn{19}
+\]
+Every returning visitor has been rejected at \(c\). Hence some
+other row must still hold \(c\), and that row cannot simultaneously
+hold a projected receiver. At least one additional visit is necessary.
+
+\step{Which holders to allow}
+If a receiver is targeted by a returning row it must hold some
+such row, by promotion. Otherwise it can hold a nonreturning
+row starting there, or an \(X\) from the other side. For each
+\(K,J\), maximize (18) or (19) over all distinct holder pairs
+meeting these conditions, using zero if there is none. Multiply
+the maximum by (17), then sum over \(K\) and the permitted \(J\).
+There is no factor for the number of pairs. The two holders are fixed
+by the projected history, indeed by the grid, using Lemma 3.
+This proves the projection bound used in \S11.
+
+\nextsect{14}{The finite certificate}
+The data files and the programs to reproduce them accompany
+this paper \textup{[4]}. This section specifies the searches
+independently of the implementation.
+
+\step{Generating the capped tables}
+Take nonincreasing group sizes \(a\ge b\ge c\ge0\), \(b>0\),
+of sum \(2\) through \(8\). For each group of size \(g\)
+enumerate all weak compositions into the five types of \S7.
+Skip the common leading triples at size eight with \(c>0\).
+For a receiver \(r\) let \(g_r\) be its number of first bidders
+and \(n_{rt}\) the counts of their types. Let \(s_r\) be the
+number of second offers at \(r\) that are nonfinal. There are
+\[
+  \prod_r \frac{(g_r-n_{r0}+s_r)!}
+                 {\prod_{t=1}^{4} n_{rt}!}
+  \eqn{20}
+\]
+priority profiles to test. Label the rows in each group by
+their relative priority as first bidders. Type zero goes at the
+front. List all arrangements of the other four types, then
+interleave the \(s_r\) distinct incoming offers with the
+remaining \(g_r-n_{r0}\) first offers in their fixed order.
+The multiplicity formula follows. Type-zero rows appear only
+in their first column. No priority order among final offers
+affects the count.
+
+\[
+ \begin{array}{l|r|r}
+    &\text{keys}&\text{profiles}\\ \hline
+  \text{sizes 2--7}&42320&41515119\\
+  \text{size 8, two groups}&14110&176003422\\
+  \text{size 8, three groups}&60878&560910373\\ \hline
+  \text{total}&117308&778428914
+ \end{array}
+\]
+
+\step{Joint tests}
+For unresolved two-initial patterns, use the actual colours all
+at once and count both-group histories with at most one colour
+occupied. Use \(X,Y\) with all three letters and \(Z\) capped
+at two. These capped words suffice because every low history
+with both initials represented uses only those offers.
+Promote the final offers and apply (3), testing occupation by
+Lemma 3. This yields an upper bound on the mixed part of the low
+count that can replace (11) and the projection estimate.
+
+With total type-\(X\) counts \(X_A,X_B\), the same normalization
+as in (20) gives
+\[
+ (a+X_B)!(b+X_A)!\,
+ \frac{\prod_c(Y_{Ac}+Y_{Bc})!}{\prod_{c,j}n_{cj}!},
+ \eqn{21}
+\]
+where \(n_{cj}\) is entry \(j\) in the tuple for \(c\).
+At a colour, precisely the \(Y\) bidders are nonfinal. At each
+initial the only nonfinal visitors from the other group are of
+type \(X\).
+
+\step{Three-initial search}
+For each key retained in \S10 add the low estimate to
+the three-name bound. A total below the threshold needs no
+further work. In the remaining cases test all four-name
+extensions specified there. The last column is the largest
+bound used at the stage of exclusion.
+\[
+ \begin{array}{c|r|r|r}
+ &\text{keys}&\text{keys refined}&\text{upper}\\ \hline
+ 332&18327&414&35399\\
+ 422&15705&349&35394\\
+ 431&12210&304&35395\\
+ 521&9414&186&35399\\
+ 611&5222&69&35396
+ \end{array}
+\]
+
+\step{Two-initial search}
+The unrestricted generation of colour multisets with eight rows
+gives \(537\,843\) possibilities, before requiring the first
+group to be at least as large as the second or imposing the
+other conditions in \S11. This can be checked by the coefficients
+of
+\[
+ \prod_{1\le i+j\le8}
+ (1-u x^i y^j)^{-\binom{i+2}2\binom{j+2}2},
+\]
+using \(i,j\ge0\), total degree eight in \(x,y\), and at most
+six in \(u\). Indeed the exponent counts ways to distribute the
+two home sizes among their three types at a single colour.
+
+Apply the tests of \S\S11--13 in order. The patterns column
+includes one entry for the common first pair. It omits the
+other common triples. Thresholds for stopping are \(35\,600\)
+for \(44,53\) and \(35\,400\) for \(62,71\).
+\[
+ \begin{array}{c|r|r|r|r}
+   &\text{patterns}&\text{four names}&\text{joint tests}&\text{upper}\\ \hline
+ 44&125647&414&9&35599\\
+ 53&107348&306&7&35599\\
+ 62&65872&192&1&35398\\
+ 71&26737&20&0&35397
+ \end{array}
+\]
+The seventeen joint tests use \(30\,326\,400\) canonical
+priority profiles. For example, take four rows on each side
+with tuples \((1,2,0,2,2,0)\) and \((1,0,0,0,0,0)\).
+The test (21) uses \(6!\,6!\,4!/8=1\,555\,200\) profiles
+and gives \(16\,027\) mixed histories. The one-group bound,
+including the empty history, is \(93\), and the high bound
+is \(19\,448\). Their sum \(35\,568\) is the highest upper
+bound among the joint tests.
+
+The combined upper bounds in this table and the preceding
+one, together with \S9, prove Proposition 2.\done
+
+\nextsect{15}{Sharpness and equality}
+Theorem 10 of \refC\ and its proof give the following exact
+maxima when all rows have a common leading triple.
+\[
+ \begin{array}{c|rrrrr}
+   \text{partition}&8&71&611&62&521\\ \hline
+   \max N&24627&31814&34643&34937&35425\\[3pt]
+   \text{partition}&53&422&431&44&332\\ \hline
+   \max N&35628&35464&35614&35764&35494
+ \end{array}
+\]
+That computation enumerates \(194\,394\,240\) canonical
+priority profiles on the first three receivers. For each fixed
+prefix the optimal continuation uses the Bell weights of \refC,
+Theorem 9. There are only five residual receivers.
+Every maximum displayed in Theorem 1 exceeds the applicable
+bound in Proposition 2 and every other entry here is below
+\(35\,400\). This proves Theorem 1.
+
+\step{An explicit maximizer}
+For this example use labels \(0,\ldots,7\). The right-hand
+column gives scores in row-label order, higher preferred.
+The construction is from \refC, \S15.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ p&\text{receiver order}&r&\text{scores}\\ \hline
+ 0&02134567&0&32105674\\
+ 1&02134567&1&67543210\\
+ 2&01234567&2&21564307\\
+ 3&01234567&3&01234567\\
+ 4&12034567&4&01234567\\
+ 5&12034567&5&01234567\\
+ 6&12034567&6&01234567\\
+ 7&10234567&7&01234567
+\end{array}
+\]
+Its counts by occupancy, starting with zero, are
+\[
+  1,\ 30,\ 766,\ 18538,\ 12127,\ 3705,\ 557,\ 39,\ 1.
+\]
+These sum to \(35\,764\).
+
+\step{All maximizers}
+For completeness we give the classification of \refC, \S30,
+which now applies without the common-triple assumption. Up to
+independent relabelling of proposers and receivers, take the
+following initial orders and priorities, best first.
+\[
+\begin{array}{c|c@{\qquad}c|l}
+ \text{rows}&\text{first three}&\text{receiver}&\text{priority}\\ \hline
+ 0,1&A,C,B&A&\{4,5,6\},7,0,1,2,3\\
+ 2,3&A,B,C&B&\{0,1\},\{2,3\},4,5,6,7\\
+ 4,5,6&B,C,A&C&\{2,3,7\},i,j,v,\{i',v'\}\\
+ 7&B,A,C&&
+\end{array}
+\]
+Here \((i,j,i')\) is any permutation of \(4,5,6\), and
+\((v,v')\) any permutation of \(0,1\). Order each braced set
+arbitrarily. The row numbering is chosen in priority order
+within each set of first bidders. The initial with fewer
+own rows placing \(C\) second is called \(A\).
+
+Remove the top bidder at each of \(A,B,C\) and these receivers.
+On the remaining five rows require the following recursive rule.
+While at least two rows remain, they all choose the same
+remaining receiver first. Delete this receiver and its favourite
+remaining row, then repeat. All unconstrained parts of the lists
+are free. By \refC, Theorems 9 and 10, these conditions are
+necessary and sufficient within the common-triple class.
+Proposition 2 excludes every other possibility.
+
+There are \(48\) normalized patterns in this orientation before
+ordering the three sets of third bidders. The number of labelled maxima is
+\[
+ (8\cdot7\cdot6)8!\cdot48\cdot(3!\,2!\,3!)\,(8!)^5(5!)^3
+        \prod_{s=1}^5 s! .
+\]
+Indeed the three named receivers and eight row labels come first.
+The five other receivers have arbitrary full priority orders.
+The three removed rows have arbitrary tails. Once the other
+receivers' priorities are fixed, the five rows under the rule
+contribute \(s\) choices for the common next receiver and
+\((s-1)!\) choices for the deleted row's remaining tail at a
+step with \(s\) remaining receivers.
+
+\nextsect{16}{A gap in the possible state counts}
+The separation in Proposition 2 also controls the markets just
+below the maximum. We give the classification because it tests
+how much of the optimal form is forced by near equality.
+
+\lead{Theorem 6}
+The three largest distinct values of \(N(I)\) at size eight are
+\[
+           35\,764,\qquad 35\,763,\qquad 35\,752.
+\]
+If there are \(L\) labelled markets with the largest count, the
+other two counts occur on \(L\) and \(L/240\) labelled markets,
+respectively. Every market with at least \(35\,600\) states
+has a common leading triple and, on the five rows eligible to
+continue past the triple, a common next receiver.
+
+\step{Weights on the remaining rows}
+By Proposition 2 the triple is forced at \(35\,600\). Fix the
+orders and priorities on it. Run the market to the cap of three
+on all rows. Let \(E\) consist of the five rows then free.
+For every capped history take the set of free rows at their cap.
+These are the rows eligible to proceed. Let \(w(U)\) count the
+histories with eligible set \(U\). Every such set is contained
+in \(E\), by persistence of rejections. We have
+\[
+ \begin{split}
+ N(I)&=\sum_{U\subseteq E} w(U)N_J(U),\\
+ T&=\sum_{U\subseteq E} w(U) B_{|U|+1},
+ \end{split}
+ \eqn{22}
+\]
+where \(J\) denotes the lists after the triple, \(N_J(U)\)
+counts histories on these lists restricted to \(U\), and
+\(B_j\) is the Bell number. This is the common-block decomposition
+of \refC. To see the first line directly, the offers after the
+triple can always be made after all the prefix offers. Their
+receivers lie outside the triple. The rows making them have
+already been rejected by all three prefix receivers. The quantity \(T\) is the optimum for
+this fixed prefix by \refC, Theorem 9.
+
+At \(k=|E|=5\), with \(d=8-k=3\), the weights satisfy
+\[
+        w(E)=1,\qquad w(U)\ge d^{k-|U|}.
+ \eqn{23}
+\]
+Indeed, all five rows being eligible forces the other three to
+be holders. Hence all eight rows are inactive and the terminal
+history is unique. The lower bound follows from \refC, (35),
+by lowering the counts in \(E\setminus U\) independently.
+
+\step{Preserving the difference}
+Suppose all \(k\) rows now agree on the first remaining receiver.
+Delete it and its favourite row \(b\) among them. On the other
+rows \(E'=E\setminus\{b\}\) put
+\[
+ w'(S)=\sum_{\substack{p\in E\setminus S\\ p\text{ beats all of }S}}
+             \ \sum_{S+p\subseteq U\subseteq E} w(U).
+ \eqn{24}
+\]
+The difference \(T-N(I)\) in (22) is unchanged when we replace
+the two sums by the corresponding sums on \(E'\) with weights
+\(w'\) and the shorter lists. In fact for each nonempty support
+\(S+p\) the winner \(p\) of the first receiver leaves all
+histories on \(S\), by \S9. For Bell counts this is exactly
+the recurrence \(B_{u+1}=1+\sum_{j=1}^u\binom uj B_j\).
+Reindexing the contributions gives (24). The support left over
+after removal of its winner cannot contain \(b\).
+
+Also (23) is preserved with \(k-1,d+1\). For \(S=E'\)
+there is just one term, \(w(E)=1\). For other \(S\), keeping
+only the terms with \(p=b\) gives the lower bound
+\[
+  \sum_{V\subseteq E'\setminus S}w(E\setminus V)
+      \ \ge\ \sum_{V\subseteq E'\setminus S}d^{|V|}
+      \ =\ (d+1)^{|E'|-|S|}.
+\]
+Thus we can continue until the first disagreement, if any.
+
+\step{The cost of a disagreement}
+A pair whose first choices differ loses one state against the
+Bell count. A triple loses at least the number of such crossing
+pairs it contains. Three different first choices give only
+eight states. The other mixed split has at most thirteen, as
+shown in \S17. The differences for four rows are all nonpositive
+when taken as the actual count minus the Bell count. On five
+rows the possible excess is at most \(232-203=29\), by \refC.
+
+With \(k\) rows remaining at a disagreement there are at least
+\(k-1\) crossing pairs. Choose a crossing pair. Every
+other row forms a crossing pair with at least one endpoint. Each crossing
+pair belongs to \(k-2\) triples. By (23), the loss \(T-N(I)\)
+is at least
+\[
+ (k-1)d^{k-2}\left(1+\frac{k-2}{d}\right)
+                 -29\,\ind_{\{k=5\}}.
+ \eqn{25}
+\]
+At \(k=5,4,3,2\) this gives \(187,72,12,1\), respectively.
+At \(k=2\) the loss is exactly one, since the only
+nonzero difference is on the crossing pair of weight one. A disagreement at five
+would give at most \(35\,764-187<35\,600\) states. This proves
+the last assertion of Theorem 6.
+
+\step{The next possible prefix score}
+For \(N(I)\ge35\,752\) Theorem 1 forces the split \(44\).
+We need a little more information on its common-triple search.
+Of the \(14\,002\,560\) normalized promoted profiles in this
+split, \(96\) score \(35\,764\) and another \(96\) score
+\(35\,746\). There is no intervening score. This is a separate
+two-program computation, made by retaining the frequency of
+each score from \(35\,600\) up in the search of \refC, \S30.
+It uses exactly the normalization there.
+
+Promotion can only increase \(T\), by the common-block
+comparison in \refC. For any of the top profiles, moving a
+single third bidder just below the highest earlier bidder gives
+at most \(35\,098\), by the \(384\) demotion checks in \refC.
+Every unpromoted profile with these earlier priorities and a
+third bidder below some earlier bidder is bounded by one of
+these single demotions. Promote all other thirds, keeping just
+this comparison against the best earlier bidder. Such changes
+never remove a rejection enabling a further prefix offer.
+They can only increase the capped trial counts in the weighted
+grid formula. Therefore \(T=35\,764\) is necessary. Completing
+the triple optimally would give a maximizer, so the prefix must
+already be one of those in \S15.
+
+Formula (25) leaves only losses of \(0,1,12\) in this range.
+A loss of one requires agreement down to the last two rows
+followed by opposite first choices. This also suffices.
+At that last step the two opposite orientations replace the
+two possible common choices. The first two levels therefore
+have the same labelled multiplicity.
+
+\nextsect{17}{The equality case at loss twelve}
+For a prefix as in \S15, call a row \emph{marked} if it ranks
+third at a receiver among those listing it in third position. There are exactly two marked rows, one at
+\(A\) and one at \(C\). Both belong to \(E\).
+
+\step{A missing row at the triple}
+After deleting any one row the other seven still all reach
+their third offer. Here is a direct proof. If row 7 is present
+it loses at \(B\) and challenges \(A\), outranking all first
+bidders there. They therefore all reach their second choices. If 7 is missing, every row starting at \(A\)
+except its favourite makes a second offer. In both cases
+at least one of \(2,3\) goes to \(B\), displacing all remaining
+first bidders there. The rows from \(4,5,6\) that are present
+thus reach \(C\), including at least one of \(i,j\).
+At least one of \(0,1\) reaches \(C\) and is rejected, so a
+third bidder reaches \(B\). All present rows of \(2,3\)
+now reach \(C\) and displace the second bidders there.
+This brings a third bidder to \(A\). All three receivers have
+now seen third offers, and all seven rows must finish their
+three offers. The argument works with no deletion as well.
+
+A general consequence of Lemma 3 is useful here. With a
+common block of \(d>0\) receivers, suppose \(U\) has size
+\(n-d-1>0\). To have eligible set \(U\), all \(d\) receivers
+must be occupied, so the inactive set is the complement of
+one row \(p\). Write \(E_{-p}\) for the eligible set when all
+rows except \(p\) run to the cap \(d\). Throughout this grid
+the holder set, hence also the eligible set, is fixed. With
+\(P\) the full row set and \(c\) the constant cap \(d\),
+\[
+                w(U)=\sum_{p:\,E_{-p}=U} q^c_p(P).
+\]
+Specialize to \(d=3\) and \(|U|=4\). Run the other seven as
+above. Row \(p\) can add
+zero, one or two offers without displacing any holder, since
+each receiver holds a third offer. These are all three points
+of this grid by (1). When \(p\in E\) the missing eligible row
+is \(p\). Otherwise it is the runner-up among the third bidders
+at the receiver that normally holds \(p\). It follows that
+\[
+   w(E\setminus\{x\})=
+      \begin{cases}3&x\text{ marked},\\6&x\text{ unmarked}.\end{cases}
+ \eqn{26}
+\]
+
+\step{Two common choices}
+At loss twelve, apply (24) twice, first on five and then on
+four rows. At either application, for \(x\in E'\) put
+\(S=E'\setminus\{x\}\). The only possible winners in (24)
+are \(b\) and \(x\). Thus
+\[
+ w'(S)=w(E\setminus\{x\})+1+
+    \ind_{\{x\text{ is runner-up}\}}\big(w(E\setminus\{b\})+1\big).
+ \eqn{27}
+\]
+Here the runner-up is among the rows remaining just before
+the deletion. Consequently on the last three rows the weight
+of a pair is at least five. It is five precisely when the
+absent row is marked and was runner-up at neither of the
+two common choices.
+
+\step{The final three}
+Equality in (25) for \(k=3\) requires a split \(2+1\),
+both crossing pairs of weight five, and thirteen states on
+all three rows. These conditions suffice since the pair
+with a common first choice has five states. Thus the two
+marked rows \(x,y\) must survive both deletions, avoid both
+runner-up positions and form the two-row group. Write \(z\)
+for the remaining row.
+
+Suppose \(x,y\) start at \(D\) and \(z\) at \(F\), naming \(x\)
+to be the one of the pair preferred at \(D\). Thirteen states occur exactly when
+all three put \(D,F\) first in some order, \(z\) beats \(x\)
+at \(D\), and \(y\) beats \(z\) at \(F\). Indeed supports
+of size below three give \(1+3+2+1+1=8\) states in total.
+For full support put all three first offers first. This
+reordering is legal since all required witnesses of rejection
+still occur before the next offer of the rejected row. Only
+\(y\) is then free, and the continuation is forced as long as
+just two receivers are occupied. At most three further offers
+can stay within \(D,F\), one by each row. To use all three,
+\(y\) must displace \(z\), then \(z\) must displace \(x\),
+then \(x\) must visit \(F\). The free row next visits the
+third receiver. This gives five full-support states exactly
+under the conditions just stated.
+
+\nextsect{18}{Counting the third level}
+We count relative to the \(L\) maximizers of \S15.
+Fix the prefix, its priorities and the first two common
+receivers of the tail. The priority orders on the five rows
+at the first of these and on the surviving four at the second
+vary freely. Among the \(5!\,4!\) equally frequent pairs of
+orders, \(144\) avoid both marked rows in the first two places
+at both steps. Indeed the count is
+\[
+    (3\cdot2\cdot3!)\,(2\cdot1\cdot2!)=144.
+\]
+The same number of choices remains in either count for
+extending these two priority orders to all eight rows and for
+finishing the lists of the two removed rows. Thus this
+condition costs a factor of \(20\).
+
+For each fixed set of three remaining rows the universal rule
+gave \(3!\,2!=12\) tail choices at fixed priorities. In the
+third-level construction choose the ordered pair \(D,F\) in
+six ways. This forces the three lists. Over the still free
+receiver priorities, \(z\) is first at \(D\) among the three
+with probability \(1/3\), and the weaker of \(x,y\) there beats
+\(z\) at \(F\) with conditional probability \(1/2\). Hence on
+average one triple of lists qualifies, a factor of \(12\)
+below the universal count. These calculations are ratios of
+finite counts. All priority extensions to the other row labels
+are equally numerous. The total is \(L/(20\cdot12)=L/240\),
+proving Theorem 6.\done
+
+\step{Explicit examples}
+Start with the numerical maximizer of \S15.
+For \(35\,763\), interchange the last two entries of row 0.
+For \(35\,752\), start again from the maximizer and use
+\(02134657\) on row 0. Replace the three score lists, in
+receiver order \(3,4,5\), by
+\[
+       01264753,\quad 60172345,\quad 71234560 .
+\]
+The respective occupancy counts are
+\[
+ \begin{array}{c|rrrrrrrrr}
+       &0&1&2&3&4&5&6&7&8\\ \hline
+   35763&1&30&766&18538&12127&3705&557&38&1\\
+   35752&1&30&766&18538&12127&3705&544&40&1
+ \end{array}
+\]
+
+\newpage
+\nextsect{19}{All markets above the second prefix score}
+\lead{Corollary 7}
+For a loss \(j=35\,764-N(I)\) below \(18\), the nonzero
+frequencies, in units of \(L/240\), are
+\[
+  \begin{array}{c|rrrrrrrr}
+       j&0&1&12&13&14&15&16&17\\ \hline
+       \text{frequency}&240&240&1&5&18&30&30&108 .
+  \end{array}
+\]
+
+\lead{Proof}
+The argument in \S16 still forces an optimal triple, since
+\(N(I)>35\,746\). Beyond losses zero and one we must have
+a first disagreement on the last three rows. Three distinct
+first choices cost at least \(3\cdot5+7>17\) in (22).
+Use the split \(x,y\) against \(z\) of \S17.
+
+Let \(s\) be the sum of the two crossing pair weights.
+The loss on the full triple is at least two, so \(s\le15\).
+For a row \(a\in E\) abbreviate \(u_a=w(E\setminus\{a\})\)
+at the initial triple. If either \(x\) or \(y\) was runner-up
+at either common choice with winner \(b\), then by (27)
+\[
+       s\ \ge\ u_x+u_y+4+(u_b+1)\ \ge\ 3+3+6+5=17,
+\]
+because \(b,x,y\) are distinct. Hence both must avoid the
+first two places at both choices. Now \(s=u_x+u_y+4\).
+The allowed sums are \(10\) for the two marked rows or \(13\)
+for one marked and one unmarked. There is one pair of the
+first kind and there are six of the second. For each fixed
+pair there are again \(144\) favourable orders in \S18.
+
+For this pair and fixed \(D,F\), let \(t\) be the number of
+further offers within \(D,F\) after all three initial offers.
+There are \(10+t\) states on the three rows, by \S17.
+With uniform lists conditional on the first letters and
+independent uniform priorities, the probabilities of
+\(t\ge1,2,3\) are \(1/2,1/8,1/48\). Indeed \(y\) needs \(F\)
+second. For the next step it must beat \(z\) at \(F\), and
+\(z\) needs \(D\) second. Finally \(z\) must beat both
+opponents at \(D\), and \(x\) needs \(F\) second.
+These conditional factors are \(1/2,1/4,1/6\).
+The four full-triple losses \(2,3,4,5\) therefore have
+frequencies in the ratio \(1:5:18:24\).
+
+Normalize by the count \(L/240\) at loss twelve. For losses
+\(12\) through \(17\) read degrees zero through five of
+\[
+      (1+6X^3)(1+5X+18X^2+24X^3).
+\]
+Here the first factor accounts for \(s-10\), the second for
+\(3-t\). The total loss is exactly \(s+5-t\), so each listed
+combination suffices and degree six is outside our range.\done
+
+\nextsect{20}{Reproduction and scope}
+\step{Priority searches}
+For each profile the main verifier computes the capped terminal
+runs on all restrictions simultaneously. A bit in a mask for
+an offer means the offer occurs on that restriction. Seed the
+first offers of the chosen rows. For each nonfinal offer,
+intersect its mask with the union of the masks of all better
+offers in its column. Use the result for the next offer of the
+same row. Iterate until fixed. The masks increase from the
+initial seeds and give exactly the least closure of the rejection
+implications, hence the terminal runs by \S3. Apply (3).
+The independent verifier labels rows by their words and fixes
+the first-bidder priority only among copies of each word. It
+adds one proposer to a completed restriction and follows its
+rejection chain. It counts represented groups by inclusion and
+exclusion. The two programs check all \(808\,755\,314\)
+profiles of \S14 using the same counting theorem.
+
+\step{Rank computations}
+The main implementation uses the dynamic program of \S6.
+To evaluate (6) form elementary symmetric sums for ranks at
+most \(h\) and for the remaining ranks separately. Combine
+degrees \(i,j\) with \(i+j\le k-h\) and \(i\ge m-h\), where
+\(m\) counts ranks at most \(h\). The second
+implementation enumerates assignments directly. For a proposed
+rank it checks each earlier named receiver and the available
+places for intervening unseen offers. It tabulates the result
+by rank histogram, loops over all subsets in (6) and evaluates
+(8) by subtracting power deficits from the uniform products.
+The identity used in the latter evaluation is
+\[
+  \sum_{|S|>h}\frac{1}{n+1-|S|}\sum_{p\in S} b^{n+1-|S|}
+       = \sum_{h\le|K|<n} b^{n-|K|},
+\]
+by deleting \(p\). The programs compare all five occupancy
+bounds on \(74\,988\) three-name and \(985\,315\) four-name
+queries. These counts include repetitions between batches.
+
+\step{Additional checks}
+The alternative support and projection enumerations check all
+\(2\,873\) refined one-group counts and cuts and \(2\,082\)
+projection bounds used. Direct search over the scheduler's
+choices checks all \(1\,000\) capped keys through four rows,
+a maximizing priority profile for each of the seventeen joint
+tests and explicit witnesses for all ten common-triple maxima.
+The small search confirms both invariants of Lemma 3 on
+\(258\,620\) grids. A separate exact rational
+calculation checks \(1\,234\) assignment frontiers and the five
+bounds on \(36\) selected markets. The repository gives hashes
+of the ordered data and query transcripts.
+
+An independent calculation on labelled rows verifies the low
+bounds for \(60\,878\) three-initial cases and checks
+\(1\,293\,686\) one-colour projections. It verifies all
+four-name refinements by recovering the old words and checking
+uniqueness and the count of multisets of extensions. Among
+three-initial and two-initial cases the numbers of extensions
+before sharing repeated queries are \(785\,548\) and \(205\,563\).
+
+Two programs re-evaluate the \(44\) split with the companion's
+prefix evaluators to check the gap used in \S16. We check all
+\(27\,648\) single deletions in the normalized orientation of
+\S17 and all \(46\,656\) markets of size three. These give independent counts for both
+factors in \S19 using all \(5!\,4!\) priority pairs in the
+weight transfer. Direct schedule enumeration also checks the
+examples in \S18.
+
+\step{Lean boundary}
+The formal development builds on the serial model and grid
+identities of \refC. It proves Lemma 3, the clipped expansion,
+the restrictions on subsets in (6), Theorem 5 and a bound from
+the finite assignment objective of \S6. It includes a proof of
+the uniform \(30\,841\) estimate. The projection files prove
+legality of deleting columns, recovery from the projection and
+the visited rows, and the bounds (17)--(19) under the indicated
+conditions on a projected class.
+
+The stability files prove the top weight is one, the general
+single-deletion formula of \S17, the incidence count of
+crossing pairs and triples, (25) from the indicated
+small-market inequalities, and its application to (22) at
+five rows. They check the change of summation in (24),
+preservation of (23) under this transfer, and (27).
+
+Lean verifies the exact totals, first-choice multiplicities
+and occupancy histograms of eight explicit markets. Six attain
+the conditional maxima of Theorem 1 and two attain the next
+two distinct values below the maximum.
+For each restriction a table supplies a proposed
+terminal partner for every active row. Every offer up to these
+partners is to an assigned receiver and loses to its assigned
+offer or is that offer. No row can be the first to pass its
+partner, so the assigned ranks bound all the actual ranks
+from above. Applying (2) to these bounds gives the nine upper
+estimates for each example. Their sum meets the corresponding
+kernel-verified lower certificate of the form in \refC, \S15.
+Consequently every estimate is exact.
+
+The passage to the particular colour keys and candidate holder
+pairs, the search algorithms and the complete finite exclusion
+are outside Lean. So are the common-triple upper bound, the
+classification imported from \refC, the specialized stability
+classification and the labelled counts. Theorems 1 and 6 and
+Corollary 7 are computer-assisted mathematical results.
+
+\par\addvspace{12pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par\nobreak\medskip
+\begingroup\raggedright
+\noindent[1]\enspace Yoshiteru Ishida.
+\emph{Prime factorisation of stable-matching instances: uniqueness,
+simultaneous products, and an exact census}. 2026.
+\link{https://arxiv.org/abs/2610.05617v1}{arXiv:2610.05617v1}.
+See the state model in \S2 and
+\link{https://arxiv.org/pdf/2610.05617v1\string#page=26}{Question B in \S7}.\par
+
+\medskip\noindent[2]\enspace David Gale and Lloyd S. Shapley.
+College admissions and the stability of marriage.
+\link{https://doi.org/10.1080/00029890.1962.11989827}{\emph{American Mathematical Monthly} 69 (1962), 9--15}.\par
+
+\medskip\noindent[3]\enspace \emph{Extremal state counts in deferred acceptance}.
+Automated research contribution, 2026.
+\link{https://github.com/Kazeshima/solved-problems/tree/main/problems/ishida-state-maximum}{Companion paper and proof library}.
+See in particular Theorems 1, 3, 9 and 10 and Lemmas 5 and 8.\par
+
+\medskip\noindent[4]\enspace \emph{The state maximum on eight rows}.
+Programs, data, Lean proofs and verification instructions in
+\link{https://github.com/Kazeshima/solved-problems/tree/main/problems/ishida-eight-rows}{the project repository}.
+Automated research contribution, 2026.\par
+\endgroup
+
+\par\addvspace{12pt}\noindent
+This paper and its accompanying files were prepared by OpenAI
+Codex as an automated research contribution. No claim of
+priority or peer review is intended.
+\end{document}

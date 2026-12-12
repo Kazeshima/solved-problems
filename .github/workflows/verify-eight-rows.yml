@@ -1,0 +1,105 @@
+name: Verify the unrestricted deferred acceptance maximum on eight rows
+
+on:
+  push:
+    paths:
+      - 'problems/ishida-eight-rows/**'
+      - 'problems/ishida-state-maximum/**'
+      - 'problems/ishida-stable-matching/**'
+      - '.github/workflows/verify-eight-rows.yml'
+  pull_request:
+    paths:
+      - 'problems/ishida-eight-rows/**'
+      - 'problems/ishida-state-maximum/**'
+      - 'problems/ishida-stable-matching/**'
+      - '.github/workflows/verify-eight-rows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/ishida-eight-rows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check the supplied tables and digests
+        run: |
+          python -B recheck.py > "$RUNNER_TEMP/tables.tsv"
+          diff -u checks/tables.tsv "$RUNNER_TEMP/tables.tsv"
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run Replay.lean
+
+  bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/ishida-eight-rows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build both rank verifiers and the near-maximum census
+        run: |
+          for prog in rank rerank peaks; do
+            rustc --edition=2021 -O -Dwarnings -C overflow-checks=yes "$prog.rs" -o "$RUNNER_TEMP/$prog"
+          done
+      - name: Compare 1,060,303 queries and verify the exclusion
+        run: |
+          python -B verify.py "$RUNNER_TEMP/rank" --cross "$RUNNER_TEMP/rerank" > "$RUNNER_TEMP/verify.txt"
+          diff -u checks/verify.txt "$RUNNER_TEMP/verify.txt"
+      - name: Recompute the gap and check the independent enumerations
+        run: |
+          "$RUNNER_TEMP/peaks" --serial > "$RUNNER_TEMP/peaks.tsv"
+          diff -u peaks.tsv "$RUNNER_TEMP/peaks.tsv"
+          python -B examples.py > "$RUNNER_TEMP/reference.txt"
+          python -B peaks.py >> "$RUNNER_TEMP/reference.txt"
+          for prog in reference branches refinements; do
+            python -B "$prog.py" "$RUNNER_TEMP/rank" >> "$RUNNER_TEMP/reference.txt"
+          done
+          diff -u checks/reference.txt "$RUNNER_TEMP/reference.txt"
+
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [scan, serial]
+    defaults:
+      run:
+        working-directory: problems/ishida-eight-rows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Recompute all capped tables and the seventeen joint cases
+        env:
+          METHOD: ${{ matrix.method }}
+        run: |
+          rustc --edition=2021 -O -Dwarnings -C overflow-checks=yes "$METHOD.rs" -o "$RUNNER_TEMP/verifier"
+          python -B recheck.py "--$METHOD" "$RUNNER_TEMP/verifier" > "$RUNNER_TEMP/tables.tsv"
+          diff -u checks/tables.tsv "$RUNNER_TEMP/tables.tsv"

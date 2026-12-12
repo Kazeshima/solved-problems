@@ -1,0 +1,62 @@
+Cap profiles {'small': 41515119, 'pairs': 176003422, 'triples': 560910373}
+Four initials (2, 2, 2, 2) completions 194481 low 1136
+Four initials (3, 2, 2, 1) completions 148176 low 3966
+Four initials (3, 3, 1, 1) completions 112896 low 4214
+Four initials (4, 2, 1, 1) completions 95256 low 4234
+Four initials (5, 1, 1, 1) completions 54432 low 4441
+Three initials (3, 3, 2) patterns 18327 refine 414
+Three initials (4, 2, 2) patterns 15705 refine 349
+Three initials (4, 3, 1) patterns 12210 refine 304
+Three initials (5, 2, 1) patterns 9414 refine 186
+Three initials (6, 1, 1) patterns 5222 refine 69
+Two initials (4, 4) refine 414 joint 9
+Two initials (5, 3) refine 306 joint 7
+Two initials (6, 2) refine 192 joint 1
+Two initials (7, 1) refine 20 joint 0
+Rank queries {3: 74988, 4: 985315}
+Rank transcript 3 SHA256 24ea44fae4f187c9e16aff45348914790b23737f1b1b8c3a1b317cca5f9df68b
+Rank transcript 4 SHA256 688f783ca7bc534282b8f0afc80dde69657d2b36989b85c6f147ccd1cf593a52
+Independent assignment enumeration agrees on all five layers
+Joint 123 123 123 124 132 132 231 231 profiles 518400 single 696 mixed 15189 high 19422 upper 35307
+Joint 123 123 123 124 132 213 231 231 profiles 1814400 single 201 mixed 16055 high 19053 upper 35309
+Joint 123 123 123 132 132 213 214 231 profiles 1814400 single 191 mixed 16286 high 19028 upper 35505
+Joint 123 123 123 132 132 214 231 231 profiles 518400 single 191 mixed 15835 high 19422 upper 35448
+Joint 123 123 124 125 13 216 23 231 profiles 1814400 single 194 mixed 7448 high 26863 upper 34505
+Joint 123 123 124 13 132 215 216 23 profiles 1814400 single 184 mixed 7503 high 26836 upper 34523
+Joint 123 123 124 132 132 213 231 231 profiles 1555200 single 184 mixed 15806 high 19448 upper 35438
+Joint 123 123 124 132 213 213 231 231 profiles 2721600 single 97 mixed 16408 high 19053 upper 35558
+Joint 123 123 124 132 213 231 231 231 profiles 1209600 single 101 mixed 16047 high 19184 upper 35332
+Joint 123 123 132 132 132 213 214 231 profiles 1209600 single 191 mixed 15973 high 19158 upper 35322
+Joint 123 123 132 132 213 213 214 231 profiles 2721600 single 97 mixed 16408 high 19053 upper 35558
+Joint 123 123 132 132 213 214 231 231 profiles 1555200 single 93 mixed 16027 high 19448 upper 35568
+Joint 123 124 125 13 213 216 23 231 profiles 3628800 single 95 mixed 7608 high 26863 upper 34566
+Joint 123 124 13 132 213 215 216 23 profiles 3628800 single 95 mixed 7608 high 26848 upper 34551
+Joint 123 124 13 132 213 215 23 231 profiles 1036800 single 91 mixed 8648 high 26189 upper 34928
+Joint 123 124 132 132 213 213 231 231 profiles 1555200 single 93 mixed 16027 high 19448 upper 35568
+Joint 123 132 132 132 213 213 214 231 profiles 1209600 single 101 mixed 16047 high 19184 upper 35332
+Joint priority profiles 30326400
+11111111 patterns 1 upper 30934 uniform=1
+2111111 patterns 1 upper 31094 uniform=1
+221111 patterns 1 upper 31450 uniform=1
+22211 patterns 1 upper 32223 uniform=1
+2222 patterns 1 upper 31977 four=1
+311111 patterns 1 upper 31846 uniform=1
+32111 patterns 1 upper 33115 uniform=1
+3221 patterns 1 upper 34807 four=1
+3311 patterns 1 upper 35055 four=1
+332 patterns 18327 upper 35399 rank3=17913 rank4=414
+41111 patterns 1 upper 34340 uniform=1
+4211 patterns 1 upper 35075 four=1
+422 patterns 15705 upper 35394 rank3=15356 rank4=349
+431 patterns 12210 upper 35395 rank3=11906 rank4=304
+44 patterns 125647 upper 35599 cut=229 joint=9 pair=1 projection=531 rank3=124472 rank4=405
+5111 patterns 1 upper 35282 four=1
+521 patterns 9414 upper 35399 rank3=9228 rank4=186
+53 patterns 107348 upper 35599 cut=187 joint=7 pair=1 projection=394 rank3=106460 rank4=299
+611 patterns 5222 upper 35396 rank3=5153 rank4=69
+62 patterns 65872 upper 35398 cut=178 joint=1 pair=1 projection=213 rank3=65288 rank4=191
+71 patterns 26737 upper 35397 cut=197 pair=1 projection=12 rank3=26507 rank4=20
+8 patterns 1 upper 25568 single=1
+Maximum upper bound 35599
+Outside the common-triple case all totals are below 35600
+At splits other than 44 and 53 all such totals are below 35400
