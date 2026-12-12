@@ -1,0 +1,493 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Minimum insertion degree for a common primitive period},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{d_{u,v}}
+\newcommand{\uu}[1]{\mathopen{[}#1\mathclose{]}}
+\newcommand{\cut}[1]{\textsf{#1}}
+\newcommand{\eqn}[1]{\textup{(\ref{#1})}}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{MINIMUM INSERTION DEGREE}{\textcolor{ink}{\small MINIMUM INSERTION DEGREE FOR A COMMON PRIMITIVE PERIOD}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Minimum insertion degree for a\\[2pt] common primitive period}
+\end{center}
+\begin{abstract}
+We prove Hughes's periodic-family degree criterion and answer the question
+of Ma, Zhang and Hughes about the left exchange after relabeling. Both
+results hold over any alphabet, for every common primitive period and
+arbitrary outer contexts. We also determine the degrees of all four
+exchanges even when the displayed three-run mask fails to be minimum.
+The proof tracks unequal letters one period apart. Clipping insertion
+positions and treating the endpoint cuts as rotations account for
+representations that extend into the outer contexts.
+\end{abstract}
+
+\section{Statements}
+
+For fixed nonempty words $u,v$, a mask labels the letters of a word by
+$U,V$ so that their two subsequences are $u,v$, respectively. The
+\emph{degree} $\dd(w)$ of a shuffle $w$ is the minimum number of maximal
+$U$-runs over its masks. Thus $\dd(w)\le r$ precisely when one can insert
+$u$ into $v$ in $r$ consecutive pieces, allowing empty pieces and
+coincident insertion positions. Hughes asks whether all positive degrees
+up to the largest attainable degree occur for every fixed pair
+\cite[Conjecture 2]{H}. Ma, Zhang and Hughes study descent from one
+degree to the preceding degree via exchanges \cite{MZH}.
+
+Consider a displayed mask with three runs, using brackets for each
+$U$-run. Let $a,b,c,P,Q$ be nonempty words and $L,R$ arbitrary words.
+Write
+\[
+ u=abc,\qquad v=LPQR,\qquad w=L\uu{a}P\uu{b}Q\uu{c}R .
+\]
+Our hypothesis is that for one primitive word $T$ and positive integers
+$h,j,k,\ell$,
+\begin{equation}
+ ab=T^h,\qquad bc=T^j,\qquad P=T^k,\qquad Q=T^\ell .
+ \label{hyp}
+\end{equation}
+A primitive word is nonempty and cannot be written as a power of
+exponent at least two. Set $p=|T|$ and $q=|b|$.
+
+\begin{theorem}\label{degree}
+Under \eqn{hyp}, the full degree formula is
+\[
+ \dd(w)=
+ \begin{cases}
+ 1 & q\ge p,\\
+ 3 & q<p,\quad k>h,\quad k\ge j,\quad \ell>j,\quad \ell\ge h,\\
+ 2 & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+Taking $T=ABA$ for distinct letters $A,B$, $b=A$ and $L=R=\varepsilon$
+gives exactly the conjecture attributed to Hughes in
+\cite[v2, p.~13]{MZH}. The theorem makes the length of the common
+border explicit and shows that the surrounding words have no effect.
+
+\newpage
+At separator $P$, the exchange \cut{1L} moves $P$ to the left of $a$,
+and \cut{1R} moves it to the right of $b$. At $Q$ the two analogous
+operations are \cut{2L}, \cut{2R}. The new mask makes two $U$-runs.
+Every exchange degree below is the minimum over \emph{all} masks
+of the resulting word for the same sources $u,v$.
+
+If $q<p$, $b$ is both a prefix and a suffix of $T$, and $P=P_0b$ for a
+nonempty $P_0$. Relabeling adjacent copies of $b$ as in
+\cite[Eq.~(6)]{MZH} gives the mask
+\begin{equation}
+ L\uu{a}P_0\uu{b}(bQ)\uu{c}R .
+ \label{shift}
+\end{equation}
+Both projections and the output stay fixed.
+
+\begin{theorem}\label{exchange}
+Under \eqn{hyp} the original exchange degrees in order
+$\cut{1L},\cut{1R},\cut{2L},\cut{2R}$ are $(1,1,1,1)$. If $q<p$ the
+corresponding degrees after \eqn{shift} are
+\[
+ \begin{cases}
+ (2,1,1,1) & h=k,\\
+ (2,1,1,2) & h\ne k .
+ \end{cases}
+\]
+\end{theorem}
+
+In particular, when $\dd(w)=3$ the relabeled mask is minimum and has
+two exchanges of degree two. This answers the second degree-three
+question in \cite[Sec.~10]{MZH}, including all outer contexts. Their
+Theorem~9 gives the \cut{1L} result for a special family and their
+Proposition~11 records the vector for minimum examples through combined
+length thirty. Whether every degree-three minimum mask with four
+degree-one exchanges satisfies \eqn{hyp} is a separate question.
+
+\paragraph{Example.}
+Take $T=\mathtt{ababa}$ and $b=\mathtt{aba}$. This primitive word has
+an overlapping border of length three. With $h=j=1$, $k=\ell=2$,
+we have $a=\mathtt{ab}$, $c=\mathtt{ba}$ and
+$P_0=\mathtt{ababaab}$. The degree is three for every choice of $L,R$.
+With $k=1$ the degree becomes two, and the shifted \cut{2R} word now
+has degree one.
+
+\section{Elementary reductions}
+
+Use $f(t)=T[t\bmod p]$ with indices starting at zero.
+If $f(s+t)=f(t)$ throughout $0\le t<p$, then $p\mid s$.
+Indeed a nonzero rotation preserving $T=XY$ would give $XY=YX$
+with both pieces nonempty. Commuting words are powers of the same
+word by induction on total length. For unequal lengths the shorter
+is a prefix of the longer, and canceling it leaves a shorter commuting
+pair. Equal lengths force equality. This would contradict primitivity.
+
+If $q\ge p$, the first $p$ letters of $b$ read from $ab$ and from $bc$
+give $f(|a|+t)=f(t)$ on one period. Thus $a$ is a power of $T$ and
+$aPbQc=PQabc$, proving degree one.
+\newpage
+For $q<p$, write $T=A b=b C$, where $A,C$ are nonempty. Then
+$a=T^{h-1}A$ and $c=C T^{j-1}$. Each failure of the four numerical
+conditions in Theorem~\ref{degree} permits a two-slot factorization,
+as follows. The outer $L,R$ are suppressed. In each row the bracketed
+words concatenate to $u$ and the remaining words to $PQ$.
+\[
+\begin{array}{ll}
+\toprule
+\text{Condition} & \text{Two-slot factorization of }aPbQc\\
+\midrule
+ k<j & \uu{aT^k b}\, T^\ell\,\uu{C T^{j-k-1}}\,T^k\\[2pt]
+ \ell<h & T^\ell\,\uu{T^{h-\ell-1}A}\,T^k\,\uu{b T^\ell c}\\[2pt]
+ \ell\le j\le k & \uu{a T^{j-\ell}}\,T^{k-j+\ell} b\,\uu{T^\ell}\,c\\[2pt]
+ k\le h\le\ell & a\,\uu{T^k}\, b T^{\ell-h+k}\,\uu{T^{h-k}c}\\
+\bottomrule
+\end{array}
+\]
+For example, the third row gives $aT^j=u$ inside the brackets and
+$T^{k-j+\ell}bc=T^{k+\ell}$ outside. If neither of the first two
+conditions holds, any failure must be covered by one of the last two.
+
+For the original exchanges, the two outcomes at $P$ both equal $LPQuR$,
+and those at $Q$ both equal $LuPQR$, by commutation of powers of $T$.
+The shifted \cut{1R} and \cut{2L} leave their respective outcomes
+unchanged. Omitting $L,R$, the shifted \cut{1L} and \cut{2R} words are
+\begin{equation}
+ z=P_0\,T^h b Qc,\qquad z'=aP c b Q .
+ \label{exchanges}
+\end{equation}
+Their two-slot representations are $P_0\uu{ab}bQ\uu{c}$ and
+$\uu{a}P_0\uu{bc}bQ$. When $h=k$, $P=ab$ and
+$z'=a\,u\,bQ$ has degree one.
+
+\section{Period breaks}
+
+Assume $0<q<p$ from now on. Use capital letters for lengths
+\[
+ H=hp,\quad J=jp,\quad K=kp,\quad D=\ell p,\quad
+ m=|u|=H+J-q,\quad N=|PQ|=K+D.
+\]
+Let $V=PQ$ and $W=aPbQc$. Thus $v=LVR$, $w=LWR$. The defect set
+\[
+ X=\{x:0\le x<p,\ f(q+x)\ne f(x)\}
+\]
+is nonempty by primitivity. Every $x\in X$ satisfies $q+x<p$.
+Indeed $f(p-q+t)=f(t)$ for $0\le t<q$ since $b$ is a common border.
+Write $\alpha=\min X$ and $\beta=\max X$.
+
+Call $t$ a \emph{break} of a word if both positions $t,t+p$ exist and
+their letters differ. In $u$, the first $H$ letters are read at phase
+zero, with value $f(t)$, and the rest at phase $q$, with value $f(q+t)$.
+Thus the breaks of $u$ are precisely $H-p+x$ for $x\in X$.
+The first and last $p$ letters of $u$ are both $T$, so no additional
+break arises on reading $u$ cyclically.
+
+\newpage
+In particular, two cyclic breaks of $u$ cannot be at least $p$ apart
+in both directions around the circle. All break starts lie in a
+single interval of $p$ positions, and rotating the word preserves
+the circular distances.
+
+Set $M=H+K$ and $B=M+D$. The following diagram gives the phases of
+$W$ and $z$. A band marked $s$ has letter $f(t+s)$ at its absolute
+position $t$.
+\begin{center}
+\begin{tikzpicture}[x=0.98cm,y=0.87cm, font=\small]
+\newcommand{\phasebar}[4]{
+ \fill[ink!13] (#1,#2) rectangle (#3,{#2+.64});
+ \draw[ink] (#1,#2) rectangle (#3,{#2+.64});
+ \node[ink] at ({(#1+#3)/2},{#2+.32}) {$#4$};
+}
+\newcommand{\shiftbar}[4]{
+ \fill[warm!12] (#1,#2) rectangle (#3,{#2+.64});
+ \draw[warm] (#1,#2) rectangle (#3,{#2+.64});
+ \node[warm] at ({(#1+#3)/2},{#2+.32}) {$#4$};
+}
+\node[left] at (0,1.82) {$W$};
+\phasebar{0}{1.5}{2.6}{0}
+\shiftbar{2.6}{1.5}{7}{q}
+\phasebar{7}{1.5}{10.7}{0}
+\shiftbar{10.7}{1.5}{13.5}{q}
+\node[left] at (0,.32) {$z$};
+\phasebar{0}{0}{4.4}{0}
+\shiftbar{4.4}{0}{7}{q}
+\phasebar{7}{0}{10.7}{0}
+\shiftbar{10.7}{0}{13.5}{q}
+\foreach \x/\lab in {0/0,2.6/H,7/M,10.7/B,13.5/{m+N}}
+ \node[above] at (\x,2.14) {$\lab$};
+\foreach \x/\lab in {0/0,4.4/K,7/M,10.7/B,13.5/{m+N}}
+ \node[below] at (\x,0) {$\lab$};
+\end{tikzpicture}
+\end{center}
+For $W$, the $q$ letters after $a$ are the initial $b$ of $P$. They
+complete the first $H$ letters. The rest of $P$ followed by $b$ is at
+phase $q$, then $Q$ is at phase zero and $c$ at phase $q$. For $z$,
+replace $a,P$ in this calculation by $P_0,T^h$, interchanging $H,K$.
+
+Every transition at a multiple $S$ of $p$ in the diagram gives the
+breaks
+\begin{equation}
+ S-p+x,\qquad x\in X.
+ \label{break}
+\end{equation}
+The two compared letters are $f(x),f(q+x)$ in this order at the first
+and last transitions, and in reverse order at the middle transition.
+All these positions exist even in the final band of length $J-q$
+since $x<p-q$.
+
+\section{Allowing arbitrary contexts}
+
+Suppose $LYR$ is obtained from $LVR$ by inserting $u$ in two slots,
+where $Y$ has length $m+N$. Let $r$ be the length of the first piece.
+From each insertion position in the base subtract $|L|$, then clamp
+to $[0,N]$. Denote the resulting positions by $i\le y$.
+The local base letters satisfy
+\begin{equation}
+ V[t]=
+ \begin{cases}
+ Y[t] & 0\le t<i,\\
+ Y[r+t] & i\le t<y,\\
+ Y[m+t] & y\le t<N .
+ \end{cases}
+ \label{base}
+\end{equation}
+If $0<i<N$, we also have $Y[i+t]=u[t]$ for $0\le t<r$. If
+$0<y<N$, then $Y[y+t]=u[t]$ for $r\le t<m$. These facts follow by
+counting inserted letters before each position. The interior
+conditions matter because the inserted pieces can cross an outer
+boundary. For example, a cut strictly inside $L$ clips to zero. The
+middle base segment may still begin at local position $r$ in $Y$,
+even though the first letters of that piece were inserted before the
+local word.
+
+\newpage
+By periodicity of $V$, any break $t$ of $Y$ forces at least one of
+\begin{equation}
+ i\le t+p,\quad t<i+r
+ \qquad\text{or}\qquad
+ y+r\le t+p,\quad t<y+m .
+ \label{touch}
+\end{equation}
+We say the first or the second slot, respectively, touches the break.
+If neither touches, the two letters belong to the same part of
+\eqn{base}, where they must be equal. The inequalities suffice, even
+if a slot has zero length.
+
+For a one-slot insertion use $i=y$ and $r=m$. Equation \eqn{touch}
+reduces to $i\le t+p$ and $t<i+m$. At a boundary we need one more
+fact.
+
+\begin{lemma}\label{rotation}
+If the one-slot cut clips to $0$, the first $m$ letters of $Y$ form
+a rotation of $u$. If it clips to $N$, the last $m$ letters form a
+rotation of $u$.
+\end{lemma}
+\begin{proof}
+For a cut in $L$, let $F$ be the part of $L$ after the cut and let $G$
+be the first $m$ letters of $Y$. Canceling the common prefix up to the
+cut and comparing the following $|F|+m$ letters gives $FG=uF$.
+Reading this identity from the start shows $FG$ is a prefix of
+$u^\infty$, whence $G$ is a rotation. At the other end, take $F$
+to be the part of $R$ before the cut and $G$ the last $m$ letters of
+$Y$. Now $GF=Fu$ gives $u$ as a rotation of $G$. Rotation is symmetric.
+\end{proof}
+
+\section{One-slot lower bounds}
+
+\begin{lemma}\label{one}
+Both $\dd(LWR)$ and $\dd(LzR)$ are at least two.
+\end{lemma}
+\begin{proof}
+Let $Y$ be either word without contexts, and write $A_0,C_0$ for the
+first two band lengths, so $A_0+C_0=M$. Suppose there is one insertion
+at a clipped cut $i$. For each $x\in X$ apply \eqn{touch} to the two
+outside transitions. Since $D\ge p$ we obtain
+\begin{equation}
+ i\le A_0+x,\qquad i+m>B-p+x\ge M+x .
+ \label{oneb}
+\end{equation}
+Hence both positions of the middle break $M-p+x$ lie in $[i,i+m)$.
+
+If $i=0$, the first and middle breaks are in the initial rotation of
+Lemma~\ref{rotation} and are $C_0$ apart. Both $C_0$ and $m-C_0$ are
+at least $p$ by \eqn{oneb}, which is impossible.
+
+If $i=N$, take the middle and last breaks in the final rotation. They
+are $D$ apart. As $A_0+x\ge N=K+D$ and $C_0\ge p$, we have
+$H\ge D+p-x$. Thus $m-D\ge p+J-q-x\ge p$, again impossible.
+\newpage
+For an interior cut, the middle break of $Y$ comes from a break of $u$.
+For every $x\in X$ there is $t\in X$ with
+\[
+ M-p+x=i+H-p+t,\qquad t=K-i+x.
+\]
+A translation carrying the finite nonempty set $X$ into itself must be
+zero, so $i=K$. But then the first letter of this break must be both
+$f(q+x)$ from $Y$ and $f(x)$ from $u$, a contradiction.
+\end{proof}
+
+This proves the shifted \cut{1L} assertion, including cases with
+$\dd(w)=2$. It also completes Theorem~\ref{degree} outside the range
+of its second line.
+
+\begin{lemma}\label{right}
+For $h\ne k$ we have $\dd(Lz'R)=2$.
+\end{lemma}
+\begin{proof}
+For each $x\in X$, the three breaks of $z'=aP c b Q$ that we need
+start at
+\begin{equation}
+ H-p+x,\qquad H-q+K-p+x,\qquad m+K-p+x .
+ \label{other}
+\end{equation}
+At the first, the compared letters are $f(x)$ from $a$ and $f(q+x)$
+from $P$. At the second they are $f(x)$ from $P$ and $f(q+x)$ from
+$c$. At the last they are $f(q+x)$ from $c$ and $f(x)$ from $Q$.
+Here $q+x<p$ ensures that both readings in $c$ exist.
+
+If a single insertion at $i$ were possible, the outside breaks imply
+\[
+ K-p+x<i\le H+x .
+\]
+This excludes $K\ge H+p$ and forces $i>0$. It remains to consider
+$H\ge K+p$.
+
+For $i<N$ we have $i>H-p+x$. Indeed, otherwise the first break would
+lie entirely in the initial $H$ letters of the inserted $u$, since
+$i>x$. Those letters are periodic. Consequently $i>K+x$. The
+last break lies entirely in $[i,i+m)$ since $m+K-p+x\ge H+x\ge i$
+and $m+K+x<m+i$. The same translation argument
+as in Lemma~\ref{one} now sends $x$ to $K+J-q-i+x$ in $X$, forcing
+$i=K+J-q$. The first letter of that last break would again be both
+$f(q+x)$ and $f(x)$.
+
+If $i=N$, the final rotation from Lemma~\ref{rotation} can be read
+periodically one more period $p$ to the left. Indeed, for
+$N-p\le t<N$ the prefix is the unaltered base, so $z'[t]=f(t)$,
+while $z'[m+t]=f(t-K)=f(t)$ in the final $Q$. The second break in
+\eqn{other} starts at or after $N-p$ since $N\le H+x$ and $K\ge p$.
+It and the last break therefore give cyclic breaks of $u$ separated
+by $J$ in one direction and $m-J=H-q$ in the other. Both distances
+are at least $p$, a contradiction. This exhausts the cuts.
+\end{proof}
+
+Together with \eqn{exchanges}, Lemmas~\ref{one} and \ref{right} finish
+Theorem~\ref{exchange}.
+
+\newpage
+\section{Excluding two slots}
+
+It remains to show that $\dd(w)=3$ when
+\begin{equation}
+ K\ge H+p,\qquad K\ge J,\qquad D\ge J+p,\qquad D\ge H .
+ \label{gaps}
+\end{equation}
+Assume a two-slot insertion exists for $W$ and use the notation of
+\eqn{base}. For each $x\in X$, the middle break $M-p+x$ must be
+touched by at least one slot.
+
+\begin{lemma}\label{contact}
+If the first slot touches the middle break for $x$, then $i\le H$
+and $r>H+x$. If the second slot touches it, then
+\[
+ N-y\le J,\qquad r\le H-p+x,\qquad m-r>J .
+\]
+\end{lemma}
+\begin{proof}
+In the first case $i+r>M-p+x\ge H+x$. The second slot starts too
+late to touch the first break $H-p+x$, so $i\le H+x$. Consequently
+$r>K-p\ge H$. If $i>H$, the cut is interior and the first $p$ letters
+of $u$ start at $i$ in the second band of $W$. Their phase there is
+$q+i-H$, strictly between $0$ and $p$ because $q+x<p$. This contradicts
+primitivity. Thus $i\le H$ and $r>K-p+x\ge H+x$.
+
+In the second case $y+r\le M+x$. As $D\ge2p$, the first slot ends
+too early to touch $B-p+x$. Hence $E=y+m>B-p+x$ and $m-r>D-p\ge J$.
+Suppose $\tau=N-y>J$. Then
+\[
+ E=B+J-q-\tau<B,\qquad 0<\delta=E-(B-p)<p .
+\]
+Here $0<y<N$, using $E>B-p+x$ and \eqn{gaps}. The last $p$ letters
+of $u$ lie at positions $[E-p,E)$ in $Q$. These letters form $T$,
+yet the phase there is $\delta$ relative to $B-2p$. This contradicts
+primitivity. Thus $\tau\le J$. Substitution in $y+r\le M+x$ gives
+$r\le H+J-D+x\le H-p+x$, and then $m-r>J$.
+\end{proof}
+
+\begin{lemma}\label{extreme}
+The first slot cannot touch the middle break for $\beta=\max X$.
+The second slot cannot touch it for $\alpha=\min X$.
+\end{lemma}
+\begin{proof}
+Suppose first that the first slot touches it for $x=\beta$.
+Lemma~\ref{contact} gives $i\le H$ and $r>H+x$. For $i>0$ the first
+slot is interior and the break $H-p+x$ of $u$ transfers to
+$t=i+H-p+x$ in $W$. We have $H\le t+p<M$. If $t\ge H$ the two
+positions lie in the same band. Otherwise $i+x<p$ and the break
+requires $i+x\in X$, contradicting maximality. Thus $i=0$.
+
+\newpage
+Now $m\ge r>M-p+x$. Since $K\ge J$ and both are multiples of $p$,
+we must have $K=J$. Hence $J\ge2p$, $D\ge3p$ and $m=M-q$.
+The last break forces $y+m>B-p+x$, as $r\le m<B-p+x$.
+It follows that
+\[
+ y+r>B-p+x-(m-r)>B-2p+q+2x\ge M+p .
+\]
+Thus $[M,M+p)$ belongs to the middle base segment of \eqn{base}.
+In $W$ it spells $T$ at the start of $Q$. In $V$ it begins at
+$M-r$, strictly between $0$ and $p$. This contradicts primitivity.
+
+Next suppose that the second slot touches the middle break for
+$x=\alpha$. By Lemma~\ref{contact}, $\tau=N-y\le J$ and
+$r\le H-p+x$. If $y<N$, the second cut is interior. The break
+$H-p+x$ of $u$ transfers to $t=B-p+x-\tau$ in $W$. We have $M\le t<B$.
+If $t+p<B$ both positions lie in $Q$. Otherwise the break requires
+$x-\tau\in X$, contradicting minimality. Thus $y=N$.
+
+Since $N+r\le M+x$, we get $D\le H+x$. By \eqn{gaps} and divisibility
+by $p$, $D=H$, $N=M$, $r\le x$ and $K\ge3p$. The first break forces
+$i\le H+x$ since $y+r\ge M$. The base interval $[M-2p,M-p)$ is
+therefore part of the middle segment in \eqn{base}. It spells $T$,
+but in $W$ it starts at $M-2p+r$ in the second band and has phase
+$q+r$ strictly between $0$ and $p$. This is the final contradiction.
+\end{proof}
+
+By Lemma~\ref{extreme} the first slot must touch the middle break for
+$\alpha$ and the second must touch it for $\beta$. Lemma~\ref{contact}
+gives $r>H$ and $m-r>J$, impossible since $m=H+J-q$. This proves
+Theorem~\ref{degree}.
+
+\paragraph{Verification and scope.}
+The accompanying Lean~4.19 project proves both theorems over lists of
+letters. In the namespace \texttt{Hughes.Family}, the theorem
+\texttt{degree} gives the formula for $w$. The proofs of
+\texttt{original\_vector} and \texttt{shifted\_vector} check all exchange
+degrees. An independent source-grid
+calculation reproduces the $371$ degree-three instances among the
+$7^4$ tuples in \cite{MZH}. This note and the formalization were
+prepared by an automated assistant. The unrestricted Singleton No-Gap
+problem is outside the scope of these theorems.
+
+\begin{thebibliography}{9}
+\bibitem{H} C. E. Hughes. \emph{Undecidability of Adjacent Equality for
+Insertion, Shuffle, and Crossover Language Operations}.
+\href{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2} (2026).
+\bibitem{MZH} H. Ma, W. Zhang and C. E. Hughes. \emph{Block-exchange
+descent for insertion: commuting projections and minimum masks}.
+\href{https://arxiv.org/abs/2610.39941v2}{arXiv:2610.39941v2} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+name = "hughes_singleton_insertion"
+version = "0.1.0"
+defaultTargets = ["Singleton"]
+
+[[lean_lib]]
+name = "Singleton"

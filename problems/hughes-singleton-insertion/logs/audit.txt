@@ -1,0 +1,33 @@
+checked Hughes.clip_two with [propext, Quot.sound]
+Singleton.Blocks (55 theorem declarations)
+checked Hughes.Primitive.no_shift with [propext, Classical.choice, Quot.sound]
+Singleton.Period (38 theorem declarations)
+Singleton.Pattern (83 theorem declarations)
+checked Hughes.clip_single with [propext, Quot.sound]
+Singleton.Rotation (20 theorem declarations)
+Singleton.Cyclic (33 theorem declarations)
+Singleton.Bounds (65 theorem declarations)
+checked Hughes.Pattern.no_two with [propext, Quot.sound, Classical.choice]
+Singleton.Exclude (32 theorem declarations)
+Singleton.Family (29 theorem declarations)
+Singleton.Bands (40 theorem declarations)
+Singleton.RightBands (34 theorem declarations)
+checked Hughes.Pattern.right_no_one with [propext, Quot.sound, Classical.choice]
+Singleton.RightProof (52 theorem declarations)
+checked Hughes.Family.criterion_iff with [propext, Quot.sound, Classical.choice]
+Singleton.Witnesses (27 theorem declarations)
+checked Hughes.Pattern.swapped_no_one with [propext, Quot.sound, Classical.choice]
+Singleton.Swap (34 theorem declarations)
+checked Hughes.Family.exchange_1L with [Classical.choice, propext, Quot.sound]
+Singleton.Repair (7 theorem declarations)
+checked Hughes.Family.repair with [propext, Quot.sound, Classical.choice]
+checked Hughes.Family.exchange_2R with [propext, Classical.choice, Quot.sound]
+checked Hughes.Family.original_vector with [propext, Quot.sound]
+checked Hughes.Family.shifted_vector with [propext, Quot.sound, Classical.choice]
+Singleton.Vectors (13 theorem declarations)
+checked Hughes.ABA_criterion with [propext, Classical.choice, Quot.sound]
+checked Hughes.Family.degree with [propext, Classical.choice, Quot.sound]
+Singleton.Degree (10 theorem declarations)
+Singleton (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+572 theorem declarations passed, including 14 principal claims
