@@ -1,0 +1,837 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.14}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (The first Lee-Yang zero on covers of K3,4)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/ising-k34/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\file}[2]{\src{StarCover/#1.lean}{\texttt{#2}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KG}{\mathcal K}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lab}[1]{\tag{#1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries The first Lee--Yang zero on covers of \(K_{3,4}\)\par}
+  \vspace{7pt}
+  {\large A comparison through a degree-three vertex\par}
+  \vspace{9pt}
+  {\small Solved problems project \quad$\cdot$\quad December 2026}
+\end{center}
+\begin{abstract}
+We prove Watanabe's covering conjecture for \(K_{3,4}\), with arbitrary
+positive couplings and any finite number of sheets. This completes
+the class of triangle-free simple graphs on seven vertices. The same
+proof works for a seven-vertex simple graph with a degree-three
+vertex whose neighbours are independent. We obtain a strict upper
+bound computed from the base alone. The key step is a comparison
+of a cubic spin observable by magnetizations on a reduced graph.
+It uses three adjustable angle reductions. A closed-set argument
+avoids having to select roots continuously.
+\end{abstract}
+
+\section*{1 \quad The result}
+
+For a connected graph \(G\) with finite positive edge couplings \(J\), put
+\[
+ F_G(y)=\sum_{\sigma\in\{\pm1\}^{V(G)}}
+ \exp\!\left(\sum_{uv\in E(G)}J_{uv}\sigma_u\sigma_v\right)
+ \cos\!\left(\sum_{u\in V(G)}y_u\sigma_u\right).
+\]
+Spin reversal makes this the partition function at imaginary fields
+\(\ii y\). For nonzero \(\lambda\ge0\), denote by \(t_G(\lambda)\) the
+first positive zero of \(s\mapsto F_G(s\lambda)\). Write \(t_G=t_G(\mathbf1)\).
+A cover is locally bijective on incident edges. Couplings and, when
+specified, directions are pulled back from the base.
+
+\begin{theorem}\label{main}
+Let \(G\) be a connected simple graph on seven vertices. Suppose that
+some vertex \(w\) has exactly three neighbours, pairwise nonadjacent.
+If \(G\) contains a cycle, there is an explicit \(s_w<t_G\) such that
+every nontrivial finite cover \(H\to G\) satisfies \(t_H\le s_w\).
+For a trivial cover \(t_H=t_G\).
+\end{theorem}
+
+A trivial cover is a disjoint union of copies of \(G\). Every cover of
+a tree is trivial. For \(K_{3,4}\)
+we may take the minimum of the bounds at its four degree-three
+vertices. The bound is the time of [W, Lemma 11.16] at the indicated
+vertex. We justify it without a universal covering conjecture.
+
+\newpage
+
+\section*{2 \quad Background and the remaining case}
+
+\begin{corollary}\label{tf}
+Watanabe's Conjecture 1 holds for every connected simple triangle-free
+graph on seven vertices, with arbitrary positive couplings.
+\end{corollary}
+
+\begin{proof}
+Theorem 7.24 of [W] gives the assertion except for \(K_{3,4}\).
+Each degree-three vertex of \(K_{3,4}\) has independent neighbours,
+so Theorem~\ref{main} applies.
+\end{proof}
+
+The exception is identified in [W, \S1.4 and Remark 7.26]. The
+sufficient condition proposed there concerns a fourth cumulant on
+the four degree-three vertices. We compare a rooted magnetization
+at positive angles instead. We do not settle the fourth-cumulant
+condition or the conjecture for general graphs.
+
+\caphead{First-region facts.}
+The first region \(\KG_G\) consists of the \(y\ge0\) for which
+\(F_G(sy)>0\) on \(0\le s\le1\). There write
+\[
+ M_{G,u}(y)=
+ \frac{\sum_\sigma W_G(\sigma)\,\sigma_u\sin(y\cdot\sigma)}
+      {F_G(y)},\qquad
+ W_G(\sigma)=\exp\!\left(\sum_{e=uv}J_e\sigma_u\sigma_v\right).
+\]
+We use the following results from [W].
+\begin{itemize}
+\item Decreasing angles or nonnegative couplings preserves the first
+region. At a first boundary point of a connected positive model,
+decreasing at least one positive angle enters the first region
+[W, Lemma 2.16 and \S7.1].
+\item In the first region \(M\ge0\) and \(M\) is nondecreasing in
+each angle and coupling [W, Lemmas 2.19 and 7.1]. In particular
+\(M_{G,u}(y)\ge\tan y_u\) by setting all couplings to zero.
+\item On a connected simple graph with six vertices, if \(y_u=0\)
+and both \(y\) and its pullback lie in the respective first regions,
+then each lift \(x\) of \(u\) satisfies
+\(M_{H,x}(\pi^*y)\ge M_{G,u}(y)\). This holds for nonnegative
+couplings, including zero [W, Definition 7.8 and Proposition 7.23(b)].
+\end{itemize}
+The last comparison is the only input about covering inequalities
+needed for the qualitative result.
+
+\newpage
+
+\section*{3 \quad The local statement}
+
+Fix \(w\) as in Theorem~\ref{main}. Number its neighbours \(1,2,3\)
+and write \(p_i>0\) for their couplings to \(w\). Call the three
+neighbours terminals. For a chosen lift \(w_*\), use the corresponding
+three terminals in the cover. All copies of \(w\) have zero angle in
+the following comparison.
+
+\begin{proposition}[The rooted comparison]\label{rooted}
+Suppose \(y\in\KG_G\), \(y_w=0\), and \(\pi^*y\in\KG_H\).
+For some \(0<\theta<\pi/2\) suppose
+\[
+ y_i\ge\theta\quad(i=1,2,3),\qquad
+ t=\tan\theta\ge157/800.
+ \lab{1}
+\]
+If \(8t^2<1\), suppose also \(\sum_u y_u\le 6\theta\).
+Then for every lift \(w_*\),
+\[
+ M_{H,w_*}(\pi^*y)\ge M_{G,w}(y). \lab{2}
+\]
+\end{proposition}
+
+Here is how (2) alone gives strict comparison in the uniform field.
+Take a connected cover with at least two sheets, and suppose
+\(t_H\ge t_G=\theta\). We have \(\theta<\pi/2\) since the graph has
+edges. Also \(\theta\ge\pi/14\), since for a smaller angle every cosine
+in the spin sum would be positive. In particular (1) holds.
+
+Set \(y=\theta(\mathbf1-e_w)\). Lowering the angle at \(w\) in
+the base and at all its lifts in the cover gives the first-region
+conditions. Restoring the angle at \(w\) multiplies the partition
+function by
+\[
+ \cos\theta-M_{G,w}(y)\sin\theta=0. \lab{3}
+\]
+Restoring it at \(w_*\) alone in the cover multiplies by the analogous
+expression there. This is nonpositive by (2). Yet the resulting
+point is strictly inside the first region, since another copy still
+has angle zero. This contradiction proves \(t_H<t_G\).
+
+This is also the mechanism of [W, Lemma 7.10]. The quantitative
+argument in Section~13 will use (2) at a slightly smaller angle,
+which accounts for the constant in (1).
+
+\newpage
+
+\section*{4 \quad Eliminating the central fibre}
+
+Sum over \(\sigma_w\). For terminal spins \(\tau_i\) the extra weight
+is \(2\cosh(\sum_i p_i\tau_i)\). Its logarithm is even, so the four
+functions \(1,\tau_2\tau_3,\tau_3\tau_1,\tau_1\tau_2\) give its
+expansion. Thus the new weight is a positive constant times
+\(\prod_{\rm cyc}\exp(K_i\tau_j\tau_k)\). Write
+\[
+ s_i=\tanh K_i,\qquad
+ B(p,u)=\cosh(p+u)\cosh(p-u)=\cosh^2p+\sinh^2u .
+\]
+Taking the cross ratio between equal and opposite values at \(j,k\)
+gives
+\[
+ \left(\frac{1+s_i}{1-s_i}\right)^2
+ =e^{4K_i}=\frac{B(p_i,p_j+p_k)}{B(p_i,p_j-p_k)}>1. \lab{4}
+\]
+Indeed the difference between numerator and denominator is
+\(\sinh(2p_j)\sinh(2p_k)>0\). In particular \(0<s_i<1\).
+
+Perform the same operation at every copy of \(w\). The triangles
+use the terminal matchings given by each star. Each terminal belongs
+to exactly one such triangle. They therefore give a cover of the
+reduced six-vertex graph. That graph is connected, and simple by
+independence of the terminals. This is the construction of
+[W, Lemma 7.15]. The identities hold on the entire segment from
+zero angles to the given angles, with constant positive factors.
+Both reduced systems remain in their first regions.
+
+\caphead{The removed spin.}
+Its conditional mean is the odd function
+\[
+ \tanh\!\left(\sum_i p_i\tau_i\right)
+   = \sum_i a_i\tau_i-\delta\,\tau_1\tau_2\tau_3.
+\]
+Compare its values at \(\tau_i=1,-1\). Their difference is
+\(2(a_i-\delta)\) if the other spins agree and \(2(a_i+\delta)\)
+otherwise. These differences equal
+\(\sinh(2p_i)/B(p_i,p_j\pm p_k)\), respectively. Thus (4) gives
+\[
+ \delta>0,\qquad a_i=\delta b_i,\qquad
+ b_i=\frac{1+s_i^2}{2s_i}\ge1. \lab{5}
+\]
+The common \(\delta\) is essential for balancing the three terms.
+
+\newpage
+
+\section*{5 \quad A family of six-site tests}
+
+In each reduced system let \(\langle\cdot\rangle\) be normalized
+expectation with complex weight \(W(\sigma)e^{\ii y\cdot\sigma}\),
+using the surviving angles. Write \(X_i=\ii\tau_i\). Products of the
+\(X_i\) have real expectations by spin reversal, and
+\(\langle X_i\rangle=-M_i\). Let \(\Delta\) mean cover expectation
+minus base expectation, using the distinguished triangle. Put
+\[
+ x_i=-\Delta X_i,\quad P_i=\Delta(X_jX_k),\quad
+ z=\Delta(X_1X_2X_3).
+\]
+Here and below \(i,j,k\) are cyclic. By (5) the difference of the
+two magnetizations in (2) is
+\[
+ \delta\left(\sum_i b_i x_i-z\right). \lab{6}
+\]
+
+Fix the mark at \(i\). For \(0\le a\le s_i,\ 0\le v,u\le t\), multiply
+the weight by
+\[
+ L=(1+aX_jX_k)(1-vX_j)(1-uX_k). \lab{7}
+\]
+Up to positive constants this reduces the edge coupling \(K_i\)
+by \(\operatorname{arctanh}a\) and reduces the angles at \(j,k\)
+by \(\arctan v,\arctan u\). All parameters stay nonnegative.
+Only the distinguished triangle is changed in the cover. The ratio
+\(\langle L\rangle\) is positive on each side.
+
+\begin{lemma}\label{test}
+Let \(m\) be the base magnetization at \(i\) after (7). Then
+\(m\ge t\) and
+\[
+             \Delta\bigl((m+X_i)L\bigr)\le0. \lab{8}
+\]
+In particular \(x_i\ge0\).
+\end{lemma}
+
+\begin{proof}
+Reduce the same parameters at every other triangle in the cover,
+which can only decrease the magnetization at the mark. We now have
+a genuine cover with pulled-back weights. Set the angle at \(i\)
+and its entire fibre to zero. Proposition 7.23(b) of [W] gives the
+comparison there. Restore the original angle \(y_i\) just at the
+mark on each side. The map \(M\mapsto(M+\tan y_i)/(1-M\tan y_i)\)
+is increasing on the relevant interval, with the denominators positive
+by the first-region property. Restoring the other angles on this
+fibre preserves the inequality. The lower bound follows from the
+isolated spin. Hence the base term in (8) vanishes and the cover
+term is nonpositive. Take \(L=1\) for the last assertion.
+\end{proof}
+\newpage
+
+\section*{6 \quad Pair cancellation}
+
+We want to combine the tests (8) so that all terms in
+\(P_1,P_2,P_3\) cancel. For a fixed mark \(i\), suppress subscripts on
+its coefficients. Consider inequalities of the form
+\[
+ hP_i+ez+n(x_j+x_k)\ \le\ cx_i+d(P_j+P_k). \lab{9}
+\]
+We may add such inequalities and multiply by a nonnegative scalar.
+To read off the signs, write \(L=A-B(X_j+X_k)+G X_jX_k\).
+Using \(\Delta 1=0\), the left side of (8) becomes
+\[
+ mG P_i+Gz+mB(x_j+x_k)-Ax_i-B(P_j+P_k).
+\]
+For \(B>0\) this is (9) after division by \(B\), with \(d=1\).
+
+For \(a=s_i=s\) and \(u=v\), direct multiplication in (7) using
+\(X_j^2=X_k^2=-1\) gives
+\[
+ L=1+sv^2-v(1-s)(X_j+X_k)+(s+v^2)X_jX_k.
+\]
+Let \(m(v)\) be the resulting base magnetization. For \(0<v\le t\)
+put
+\[
+ T(v)=\frac{s+v^2}{v(1-s)},\qquad C(v)=\frac{1+sv^2}{v(1-s)} .
+\]
+Apply (8) and divide by \(v(1-s)>0\). The tuple
+\((d,h,e,n,c)\) in (9) is
+\[
+ (1,m(v)T(v),T(v),m(v),C(v)). \lab{10}
+\]
+Set \(\tau=T(t)\), \(\omega=m(t)\tau\). These depend on \(i\).
+
+\caphead{The target.}
+Choose \(d_i\ge1\) and set \(h_i=d_j+d_k\). Suppose we can find
+(9) at each mark, at these \(d_i,h_i\), with
+\[
+ e_i,n_i>0,\quad n_i e_i\ge d_i h_i,\qquad
+ c_i\le b_i(e_1+e_2+e_3)+n_j+n_k. \lab{11}
+\]
+Summing (9), the coefficient \(h_i\) on the left cancels
+\(d_j+d_k\) on the right. With \(E=e_1+e_2+e_3>0\) this gives
+\[
+ Ez\le\sum_i(c_i-n_j-n_k)x_i\le E\sum_i b_ix_i,
+\]
+as required. The rest of the proof constructs these coefficients.
+Only one \(d_i\) will ever be allowed to exceed one.
+
+\newpage
+
+\section*{7 \quad Two regimes for a mark}
+
+In (9) fix \(d\ge1\) and \(h\ge2\). We call the mark high when
+\(d\omega\le h\), low when \(h<d\omega\). We will use the low case
+only with \(d=1\). In addition to \(e,n>0,\ ne\ge dh\), we require
+the following local bounds.
+\[
+ \begin{array}{ll}
+ c\le 2be&\text{in the high case},\\
+ c\le e+\sqrt{32}&\text{in the low case}.
+ \end{array} \lab{12}
+\]
+Here \(b=(1+s^2)/(2s)\). At fixed \(d,h\), all the requirements
+including (9) and the applicable bound (12) are convex in
+\((e,n,c)\). For the only nonlinear one, use the convexity of
+\(e\mapsto dh/e\) on \(e>0\).
+
+\caphead{High case.}
+Choose \(v\in[0,t]\) solving
+\[
+           d\,m(v)(s+v^2)=h\,v(1-s). \lab{13}
+\]
+The difference of the two sides is continuous. The finite spin sum
+in the denominator of \(m(v)\) stays positive by the first-region
+property, including at the endpoints. At zero the difference is
+positive since \(m(0)\ge t>0\). At \(t\) it is nonpositive by the
+high condition. A root exists and is positive. Multiply (10) by \(d\)
+to get
+\[
+ e=dT(v)=h/m(v),\qquad n=d\,m(v),\qquad c=dC(v).
+\]
+Thus \(ne=dh\), and
+\[
+ \frac{c}{e}=\frac{1+sv^2}{s+v^2}\le\frac1s\le2b.
+\]
+We allow every root of (13). At the boundary \(d\omega=h\), the
+particular root \(v=t\) gives the coefficients of (10) scaled by \(d\).
+
+\caphead{Preparation for the low case.}
+We need one more test that keeps the opposite edge. Its form is
+\[
+ (1,n_0e_0,e_0,n_0,c_0),\qquad
+ 0\le e_0\le\tau,\quad n_0\ge m(t),\quad n_0e_0<2,\quad
+ c_0\le e_0+\sqrt{32}.
+ \lab{14}
+\]
+We construct it next, including for large \(t\).
+
+\newpage
+
+\section*{8 \quad The low case}
+
+\caphead{Small angles.}
+If \(8t^2<1\), use \(a=0,\ v=u=t\) in (7). Let the resulting
+base response be \(n_0\). Keeping the edge gives \(n_0\ge m(t)\).
+After division by \(t\), (8) gives (14) with
+\(e_0=t\le\tau,\ c_0=1/t\le800/157<\sqrt{32}\).
+
+The absolute phase on any configuration after the two reductions
+is at most \(4\theta\) by hypothesis. This is less than \(\pi/2\),
+since \(\theta\le t<1/\sqrt8\). Consequently
+\(n_0\le\tan(4\theta)\). Indeed the absolute sine of each phase
+is at most its cosine times this tangent. Twice applying the
+double-angle formula gives
+\[
+ t n_0\le t\tan(4\theta)
+ =\frac{4t^2(1-t^2)}{1-6t^2+t^4}<2. \lab{15}
+\]
+The numerator is below \(1/2\) and the denominator above \(1/4\).
+
+\caphead{Larger angles.}
+If \(8t^2\ge1\), use the two tests with \(a=0\) and
+\((v,u)=(t,0),(0,t)\). Write \(m_j,m_k\) for the magnetizations.
+Both are at least \(m(t)\), since the edge is retained and only one
+angle is reduced. Add the tests and divide by \(t\) to obtain
+\[
+ m_jx_j+m_kx_k\le (2/t)x_i+P_j+P_k.
+\]
+Use \(x_j,x_k\ge0\) to replace both coefficients by \(n_0=m(t)\).
+This gives (14) with \(e_0=0,\ c_0=2/t\le\sqrt{32}\).
+
+\caphead{Interpolation.}
+For \(d=1,\ 2\le h<\omega\), interpolate from (14) to (10) at
+\(t\) with fraction \(\ell=(h-n_0e_0)/(\omega-n_0e_0)\in(0,1)\).
+This gives the required \(h\). Both \(e\) and \(n\) are positive and
+\[
+ ne-h=\ell(1-\ell)(n_0-m(t))(\tau-e_0)\ge0.
+\]
+Since \(C(t)-\tau=(1-t^2)/t\le\sqrt{32}\), the low bound of (12)
+holds at both endpoints and hence throughout. As \(h\uparrow\omega\),
+the coefficients approach (10) at \(v=t\).
+
+\newpage
+
+\section*{9 \quad Which mark can fail?}
+
+Use \(h_i=d_j+d_k\), with all \(d_i\ge1\). At each mark take
+coefficients as in Sections~7--8. In particular (9), positivity,
+\(n_i e_i\ge d_i h_i\), and the applicable inequality in (12)
+are satisfied. For the last part of (11) observe that
+\[
+ n_j+b_i e_j \ \ge\ 2\sqrt{b_i d_j h_j}\ \ge\ 2\sqrt2,
+ \lab{16}
+\]
+and similarly at \(k\). If the mark \(i\) is low, then
+\(c_i\le e_i+\sqrt{32}\). The two lower bounds (16) and \(b_i\ge1\)
+give the required
+\[
+               c_i\le b_i E+n_j+n_k. \lab{17}
+\]
+If \(i\) is high with \(e_i\le e_j+e_k\), then
+\(c_i\le 2b_i e_i\le b_i E\). Thus (17) can fail only at a high
+mark whose \(e_i\) exceeds the sum of the other two. Such a mark
+is unique if it exists.
+
+Start with \(d_1=d_2=d_3=1\), so all \(h_i=2\). If the selected
+coefficients all satisfy (17), the proof is finished. Otherwise
+rotate labels so the exceptional mark is \(1\). Then
+\(\omega_1\le 2\) and \(e_1>e_2+e_3\). Vary the coefficients
+along the interval
+\[
+ 1\le d\le D=\frac{2}{\omega_1},\qquad
+ (d_1,d_2,d_3)=(d,1,1),\qquad (h_1,h_2,h_3)=(2,1+d,1+d).
+ \lab{18}
+\]
+The first mark stays high, and every low mark has its required
+\(d_i=1\).
+
+At the far endpoint choose \(v=t\) in (13) for mark \(1\).
+We will prove that (17) holds there for this mark regardless of
+the other two choices. Consequently, if \(e_1\ge e_2+e_3\)
+there, all marks satisfy (17). Otherwise we will find an
+intermediate parameter at which equality \(e_1=e_2+e_3\)
+can be attained by convex interpolation.
+
+\newpage
+
+\section*{10 \quad The endpoint inequality}
+
+Take \(d=D\) in (18), \(s=s_1\), \(b=b_1\), \(m=m_1(t)\),
+and \(x=t^2\). For the specified choice \(v=t\),
+\[
+ d=\frac{2t(1-s)}{m(s+x)},\qquad e_1=\frac{2}{m},\qquad
+ c_1-be_1=\frac{(1-s^2)(s-x)}{ms(s+x)}. \lab{19}
+\]
+To see this, substitute \(d=2/(mT(t))\) into \(e_1=dT(t)\)
+and \(c_1=dC(t)\). By (16) the other marks supply at least
+\(4\sqrt{b(1+d)}\) in total. Thus we need only show
+\[
+ c_1-be_1\le 4\sqrt{b(1+d)}. \lab{20}
+\]
+If \(s\le x\), this follows immediately from (19). Otherwise
+\(1/26\le x\le s<1\), where the lower bound follows from (1).
+Squaring and clearing positive denominators reduces (20) to
+\[
+ (1-s^2)^2(s-x)^2
+ \le 8s(1+s^2)(s+x)\bigl[m^2(s+x)+2mt(1-s)\bigr].
+\]
+Since \(m\ge t\), the bracket is at least \(x(2-s+x)\). It suffices
+to prove
+\[
+ R(s,x)=8xs(1+s^2)(s+x)(2-s+x)-(1-s^2)^2(s-x)^2\ge0.
+\]
+At fixed \(s\) the positive term is increasing in \(x\) while the
+subtracted term is decreasing on the stated interval. For
+\(A=26s-1,\ B=26(1-s)\), direct expansion gives
+\[
+\begin{aligned}
+ 650^6 R(s,1/26)
+   ={}&63264 B^6+2272784 AB^5+74335 A^2B^4\\
+     &+5897280 A^3B^3 +148180960 A^4B^2\\
+     &+43795584 A^5B+205006464 A^6\\
+     &+22000000 AB(B^2-6A^2)^2\\
+     &+500000 B^2(B^2-4A^2)^2 .
+\end{aligned}
+\]
+All terms are nonnegative. This proves (20) and hence (17)
+for mark \(1\) at the far endpoint.
+
+One way to verify the identity is to homogenize the left side to
+degree six using \(A+B=25\). Substitute \(650s=26A+B\) and
+\(650=26(A+B)\). The two squares on the right absorb the negative
+coefficients of the mixed terms.
+
+\newpage
+
+\section*{11 \quad Crossing without a chosen branch}
+
+We complete Proposition~\ref{rooted}. Consider \(d\) in (18).
+At a high mark allow every \(v_i\in[0,t]\) solving (13). At a
+low mark take \(v_i=t\) as a label for its interpolated test. This
+gives a nonempty compact set of triples of labels at each parameter.
+
+More precisely, the full set of quadruples
+\((d,v_1,v_2,v_3)\) is closed in \([1,D]\times[0,t]^3\).
+For each mark use the union of the two closed conditions
+\[
+ \begin{aligned}
+   &d_i\omega_i\le h_i,\qquad
+    d_i m_i(v_i)(s_i+v_i^2)=h_i v_i(1-s_i),\\
+   &h_i\le d_i\omega_i,\qquad v_i=t .
+ \end{aligned}
+\]
+At equality the second condition is included in the first. The
+cubic coefficient \(e_i\) is continuous on this set. On the high
+part it is \(h_i/m_i(v_i)\). On the low part it is the interpolation
+in Section~8, which agrees at the joining point. For the first mark
+there is only the high formula. All denominators on the parts where
+they are used are positive.
+
+Let \(S_+\) and \(S_-\) be the subsets of \([1,D]\) on which at
+least one choice realizes \(e_1-e_2-e_3\ge0\) or \(\le0\),
+respectively. Both are projections of compact sets, hence closed.
+They cover the interval. We have \(1\in S_+\). If the endpoint
+choice has nonnegative difference, Section~10 finishes the proof.
+Otherwise \(D\in S_-\). Connectedness gives a point in the intersection.
+
+At this one parameter take two triples giving opposite weak signs.
+Mix the triples with one common fraction so that the difference
+is zero. Each \(d_i,h_i\) is fixed. Convexity from Section~7
+preserves the appropriate bounds, even if a mixture is no longer
+represented by a single root. Every mark now has \(e_i\le e_j+e_k\).
+All three satisfy (17). Summing as in Section~6 proves (6) is
+nonnegative, which is (2). \hfill\(\square\)
+
+\medskip
+This argument does not require the function \(v\mapsto m_i(v)T_i(v)\)
+to be monotone. In particular no uniqueness assertion for (13)
+is used.
+\newpage
+
+\section*{12 \quad A bound from the base alone}
+
+We recall the quantitative input and fix the notation for a
+possibly nonuniform direction \(\lambda\), with \(\lambda_w>0\).
+Suppose \(G\) has a cycle. For a spanning tree \(D\) let
+\(P_D(u,v)\) be the product of \(\tanh J_e\) on the tree path
+from \(u\) to \(v\), with empty product one. Define
+\[
+ q_w=\max_D\min_{e=uv\notin D}
+      P_D(w,u)\tanh J_e\,P_D(v,w),\qquad \beta=\sqrt{q_w}.
+\]
+Thus \(0<\beta<1\). Write \(T=t_G(\lambda)\),
+\(y(s)=s(\lambda-\lambda_we_w)\) and
+\(M(s)=M_{G,w}(y(s))\). By [W, Lemma 11.16], \(y(s)\in\KG_G\)
+on \([0,T]\) and
+\[
+ \Phi(s)=s\lambda_w+\arctan M(s)
+          +\arcsin\!\bigl(\beta\sin(s\lambda_w)\bigr)
+\]
+is continuous and strictly increasing there. Define \(s_w=s_w(\lambda)\)
+by \(\Phi(s_w)=\pi/2\). The root is unique and belongs to \((0,T)\).
+At this time
+\[
+ \cot(s_w\lambda_w)=M(s_w)+\beta\sqrt{1+M(s_w)^2}. \lab{21}
+\]
+
+Let \(H\to G\) be a connected \(m\)-sheeted cover with \(m\ge2\).
+Whenever \(0<s<t_H(\pi^*\lambda)\) and \(s\le T\), set
+\[
+ \overline M_H(s)=\frac1m\sum_{x\in\pi^{-1}(w)}
+ M_{H,x}(\pi^* y(s)).
+\]
+The fibre restoration estimate [W, Proposition 11.15] gives
+\[
+ \overline M_H(s)+2(1-1/m)\beta\sqrt{1+\overline M_H(s)^2}
+     < \cot(s\lambda_w). \lab{22}
+\]
+Indeed the entire fibre is at angle zero before restoration, and
+adding \(s\lambda_w\) there returns an interior point. We use only
+\(2(1-1/m)\ge1\). The task is now to prove
+\(\overline M_H(s)\ge M(s)\) at a time where (21) or its
+corresponding weak inequality applies.
+
+\newpage
+
+\section*{13 \quad The uniform gap}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the all-ones direction and a base with a cycle. We first show
+\[
+                        s_w\ge\pi/16. \lab{23}
+\]
+For \(0\le s\le T\) we have \(\arctan M(s)\le6s\). Indeed, when
+\(6s<\pi/2\), the absolute value of every phase in the pinned
+spin sum is at most \(6s\). Its sine in absolute value is at most
+\(\tan(6s)\) times its cosine. Sum with the positive weights. If
+\(6s\ge\pi/2\), the claim follows from the range of the arctangent.
+Moreover \(\arcsin(\beta\sin s)\le s\) since \(0\le s\le\pi/2\).
+Consequently
+\[
+                 \pi/2=\Phi(s_w)\le 8s_w.
+\]
+Using \(\pi>3.14\), this gives
+\[
+               \tan s_w\ge s_w\ge\pi/16>157/800.
+\]
+
+Suppose a connected cover with \(m\ge2\) has \(t_H>s_w\).
+We have \(y(s_w)\in\KG_G\) and its pullback is in \(\KG_H\),
+by downward closure. Take \(\theta=s_w\).
+All three terminal angles equal \(\theta\) and the angle sum on
+the base with the central angle set to zero is \(6\theta\).
+Proposition~\ref{rooted} gives
+\(\overline M_H(s_w)\ge M(s_w)\).
+The function \(u\mapsto u+\beta\sqrt{1+u^2}\) is increasing on
+\([0,\infty)\), so (22) gives
+\[
+ \cot s_w>
+ \overline M_H(s_w)+\beta\sqrt{1+\overline M_H(s_w)^2}
+ \ge M(s_w)+\beta\sqrt{1+M(s_w)^2}.
+\]
+This contradicts (21).
+
+Each component of a finite cover is itself a cover of the connected
+base. Partition functions multiply over components, hence the first
+zero is their minimum. A nontrivial cover contains a component with
+at least two sheets, while in a trivial cover each component has
+the same first zero as the base.
+\end{proof}
+
+All parameters in the bound concern the base graph. In particular
+the same positive gap \(t_G-s_w\) works along any sequence of
+connected covers whose degrees tend to infinity.
+
+\caphead{Example.}
+On \(K_{3,4}\) with \(e^{2J}=2\) on every edge, \(q_w=3^{-4}\).
+Every fundamental walk has length at least four, and four suffices
+by taking all three edges at \(w\) and one edge at each other
+degree-three vertex. For \(u=\tan s\) write \(M(s)=D(u)/Z(u)\).
+Direct summation, up to a common factor, gives
+\[
+\begin{aligned}
+ Z(u)&=20898-157626u^2+110502u^4-5886u^6,\\
+ D(u)&=59616u-137792u^3+31968u^5.
+\end{aligned}
+\]
+Equation (21) with \(\beta=1/9\) and the base equation
+\(Z-uD=0\) give \(0.3259<\tan s_w<0.3260\) and
+\(0.331<\tan t_G<0.332\). These brackets use the sign checks
+of Section~16.
+
+\newpage
+
+\section*{14 \quad Nonuniform directions}
+
+Let \(G,w\) be as in Theorem~\ref{main}, with a cycle. Take a
+nonnegative direction \(\lambda\), write \(a=\min_{1\le i\le3}\lambda_i\)
+and \(Y=\sum_{v\ne w}\lambda_v\), and assume
+\[
+ a>0,\quad\lambda_w>0,\qquad Y\le6a,\qquad Y+\lambda_w\le8a.
+ \lab{24}
+\]
+As before, put \(T=t_G(\lambda)\).
+
+\begin{theorem}\label{directions}
+Under (24) every nontrivial cover satisfies
+\[
+ t_H(\pi^*\lambda)\le
+ S=\max\{s_w(\lambda),a^{-1}\arctan(157/800)\}<T .
+\]
+If \(Y+2\lambda_w\le8a\), then \(S=s_w(\lambda)\).
+\end{theorem}
+
+\begin{proof}
+Positivity of the individual cosines below \(\pi/(2(Y+\lambda_w))\)
+gives \(T\ge\pi/(16a)\). Thus both terms of the maximum are less
+than \(T\). If \(Y+2\lambda_w\le8a\), the argument for (23) gives
+\(\Phi(s)\le s(Y+2\lambda_w)\le8as\) and hence
+\(s_w\ge\pi/(16a)\).
+
+At \(s=S\) we have \(s\lambda_w\in(0,\pi/2)\). By first-region
+positivity after restoration,
+\(s\lambda_w+\arctan M(s)<\pi/2\).
+Since \(\Phi(s)\ge\pi/2\),
+\[
+ \cos\bigl(s\lambda_w+\arctan M(s)\bigr)
+       \le\beta\sin(s\lambda_w).
+\]
+Divide by \(\sin(s\lambda_w)\cos(\arctan M(s))>0\) to obtain
+\[
+ \cot(s\lambda_w)\le M(s)+\beta\sqrt{1+M(s)^2}.
+\]
+If the first zero on a connected cover of at least two sheets were
+later, Proposition~\ref{rooted} would apply at \(\theta=as\).
+Indeed the terminal angles are at least \(as\), each is less than
+\(\pi/2\), and the pinned angle sum is \(sY\le6as\).
+We get \(\overline M_H(s)\ge M(s)\), contradicting (22) as before.
+The component argument gives the general case.
+\end{proof}
+
+Condition (24) permits some of the three other nonterminal angles
+to vanish. It does not cover fields supported on the four degree-three
+vertices of \(K_{3,4}\).
+
+\newpage
+
+\section*{15 \quad What is machine checked}
+
+The accompanying \src{StarCover.lean}{Lean project} uses Mathlib
+with Lean 4.19. It works over the reals. All sums over spins and
+sheets are finite. The formal theorems have explicit hypotheses for
+the published analytic inputs. The mathematical proof of how those
+inputs apply is in Sections~2--5 and 12.
+
+\caphead{Local inequality.}
+In \file{Balancing}{balancing} the data are three families of scalar
+tests. The proof includes selection by closed projection, interpolation,
+the variation of coefficients in (18), and the endpoint estimate. In particular
+\file{Polynomial}{poly\_base} verifies the polynomial identity and
+positivity in Section~10 by exact arithmetic.
+
+\caphead{Spin sums.}
+The modules \file{Star}{Star}, \file{Factor}{Factor} and
+\file{Conversion}{Conversion} derive the effective interactions and
+the cubic coefficients. The \file{Ensemble}{Ensemble} formulation
+uses real sine and cosine sums. It implements the angle and edge
+changes, restoration at the marked site, and comparison of the
+three-terminal terms. The inequality for the reduced cover with all
+copies of a marked site at angle zero is isolated in
+\file{SixInputs}{NoInversion}. First-region positivity and ordinary
+monotonicity are the fields of \file{SixInputs}{Region}.
+
+\caphead{The graph \(K_{3,4}\).}
+In \file{Model}{Model} the three matchings at \(w\) are identities,
+which is achieved by labelling its neighbouring fibres. Each of the
+other nine is an arbitrary permutation of the finite sheet type.
+The function \texttt{partition} sums all \(7m\) spins with twelve
+arbitrary positive couplings. The proof sums out the central fibre
+and relates the result to the reduced triangle.
+
+\caphead{First zeros.}
+The implication \file{FirstZero}{K34.strict} uses first-region
+entry and the six-vertex input. The quantitative implication
+\file{Explicit}{K34.explicit\_bound} uses the six-vertex input,
+the time properties from Section~12 and the weakened restoration
+estimate with coefficient \(\beta\). It includes (23) and the passage
+to the average. The use of [W], the extension to other
+seven-vertex graphs and Theorem~\ref{directions} are given on paper.
+The scripts \src{tests/Audit.lean}{Audit} and
+\src{tests/Replay.lean}{Replay} inspect axiom dependencies and
+recheck project declarations in the kernel.
+
+\newpage
+
+\section*{16 \quad Independent checks and source}
+
+\caphead{Exact signs.}
+The script \src{tests/spins.py}{\texttt{spins.py}} uses integer
+edge weights \(A,B\), respectively for equal and opposite spins,
+so \(e^{2J}=A/B\). After removing positive factors, the partition
+function at angle \(\theta\) becomes the real part of a polynomial
+sum with factors \(1+\ii\sigma\tan\theta\). Summing the four
+degree-three fibres conditionally leaves \(2^{3m}\) assignments.
+Nine double covers are also checked by the literal \(2^{14}\)-term
+sum. No effective triangle enters this computation.
+
+For each of three coupling arrays the script enumerates all \(432\)
+spanning trees to compute \(q_w\). For a candidate tangent \(u>0\),
+positivity of a polynomial \(f\) of degree at most \(d\) up to \(u\)
+is certified when
+\[
+           (1+x)^d f\bigl(ux/(1+x)\bigr)
+\]
+has strictly positive coefficients through degree \(d\). This
+sufficient test and a squared comparison with (21) certify an angle
+strictly below \(s_w\). For each tested cover we find a negative
+value of its partition polynomial at or before that angle.
+
+\caphead{Samples.}
+For each array the checks use all \(63\) connected doubles in a
+fixed tree labelling, all \(364\) cyclic triples up to inversion,
+and \(48\) sampled connected noncyclic triples. The first two arrays
+also use eight connected four-sheeted examples each. In total this
+gives \(1{,}441\) cover and coupling pairs. The script also compares
+\(5{,}775\) marked responses at rational tangents in the first
+regions. The separate script \src{tests/rays.py}{\texttt{rays.py}}
+checks \(34{,}944\) angle and edge reductions, including deletion
+of an effective edge. Its sign tests use quadratic arithmetic.
+These computations illustrate the inequalities and are independent
+of the analytic proof.
+
+\caphead{[W]}
+Yusuke Watanabe, \emph{A Covering Conjecture for the First Lee--Yang
+Zero of the Ferromagnetic Ising Model}, 2026,
+\href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1}.
+See in particular Conjecture 1, Proposition 7.23, Remark 7.26,
+Proposition 11.15 and Lemma 11.16.
+
+\smallskip
+\noindent\small
+\href{\base/tree/main/problems/ising-k34}{Source files, build instructions and verification logs}
+\hfill Solved problems project
+\end{document}

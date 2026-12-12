@@ -1,0 +1,37 @@
+StarCover.Moments: 35 declarations rechecked
+StarCover.Blending: 5 declarations rechecked
+StarCover.Row: 48 declarations rechecked
+StarCover.Packets: 18 declarations rechecked
+StarCover.Choices: 13 declarations rechecked
+StarCover.Crossing: 6 declarations rechecked
+StarCover.Polynomial: 3 declarations rechecked
+StarCover.Endpoint: 7 declarations rechecked
+StarCover.Prices: 7 declarations rechecked
+StarCover.Path: 10 declarations rechecked
+StarCover.Balancing: 4 declarations rechecked
+StarCover.Terminal: 58 declarations rechecked
+StarCover.Angle: 4 declarations rechecked
+StarCover.Reduction: 27 declarations rechecked
+StarCover.Triangle: 15 declarations rechecked
+StarCover.Edge: 12 declarations rechecked
+StarCover.Star: 14 declarations rechecked
+StarCover.Ensemble: 40 declarations rechecked
+StarCover.Tilt: 20 declarations rechecked
+StarCover.Normalization: 26 declarations rechecked
+StarCover.Pinned: 35 declarations rechecked
+StarCover.ZeroAngle: 10 declarations rechecked
+StarCover.SixInputs: 29 declarations rechecked
+StarCover.SpinComparison: 17 declarations rechecked
+StarCover.Uniform: 3 declarations rechecked
+StarCover.SpinSum: 6 declarations rechecked
+StarCover.Factor: 10 declarations rechecked
+StarCover.Conversion: 4 declarations rechecked
+StarCover.Model: 45 declarations rechecked
+StarCover.Phases: 7 declarations rechecked
+StarCover.FirstZero: 15 declarations rechecked
+StarCover.Gap: 11 declarations rechecked
+StarCover.Explicit: 14 declarations rechecked
+StarCover: 0 declarations rechecked
+Kernel replay succeeded for 578 declarations across 34 project modules.
+Repeated equation theorems rechecked under fresh names: 0.
+Compiler-generated helpers outside the logic: 68.

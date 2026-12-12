@@ -1,0 +1,81 @@
+StarCover.poly_base {s : ℝ} (h : 1 / 26 ≤ s) (h' : s ≤ 1) :
+  (1 - s ^ 2) ^ 2 * (s - 1 / 26) ^ 2 ≤ 8 * (1 / 26) * s * (1 + s ^ 2) * (s + 1 / 26) * (2 - s + 1 / 26)
+StarCover.end_price {s t m d : ℝ} (ht : 157 / 800 ≤ t) (hm : t ≤ m) (hs : 0 < s) (h' : s < 1)
+  (hd : d * (m * width s t) = 2) : d * price s t ≤ ratio s * (2 / m) + 4 * √(ratio s * (1 + d))
+StarCover.crossing.{u_1} {K : Type u_1} [TopologicalSpace K] [CompactSpace K] {a b : ℝ} (P : ℝ → K → Prop)
+  (f : ℝ → K → ℝ) (hc : IsClosed {y | P y.1 y.2}) (hf : Continuous fun y => f y.1 y.2)
+  (hne : ∀ x ∈ Set.Icc a b, ∃ u, P x u) (hab : a ≤ b) (ha : ∃ u, P a u ∧ 0 ≤ f a u) (hb : ∃ v, P b v ∧ f b v ≤ 0) :
+  ∃ x ∈ Set.Icc a b, ∃ u v, P x u ∧ P x v ∧ 0 ≤ f x u ∧ f x v ≤ 0
+StarCover.balancing {t z : ℝ} {p q r : Port} (A : Row t z p q r) (B : Row t z q r p) (C : Row t z r p q) :
+  z ≤ ratio A.s * p.single + ratio B.s * q.single + ratio C.s * r.single
+StarCover.angle_floor.{u_1} {α : Type u_1} [Fintype α] [Nonempty α] {θ : ℝ} (hθ : 0 ≤ θ) (hlt : θ < Real.pi / 2)
+  (w f : α → ℝ) (hw : ∀ (a : α), 0 < w a) (hf : ∀ (a : α), |f a| ≤ 7 * θ) (hzero : ∑ a, w a * Real.cos (f a) = 0) :
+  157 / 800 ≤ Real.tan θ
+StarCover.phase_bound.{u_1} {α : Type u_1} [Fintype α] {ψ : ℝ} (hlt : ψ < Real.pi / 2) (w f σ : α → ℝ)
+  (hw : ∀ (a : α), 0 ≤ w a) (hf : ∀ (a : α), |f a| ≤ ψ) (hs : ∀ (a : α), |σ a| ≤ 1)
+  (hz : 0 < ∑ a, w a * Real.cos (f a)) : (∑ a, w a * (σ a * Real.sin (f a))) / ∑ a, w a * Real.cos (f a) ≤ Real.tan ψ
+StarCover.View.Triangle.mono {F H : View} {t a b c : ℝ} (h : F.Triangle H t a b c) (ht : 157 / 800 ≤ t)
+  (ha : a ∈ Set.Ioo 0 1) (hb : b ∈ Set.Ioo 0 1) (hc : c ∈ Set.Ioo 0 1) : F.central a b c ≤ H.central a b c
+StarCover.edge_realization {s : ℝ} (h : s ∈ Set.Ioo 0 1) :
+  ∃ k, 0 < k ∧ Real.tanh k = s ∧ ∀ (x : ℝ), x = 1 ∨ x = -1 → Real.exp (k * x) = Real.cosh k * (1 + s * x)
+StarCover.star_triangle {p q r i j k : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hi : i = 1 ∨ i = -1)
+  (hj : j = 1 ∨ j = -1) (hk : k = 1 ∨ k = -1) :
+  Real.cosh (p * i + q * j + r * k) =
+    scale p q r * (1 + edge p q r * j * k) * (1 + edge q r p * k * i) * (1 + edge r p q * i * j)
+StarCover.cube_pos {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) : 0 < cube p q r
+StarCover.conditional_ratio {p q r i j k : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hi : i = 1 ∨ i = -1)
+  (hj : j = 1 ∨ j = -1) (hk : k = 1 ∨ k = -1) :
+  Real.tanh (p * i + q * j + r * k) =
+    cube p q r * (ratio (edge p q r) * i + ratio (edge q r p) * j + ratio (edge r p q) * k - i * j * k)
+StarCover.Ensemble.center_eq.{u_1} {α : Type u_1} (F : Ensemble α) [Fintype α] {p q r : ℝ} (hp : 0 < p) (hq : 0 < q)
+  (hr : 0 < r) : F.center p q r = cube p q r * F.data.central (edge p q r) (edge q r p) (edge r p q)
+StarCover.Ensemble.tilted_eq.{u_1} {α : Type u_1} [Fintype α] {F : Ensemble α} (hz : 0 < F.Z) (s v w : ℝ) :
+  F.tilted s v w = F.data.mag (constPart s v w) (leftPart s v w) (rightPart s v w) (pairPart s v w)
+StarCover.Ensemble.vanish_eq.{u_1} {α : Type u_1} [Fintype α] (F : Ensemble α) {θ : ℝ} (ht : 0 ≤ θ)
+  (hlt : θ < Real.pi / 2) (s v w : ℝ) : F.vanish θ s v w = F.pinM (Real.tan θ) s v w
+StarCover.Ensemble.Six.compare.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] {F : Ensemble α}
+  {H : Ensemble β} {p q r θ : ℝ} (h : F.Six H p q r θ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hθ : 0 ≤ θ)
+  (hlt : θ < Real.pi / 2) (ht : 157 / 800 ≤ Real.tan θ) : F.center p q r ≤ H.center p q r
+StarCover.Ensemble.uniform_sign.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] {F : Ensemble α}
+  {H : Ensemble β} {p q r θ : ℝ} [Nonempty α] (h : F.Six H p q r θ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hθ : 0 ≤ θ)
+  (hlt : θ < Real.pi / 2) (hf : ∀ (x : α), |F.phase x| ≤ 6 * θ) (hz : F.oneAngle p q r θ = 0) : H.oneAngle p q r θ ≤ 0
+StarCover.layer_sum.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (u : ι → ℝ) (i : ι) (y θ : ℝ) :
+  ∑ b, (∏ j, Real.exp (u j * spin (b j))) * Real.cos (y + θ * spin (b i)) =
+    (∏ j, 2 * Real.cosh (u j)) * (Real.cos y * Real.cos θ - Real.tanh (u i) * Real.sin y * Real.sin θ)
+StarCover.K34.reduced_factor.{u_1} {ι : Type u_1} (P : K34.Parameters) (D : K34.Wiring ι) [Fintype ι] (θ : ℝ) (d : ι)
+  (x : K34.Spins ι) :
+  (K34.reduced P D θ d).w x =
+    K34.residual P D x *
+      ∏ i,
+        2 * scale P.p P.q P.r * (1 + edge P.p P.q P.r * spin (x.1 1 i) * spin (x.1 2 i)) *
+            (1 + edge P.q P.r P.p * spin (x.1 2 i) * spin (x.1 0 i)) *
+          (1 + edge P.r P.p P.q * spin (x.1 0 i) * spin (x.1 1 i))
+StarCover.K34.one_eq.{u_1} {ι : Type u_1} (P : K34.Parameters) (D : K34.Wiring ι) [Fintype ι] [DecidableEq ι] (θ : ℝ)
+  (d : ι) : K34.atOne P D θ d = (K34.reduced P D θ d).oneAngle P.p P.q P.r θ
+StarCover.K34.one_nonpos.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {P : K34.Parameters} {D : K34.Wiring ι}
+  {θ : ℝ} {d : ι} (ht : 0 ≤ θ) (hlt : θ < Real.pi / 2) (hz : K34.uniform P K34.base θ = 0) (h : K34.Inputs P D θ d) :
+  K34.atOne P D θ d ≤ 0
+StarCover.K34.strict.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {P : K34.Parameters} {D : K34.Wiring ι} {θ τ : ℝ}
+  (hb : K34.First (K34.uniform P K34.base) θ) (hh : K34.First (K34.uniform P D) τ) (hlt : θ < Real.pi / 2) (d : ι)
+  (enter : (∀ y ∈ Set.Ioo 0 θ, 0 < K34.uniform P D y) → 0 < K34.atOne P D θ d)
+  (six : (∀ y ∈ Set.Ioo 0 θ, 0 < K34.uniform P D y) → K34.Inputs P D θ d) : τ < θ
+StarCover.K34.time_floor {P : K34.Parameters} {θ b : ℝ} (ht : 0 ≤ θ) (hlt : θ < Real.pi / 2)
+  (hz : 0 < (K34.reduced P K34.base θ ()).Z) (hb : b ≤ 1)
+  (h : θ + Real.arctan (K34.profile P θ) + Real.arcsin (b * Real.sin θ) = Real.pi / 2) : Real.pi / 16 ≤ θ
+StarCover.K34.response_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {P : K34.Parameters} {D : K34.Wiring ι}
+  {θ : ℝ} {d : ι} (h : K34.Inputs P D θ d) (ht : Real.pi / 16 ≤ θ) (hlt : θ < Real.pi / 2) :
+  K34.profile P θ ≤ K34.response P D θ d
+StarCover.K34.profile_le_average.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {P : K34.Parameters}
+  {D : K34.Wiring ι} {θ : ℝ} [Nonempty ι] (h : ∀ (d : ι), K34.Inputs P D θ d) (ht : Real.pi / 16 ≤ θ)
+  (hlt : θ < Real.pi / 2) : K34.profile P θ ≤ K34.average P D θ
+StarCover.K34.explicit_bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] {P : K34.Parameters}
+  {D : K34.Wiring ι} {θ b τ : ℝ} (hh : K34.First (K34.uniform P D) τ) (h : K34.Time P b θ)
+  (six : (∀ y ∈ Set.Ioo 0 θ, 0 < K34.uniform P D y) → ∀ (d : ι), K34.Inputs P D θ d)
+  (fibre : (∀ y ∈ Set.Ioc 0 θ, 0 < K34.uniform P D y) → K34.restore b (K34.average P D θ) < Real.cos θ / Real.sin θ) :
+  τ ≤ θ
+'StarCover.balancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCover.Ensemble.uniform_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCover.K34.one_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCover.K34.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCover.K34.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 311 theorems in StarCover. Axioms used: [propext, Quot.sound, Classical.choice]
