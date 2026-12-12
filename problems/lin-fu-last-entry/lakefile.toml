@@ -1,0 +1,15 @@
+name = "lin_fu_last_entry"
+version = "0.1.0"
+defaultTargets = ["LastEntry"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[require]]
+name = "lin_fu_powered_catalan"
+path = "../lin-fu-powered-catalan"
+
+[[lean_lib]]
+name = "LastEntry"

@@ -1,0 +1,45 @@
+PoweredCatalan.mem_perms {n : ℕ} {w : Word} : w ∈ perms n ↔ List.Perm w (List.range' 1 n) ∧ Avoid w
+PoweredCatalan.mem_inversions {n : ℕ} {w : Word} : w ∈ inversions n ↔ List.length w = n ∧ PoweredCatalan.Inv w
+LastEntry.no120_spec (u : Word) :
+  No120 u ↔ ∀ (p : Word) (a b : ℕ) (s : Word), u = p ++ a :: b :: s → a < b → ∀ i ∈ s, a ≤ i
+LastEntry.mem_vinc {n : ℕ} {w : Word} : w ∈ vinc n ↔ List.length w = n ∧ Bound 0 w ∧ No120 w
+LastEntry.conv_assoc {a : Word} (ha : List.Nodup a) (f g h : Series) (t : ℕ) : ((f ⋄ g) ⋄ h) t a = (f ⋄ g ⋄ h) t a
+LastEntry.leibniz {x t : ℕ} (hx : x ≤ t) (f g : Series) (a : Word) :
+  (f ⋄ g) t (x :: a) = (put x f ⋄ g) t a + (f ⋄ put x g) t a
+LastEntry.cuts_law {M : ℕ} {a : Word} (b z y : ℤ) (u : Col) (ha : Alphabet M a) (t : ℕ) :
+  (openSum b y ⋄ (table b z y) u) t a = (table b z y) ((phi b) u) t a
+LastEntry.Rules.transfer {b y : ℤ} {Q : Series} {G : ℤ → Series} {M : ℕ} {a : Word} (h : Rules b y Q G)
+  (ha : Alphabet M a) (t : ℕ) (z : ℤ) (u : Col) :
+  y * (closedTable b 1 y ⋄ (table b z y) u) t a + (table b z y) (shift ((slow b z) u)) t a =
+    up ((table b z y) (shift u)) t a
+LastEntry.change_row (b z y : ℤ) (i : ℕ) : (twist b z i) ((z * b) • q b z y (i + 1)) = y ^ (i + 1) • r b z y (i + 1)
+LastEntry.perm_table {a : Word} {M : ℕ} (b z y : ℤ) (ha : Alphabet M a) (t : ℕ) :
+  permSum b y z t a + unitS t a = wanted b z y t a
+LastEntry.tally_closed (b z y : ℤ) (m : ℕ) {a : Word} {M : ℕ} (ha : Alphabet M a) :
+  evalTrace b z y (basis 0) m a = ∑ w ∈ closed a, tally b z y m w
+LastEntry.fixed_mass (b z y : ℤ) (n m : ℕ) :
+  ∑ w ∈ {w ∈ perms (n + 1) | permLast (n + 1) w = m}, reward b z y w =
+    ∑ w ∈ {w ∈ inversions (n + 1) | invLast w = m}, invReward b z y w
+LastEntry.four_statistics (n : ℕ) (z : ℕ × ℕ × ℕ × ℕ) :
+  {w ∈ perms n | (permLast n w, rmax w, lmin w, asc w) = z}.card =
+    {w ∈ inversions n | (invLast w, rmin w, maxCount 0 w, rep w) = z}.card
+LastEntry.drops_card (x k n : ℕ) : (drops x k n).card = (n + k).choose k
+LastEntry.end_recur (x n : ℕ) (u : Col) :
+  ∑ w ∈ endsAt x (x + 1 + n + 1), u (height w) =
+    ∑ i ∈ Finset.range (n + 1), ↑(n.choose i) * ∑ p ∈ ledge x i, u (height p + if x = 0 then 1 else 0)
+LastEntry.full_transport (n : ℕ) (f : LastEntry.Test) :
+  ∑ w ∈ vinc n, f (invLast w) (rmin w) (positive w) (List.count 0 w) =
+    ∑ w ∈ inversions n, f (invLast w) (rmin w) (positive w) (List.count 0 w)
+LastEntry.value_statistics (n : ℕ) (z : ℕ × ℕ × ℕ × Finset ℕ) :
+  {w ∈ vinc n | (invLast w, List.count 0 w, rmin w, positive w) = z}.card =
+    {w ∈ inversions n | (invLast w, List.count 0 w, rmin w, positive w) = z}.card
+LastEntry.proposition_3_4 (n : ℕ) (z : ℕ × ℕ × ℕ) :
+  {w ∈ vinc n | (invLast w, List.count 0 w, rmin w) = z}.card =
+    {w ∈ inversions n | (invLast w, List.count 0 w, rmin w) = z}.card
+LastEntry.conjecture_4_3 (n : ℕ) (z : ℕ × ℕ) :
+  {w ∈ perms n | (permLast n w, rmax w) = z}.card = {w ∈ vinc n | (invLast w, rmin w) = z}.card
+'LastEntry.four_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastEntry.value_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastEntry.proposition_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastEntry.conjecture_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 1253 theorems in PoweredCatalan and LastEntry. Axioms used: [propext, Quot.sound, Classical.choice]

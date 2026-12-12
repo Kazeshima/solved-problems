@@ -1,0 +1,841 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.14}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (The last entry of a powered Catalan object)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/lin-fu-last-entry/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\pat}[1]{\text{\upshape\texttt{#1}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\II}{\mathcal I}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rmn}{\operatorname{rmin}}
+\newcommand{\lmn}{\operatorname{lmin}}
+\newcommand{\rmx}{\operatorname{rmax}}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\zero}{\operatorname{zero}}
+\newcommand{\mx}{\operatorname{max}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\leaf}{\mathsf{L}}
+\newcommand{\step}[3]{J(#1,#2,#3)}
+\newcommand{\flags}{\mathcal F}
+\newcommand{\dist}{\overset{\mathrm{d}}{=}}
+\newcommand{\hdr}[1]{\text{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\dg}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\VV}{\mathcal V}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\last}{\operatorname{last}}
+\newcommand{\ind}[1]{[\hspace{.05em}#1\hspace{.05em}]}
+\newcommand{\prj}{\mathop{\rm pos}}
+\newcommand{\ec}{\varepsilon}
+\newcommand{\uc}{\uparrow}
+\newcommand{\dif}{\partial}
+\newcommand{\sh}{\sigma}
+\newcommand{\st}{\mathsf N}
+\newcommand{\pr}{\mathsf C}
+\newcommand{\companion}[2]{\href{\base/blob/main/problems/lin-fu-powered-catalan/#1}{#2}}
+\begin{document}
+
+
+\begin{center}
+{\LARGE\bfseries The last entry of a powered Catalan object\par}
+\vspace{7pt}
+{\large Transfer matrices for the two sides of Lin and Fu's conjecture\par}
+\vspace{8pt}
+{\small Solved problems project \quad$\cdot$\quad 12 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove Conjecture 4.3 of Lin and Fu on the last letter and
+the number of right records. The last letter on one side imposes
+a threshold in a product over subsets. On the other it prescribes
+an initial interval of steps of a growth history. A change from
+row sums to column entries identifies the two counts. Along the
+way we obtain a four-variable identity and refine a known result
+on two classes of inversion sequences. All these statements are
+proved in Lean from the pattern definitions.
+\end{abstract}
+
+\section{The conjecture}
+
+A permutation $\pi$ of $[n]=\{1,\ldots,n\}$ belongs to $\PP_n$
+if it avoids \pat{23-1-4}. This means that no adjacent rise
+$u,v$ is followed by two letters $a,b$ in that order with
+$a<u<v<b$. An inversion sequence is a word $e=e_1\cdots e_n$
+with $0\le e_i<i$. Let $\VV_n$ consist of the inversion sequences
+avoiding \pat{12-0}, so no adjacent rise $u,v$ is followed later
+by a letter less than $u$.
+
+Write $\rmx$ and $\rmn$ for the numbers of strict right-to-left
+maxima and minima. Thus the last letter is always a record of
+either kind. Following Lin and Fu~\cite{LF}, put
+\[
+  \last(\pi)=n-\pi_n,\qquad \last(e)=e_n .
+\]
+On the empty objects both statistics are zero. The symbol
+$\dist$ below means equality of multiplicity at each tuple.
+
+\begin{theorem}[Lin and Fu, Conjecture 4.3]\label{t:first}
+For all $n\ge0$, on $\PP_n$ and $\VV_n$, respectively,
+\[
+       (\last,\rmx)\quad\dist\quad(\last,\rmn).
+\]
+\end{theorem}
+
+For example, at $n=4$ the two sides have five objects with
+$\last=0$. Each has just one right record of the specified kind.
+At $\last=2$ the two possible record counts are 2 and 3.
+We give the whole table in Section~\ref{s:checks}.
+
+\newpage
+
+\section{Two identities behind the result}
+
+Let $\II_n$ consist of the inversion sequences avoiding classical
+\pat{110}. This forbids $e_i=e_j>e_k$ with $i<j<k$. For an
+inversion sequence let $\bR(e)$ be the set of values of its strict
+right-to-left minima. The minimum value 0 occurs in this set
+whenever the word is nonempty. Define
+\[
+ \mx(e)=\#\{i:e_i=i-1\},\quad
+ \rep(e)=n-|\{e_i:1\le i\le n\}|,
+\]
+and let $\zero$ count zeros. For a permutation let $\lmn$
+count left-to-right minima and $\asc$ count adjacent rises.
+
+\begin{theorem}\label{t:main}
+The following joint distributions agree for all $n\ge0$.
+\begin{align}
+ \PP_n\colon\ (\last,\rmx,\lmn,\asc)
+ &\dist (\last,\rmn,\mx,\rep)\ \colon\II_n,\label{e:four}\\
+ \II_n\colon\ (\zero,\bR)&\dist(\zero,\bR)\ \colon\VV_n.\label{e:set}
+\end{align}
+\end{theorem}
+
+For $n>0$ the cardinality and largest element of $\bR(e)$ are
+$\rmn(e)$ and $\last(e)$. Thus~\eqref{e:set} refines Lin and Fu's
+Proposition 3.4 on $(\last,\zero,\rmn)$, and
+Theorem~\ref{t:first} follows by projection. We prove~\eqref{e:four}
+in Sections~\ref{s:history}--\ref{s:solve} and~\eqref{e:set} in
+Sections~\ref{s:low}--\ref{s:return}.
+
+\caphead{Background.}
+These three classes are counted by the powered Catalan numbers.
+Beaton and Britt~\cite[Thms.~1.5 and 1.6]{BB} proved the
+enumeration of $\PP_n$ and a joint distribution on $\PP_n$
+and $\II_n$ that includes $(\lmn,\asc)$. The companion
+paper~\cite{SP} treats $\rmx$ by keeping certain individual
+record values. We use its marked identity below. The present
+argument handles $\last$ by tracking an inequality for the final
+letter of the permutation through the split at its minimum.
+
+There is a limit to the set refinement. Even the distribution of
+the full right maximum value set on $\PP_n$ need not agree
+with that of $\{n-v:v\in\bR(e)\}$ on $\II_n$. The first
+discrepancy occurs at length nine.
+
+\newpage
+
+\section{The marked history identity}\label{s:history}
+
+Use the operations of~\cite{B,BB,SP} on an ordered row of
+units. A finite set $A$ of distinct positive labels specifies one
+step per label, in decreasing order. Start with one unit.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item A birth puts a new unit at the far left.
+\item A merge $\step{i}{d}{r}$ replaces $d+1$ consecutive units
+by one, leaving $i$ to the left and $r$ to the right. All parameters
+are nonnegative. A unary merge still specifies its position.
+\end{itemize}
+A history ending at width one is closed. If $A$ is nonempty,
+its last step, the root, must merge all remaining units. A merge
+is a \emph{hit} if $r=0$, a \emph{tick} if $d>0$ or $i=0$,
+and a \emph{flag} if $i=d=0$. Let $H,B,L$ count hits, ticks,
+and births. The root is a hit and a tick.
+
+We use the following specific input, proved in~\cite[Sections
+3--11]{SP}. There is a common sentinel $M$ above $A$.
+The two distributions in the table agree jointly, including the
+sets in the last column. A missing minimum is $M$.
+\[
+\begin{array}{c|ccc|c|c}
+ & & & & h &\text{labels or values }<h\\ \hline
+ \PP(A)&\lmn&\rmx&\asc&\text{least rise top}&
+             \text{right maxima}\\
+ \CC(A)&H&B&L&\text{least birth}&\text{flags}
+\end{array}
+\]
+Here $\PP(A)$ consists of the avoiding permutations of $A$ and
+$\CC(A)$ of its closed histories. The exact Lean statement used
+is \companion{PoweredCatalan/Distribution.lean}{\texttt{match\_all}}
+with its Boolean argument set to true. The labels can be arbitrary
+because standardization and its inverse preserve all comparisons.
+
+For example, if $t<M$ and $t<h$, this table allows us to
+suppress the weight of each right maximum of value at most
+$t$. We simply suppress the tick weight of each flag at a label
+at most $t$. Crucially, a flag outside this range still counts as
+a tick. We use no input about the last entry in making this
+comparison.
+
+\newpage
+
+\section{How the last digit is created}
+
+For $A=[n]$ and $n>0$, omit the forced root of a closed
+history and start with the word $\dg{0}$. Its zero count is the
+current width $k$. Each step prepends a zero, increments every
+old positive entry and replaces the old zeros in order according
+to the following binary word of length $k$.
+\[
+  \leaf\ \longmapsto\ 0^k,\qquad
+  \step{i}{d}{r}\ \longmapsto\ 0^r1\,0^i1^d .
+\]
+These choices give exactly $\II_n$, each word once. Indeed, after
+deleting the leading zero, reduce all positive letters by one.
+This gives the unique parent. A forbidden triple with repeated
+letter at least two is equivalent to one in the parent, by using
+the same positions. A forbidden triple with repeated letter one
+is exactly a \pat{110} in the binary subsequence. Such a subsequence
+is legal precisely when after its first one only zeros followed by
+ones occur. The inversion bounds transform under the same step.
+
+The increments of $\mx,\rmn,\rep$ are the hit, tick and birth
+indicators. The first old zero becomes a new maximal entry just
+when $r=0$ in a merge. All positive record values increase by one
+and a record one appears precisely when the binary word ends
+in one. The new zero is a record value in every case. Only a
+birth leaves the distinct-letter count unchanged. The omitted
+root supplies the initial hit and tick of $\dg{0}$.
+
+\begin{lemma}\label{l:tick}
+On a closed history of positive length $n$, the largest tick label
+is $1+\last(e)$.
+\end{lemma}
+
+\begin{proof}
+A positive last digit increases by one at every step. A zero last
+digit changes to the tick indicator. Thus a first tick at label
+$j>1$ creates the digit one, followed by $j-2$ increments before
+the omitted root. If no such tick occurs the digit stays zero
+and the root is the only tick.
+\end{proof}
+
+Consequently $\last(e)<m$ means that the first $n-m$ steps
+must be free of ticks, for $0\le m\le n$.
+
+\newpage
+
+\section{Three operators on columns}
+
+Use arbitrary integers $b,z,y$ for the weights of ticks, hits and
+births. Write $u=(u_i)_{i\ge0}$ for a column, indexed by width
+minus one. Define
+\[
+ \mu_i=i+z,\quad \alpha=b-1,\qquad
+ (Mu)_i=\mu_i u_i,\qquad
+ (\Phi u)_i=u_i+b\sum_{j<i}u_j.
+\]
+We now use $M$ only for the diagonal operator. Let
+$(Xu)_i=u_{i+1}$ and $(Ru)_i=u_{i-1}$, with $u_{-1}=0$.
+The operators for a low label, an unrestricted label and a step
+without a tick, respectively, are
+\begin{align*}
+ S&=\Phi M,\\
+ (Tu)_i&=(Su)_i+y u_{i+1}+\alpha
+                  \begin{cases}z u_0&i=0,\\ u_i&i>0,\end{cases}\\
+ (Nu)_i&=y u_{i+1}+\begin{cases}0&i=0,\\\mu_{i-1}u_i&i>0.\end{cases}
+\end{align*}
+
+\caphead{Verification.}
+On a low label prohibit births and suppress the tick of a flag.
+At input width $i+1$ a merge can lead to any width $j+1$
+with $0\le j\le i$. The $j+1$ possible positions have total hit
+weight $j+z$. If $j<i$ all carry weight $b$ as well.
+At $j=i$ the only tick would be a flag, which is suppressed.
+This gives $S$. To get $T$, restore that one tick and allow a
+birth. To get $N$, allow births and only unary merges away from
+the leftmost slot. These have total hit weight $i-1+z$ for $i>0$.
+
+Write $e_i$ for the unit column at $i$, and $\delta u=u_0$.
+Products act on columns, so the earliest operation is on the left.
+By Lemma~\ref{l:tick}, for $n>0$ and $0\le m\le n$,
+\begin{equation}\label{e:invs}
+ \sum_{\substack{e\in\II_n\\\last(e)<m}}
+ b^{\rmn(e)} z^{\mx(e)}y^{\rep(e)}
+       = \delta N^{n-m}T^m e_0 .
+\end{equation}
+All entries used in a finite product are finite sums.
+\newpage
+
+\section{A product with a moving threshold}
+
+An array $f(t,A)$ is indexed by a threshold $t\ge0$ and a finite
+set of positive integers $A$. Put $h(V)=\max(V\cup\{0\})$.
+For disjoint ordered parts define
+\[
+ (f\star g)(t,A)
+  =\sum_{V\sqcup U=A} f(t,V)\,g(\max(t,h(V)),U).
+\]
+The product is associative. In either bracketing the threshold
+of each part is the maximum of $t$ and all earlier parts.
+The array $E(t,A)=\ind{A=\varnothing}$ is a left identity.
+
+Two operations on arrays will be used. To evaluate $\dif f$,
+adjoin a new smallest label $x\le t$. We apply this notation only
+where such an $x$ is specified. To evaluate $\uc f$, adjoin a
+new largest label $\max(t,h(A))+1$. These operations commute.
+We have
+\begin{align}
+ \dif(f\star g)&=(\dif f)\star g+f\star(\dif g),\label{e:leib}\\
+ \uc(f\star g)&=f\star(\uc g)
+   \quad\text{if }g(t,A)=0\text{ whenever }h(A)\le t.
+   \label{e:up}
+\end{align}
+Indeed $x$ can lie in either part and cannot change the maximum
+used as threshold. In~\eqref{e:up}, putting the new largest label
+in $V$ makes every letter of $U$ low at its own threshold.
+Otherwise the chosen new label for $U$ is the same as for $A$.
+
+Let $k$ letters of $A$ be low (at most $t$) and $m$ high. Define
+the following arrays, keeping $b,y$ fixed.
+\[
+ F_z(u)(t,A)=\delta T^m S^k u,\qquad
+ J_z=F_z(e_0),\qquad J=J_1 .
+\]
+Thus $\dif F_z(u)=F_z(Su)$. The array $F_z(Ru)$ vanishes on
+all-low alphabets, since $(Sv)_0=zv_0$ and $(Ru)_0=0$.
+A subscript 1 sets the hit weight to one. A matrix inside $F_z$
+always uses the same $z$ unless specified otherwise.
+
+Finally, let $G_z(t,A)$ count nonempty members of $\PP(A)$
+ending above $t$, with weight $b^{\rmx}z^{\lmn}y^{\asc}$.
+Write $G=G_1$.
+
+\newpage
+
+\section{The four counting identities}\label{s:rules}
+
+Let $Q(t,A)$ count histories starting at width zero, with
+unrestricted final width. Use the same low-label convention as
+for $S$, ignore hits, and add one factor $b$ for a nonempty
+history. We require just four laws.
+\begin{align}
+ G_z+E&=J_z &&\text{on all-high alphabets},\label{e:total}\\
+ yG+E&=Q   &&\text{on all-high alphabets},\label{e:open}\\
+ \dif G_z&=zy\,G\star J_z,\label{e:split}\\
+ Q\star F_z(u)&=F_z(\Phi u).\label{e:cuts}
+\end{align}
+
+The first law follows from the marked history identity since
+no last-letter restriction remains. For the second, if $A$ is
+nonempty, the open history starts by a forced birth whereas
+a closed history ends in a forced root. Remove each forced step.
+The remaining operations in order are identical choices starting
+at width one. The extra $b$ in $Q$ replaces the root tick, and
+$y$ replaces the initial birth. Both laws include the empty case.
+
+\begin{proof}[Proof of \eqref{e:split}]
+Write a permutation as $LxW$ with $x$ the new smallest letter.
+Since $x\le t$, the final block $W$ must be nonempty and end
+above $t$. Both blocks must avoid the pattern. In addition every
+rise in $L$ must have top greater than $h(W)$. Otherwise that
+rise, $x$, and the greatest letter of $W$ give a forbidden
+occurrence. These conditions suffice. A rise starting at $x$
+cannot start the pattern, and a rise of $L$ cannot use its final
+witness in $W$.
+
+The minimum contributes a left minimum and the rise to $W$,
+giving $zy$. The right block contributes $G(t,V)$ on its labels
+$V$. It hides the right maxima of $L$ at most $h(V)$. On the
+remaining labels $U$, the marked identity of Section~\ref{s:history}
+now gives precisely $J_z(\max(t,h(V)),U)$, since $h(V)>t$.
+This also accounts for a possibly empty $L$.
+\end{proof}
+
+The first factor of the product is the right block of the
+permutation. On histories it will be the left block of units.
+
+\newpage
+
+\section{Cutting a row of units}\label{s:cut}
+
+\begin{proof}[Proof of \eqref{e:cuts}]
+Take a history counted in $F_z$ ending at width $i+1$. Choose
+a final cut before its rightmost $j+1$ units, $0\le j\le i$.
+Give this cut the extra weight $u_j$ when $j=i$ and $b u_j$
+otherwise. Summing over the cuts gives $(\Phi u)_i$.
+
+Run the operations backwards, carrying a cut with a nonempty
+right part. Let $a$ be the number of units to its left.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Undo a birth on the left if $a>0$, decrementing $a$.
+For $a=0$ it was a birth in the right part.
+\item Undo a merge $\step{l}{d}{r}$ on the right if $l\ge a$.
+Its local left count is $l-a$ and $a$ stays fixed.
+\item If $l<a$, undo it on the left. Its local right count is
+$a-l-1$ and the earlier cut has $a+d$ units to its left.
+\end{itemize}
+The starting unit ends up on the right. Thus the left history
+starts at zero, with labels $V$, while the right history starts
+at one, with labels $U$. In forward time every right birth
+precedes the entire left history. Indeed, once a unit exists on
+the left, the number there stays positive. Conversely these
+histories uniquely interleave in label order whenever the right
+births all have labels greater than $h(V)$. This is precisely
+the extra birth restriction in the second factor.
+
+The hit test on the right is unchanged, and no left merge is
+a hit. A unary merge at the local left edge of the right part
+ceases to be a flag exactly when the left part has started. Its
+tick then disappears. Raising the threshold to $\max(t,h(V))$
+removes just these additional ticks. All other merges retain their
+weights, including the left ones. Finally $j<i$ means that the
+left history is nonempty, giving exactly the extra $b$ in $Q$.
+
+This accounts for every factor of $Q\star F_z(u)$. The proof
+is a version of the cut in~\cite[Section 7]{SP} allowing
+arbitrary positive final width on the right.
+\end{proof}
+
+\newpage
+
+\section{Eliminating the closed factor}\label{s:shift}
+
+The two products in~\eqref{e:split} and~\eqref{e:cuts} have
+different first factors. The next identity lets us pass between
+them. Write $F=F_z$ in this section.
+
+\begin{lemma}\label{l:shift}
+For every column $u$ and every threshold,
+\begin{equation}\label{e:shift}
+           y\,J\star F(u)+F(RSu)=\uc F(Ru).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The following column identities follow from the definitions.
+\[
+ SR=\Phi R+RS,\qquad
+ TR=RS+yI+\Phi-I.
+\]
+For the first, $MR=RM+R$ and $\Phi R=R\Phi$.
+For the second use $XR=I$ and
+$(\Phi+\alpha I)R=\Phi-I$, the latter by summing entries.
+
+Call the two sides of~\eqref{e:shift} $Y(u)$ and $Z(u)$.
+If $A$ is all high, so is any first part $V$. Therefore
+\[
+ yJ\star F(u)=y(G+E)\star F(u)
+              =F(\Phi u)+(y-1)F(u)
+\]
+by~\eqref{e:total}, \eqref{e:open} and~\eqref{e:cuts}.
+On this alphabet $Z(u)=F(TRu)$, proving the base case.
+
+For a new low label, $\dif J=Q\star J$ by~\eqref{e:cuts},
+since $S e_0=\Phi e_0$ when $z=1$. By the product rule and
+$SRS=\Phi RS+RS^2$ we get
+\begin{align*}
+ \dif Y(u)
+ &=Q\star (yJ\star F(u))+yJ\star F(Su)+F(SRSu)\\
+ &=Q\star Y(u)+Y(Su).
+\end{align*}
+Also
+\[
+ \dif Z(u)=\uc F(SRu)=\uc\big(Q\star F(Ru)+F(RSu)\big)
+            =Q\star Z(u)+Z(Su).
+\]
+Here~\eqref{e:up} applies by the vanishing noted earlier. Induct
+on alphabet size, simultaneously for all thresholds and columns.
+After removing the least label every array on the right is
+evaluated on fewer labels, including within the products.
+\end{proof}
+
+\newpage
+
+\section{From a row tail to a column entry}\label{s:change}
+
+Let $\tau_i(j)=\ind{j\ge i}$. For $m\ge0$ define
+\[
+ q_i(m)=\delta T^m\tau_i,\qquad r_i(m)=(T^m e_0)_i.
+\]
+On sequences in $m$ let $\sh$ shift $m$ to $m+1$. Put
+$C_i=\sh+\alpha\mu_i$ and $D_i=\sh+y-\mu_i-\alpha$.
+
+\begin{lemma}\label{l:boundary}
+For all $i\ge0$,
+\begin{equation}\label{e:change}
+ z b\, C_0\cdots C_{i-1}\,q_{i+1}=y^{i+1}r_{i+1}.
+\end{equation}
+The empty product is the identity.
+\end{lemma}
+
+\begin{proof}
+We have $q_0=q_1+r_0$. Since $Te_0=zb\,\tau_0$, the first
+row gives $\sh r_0=zb\,q_0=zb\,r_0+y r_1$. This proves
+$zb\,q_1=y r_1$. For $i\ge1$ use
+\[
+ Te_i=y e_{i-1}+(\mu_i+\alpha)e_i+b\mu_i\tau_{i+1}.
+\]
+Substitute $e_i=\tau_i-\tau_{i+1}$ and similarly for $e_{i-1}$.
+Using $\mu_i-1=\mu_{i-1}$ and applying $\delta T^m$ gives
+\[
+       C_{i-1}q_{i+1}=D_i q_i-y q_{i-1}.
+\]
+The corresponding column recurrences are
+\begin{align*}
+ y r_2&=(D_1-y)r_1-zb\,r_0,\\
+ y r_{i+1}&=D_i r_i-C_{i-2}r_{i-1}\qquad(i\ge2).
+\end{align*}
+The first reads row 1. For the second subtract the formulas for
+$\sh r_i$ and $\sh r_{i-1}$, cancelling the common part of the
+two prefix sums in $S$.
+
+At $i=1$, multiplying the $q$ recurrence by $zb$ and replacing
+$q_0$ by $q_1+r_0$ gives $y^2r_2$. For $i\ge2$ apply
+$zb\,C_0\cdots C_{i-2}$ to that recurrence. The two terms become
+$y^iD_i r_i$ and $-y^i C_{i-2}r_{i-1}$ by induction. All the
+factors commute. This proves~\eqref{e:change} without division.
+\end{proof}
+
+\newpage
+
+\section{Propagating the last-letter test}\label{s:solve}
+
+Put $W_i=G\star F_z(e_i)$. Equations~\eqref{e:leib},
+\eqref{e:split} and~\eqref{e:shift} give, with $F=F_z$,
+\begin{align*}
+ \dif W_i
+ &=G\star\big(yJ\star F(e_i)+F(Se_i)\big)\\
+ &=G\star\big(F((I-R)Se_i)+\uc F(Re_i)\big)\\
+ &=\mu_i W_i+(\uc+\alpha\mu_i)W_{i+1}.
+\end{align*}
+The last step uses~\eqref{e:up} and
+$(I-R)S=(I+\alpha R)M$. On all-high alphabets,
+\[
+ zy W_i=z F((\Phi-I)e_i)=zb\,q_{i+1}(|A|).
+\]
+In this use of~\eqref{e:open}, only the first part of the
+product needs to be all high at the original threshold.
+
+Set $V_i=zy\prod_{j<i}(\uc+\alpha\mu_j)W_i$ with the
+operators applied to $W_i$. Then
+\[
+     \dif V_i=\mu_i V_i+V_{i+1}.
+\]
+On an all-high alphabet $\uc$ increases its size by one, so
+Lemma~\ref{l:boundary} gives $V_i=y^{i+1}r_{i+1}(|A|)$ there.
+With $k$ low and $m$ high letters, this determines
+\[
+ V_i(t,A)=y^{i+1}(N^k T^m e_0)_{i+1}.
+\]
+Indeed the displayed formula has the required initial value and
+satisfies the same recursion by row $i+1$ of $N$.
+
+If $k>0$, removing the least letter turns $G_z$ into $V_0$
+by~\eqref{e:split}. Row zero of $N$ now gives
+\[
+             (G_z+E)(t,A)=\delta N^kT^m e_0
+\]
+for $k>0$, and~\eqref{e:total} gives it for $k=0$. On $[n]$
+take $t=n-m$ and compare with~\eqref{e:invs}. Both sides count
+$\last<m$. Subtract consecutive cumulative sums and compare
+coefficients of $b,z,y$. This proves~\eqref{e:four} since the
+identity holds at all integer weights. At length zero it is
+immediate.
+\newpage
+
+\section{The last low entry of a vincular avoider}\label{s:low}
+
+We turn to~\eqref{e:set}. Work now with $\VV_n$, where a rise
+cannot be followed later by anything smaller than its bottom.
+
+\caphead{A cut.}
+If a nonempty prefix $P$ ends in a value at most every entry of
+a suffix $U$, then $PU$ satisfies the avoidance condition exactly
+when both parts do. Indeed, the bottom of a rise inside $P$ is
+at most its final letter, since otherwise that letter already
+witnesses a violation. A rise across the cut is safe as well.
+Inversion bounds in $U$ are always read at the original positions.
+
+For a nonempty prefix $P$ set $a(P)=\zero(P)-1$. Use columns
+$u$ to define two linear functionals
+\[
+ A_n u=\sum_{\substack{P\in\VV_{n+1}\\P_{n+1}=0}}u_{a(P)},
+ \qquad
+ D_n u=\sum_{\substack{P\in\VV_{n+2}\\P_{n+2}=1}}u_{a(P)}.
+\]
+Thus $A_0u=D_0u=u_0$. Here and below $D_n$ denotes a
+prefix functional, distinct from the shift factor in
+Section~\ref{s:change}.
+
+\begin{lemma}\label{l:binom}
+For $n\ge0$,
+\begin{align*}
+ A_{n+1}u&=\sum_{i=0}^n\binom ni A_i Xu,\\
+ D_{n+1}u&=\sum_{i=0}^n\binom ni(A_{i+1}u+D_i u).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For a word of length $x+2+n$ ending in $x\in\{0,1\}$, locate
+the previous entry at most $x$. Its position is $h=x+1+i$,
+$0\le i\le n$, since the first $x+1$ entries are at most $x$.
+The intervening $n-i$ entries must be weakly decreasing, or
+the terminal $x$ would witness a forbidden rise. Exactly the
+values $x+1,\ldots,h$ are available, by the first of their
+position bounds. Thus there are $\binom ni$ choices by
+multiset counting, independently of the prefix by the cut above.
+Only a terminal zero increases $a(P)$. This is precisely the
+pair of identities.
+\end{proof}
+
+\newpage
+
+\section{Two prefix operators}
+
+Define the following two operators on arbitrary integer columns.
+\[
+ (\st u)_k=u_{k+1}+k u_k,\qquad
+ (\pr u)_k=u_k+\sum_{j<k}(j+1)u_j .
+\]
+They satisfy
+\[
+ X\st=X+\st X,\qquad X\pr=\st+\pr.
+\]
+The first follows by shifting the coefficient $k$. The second
+follows by isolating the last summand in the prefix sum.
+
+\begin{lemma}\label{l:prefix}
+For all $n\ge0$, $A_{n+1}=A_n\st$ and $D_n=A_n\pr$.
+\end{lemma}
+
+\begin{proof}
+Both identities at zero follow from the initial values and
+Lemma~\ref{l:binom}. For the first, use Pascal's identity and
+strong induction to write
+\begin{align*}
+ A_{n+2}
+  &=\sum_{i=0}^n\binom ni(A_iX+A_{i+1}X)\\
+  &=\sum_{i=0}^n\binom ni A_i(X+\st X)
+    =\sum_{i=0}^n\binom ni A_i X\st
+    = A_{n+1}\st .
+\end{align*}
+For the second, the first identity and induction give
+\[
+ D_{n+1}=\sum_{i=0}^n\binom ni A_i(\st+\pr)
+        =\sum_{i=0}^n\binom ni A_iX\pr=A_{n+1}\pr .
+\]
+\end{proof}
+
+\caphead{Interpretation.}
+At unit weights the two operators are $N$ and $T-N$ from
+Section 5, respectively. If the current zero count is $k+1$,
+a step with no tick either creates one more zero by a birth
+or retains the count in $k$ ways. A step with a tick retains
+the count in one way or changes it to $j+1$ in $j+1$ ways
+for each $0\le j<k$.
+
+For example $A_3u=u_1+3u_2+u_3$ and
+$D_2u=2u_0+3u_1+u_2$. The coefficients of $A_n$ are the
+Stirling numbers of the second kind by its first-order recurrence.
+In particular the unweighted count at terminal zero is the
+Bell number, as in~\cite[Section 4]{LF}.
+
+\newpage
+
+\section{Transporting all the record values}\label{s:return}
+
+Let $R$ be the set of positive strict right-to-left minimum
+values. In a step producing a longer inversion sequence put
+\[
+ U_c(R)=\{v+1:v\in R\}\cup
+       \begin{cases}\varnothing & c=0,\\ \{1\}&c=1.\end{cases}
+\]
+For a test function $f(R,k)$ of the positive set and the zero
+count minus one, define
+\[
+ (\mathcal L f)(R,k)=
+   (\st f(U_0(R),\cdot))_k+(\pr f(U_1(R),\cdot))_k .
+\]
+
+\begin{proof}[Proof of \eqref{e:set}]
+On $\II_{n+1}$, the sum of $f$ equals the sum of $\mathcal L f$
+on $\II_n$ for $n\ge1$. This follows from the binary growth of
+Section 4, with $c$ the tick indicator, and the counting of
+steps in the preceding section.
+
+For $\VV_n$ cut immediately after the last zero. The prefix has
+length $i+1$, $0\le i<n$, and the suffix $W$ is positive.
+All positive record values belong to $W$. Holding $i,W$ fixed,
+summing a test over the prefixes is exactly applying $A_i$,
+since the suffix and its position bounds are independent of
+the prefix data.
+
+For $\VV_{n+1}$ cut after the last entry $c$ at most one.
+The first two entries are at most one, so the prefix has length
+$i+2$ with the same range for $i$. The suffix is precisely one
+of the previous $W$ with each letter increased by one. This
+preserves the inversion bounds in the shifted positions and
+preserves avoidance. The positive record set is $U_c(R)$,
+since earlier positive letters in the prefix cannot be records.
+The prefix functionals are $A_{i+1}$ for $c=0$ and $D_i$ for
+$c=1$. By Lemma~\ref{l:prefix}, their combined contribution
+is $A_i$ applied to $\mathcal L f$ with $R$ fixed. This proves
+the identical recurrence also for $\VV$.
+
+Both families start at $\dg{0}$. Induct on size with arbitrary
+integer tests, then choose indicators. Restoring the common
+record zero gives~\eqref{e:set}. The empty case is immediate.
+\end{proof}
+
+\newpage
+
+\section{Examples and boundaries}\label{s:checks}
+
+Here is the common table in Theorem~\ref{t:first} at length four.
+The row sums are $5,6,6,6$, with total 23.
+\[
+ \begin{array}{c|rrrr}
+  \last\ \backslash\ \text{right record count}&1&2&3&4\\ \hline
+ 0&5&0&0&0\\
+ 1&0&6&0&0\\
+ 2&0&3&3&0\\
+ 3&0&2&3&1
+ \end{array}
+\]
+
+\caphead{Changing the inversion class.}
+The words of length four in $\II_4$ and $\VV_4$ differ only by
+exchanging $\dg{0120}$ for $\dg{0110}$. Each has two zeros and
+record value set $\{0\}$. But their numbers of maximal entries
+are 3 and 2, and their repeat counts are 1 and 2. Thus either
+of the two extra coordinates in~\eqref{e:four} can fail if one
+replaces $\II$ by $\VV$.
+
+\caphead{Changing the permutation statistic.}
+For a permutation $\pi$, let $P$ be its full set of right maximum
+values. Its least element is $\pi_n$. For an inversion sequence
+put $I=\{n-v:v\in\bR(e)\}$. Its least element is $n-e_n$.
+Our theorem matches the joint distributions of the minimum
+and cardinality of these sets for $n>0$. Direct enumeration at
+$n=9$ gives
+\[
+ \begin{array}{c|rr}
+ &P=\{6,7,9\}&I=\{6,7,9\}\\\hline
+ \text{all objects}&3174&3173\\
+ \lmn=\mx=2\ \text{on the respective sides}&1056&1055\\
+ \asc=\rep=5\ \text{on the respective sides}&784&783\\
+ \text{both restrictions}&340&339
+ \end{array}
+\]
+The inversion counts in the last three rows refer to $\II$.
+The first row holds for either inversion class.
+
+These finite comparisons are reproducible by the script
+\src{tests/brute.py}{\texttt{brute.py}}, which tests the three
+avoidance conditions directly. The set counts agree through
+size eight, even with both extra marks. These computational
+boundary examples are separate from the formal proof.
+
+\newpage
+
+\section{Formal verification and sources}
+
+The \src{LastEntry.lean}{Lean entry point} states the two theorems
+as equalities of cardinalities of filtered finite sets at all sizes.
+The declaration \texttt{conjecture\_4\_3} concerns the original
+vincular class. The statements \texttt{four\_statistics} and
+\texttt{value\_statistics} give the refinements. The latter keeps
+$\last$ and $\rmn$ explicitly and represents the record set by
+its positive part.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\hdr{Step}&\hdr{Lean declaration}\\\hline
+Cut with arbitrary final width&
+  \src{LastEntry/WeighCuts.lean}{\texttt{cuts\_law}}\\
+Removing the closed factor&
+  \src{LastEntry/Kernel.lean}{\texttt{Rules.transfer}}\\
+Row sums to column entries&
+  \src{LastEntry/Transpose.lean}{\texttt{change\_row}}\\
+Permutation threshold&
+  \src{LastEntry/LastSplit.lean}{\texttt{perm\_table}}\\
+Coefficients of a fixed last entry&
+  \src{LastEntry/Coefficients.lean}{\texttt{four\_counts}}\\
+Two binomial sums&
+  \src{LastEntry/Binomial.lean}{\texttt{zero\_binom}, \texttt{one\_binom}}\\
+The common recursion&
+  \src{LastEntry/VincStep.lean}{\texttt{vinc\_step}},
+  \src{LastEntry/Transport.lean}{\texttt{inv\_step}}
+\end{tabular}
+\end{center}
+
+The \src{tests/Audit.lean}{axiom audit} covers 1,253 theorem
+declarations, including the dependency~\cite{SP}. A separate
+\src{tests/Replay.lean}{kernel replay} rechecks 1,668 declarations
+in 72 modules. Besides the direct enumeration on 409,114 words
+per family, \src{tests/operators.py}{\texttt{operators.py}}
+checks 7,500 instances of~\eqref{e:change} and compares 1,100
+weighted cumulative counts at signed integer weights.
+
+\begingroup\fontsize{10.5}{12.5}\selectfont\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{B} N.~R. Beaton, M. Bouvel, V. Guerrini and S. Rinaldi.
+\emph{Enumerating five families of pattern-avoiding inversion
+sequences; and introducing the powered Catalan numbers}.
+Theor.\ Comput.\ Sci.\ 777 (2019), 69--92.
+\href{https://arxiv.org/abs/1808.04114}{arXiv:1808.04114}.
+\bibitem{BB} N. Beaton and N. Britt.
+\emph{23-1-4 avoiding permutations and the powered Catalan numbers}.
+\href{https://arxiv.org/abs/2612.16039v1}{arXiv:2612.16039v1} (2026).
+\bibitem{LF} Z. Lin and S. Fu.
+\emph{On \underline{12}0-avoiding inversion and ascent sequences}.
+European J.\ Combin.\ 93 (2021), 103282.
+\href{https://arxiv.org/pdf/2003.11813}{Proposition 3.4 and Conjecture 4.3}.
+\bibitem{SP} Solved problems project.
+\companion{output/pdf/paper.pdf}{\emph{Six statistics on powered
+Catalan objects}} (2026). Companion manuscript and Lean proofs.
+\end{thebibliography}
+\endgroup
+
+{\small\noindent Automated contribution to
+\href{\base}{\texttt{Kazeshima/solved-problems}}.
+This account awaits independent review.}
+\end{document}
