@@ -1,0 +1,69 @@
+checked LocalConvex.ends with [propext, Quot.sound, Classical.choice]
+LocalConvex.Shape (25 theorem declarations)
+checked LocalConvex.peel with [propext, Quot.sound, Classical.choice]
+LocalConvex.Insert (31 theorem declarations)
+LocalConvex.Count (28 theorem declarations)
+checked LocalConvex.cards_step with [propext, Quot.sound, Classical.choice]
+LocalConvex.Recurrence (5 theorem declarations)
+LocalConvex.Series (7 theorem declarations)
+checked LocalConvex.count_le with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.ordinary with [propext, Quot.sound, Classical.choice]
+LocalConvex.Ordinary (12 theorem declarations)
+checked LocalConvex.B_limit with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.B_step with [propext, Quot.sound, Classical.choice]
+LocalConvex.Restart (13 theorem declarations)
+checked LocalConvex.series_eq with [propext, Quot.sound, Classical.choice]
+LocalConvex.Equation (6 theorem declarations)
+LocalConvex.Terms (18 theorem declarations)
+checked LocalConvex.P_rec with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.P_analytic with [propext, Quot.sound, Classical.choice]
+LocalConvex.Tail (6 theorem declarations)
+checked LocalConvex.positive_tail with [propext, Quot.sound, Classical.choice]
+LocalConvex.Uniform (7 theorem declarations)
+checked LocalConvex.normalized with [propext, Quot.sound, Classical.choice]
+LocalConvex.Unique (7 theorem declarations)
+checked LocalConvex.quotient with [propext, Quot.sound, Classical.choice]
+LocalConvex.Quotient (11 theorem declarations)
+LocalConvex.Variation (14 theorem declarations)
+checked LocalConvex.row_trio with [propext, Quot.sound, Classical.choice]
+LocalConvex.Row (18 theorem declarations)
+checked LocalConvex.many_changes with [propext, Quot.sound, Classical.choice]
+LocalConvex.Oscillation (35 theorem declarations)
+checked LocalConvex.changes_local with [propext, Quot.sound, Classical.choice]
+LocalConvex.Locality (7 theorem declarations)
+checked LocalConvex.boundary_zero with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.poles with [propext, Quot.sound, Classical.choice]
+LocalConvex.Poles (10 theorem declarations)
+checked LocalConvex.quot_iter with [propext, Quot.sound, Classical.choice]
+LocalConvex.Scaled (9 theorem declarations)
+checked LocalConvex.ode_continue with [propext, Quot.sound, Classical.choice]
+LocalConvex.Clearing (7 theorem declarations)
+checked LocalConvex.pole_forces with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.not_DFinite with [propext, Quot.sound, Classical.choice]
+LocalConvex.Obstruction (5 theorem declarations)
+checked LocalConvex.analytic_obstruction with [propext, Quot.sound, Classical.choice]
+LocalConvex.Analytic (1 theorem declarations)
+checked LocalConvex.descend with [propext, Quot.sound, Classical.choice]
+LocalConvex.Formal (11 theorem declarations)
+LocalConvex.Radius (3 theorem declarations)
+checked LocalConvex.Represents.deriv with [propext, Quot.sound, Classical.choice]
+LocalConvex.Representation (8 theorem declarations)
+checked LocalConvex.formal_to_analytic with [propext, Quot.sound, Classical.choice]
+LocalConvex.Bridge (3 theorem declarations)
+checked LocalConvex.conjecture_6_1 with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.first_series with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.second_series with [propext, Quot.sound, Classical.choice]
+LocalConvex.Main (8 theorem declarations)
+checked LocalConvex.algebraic_real with [propext, Quot.sound, Classical.choice]
+LocalConvex.Power (4 theorem declarations)
+LocalConvex.Cauchy (4 theorem declarations)
+checked LocalConvex.homogeneous_relation with [propext, Quot.sound, Classical.choice]
+checked LocalConvex.transcendental with [propext, Quot.sound, Classical.choice]
+LocalConvex.Transcendence (6 theorem declarations)
+checked LocalConvex.intermediate_change with [propext, Quot.sound, Classical.choice]
+LocalConvex.Threshold (6 theorem declarations)
+checked LocalConvex.distinct_poles with [propext, Quot.sound, Classical.choice]
+LocalConvex.Density (8 theorem declarations)
+LocalConvex (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+343 theorem declarations passed, including 34 principal claims
