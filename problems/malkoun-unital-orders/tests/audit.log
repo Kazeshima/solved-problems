@@ -1,0 +1,60 @@
+UnitalOrders.Lift.first_check : (Lift.liftPair.x - Lift.outX).isZero = true
+UnitalOrders.Lift.second_check : (Lift.liftPair.y - Lift.outY).isZero = true
+UnitalOrders.two_tests.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C X Y : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (e : SingularTrace.sumM A B C = 1)
+  (hx : Matrix.IsHermitian X) (hy : Matrix.IsHermitian Y) :
+  5 * TraceSchur.tr (Y * Y) + TraceSchur.tr (X * (SingularTrace.lhs A B C * X * SingularTrace.squares A B C)) ≥
+    5 * TraceSchur.tr (Y * (SingularTrace.squares A B C * X + phi A B C X))
+UnitalOrders.spectral_support.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (e : SingularTrace.sumM A B C = 1) :
+  Supports ⋯.eigenvalues ⋯.eigenvalues
+UnitalOrders.unital.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (e : A + B + C = 1) (k : ℕ) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) k ≤ SingularTrace.singularSum (SingularTrace.lhs A B C) k
+UnitalOrders.unital_sharpened.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (e : A + B + C = 1) {k : ℕ}
+  (hk : k + 1 ≤ Fintype.card ι) (h : 0 < k) {t : ℝ}
+  (ht : t = TraceSchur.tr (SingularTrace.rhs A B C) / TraceSchur.tr (SingularTrace.lhs A B C)) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) (k + 1) /
+      SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1) ≤
+    t * (1 + (1 - t) / ↑k) ^ k
+UnitalOrders.normalize.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι} (h : Central A B C)
+  (d : Matrix.PosDef (SingularTrace.sumM A B C)) : Dominates (SingularTrace.lhs A B C) (SingularTrace.rhs A B C)
+UnitalOrders.Central.all_orders.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (h : Central A B C) (k : ℕ) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) k ≤ SingularTrace.singularSum (SingularTrace.lhs A B C) k
+UnitalOrders.Central.bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (h : Central A B C) {k : ℕ} (hk : k + 1 ≤ Fintype.card ι) (h0 : 0 < k)
+  (ht : TraceSchur.tr (SingularTrace.lhs A B C) ≠ 0) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) (k + 1) ≤
+    factor k (TraceSchur.tr (SingularTrace.rhs A B C) / TraceSchur.tr (SingularTrace.lhs A B C)) *
+      SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1)
+UnitalOrders.Central.strict.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (h : Central A B C) {k : ℕ} (hk : k + 1 ≤ Fintype.card ι)
+  (hp : 0 < SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1))
+  (hn : TraceSchur.tr (SingularTrace.rhs A B C) ≠ TraceSchur.tr (SingularTrace.lhs A B C)) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) (k + 1) <
+    SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1)
+UnitalOrders.Central.equality.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (h : Central A B C) {k : ℕ} (hk : k + 1 ≤ Fintype.card ι)
+  (hp : 0 < SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1)) :
+  SingularTrace.singularSum (SingularTrace.rhs A B C) (k + 1) =
+      SingularTrace.singularSum (SingularTrace.lhs A B C) (k + 1) ↔
+    SingularTrace.SchurBlocks A B C
+UnitalOrders.Central.determinant.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (h : Central A B C) : (SingularTrace.rhs A B C).det.re ≤ (Matrix.det (SingularTrace.lhs A B C)).re
+'UnitalOrders.Lift.first_check' does not depend on any axioms
+'UnitalOrders.Lift.second_check' does not depend on any axioms
+'UnitalOrders.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.spectral_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.unital_sharpened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.Central.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.Central.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.Central.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.Central.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitalOrders.Central.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 595 theorems in UnitalOrders, SingularTrace and the imported MirrorSchur and TraceSchur modules. Axioms used: [propext,
+ Quot.sound,
+ Classical.choice]

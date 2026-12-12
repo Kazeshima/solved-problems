@@ -1,0 +1,7 @@
+Five squares x six permutations. Noncommutative expansion passed.
+Words on the two sides: 166 105
+Real trace classes checked: 59 nonzero: 59
+Central triples: 674 positive orders tested: 3359
+Noncommuting triples: 436 nonscalar sums: 390
+Singular sums: 225 equal outputs: 174
+Newton coefficients, calibrated bound and strictness passed.

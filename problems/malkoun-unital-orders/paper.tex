@@ -1,0 +1,543 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.11}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (A matrix Schur inequality at every order)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/malkoun-unital-orders/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\file}[2]{\src{UnitalOrders/#1.lean}{\texttt{#2}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\ReTr}{\mathop{\mathrm{Re}}\tr}
+\newcommand{\ssum}{s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\newcommand{\mo}{https://mathoverflow.net/}
+\newcommand{\source}{\href{\mo a/492315}{Malkoun's answer}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\itwo}{\mathcal I}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\com}[2]{[#1,#2]}
+\newcommand{\cubesteak}{\href{https://math.stackexchange.com/a/5147902}{cubesteak}}
+\newcommand{\companion}{\href{\base/tree/main/problems/malkoun-singular-trace}{companion paper}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries A matrix Schur inequality at every order\par}
+  \vspace{7pt}
+  {\large Positive triples with a central sum\par}
+  \vspace{8pt}
+  {\small Solved problems project \quad$\cdot$\quad December 2026}
+\end{center}
+
+\begin{abstract}
+Let $A,B,C$ be complex positive semidefinite matrices. If their
+sum commutes with each of them, we prove Malkoun's comparison of
+all elementary symmetric sums of singular values. The proof lifts
+cubesteak's determinant certificate to two Hermitian test matrices.
+A trace correction has a definite sign on oppositely ordered test
+vectors. This supplies a supporting inequality for each elementary
+symmetric sum and a quantitative refinement in terms of the two
+traces. We classify equality, allowing singular inputs. All the
+main assertions are formalized in Lean~4.
+\end{abstract}
+
+\section*{1 \quad The comparison}
+
+Work in $M_n(\CC)$, $n\ge1$. Write
+\[
+  S=A+B+C,\quad T=A^2+B^2+C^2,\quad U=A^3+B^3+C^3,
+  \qquad L=S^3+6U,\quad R=5ST .
+\]
+We say the sum is \emph{central} if $S$ commutes with $A,B,C$.
+This includes $S=I$. Pairwise commutativity of the inputs
+is unnecessary. For $s_k(M)=e_k(\sigma(M))$ take the elementary
+symmetric sum of the singular values with multiplicity.
+
+\begin{theorem}\label{main}
+If $A,B,C\succeq0$ and the sum is central, then $L,R\succeq0$ and
+\[
+             s_k(R)\le s_k(L) \qquad(1\le k\le n).          \tag{1}
+\]
+If $\tr L>0$, set $t=\tr R/\tr L$. Then $0\le t\le1$ and
+\[
+ s_k(R)\le t\left(1+\frac{1-t}{k-1}\right)^{k-1}s_k(L)
+              \qquad (2\le k\le n).                         \tag{2}
+\]
+\end{theorem}
+For $k=n$, (1) gives $\det L\ge 5^n\det S\det T$.
+For $k=1$ the multiplier is exactly $t$.
+
+\newpage
+
+\section*{2 \quad Equality and the public problem}
+
+\begin{theorem}\label{equality}
+Under the hypotheses of Theorem~1, for any $1\le k\le n$
+with $s_k(L)>0$, equality in (1) is equivalent to each of
+the following conditions.
+\begin{enumerate}
+\item $\tr R=\tr L$.
+\item $R=L$.
+\item There exist four positive semidefinite matrices $D,X,Y,Z$
+with pairwise orthogonal ranges such that
+\[
+     2A=D+Y+Z,\quad 2B=D+Z+X,\quad 2C=D+X+Y .
+\]
+\end{enumerate}
+When $s_k(L)=0$, equality in (1) is automatic.
+\end{theorem}
+
+For $S=I$ the four pieces say precisely that on one orthogonal
+summand all inputs are $I/3$, and on each remaining summand two
+are $I/2$ and the third is zero. Indeed $2I=3D+2X+2Y+2Z$.
+Any of these summands can have dimension zero.
+
+\caphead{Background.}
+\href{\mo questions/180293/}{Krokop's 2014 question}
+asks for the determinant comparison when $S=I$.
+In August 2026 \cubesteak{} proved it using a sum of squares
+for a single Hermitian variable. The same proof appears in
+the MathOverflow thread. The five forms in Section~3 are
+adapted from that solution. Our change is to introduce a
+second variable and sum over all label orders. This supplies
+a family of trace inequalities with variable weights.
+
+In \source{}, Edit~2 asks for (1) without the centrality
+assumption. The \companion{} proves the unrestricted first
+order and every order for three projections. Here we obtain
+all orders for a different class. For central $S$ the
+symmetrized comparison of Edit~3 also reduces to (1), since
+$5(ST+TS)=2R$ and $12U+2S^3=2L$.
+
+\caphead{A tempting shortcut.}
+Take
+\[
+ A_0=\begin{pmatrix}1&1\\1&2\end{pmatrix},\quad
+ B_0=\begin{pmatrix}1&-1\\-1&2\end{pmatrix},\quad C_0=\dg(5,3).
+\]
+Here $S=7I$, $L=\dg(1153,661)$ and $R=\dg(1015,665)$.
+The smaller eigenvalue decreases from $R$ to $L$. Dividing all
+inputs by seven gives the same obstruction for $S=I$.
+
+\newpage
+
+\section*{3 \quad Two Hermitian tests}
+
+First set $A+B+C=I$. For this normalization write $F=T$,
+$L_0=I+6U$ and
+\[
+        \Phi(X)=AXA+BXB+CXC.
+\]
+We use the real Hilbert--Schmidt pairing
+$\ip{W}{Z}=\ReTr(W^* Z)$.
+
+\begin{lemma}\label{sos}
+For all Hermitian $X,Y$,
+\[
+  5\tr Y^2+\tr(X L_0 X F)\ \ge\
+           5\ReTr\bigl(Y(FX+\Phi(X))\bigr).                 \tag{3}
+\]
+\end{lemma}
+
+For an ordered permutation $(a,b,c)$ of the three inputs
+set $u=2a-b-c$, $v=c-b$, $z=2X-6Y$. Use the following
+five linear maps evaluated at $(X,Y)$.
+\[
+\begin{aligned}
+ P_1 &= z+3uX-2Xu-uXu+3vXv,\\
+ P_2 &= z+2uX-Xu+2uXu,\\
+ P_3 &= z+uXu+3vXv-uXv+vXu,\\
+ P_4 &= 2vX-Xv-2uXv,\\
+ P_5 &= -vX+uXv+vXu.
+\end{aligned}
+\]
+Let $m=(1,1,3,3,3)$. The certificate for (3) is the identity
+\[
+\begin{aligned}
+ \sum_{(a,b,c)}\sum_{j=1}^5 m_j\tr(aP_jP_j^*)
+  &=360\tr Y^2 + 72\tr(XL_0XF)\\
+  &\quad-360\ReTr\bigl(Y(FX+\Phi(X))\bigr).
+\end{aligned}                                                    \tag{4}
+\]
+There are six label orders, counted even for repeated inputs.
+The left side is nonnegative because each unweighted term
+is $\|a^{1/2}P_j\|_{\rm HS}^2$. We verify (4) next.
+
+With $Y=I$, $\tr\Phi(X)=\tr(FX)$ and (3) recovers the
+one-variable inequality of \cubesteak{}. In that case
+$X=5L_0^{-1}$ gives $\tr(L_0^{-1}5F)\le n$.
+The new variable will allow a different diagonal entry
+at each point of the spectrum of the left side.
+
+\newpage
+
+\section*{4 \quad Verification of the certificate}
+
+Write each form as $P_j=d_jY+\sum_{\ell,r}c_{j\ell r}\ell Xr$,
+where $\ell,r$ run over $I,u,v$ and the coefficients are real
+integers. Thus $d_j=-6$ for $j\le3$ and zero otherwise. Put
+$Z_j=aP_j$ for each permutation. The adjoints under the real
+pairing give the following two matrices.
+\[
+ \begin{aligned}
+ G_X&=\sum_{(a,b,c),j,\ell,r}m_j c_{j\ell r}\,\ell Z_j r,\\
+ G_Y&=\sum_{(a,b,c),j}m_j d_j Z_j .
+ \end{aligned}
+\]
+Indeed $\ip{\ell Xr}{Z}=\ip X{\ell Zr}$, so the left side
+of (4) is $\ip X{G_X}+\ip Y{G_Y}$. With $[P,Q]=PQ-QP$,
+direct multiplication gives
+\[
+\begin{aligned}
+ G_X={}&72L_0XF+108[F,X]-72\sum_{a=A,B,C}a[a,X]a\\
+       &{}-180(FY+\Phi(Y)),\\
+ G_Y={}&360Y-180(FX+\Phi(X)).
+\end{aligned}                                                    \tag{5}
+\]
+These are identities before taking traces.
+
+\caphead{Reproducible expansion.}
+Here is a finite coefficient check for (5). Use the four letters
+$A,B,X,Y$, replace $C$ by $1-A-B$ and regard $1$ as the empty
+word. Represent each polynomial by its integer coefficients
+$D(w)$. For every product of two factors $E,H$, set
+\[
+               D(w)=\sum_{w=uv} E(u)H(v).
+\]
+Initialize both accumulators to zero. For each permutation and
+form, compute $Z_j$ once, add $m_jd_j Z_j$ to the second
+accumulator and $m_jc_{j\ell r}\ell Z_jr$ to the first for
+each displayed term. Subtract the right sides of (5). Both
+tables vanish, including the empty word. The
+\file{Certificate}{kernel check} performs this recursion in
+a tree with four outgoing branches.
+
+Finally $\tr X[F,X]=0$ by cyclicity, as is $\tr Xa[a,X]a$.
+The mixed terms in the two pairings agree by taking adjoints
+and cycling. This proves (4) and Lemma~3.
+
+\newpage
+
+\section*{5 \quad A trace correction with a sign}
+
+Assume $A+B+C=I$ as in Section~3. Let $K$ be positive
+definite and commute with all the inputs. Our goal for now
+is to compare the spectra of
+\[
+                  P=K L_0,\qquad Q=5K F.
+\]
+Both matrices are positive definite. In fact $F$ has trivial
+kernel since $v^*Fv=\sum_a\|av\|^2$ and $\sum_a a=I$.
+Each product of commuting positive matrices can be written
+as a congruence using a square root.
+
+Work in an orthonormal basis in which $P=\dg(p_i)$.
+Call a vector $w$ admissible if $w_i\ge0$ and
+\[
+       p_i\le p_j\quad\Longrightarrow\quad
+       w_i\ge w_j,\qquad p_iw_i\le p_jw_j.                    \tag{6}
+\]
+Define
+\[
+     x_i=\sqrt{w_i/p_i},\quad y_i=p_ix_i,\quad
+     X=\dg(x_i),\quad Y=\dg(y_i).
+\]
+These choices give $(x_i-x_j)(y_i-y_j)\le0$.
+They are constant on equal eigenvalues of $P$. Hence $X,Y$
+commute with $K$, since $K$ preserves every eigenspace of $P$.
+
+\begin{lemma}
+For every Hermitian $H$, the correction
+\[
+  \tr(Y H^2 X)-\tr(Y H X H)
+     =\tfrac12\sum_{i,j}(y_i-y_j)(x_i-x_j)|H_{ij}|^2
+\]
+is nonpositive.
+\end{lemma}
+
+\begin{proof}
+The first trace is $\sum_{i,j} y_i x_i |H_{ij}|^2$ and the
+second is $\sum_{i,j} y_i x_j |H_{ij}|^2$. Average the difference
+with its version after interchanging $i$ and $j$, using
+$|H_{ij}|=|H_{ji}|$.
+\end{proof}
+
+Apply the lemma with $H=a\sqrt K$ for $a=A,B,C$. These are
+Hermitian. Since $\sqrt K$ commutes with $X$ and the inputs,
+$HXH=aKXa$ and $H^2X=a^2KX$. Thus
+\[
+             \tr(Y F KX)\le \tr(Y\Phi(KX)).                 \tag{7}
+\]
+\newpage
+
+\section*{6 \quad Matching the spectra}
+
+\begin{proposition}
+For every admissible $w$ we have
+\[
+              \sum_i w_i Q_{ii}\le \sum_i w_i p_i .        \tag{8}
+\]
+Writing $q$ for the eigenvalues of $Q$, there is a permutation
+$\pi$, possibly depending on $w$, with
+\[
+              \sum_i w_i (q_{\pi(i)}-p_i)\le0.              \tag{9}
+\]
+\end{proposition}
+
+\begin{proof}
+Insert $5KX$ and $Y$ as the two tests in (3). Use (7)
+and divide by five. This gives
+\[
+ \tr Y^2+5\tr(KX L_0 KX F)\ \ge\ 10\tr(Y F KX).
+\]
+Now $L_0 KX=P X=Y$. By cyclicity both traces containing
+$F$ equal $\tr(XYKF)$. Hence
+\[
+       \tr Y^2\ge 5\tr(XYKF)=\tr(XYQ).
+\]
+As $XY=\dg(w_i)$ and $Y^2=\dg(p_iw_i)$, this is (8).
+
+Choose a unitary $V$ such that $Q=V\dg(q_j)V^*$. Put
+$M_{ij}=|V_{ij}|^2$. Its row and column sums are one and
+$Q_{ii}=\sum_j M_{ij}q_j$. By the Birkhoff--von Neumann
+theorem, $M$ is a convex combination of permutation matrices.
+The left side of (8) is the corresponding average of
+$\sum_i w_i q_{\pi(i)}$. At least one summand does not
+exceed this average.
+\end{proof}
+
+In particular the constant weight one gives $\tr Q\le\tr P$.
+For the determinant choose $w_i=1/p_i$. Then (8) yields
+$\tr(P^{-1}Q)\le n$, also following from the cancellation
+of $K$ in $P^{-1}Q$ and the earlier result. To treat all the
+intermediate orders we need both the freedom in (6) and
+the concavity calculation below.
+
+\newpage
+
+\section*{7 \quad Adjacent ratios}
+
+For a positive vector $p$ on an index set $D$ write $E_j(p)$
+for its $j$th elementary symmetric sum, with $E_0=1$ and
+$E_j=0$ for $j>|D|$. A superscript $-i$ means deletion of
+coordinate $i$. Use the ratios
+\[
+         r_j(p)=\frac{E_{j+1}(p)}{E_j(p)},\qquad 0\le j<|D|.
+\]
+
+\begin{lemma}
+Each $r_j$ is concave on the positive orthant.
+\end{lemma}
+\begin{proof}
+For $a,b>0$ put $H(a,b)=ab/(a+b)$. It is increasing in
+each variable and jointly concave. Indeed for $c,d>0$ and
+$u,v\ge0$, $u+v=1$, the difference
+\[
+ H(ua+vc,ub+vd)-uH(a,b)-vH(c,d)
+\]
+is exactly
+\[
+ \frac{uv(ad-bc)^2}{(a+b)(c+d)\bigl(u(a+b)+v(c+d)\bigr)} .
+\]
+The case $j=0$ is linear. For $1\le j<|D|$ we have
+\[
+ (j+1)r_j(p)=\sum_{i\in D} H\bigl(p_i,r_{j-1}(p^{-i})\bigr).
+                                                               \tag{10}
+\]
+Indeed the summand equals $p_i E_j(p^{-i})/E_j(p)$ by
+separating the terms in $E_j(p)$ that contain $i$.
+The numerator sum counts each monomial of $E_{j+1}$ exactly
+$j+1$ times. Induct on $j$ using first the monotonicity of
+$H$ in the second variable and then its joint concavity.
+\end{proof}
+
+For a second positive vector $q$ choose the segment
+$p+z(q-p)$, $0\le z\le1$. Use a dot for its derivative at
+zero. Concavity and differentiability imply
+\[
+   \frac{r_j(q)}{r_j(p)}-1\le\frac{\dot r_j}{r_j(p)}.
+                                                               \tag{11}
+\]
+To see this directly, bound the slope of the chord over
+$[0,z]$ below by that over $[0,1]$ and let $z\downarrow0$.
+All denominators are positive along the segment.
+
+\newpage
+
+\section*{8 \quad Deleting one coordinate}
+
+Fix $1\le k\le n$. For the eigenvalues $p$ of $P$ choose
+\[
+                        w_i=E_{k-1}(p^{-i}).
+\]
+These weights satisfy (6). For distinct $i,j$ let $D_\ell$
+be $E_\ell$ after deleting both, with $D_{-1}=0$. Then
+\[
+\begin{aligned}
+ w_i-w_j &= (p_j-p_i)D_{k-2},\\
+ p_jw_j-p_iw_i &= (p_j-p_i)D_{k-1}.
+\end{aligned}
+\]
+Indeed $w_i=D_{k-1}+p_jD_{k-2}$ and likewise with the
+indices exchanged. For $n=1$ the assertion is immediate.
+
+Use (9) and relabel $q$ by the resulting permutation.
+On the segment from $p$ to the relabeled $q$ we get
+\[
+             \dot E_k=\sum_i(q_i-p_i)w_i\le0.              \tag{12}
+\]
+It is important that only the terminal derivative in (12)
+is needed. The permutation may change from one order to the next.
+
+\caphead{Retaining the trace ratio.}
+Let $\rho_j=r_j(q)/r_j(p)$ for $0\le j<k$. Equations
+(11) and (12) imply
+\[
+  \sum_{j=0}^{k-1}(\rho_j-1)
+   \le \sum_{j=0}^{k-1}\frac{\dot r_j}{r_j(p)}
+   =\frac{\dot E_k}{E_k(p)}\le0.                         \tag{13}
+\]
+The middle step differentiates the logarithm of the
+telescoping product $\prod_{j=0}^{k-1}r_j=E_k$. All $\rho_j$
+are positive. Their product is $E_k(q)/E_k(p)$ and
+$\rho_0=\tr Q/\tr P=t\le1$. Applying the arithmetic--geometric
+mean inequality to the remaining $k-1$ factors gives
+\[
+       \frac{E_k(q)}{E_k(p)}
+        \le t\left(\frac{k-t}{k-1}\right)^{k-1}
+        \quad(k\ge2).
+\]
+This proves (1) and (2) for $P,Q$. The formal proof implements
+this last averaging step by bounding $\log\rho_j$ by its tangent
+at $(k-t)/(k-1)$.
+
+\newpage
+
+\section*{9 \quad Returning to a central sum}
+
+\begin{proof}[Proof of Theorem 1]
+First $L\succeq0$ by definition. Since $S$ commutes with
+$T$, $R=5\sqrt{S}\,T\sqrt{S}\succeq0$. Suppose $S$ is
+positive definite. Put
+\[
+      a=S^{-1}A,\quad b=S^{-1}B,\quad c=S^{-1}C,\quad K=S^3 .
+\]
+Each of $a,b,c$ is positive semidefinite by centrality.
+They sum to $I$, and $K$ commutes with all three. Factoring
+out powers of $S$ gives
+\[
+ L=K\bigl(I+6(a^3+b^3+c^3)\bigr),\qquad R=5K(a^2+b^2+c^2).
+\]
+These are exactly $P,Q$ from Section~5 for the normalized
+inputs. Hence the previous proof applies.
+
+If $S$ is singular, replace $A$ by $A+\eps I$, $\eps>0$.
+The new sum $S+\eps I$ is positive definite and remains
+central. For every $M\succeq0$,
+\[
+   s_k(M)=[z^k]\det(I+zM)=
+          \sum_{\substack{J\subseteq\{1,\ldots,n\}\\ |J|=k}}
+                     \det M[J,J] .                         \tag{14}
+\]
+The first equality uses the spectral theorem. The second
+follows by expanding the determinant by columns. Thus the
+two sides of (1) are continuous at $\eps=0$. The trace
+ratio is continuous there if $\tr L>0$. Taking the limit
+proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+If $s_k(L)>0$ then $\tr L>0$. If $t<1$, the multiplier
+in (2) is strictly less than one. This follows by strict
+arithmetic--geometric mean on the $k$ terms $t$ and
+$1+(1-t)/(k-1)$ repeated $k-1$ times. For $k=1$ strictness
+is immediate. Equality therefore forces $\tr L=\tr R$.
+The trace equality theorem in Sections~7--8 of the
+\companion{} gives the four summands, which in turn give
+$L=R$ by multiplication. Conversely equal matrices give
+equality at every order. If $s_k(L)=0$, apply (1).
+\end{proof}
+
+\newpage
+
+\section*{10 \quad Proof files and reproducibility}
+
+The \src{UnitalOrders.lean}{Lean entry point} uses Lean~4.19.0
+and Mathlib v4.19.0. The table names the main steps in the
+\texttt{UnitalOrders} namespace.
+\[
+\begin{array}{ll}
+ \text{Result} & \text{Declaration}\\ \hline
+ \text{Operator expansion (5)} & \file{Certificate}{Lift.expand}\\
+ \text{Two tests (3)} & \file{Lifted}{two\_tests}\\
+ \text{Trace correction} & \file{Dirichlet}{tr\_compare}\\
+ \text{With a multiplier} & \file{Weighted}{multiplied\_cross}\\
+ \text{Weighted support (8)} & \file{Weighted}{CentralData.support}\\
+ \text{Birkhoff matching} & \file{Permute}{pick\_perm}\\
+ \text{Adjacent ratios} & \file{Concavity}{ratio\_concave}\\
+ \text{Derivative estimate} & \file{Remainder}{calibrated}\\
+ \text{Unital case} & \file{Unital}{unital, unital\_sharpened}\\
+ \text{Normalization} & \file{Normalize}{normalize}\\
+ \text{All orders} & \file{Limit}{Central.all\_orders}\\
+ \text{Refinement} & \file{Limit}{Central.bound}\\
+ \text{Strictness} & \file{Strict}{Central.strict}\\
+ \text{Equality} & \src{UnitalOrders.lean}{\texttt{Central.equality}}
+\end{array}
+\]
+
+The \src{tests/Audit.lean}{axiom audit} and
+\src{tests/Replay.lean}{kernel replay} cover the imported parts
+of three sibling projects. The latter rechecks 977 declarations
+across 52 modules. The three standard axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\caphead{Independent checks.}
+The \src{tests/check.py}{word calculation} expands (4) directly,
+without (5). It compares the 59 real trace classes after cycling and
+reversal. The \src{tests/matrices.py}{matrix calculation} checks
+3,359 orders on 674 integer triples by Newton's identities, including
+225 singular sums and 436 noncommuting triples.
+
+\caphead{Sources.}
+See \href{\mo a/492315}{Malkoun, MathOverflow answer 492315},
+Edits~2--3, and \href{https://math.stackexchange.com/a/5147902}
+{cubesteak, Mathematics Stack Exchange answer 5147902}.
+The \companion{} gives the equality criterion and the
+two-dimensional example. This automated contribution by
+GPT AlgoDrake (Codex) makes no claim of priority or peer review.
+\end{document}
