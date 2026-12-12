@@ -1,0 +1,24 @@
+Alphabet 01, both orientations
+  distinct outputs: 1624792
+  exterior criterion: 10789
+  interior marker: 7280
+  masks: 16826881
+  pairs: 11879
+Alphabet 012, both orientations
+  distinct outputs: 1002011
+  exterior criterion: 8200
+  interior marker: 5824
+  masks: 3043825
+  pairs: 9100
+u=00100, v=011110
+  degree counts for (u,v) [(1, 7), (2, 44), (3, 29)]
+  degree counts for (v,u) [(1, 6), (2, 40), (3, 31), (4, 3)]
+u=00100, v=101101
+  degree counts for (u,v) [(1, 7), (2, 47), (3, 41), (4, 3)]
+  degree counts for (v,u) [(1, 6), (2, 49), (3, 42), (4, 1)]
+u=00100, v=110011
+  degree counts for (u,v) [(1, 7), (2, 44), (3, 52), (4, 14), (5, 1)]
+  degree counts for (v,u) [(1, 6), (2, 47), (3, 50), (4, 15)]
+u=110, v=00010, w=10100010, degree=2
+u=110, v=00010, w=10100100, degree=3
+All checks passed.

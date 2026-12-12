@@ -1,0 +1,487 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Singleton insertion spectra with one exceptional letter},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\es}{\varepsilon}
+\newcommand{\M}{\mathsf M}
+\newcommand{\W}{\mathsf V}
+\newcommand{\op}[1]{\overleftarrow{#1}}
+\newcommand{\ct}[1]{s(#1)}
+\newcommand{\LL}[1]{\texttt{#1}}
+\newcommand{\fails}{\mathcal F}
+\newcommand{\ext}{\mathcal E}
+\newcommand{\win}{\mathcal W}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{SINGLETON INSERTION SPECTRA}{\textcolor{ink}{\small INSERTION SPECTRA WITH ONE EXCEPTIONAL LETTER}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Singleton insertion spectra\\[2pt] with one exceptional letter}
+\end{center}
+\begin{abstract}
+Let one source word have the form $x^p y x^q$, with the other source
+arbitrary. For either choice of the inserted word, the minimum insertion
+degrees of the shuffles form an initial interval. We give criteria for
+attaining the two natural bounds coming from the length of the marked
+word. In the base orientation we also characterize equality in a bound
+coming from the other source. The proof compares the expansions of
+constant runs across all possible placements of the letter $y$.
+\end{abstract}
+
+\section{Insertion degrees}
+
+For finite words $u,v$ over any alphabet, a \emph{mask} labels each
+letter of an output by its source, so that the respective subsequences
+are $u$ and $v$. An output with at least one mask is a \emph{shuffle}.
+Take $u$ as inserted word and $v$ as base. The degree of $w$ is the
+least positive $k$ admitting a factorization
+\[
+  u=a_1\cdots a_k,\quad v=b_0\cdots b_k,\quad
+  w=b_0a_1b_1\cdots a_k b_k.
+\]
+Pieces may be empty. Thus the degree is the minimum number of runs of
+the inserted tag in a mask, with a floor of one. Write $D(u,v)$ for
+the set of degrees of all shuffles. In particular $uv$ has degree one.
+
+Hughes asks whether $D(u,v)$ is always an initial interval
+\cite[Conjecture~2]{H}. The unary cases are known
+\cite[Theorem~9]{H}, \cite[Theorem~4]{MZH}. The companion
+note \cite[Theorem~1]{G} treats an exceptional letter at either end.
+
+\begin{theorem}\label{main}
+If either source has at most one letter different from some fixed $x$,
+then $D(u,v)=\{1,\ldots,\max D(u,v)\}$.
+\end{theorem}
+
+We treat the two orientations together. Fix $y\ne x$ and write
+\[
+ M=x^p y x^q,\qquad D_0=D(M,V),\qquad D_1=D(V,M).
+\]
+Here $V$ is arbitrary and $p,q\ge0$. The letter $y$ in $M$ is called
+the marker. The word $V$ may contain arbitrarily many copies of $y$.
+
+\newpage
+\section{An expansion on each side}
+
+Write $\ct A$ for the number of non-$x$ letters in $A$ and set
+$s=\ct V$. An \emph{expansion} of $A$ adds some copies of $x$,
+enlarging the gaps in the unique expression
+\[
+  A=x^{a_0}z_1 x^{a_1}z_2\cdots z_m x^{a_m},
+  \qquad z_i\ne x .
+\]
+Its \emph{charge} is the number of enlarged gaps among
+$a_0,\ldots,a_{m-1}$. The final gap is free. Charge $d$ can be
+obtained with $r$ added copies whenever $d\le\min(r,m)$, by putting
+one copy in each of $d$ chosen gaps and the excess in the final gap.
+If $d<m$ we may leave the first gap untouched. If $d=r$ every added
+copy lies in a distinct charged gap.
+
+A mask cuts $V=LR$ and $w=E y F$ at the marker. Here $E$ expands
+$L$ by $p$ copies and $F$ expands $R$ by $q$ copies. Conversely such
+a \emph{placement} gives a mask. Always read the right side from the
+right, so the two charges $d,e$ belong respectively to $L\to E$ and
+$\op R\to\op F$, where an arrow over a word denotes reversal.
+
+\begin{lemma}\label{cost}
+For a fixed placement, the minimum cost in orientation $0$ is
+$d+e+1$. In orientation $1$, the two costs add before the floor of
+one is applied. The left cost is at most
+$\min(d+1,\max(1,\ct L))$. It equals $d+1$ when $\ct L>0$
+and the first gap is untouched. The analogous assertions hold on
+the right.
+\end{lemma}
+
+\begin{proof}
+In orientation $0$, every charged gap has a run of added letters,
+separated by its following non-$x$ letter from the next such run or
+the marker. Put added letters together in each gap, with the final
+ones next to the marker. This attains $d+e+1$.
+
+In orientation $1$ the base marker separates the two groups of runs.
+If $L$ has a non-$x$ letter, put added letters first in each gap
+except the final one, where they go last. The cost is one plus the
+number of enlarged \emph{internal} gaps. Every such gap forces two
+neighboring non-$x$ letters into distinct runs of $V$. If $L$ is
+unary or empty, it costs at most one.
+\end{proof}
+
+Since $d\le\min(p,\ct L)$ and $e\le\min(q,\ct R)$, we obtain
+\begin{equation}\label{bound}
+ \max D_0\le\min(p+q+1,s+1),\qquad
+ \max D_1\le\min(p+q+2,\max(2,s+1)).
+\end{equation}
+
+\newpage
+\section{Equality in the length bounds}
+
+Call $\win(a,b)$ the following condition on $V$. There are words
+$A,B$ and an integer $i\ge0$ such that
+\[
+ V=A y^i B,\qquad
+ \ct A\ge a,\qquad \ct B\ge b,
+\]
+where $A$ does not end in $y$ and $B$ does not start with $y$.
+This includes an empty run $y^0$ at any cut with neither neighbor
+equal to $y$.
+
+\begin{theorem}\label{window}
+For $\delta\in\{0,1\}$, assume $p,q>0$ if $\delta=1$. Then
+\[
+ p+q+1+\delta\in D_\delta
+ \quad\Longleftrightarrow\quad \win(p+\delta,q+\delta).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose an output has this degree. Every placement has charges $p,q$
+by Lemma~\ref{cost}. Moreover $\ct L\ge p+\delta$ and
+$\ct R\ge q+\delta$, using positivity of $p,q$ in orientation $1$.
+Both final gaps, read towards the marker, are unchanged.
+If $L$ ends in $y$ then $E$ ends in that same letter. Swap its tag
+with the marker tag. This shifts the marker one step to the left
+without changing the output. Repeat until $L$ no longer ends in $y$.
+This proves the required left inequality after removing all terminal
+$y$'s from the original $L$. Starting again at the original placement,
+do the same on the right. The removed letters give $y^i$.
+
+Conversely, take $A,B$ as in the condition. Expand them from the two
+outer ends, with charges $p,q$ and exactly $p,q$ copies added, obtaining
+$S,T$ in ordinary order. For $\delta=1$ leave each outermost gap
+untouched. Use the output
+\[
+                         S y^{i+1} T .
+\]
+This is a shuffle, by placing the marker in the displayed run.
+To see that no placement has the marker to its right, compare the
+left expansion with $A\to S$. Up to each non-$x$ letter of $S$ the
+corresponding native gaps and enlarged gaps are forced, since the
+non-$x$ subsequence is read in order. All $p$ copies have therefore
+been spent by the end of $S$, consuming precisely $A$ from $V$.
+The next $i+1$ letters would have to be native $y$'s, which is
+impossible. The reverse argument excludes earlier placements.
+Thus the two charges and the untouched outer gaps are preserved in
+every placement. Lemma~\ref{cost} proves the assertion.
+\end{proof}
+
+\newpage
+\section{What a missing degree would force}
+
+For the next two sections assume $p,q>0$. We work at an arbitrary
+gap between consecutive non-$x$ letters. For $\delta=1$ we reserve
+the first non-$x$ letter on each side.
+
+\begin{lemma}\label{obstruct}
+Suppose $d,e\ge0$, $d<p$, $e<q$ and
+\begin{equation}\label{frame}
+ V=A z x^c t B,\quad z,t\ne x,\quad
+ \ct A\ge d+\delta,\quad \ct B\ge e+\delta .
+\end{equation}
+If $d+e+2+\delta\notin D_\delta$, then
+\[
+  p=d+1,\quad q=e+1,\quad z=t=y,\quad c\le1,
+\]
+and $A$ does not end in $x$ while $B$ does not start with $x$.
+\end{lemma}
+
+\begin{proof}
+We first describe a construction. Put $f=p-d$, take $0\le g<q-e$,
+and choose $I,J$ such that
+\[
+ I\ge f,\quad J\ge g,\quad I+J=c+f+g,\quad I\ne c .
+\]
+Expand $A$ to $S$ with $d$ copies giving charge $d$. Expand $B$
+from the right to $T$ with $q-g$ copies giving charge $e$ and a
+positive enlargement of the gap next to $t$. For $\delta=1$ leave
+the outermost gaps of $A$ and $B$ unchanged. Consider
+\begin{equation}\label{test}
+                w=S z x^I y x^J t T .
+\end{equation}
+The displayed $y$ is a possible marker. Split $x^c$ into native
+pieces of lengths $I-f$ and $J-g$. The two charges are $d,e+1$.
+This placement costs $d+e+2+\delta$ by Lemma~\ref{cost}.
+
+If every placement uses one of the three displayed letters $z,y,t$
+as marker, this degree is exact. With the marker at $z$, the charge
+$d$ persists on the left and $e+1$ on the right, by matching the
+non-$x$ letters in order. With the marker at $t$, the displayed $y$
+must match the native $t$ and $I\ge c$. Thus $I>c$, supplying an
+additional charge on the left. The two charges are now at least
+$d+1,e$. The reserved outer gaps are unaffected in either case.
+
+We need to exclude more distant placements. A marker strictly after
+$t$ forces the following conditions, denoted by $\fails_R$.
+\begin{equation}\label{right}
+ t=y,\quad I\ge c,\quad
+ \begin{cases}
+  J>0 & \text{if $B$ starts with $x$},\\
+  I+J\le c+f & \text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\newpage
+Indeed, the displayed $z,y$ then correspond to the native $z,t$,
+respectively. Reaching the first of them has used $d$ copies of $x$
+from $M$. The gap of length $I$ uses $I-c$ more. If $B$ starts
+with $x$, at least one such letter must appear before the displayed
+$t$, which in this placement also comes from $V$. Otherwise all
+$J$ letters must be supplied from the remaining $f-(I-c)$ copies.
+
+Write $\fails_L$ for the reflected necessary conditions for a marker
+strictly before $z$. They are obtained by interchanging $t$ with $z$,
+$I$ with $J$, $f$ with $g$, and testing whether $A$ ends in $x$.
+If the desired degree is missing, every choice in \eqref{test} must
+satisfy $\fails_L$ or $\fails_R$.
+
+\paragraph{First choice.}
+Set $g=0$, $I=c+f$, $J=0$. Since $f>0$, our alternatives become
+\[
+  (z=y,\ c=0,\ A\text{ ends in }x)
+  \quad\text{or}\quad
+  (t=y,\ B\text{ does not start with }x).
+\]
+Reversing the words preserves the spectrum. Apply the same construction
+from the opposite end and intersect the alternatives. This forces
+$z=t=y$. Either both indicated neighbors are $x$ and $c=0$, or
+neither neighbor is $x$, counting a missing neighbor as different.
+
+\paragraph{Two neighbors equal to $x$.}
+In this case use $w=S y y y T$, now expanding $A,B$ with all
+$p,q$ copies, charges $d,e$, and both gaps next to the three letters
+enlarged. Keep the same reservation for $\delta=1$. No marker outside
+the triple is possible. From the left, three successive native $y$'s
+would be required although the next letter after the central pair in
+$V$ is $x$. From the right the same argument applies. The middle
+placement has charges $d+1,e+1$. The first or last placement has
+charges $d,e+1$ or $d+1,e$, respectively. Both end placements are
+possible since either adjacent pair can supply the native $yy$.
+This realizes the missing degree, a contradiction.
+
+\paragraph{Neither neighbor equals $x$.}
+If $q\ge e+2$, set $g=1$, $I=c+f$, $J=1$. The sum $I+J$ exceeds
+both $c+f$ and $c+g$, excluding $\fails_R$ and $\fails_L$.
+Thus $q=e+1$, and reversal gives $p=d+1$. Finally, if $c\ge2$,
+set $f=1$, $g=0$, $I=1$, $J=c$. Now $I<c$ excludes $\fails_R$
+and $I+J>c+g$ excludes $\fails_L$. This proves the lemma.
+\end{proof}
+
+\newpage
+\section{Filling the interior}
+
+\begin{proposition}\label{interior}
+Suppose $p,q>0$. If
+\[
+  2\le k\le p+q,\qquad k+2\delta\le s,\qquad
+  k+\delta\notin D_\delta,
+\]
+then $k=p+q$ and $\win(p+\delta,q+\delta)$ fails.
+\end{proposition}
+
+\begin{proof}
+Write $k=d+e+2$ with $0\le d<p$ and $0\le e<q$. For instance,
+take $d=\min(k-2,p-1)$. Choose the $(d+\delta+1)$st non-$x$
+letter of $V$ for $z$ and the next such letter for $t$. There are
+at least $e+\delta$ non-$x$ letters after $t$. Lemma~\ref{obstruct}
+gives $d=p-1$, $e=q-1$, so $k=p+q$. It applies to \emph{every}
+pair $z,t$ satisfying \eqref{frame} with these parameters.
+
+Assume $V=L y^i R$ exhibits $\win(p+\delta,q+\delta)$. Let $z$ be
+the last non-$x$ letter of $L$, and write $L=A z x^a$.
+
+If $i=0$, let $t$ be the first non-$x$ letter of $R$ and write
+$R=x^b t B$. The pair satisfies \eqref{frame}. Thus $z=t=y$ and
+$a+b\le1$. Yet $L$ does not end in $y$ and $R$ does not begin
+with $y$, so both $a,b$ are positive.
+
+If $i>0$, take the first $y$ of $y^i$ as $t$. The pair $z,t$
+satisfies \eqref{frame}, so $z=y$. Hence $a>0$. Next take that
+same $t$ as the left letter of a new pair, and the next non-$x$
+letter as the right letter. This is possible because $\ct R\ge
+q+\delta>0$. There are still at least $q-1+\delta$ non-$x$
+letters after the pair, but its left context $L$ ends in $x$.
+This contradicts Lemma~\ref{obstruct}.
+\end{proof}
+
+For the inserted marker, any missing $k\ge2$ below an attained
+degree satisfies the two inequalities of Proposition~\ref{interior}
+by \eqref{bound}. The only possible higher degree is then $p+q+1$,
+which contradicts Theorem~\ref{window}. This proves the interval
+claim for $D_0$ when $p,q>0$.
+
+For a base marker, a missing $k+1\ge3$ below an attained degree also
+satisfies $k\le p+q$. The same argument applies when $k+2\le s$.
+By \eqref{bound} the one remaining possibility is a missing degree
+$s\ge3$ below an attained degree $s+1$.
+
+\newpage
+\section{An exterior cut for a base marker}
+
+Suppose $s\ge2$. Let $\ext_{p,q}(V)$ mean that for some $i\ge0$
+we have
+\[
+ V=A z x^{i+1},\qquad z\ne x,\qquad h=\ct A=s-1\le p,
+\]
+with this additional condition
+\begin{equation}\label{guard}
+ z=y\ \text{and}\ i\le q\quad\Longrightarrow\quad
+ A\text{ does not end in }x^{p-h}.
+\end{equation}
+Every word ends in $x^0$. Thus \eqref{guard} is restrictive even for
+$p=h$.
+
+\begin{theorem}\label{exterior}
+For $s\ge2$ and $p,q\ge0$,
+\[
+ s+1\in D_1
+ \quad\Longleftrightarrow\quad
+ \ext_{p,q}(V)\ \text{or}\ \ext_{q,p}(\op V).
+\]
+Either condition also implies $s\in D_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose a shuffle has degree $s+1$ and fix a placement. If $V$ has
+non-$x$ letters on both sides of the marker, the two costs sum to
+at most $s$ by Lemma~\ref{cost}. By reversal assume these letters
+all lie on the left. The right part of $V$ must be nonempty since
+otherwise the cost is again at most $s$. Thus the native and output
+words have the form
+\[
+ \begin{aligned}
+ V&=A z x^{a+b},\\
+ w&=S z x^{a+j} y x^{q+b},
+ \end{aligned}
+ \qquad z\ne x,\quad b>0,
+\]
+where $A z x^a$ lies to the left of the marker and $S$ expands $A$
+by $p-j$ copies. Put $h=\ct A=s-1$. The left charge is at most
+$p-j$, giving $h+2\le(p-j)+1+1$, hence $h\le p-j$.
+
+Set $i=a+b-1$. If \eqref{guard} fails then $z=y$, $a\le i\le q$
+and $A$ ends in $x^{p-h}$, hence also in $x^j$. Write $A=Cx^j$.
+Shift the base marker to the displayed $z$. Its left output $S$ is an
+expansion of $C$ by $p$ copies, reassigning the final $j$ native
+copies. The new right output $x^{a+j} y x^{q+b}$ expands
+$x^j y x^{a+b}$ by adding $a$ and $q-a$ copies to the two gaps.
+Consequently the degree is at most $h+1$ by Lemma~\ref{cost}, since
+$h\ge1$. This contradiction proves necessity.
+
+\newpage
+Conversely, by reversal assume $\ext_{p,q}(V)$. Expand $A z$ by
+$h$ copies into $S$, enlarging each internal gap once. This leaves
+the first and last gaps unchanged. For $b=0,1$ put $a=i+1-b$
+and construct
+\[
+             w_b=S x^{a+p-h}\,y\,x^{q+b}.
+\]
+The displayed marker gives left input $A z x^a$ and right input
+$x^b$. By Lemma~\ref{cost} its left cost is $h+1$ and the right cost
+is $b$. There can be no later marker.
+
+An earlier marker would force the displayed $y$ to be the last
+non-$x$ letter of $V$, so $z=y$. Of the final $q+b$ copies,
+$a+b$ must be native. Hence $a\le q$ and there remain exactly $a$
+base copies of $x$ on the right of the earlier marker but before the
+displayed $y$. The run of $a+p-h$ copies immediately before this
+$y$ must therefore include at least $p-h$ native copies. These
+are a suffix of $A$, which violates \eqref{guard} since $i\le a$.
+Thus $w_0,w_1$ have degrees $s,s+1$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Empty sources have only degree one. The unary and endpoint cases
+follow from \cite[Theorem~1]{G}. For an internal marker the interval
+claim in orientation $0$ was proved in Section~5. In orientation $1$,
+degree two occurs whenever a larger degree occurs
+\cite[Theorem~1]{G}. A missing degree at least three below a higher
+one would have to be $s$ with $s+1$ attained, by Section~5.
+Theorem~\ref{exterior} excludes this.
+\end{proof}
+
+\section{An example}
+
+Take $M=00100$. Each word $V$ below has four nonzero letters.
+The table counts distinct outputs at each minimum degree.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{$D(M,V)$}&\multicolumn{4}{c}{$D(V,M)$}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+$V$ & 1 & 2 & 3 & 4 & 5 & 1 & 2 & 3 & 4\\
+\midrule
+$011110$&7&44&29&0&0&6&40&31&3\\
+$101101$&7&47&41&3&0&6&49&42&1\\
+$110011$&7&44&52&14&1&6&47&50&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row uses all $\binom{11}5=462$ choices of positions for $M$.
+Thus the lengths and $s$ together do not determine $\max D_0$.
+
+\newpage
+\section{The exterior construction in two masks}
+
+Take $M=00010$ as base and $V=110$ as inserted word. Here
+$p=3$, $q=1$, $A=1$, $z=y=1$, $h=1$ and $i=0$.
+Condition~\eqref{guard} holds because $A$ does not end in $00$.
+The construction of Theorem~\ref{exterior} gives $S=101$.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm]
+  \foreach \j/\h/\c/\k in {
+    1/0/1/ink,2/0/0/warm,3/0/1/ink,4/0/0/ink,5/0/0/warm,6/0/0/warm,7/0/1/warm,8/0/0/warm,
+    1/-1.2/1/ink,2/-1.2/0/warm,3/-1.2/1/ink,4/-1.2/0/warm,5/-1.2/0/warm,6/-1.2/1/warm,7/-1.2/0/ink,8/-1.2/0/warm}{
+    \node[fill=\k!10,draw=\k!65,minimum size=6.5mm,rounded corners=1.2pt,
+          text=\k] at (\j,\h) {\bfseries\c};
+  }
+  \node[anchor=east] at (0.25,0) {$w_0$};
+  \node[anchor=east] at (0.25,-1.2) {$w_1$};
+  \node[anchor=west] at (8.75,0) {degree $2$};
+  \node[anchor=west] at (8.75,-1.2) {degree $3$};
+  \node[anchor=east,text=ink] at (4.4,-2.35) {inserted $V=110$};
+  \node[anchor=west,text=warm] at (4.6,-2.35) {base $M=00010$};
+\end{tikzpicture}
+\end{center}
+
+In each row, designating an earlier $1$ as marker would require
+at least two native zeros before the last $1$, contrary to $V=110$.
+
+\paragraph{Scope and verification.}
+The results concern the minimum degrees for a single pair of words.
+The unrestricted interval question and the stronger question about
+exchanging whole runs in a minimum mask \cite[\S10]{MZH} remain open.
+The accompanying Lean~4.19 formalization uses arbitrary letter types.
+It imports the endpoint and degree-two results of \cite{G}. Independent
+enumeration checks both orientations on binary and ternary inputs
+using $19\,870\,706$ masks in total. The source index specifies the
+ranges, theorem names and verification commands. An automated
+assistant prepared the note, the formalization and the check program.
+
+\begin{thebibliography}{9}
+\bibitem{H} C. E. Hughes. \emph{Undecidability of Adjacent Equality for
+Insertion, Shuffle, and Crossover Language Operations}.
+\href{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2} (2026).
+\bibitem{MZH} H. Ma, W. Zhang and C. E. Hughes. \emph{Block-exchange
+descent for insertion: commuting projections and minimum masks}.
+\href{https://arxiv.org/abs/2610.39941v2}{arXiv:2610.39941v2} (2026).
+\bibitem{G} \emph{The first possible gap in singleton insertion
+spectra}. Companion note and Lean proofs in the
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-no-gap}{solved-problems repository} (2026).
+\end{thebibliography}
+\end{document}

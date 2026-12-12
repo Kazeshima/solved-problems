@@ -1,0 +1,84 @@
+Singleton.Blocks (55 theorem declarations)
+NoGap.Words (17 theorem declarations)
+NoGap.Weave (19 theorem declarations)
+NoGap.Shape (18 theorem declarations)
+NoGap.Probe (9 theorem declarations)
+NoGap.Unary (6 theorem declarations)
+NoGap.Terminal (19 theorem declarations)
+NoGap.Classification (17 theorem declarations)
+NoGap.Mask (31 theorem declarations)
+NoGap.Cost (8 theorem declarations)
+NoGap.Slides (3 theorem declarations)
+NoGap.Apart (13 theorem declarations)
+NoGap.Buffer (3 theorem declarations)
+NoGap.Rigid (8 theorem declarations)
+NoGap.Transfer (6 theorem declarations)
+NoGap.Interval (14 theorem declarations)
+NoGap.Drops (18 theorem declarations)
+NoGap.Upper (9 theorem declarations)
+NoGap.Expansion (26 theorem declarations)
+NoGap.ExpansionBound (9 theorem declarations)
+NoGap.Tails (4 theorem declarations)
+NoGap.Marker (10 theorem declarations)
+NoGap.DualUpper (20 theorem declarations)
+NoGap.DualBound (13 theorem declarations)
+NoGap.DualWitness (4 theorem declarations)
+checked Hughes.Gap.Expansion.mono with [propext, Quot.sound]
+Marker.Charge (11 theorem declarations)
+Marker.Anchor (9 theorem declarations)
+Marker.Frame (11 theorem declarations)
+Marker.Ends (10 theorem declarations)
+checked Hughes.Gap.Side.pay with [propext, Quot.sound, Classical.choice]
+Marker.Side (15 theorem declarations)
+checked Hughes.Gap.Expansion.join with [propext, Quot.sound]
+Marker.Join (3 theorem declarations)
+checked Hughes.Gap.marked_lower with [propext, Classical.choice, Quot.sound]
+Marker.Masked (6 theorem declarations)
+checked Hughes.Gap.certify with [propext, Quot.sound, Classical.choice]
+Marker.Certificate (6 theorem declarations)
+checked Hughes.Gap.single_side with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.triple with [Classical.choice, propext, Quot.sound]
+Marker.Witness (3 theorem declarations)
+checked Hughes.Gap.base_split with [propext, Quot.sound]
+Marker.BaseMask (5 theorem declarations)
+checked Hughes.Gap.FreeFirst.cost with [propext, Quot.sound]
+Marker.Free (11 theorem declarations)
+checked Hughes.Gap.triple_base with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.single_base with [propext, Classical.choice, Quot.sound]
+Marker.BaseCertificate (12 theorem declarations)
+checked Hughes.Gap.Absent.necessary with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.Missing.necessary with [Classical.choice, propext, Quot.sound]
+Marker.Obstruction (28 theorem declarations)
+checked Hughes.Gap.Absent.boundary with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.Missing.boundary with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.below_boundary with [propext, Classical.choice, Quot.sound]
+Marker.Select (21 theorem declarations)
+checked Hughes.Gap.marker_bound with [propext, Classical.choice, Quot.sound]
+Marker.Place (15 theorem declarations)
+checked Hughes.Gap.full_of_window with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.full_iff with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.window_of_full with [propext, Classical.choice, Quot.sound]
+Marker.Maximum (12 theorem declarations)
+checked Hughes.Gap.window_witness with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.boundary_witness with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.marker_interval with [Classical.choice, propext, Quot.sound]
+Marker.Interval (27 theorem declarations)
+checked Hughes.Gap.base_marker_bound with [propext, Classical.choice, Quot.sound]
+Marker.BaseMaximum (13 theorem declarations)
+checked Hughes.Gap.base_interior with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.base_full_iff with [propext, Classical.choice, Quot.sound]
+Marker.BaseWindow (15 theorem declarations)
+checked Hughes.Gap.edge_witness with [propext, Classical.choice, Quot.sound]
+Marker.Edge (14 theorem declarations)
+Marker.Shift (5 theorem declarations)
+checked Hughes.Gap.exterior with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.edge_iff with [propext, Classical.choice, Quot.sound]
+Marker.Exterior (21 theorem declarations)
+NoGap.DualTail (8 theorem declarations)
+NoGap.Dual (12 theorem declarations)
+checked Hughes.Gap.either_marker_interval with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.base_marker_interval with [Classical.choice, propext, Quot.sound]
+Marker.Both (13 theorem declarations)
+Marker (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+665 theorem declarations passed, including 31 principal claims
