@@ -1,0 +1,269 @@
+NextMoment.Cover.Failed.skeleton.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D : Finset E} (h : G.Failed U D) :
+  ∃ L ⊆ D, G.Failed U L ∧ L.card = U.card
+NextMoment.Cover.fork_count.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  {G : Cover V E I} {U : Finset V} {D : Finset E} {u : V} {e : E} (h : G.Failed U D) (hm : G.Minimum U) (hu : u ∈ U)
+  (he : e ∉ D) (ht : G.Touch u e) (ho : G.l e ∈ U ∧ G.r e ∈ U) (R : Finset (Finset E)) (rs : R ⊆ G.options D u)
+  (hh : ∀ S ∈ R, S ∈ G.options (insert e D) u ∧ insert e S ∈ G.options (insert e D) u) : G.factor u * R.card ≤ 2
+NextMoment.Cover.extension_cost.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D L : Finset E} {u : V} (h : G.Failed U L) (hm : G.Minimum U)
+  (hu : u ∈ U) (ho : G.On U D) (hs : L ⊆ D) :
+  G.factor u * (G.options D u).card ≤ G.factor u * (G.options L u).card + 2 * (G.star (D \ L) u).card
+NextMoment.Cover.split_bound.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D : Finset E} (h : G.Failed U D) (hm : G.Minimum U) (b : V → ℝ)
+  (hb : ∀ v ∈ U, 0 ≤ b v ∧ b v ≤ 1) : G.cost b U D ≤ 4 * (↑U.card + 1) - 4 * ∑ v ∈ U, (1 - b v) + 2 * G.excess b U D
+NextMoment.Parameters.drift_pos.{u_1} {E : Type u_1} (P : Parameters E) {L : Finset E} (h : L.Nonempty) : 0 < P.drift L
+NextMoment.Cover.removal_mass.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] (P : Parameters E) (A : Finset E) (G : Cover V E I) (U : Finset V) (e : E) :
+  ∑ D ∈ {D ∈ G.family A U | e ∈ G.removable U D}, G.wt P A U D ≤ P.prob e * ∑ D ∈ G.family A U, G.wt P A U D
+NextMoment.Cover.aggregate.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  (G : Cover V E I) (P : Parameters E) (A : Finset E) (U : Finset V) (hm : G.Minimum U) :
+  2 * G.margin P A U * G.mass P A U ≤ G.nextTerm P A U
+NextMoment.Cover.nextTerm_pos.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] (G : Cover V E I) (P : Parameters E) (A : Finset E) (U : Finset V) (hm : G.Minimum U)
+  (hne : (G.family A U).Nonempty) : 0 < G.nextTerm P A U
+NextMoment.jet_mul.{u_1, u_2} {V : Type u_1} {A : Type u_2} [DecidableEq V] [Fintype V] [DecidableEq A] (l : A → V)
+  (P Q : MvPolynomial V ℝ) : jet l (P * Q) = conv (jet l P) (jet l Q)
+NextMoment.Gas.jet_Z.{u_1, u_2, u_3} {V : Type u_1} {A : Type u_2} [DecidableEq V] [Fintype V] [DecidableEq A]
+  (l : A → V) {I : Type u_3} [Fintype I] [DecidableEq I] [Fintype A] (M : Gas (V × I)) (b : V × I → ℝ) (x : I)
+  (T : Finset A) : jet l (M.Z b) T = ∑ f ∈ assignments x T, M.activity b (Gas.site l f) T
+NextMoment.Gas.jet_N.{u_1, u_2, u_3} {V : Type u_1} {A : Type u_2} [DecidableEq V] [Fintype V] [DecidableEq A]
+  (l : A → V) {I : Type u_3} [Fintype I] [DecidableEq I] [Fintype A] {T : Finset A} {i : A} (M : Gas (V × I))
+  (b : V × I → ℝ) (x : I) (hi : i ∉ T) :
+  jet l (M.N b (l i) x) T = ∑ f ∈ assignments x T, M.activity b (Gas.site l f) (insert i T)
+NextMoment.Cover.mayer.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  {G : Cover V E I} {T : Finset V} (A : Finset E) (b : V → ℝ) (w : E → ℝ) [DecidableEq I] [Fintype I] [Fintype V]
+  (ha : G.a ∉ T) :
+  ∑ f ∈ assignments G.x T, G.boltz A b w (insert G.a T) f = conv (G.clusterSum A b w) (G.moment A b w) T
+NextMoment.Cover.ratio_jet.{u_1, u_2, u_3, u_4} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} {T : Finset V} {X : Type u_4} [DecidableEq X] [DecidableEq I]
+  {l : V → X} {M₁ : Gas (X × I)} {b : X → ℝ} {w : E → ℝ} {a : X} {M₀ : Gas (X × Unit)} [Fintype X] [Fintype I]
+  [Fintype V] {d : ℕ} (h : G.Represents A l w M₁ a b (insert G.a T))
+  (h₀ : G.base.Represents A l w M₀ a b (insert G.a T)) (ha : G.a ∉ T) (ht : T.card ≤ d) :
+  jet l (Cover.ratio M₁ M₀ a G.x b d) T = G.defect A (b ∘ l) w (insert G.a T)
+NextMoment.Cover.Model.response.{u_1, u_2, u_3, u_4, u_5} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} {Y : Type u_4} {B : Type u_5} [DecidableEq Y] [DecidableEq B]
+  {F : Cover Y B I} {l : Y → V} {o : B → Option E} {J : Finset B} {R₀ : Finset Y} [DecidableEq I] [Fintype I]
+  [Fintype V] [Fintype Y] (h : G.Model A F J l o) (P : Parameters E) {d : ℕ} (ha : F.a ∉ R₀) (ht : R₀.card ≤ d) :
+  jet l (G.response A P d) R₀ = F.defect J (G.vertex P A ∘ l) (Cover.slotWeights o P.tau) (insert F.a R₀)
+NextMoment.Cover.Model.failed.{u_1, u_2, u_3, u_4, u_5} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} {Y : Type u_4} {B : Type u_5} [DecidableEq Y] [DecidableEq B]
+  {F : Cover Y B I} {l : Y → V} {o : B → Option E} {J H : Finset B} {R₀ : Finset Y} (h : G.Model A F J l o) (hs : H ⊆ J)
+  (hd : F.Failed R₀ H) : G.Failed (Finset.image l R₀) (Cover.projected A o H)
+NextMoment.Cover.both_failed.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D L : Finset E} {u : V} {i : E} (h : G.Failed U (D ∪ L))
+  (hu : u ∈ U) (hi : i ∈ D) (hj : i ∈ L) (ht : G.Touch u i) :
+  (G.double u).Failed (Cover.twice U) (Cover.ordinarySet D L)
+NextMoment.Cover.survives_iff.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D L : Finset E} {u : V} {A : Finset E} (h : G.Failed U (D ∪ L))
+  (hu : u ∈ U) (hs : L ⊆ G.star A u) (hd : Disjoint D L) :
+  G.Survives (D ∪ L) u L ↔ ¬(G.double u).Failed (Cover.twice U) (Cover.ordinarySet D L)
+NextMoment.Cover.double_defect.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {U : Finset V} {u : V} (G : Cover V E I) (P : Parameters E) (A : Finset E) (hu : u ∈ U) :
+  (G.double u).defect (G.doubleSet A u) (G.vertex P A ∘ Cover.label u) (Cover.slotWeights Cover.nameOf P.tau)
+      (Cover.twice U) =
+    -(G.vertex P A u * G.splitMass P A U u)
+NextMoment.Cover.response_vanish.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} {m : V →₀ ℕ} (P : Parameters E)
+  (A : Finset E) (ht : m.degree ≤ d) (hn : ∀ (D : Finset E), ¬G.Failed (footprint G.a m) D) :
+  MvPolynomial.coeff m (G.response A P d) = 0
+NextMoment.Cover.response_key.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (A : Finset E) (ht : U.card ≤ d + 1) (ha : G.a ∈ U) : MvPolynomial.coeff (key G.a U) (G.response A P d) = G.mass P A U
+NextMoment.Cover.response_repeat.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {u : V} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ}
+  (P : Parameters E) (A : Finset E) (ht : U.card ≤ d) (ha : G.a ∈ U) (hu : u ∈ U) :
+  2 * MvPolynomial.coeff (repeated G.a U u) (G.response A P d) =
+    -(G.vertex P A u * (↑(G.factor u) * G.splitMass P A U u))
+NextMoment.Cover.First.leading.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) : (PowerSeries.coeff ℝ (d - 1)) (G.diagonal P A d) = G.totalMass P A d
+NextMoment.Cover.First.second.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) :
+  2 * (PowerSeries.coeff ℝ d) (G.diagonal P A d) =
+    2 * G.totalMass P A (d + 1) + G.totalNext P A d - 4 * (↑d + 1) * G.totalMass P A d
+NextMoment.HighField.linear_basis (i n : ℕ) :
+  HighField.linear n (HighField.fieldVar ^ i * HighField.spin) = if i = n then 4 ^ n else 0
+NextMoment.HighField.Represents.unique {P : Series} {q : ℕ → ℝ} (h : HighField.Represents P q) : q = HighField.moment P
+NextMoment.HighField.change_variable.{u_1, u_2} {n d : ℕ} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype I] [DecidableEq I] (M : Gas (V × I)) (B : Gas (V × Unit)) (a : V) (x : I) (b : V → ℝ) (hd : n ≤ d) :
+  4 ^ (n + 1) *
+      (HighField.moment (HighField.magnetization M a x b) (n + 1) -
+        HighField.moment (HighField.magnetization B a () b) (n + 1)) =
+    2 * HighField.readout n ((uniform V) (Cover.ratio M B a x b d))
+NextMoment.Cover.q_spec.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  [Fintype I] [Fintype V] [DecidableEq I] (G : Cover V E I) (P : Parameters E) (A : Finset E) :
+  HighField.Represents (G.mag P A) (G.q P A)
+NextMoment.Cover.First.leading_exact.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) : 4 ^ d * (G.q P A d - G.base.q P A d) = 2 * G.totalMass P A d
+NextMoment.Cover.First.next_exact.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) :
+  4 ^ (d + 1) * (G.q P A (d + 1) - G.base.q P A (d + 1)) = 2 * G.totalMass P A (d + 1) + G.totalNext P A d
+NextMoment.Cover.First.lower_bound.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) :
+  2 * G.totalMass P A (d + 1) + 2 * G.totalMargin P A d ≤ 4 ^ (d + 1) * (G.q P A (d + 1) - G.base.q P A (d + 1))
+NextMoment.Cover.First.ratio_bound.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) :
+  P.drift (G.star A G.a) * (G.q P A d - G.base.q P A d) < 4 * (G.q P A (d + 1) - G.base.q P A (d + 1))
+NextMoment.Cover.First.strict.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) : G.base.q P A d < G.q P A d ∧ G.base.q P A (d + 1) < G.q P A (d + 1)
+NextMoment.Cover.dichotomy.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) :
+  G.q P Finset.univ = G.base.q P Finset.univ ∨
+    ∃ d,
+      G.First Finset.univ d ∧
+        2 ≤ d ∧
+          d ≤ Fintype.card V ∧
+            (∀ k < d, G.q P Finset.univ k = G.base.q P Finset.univ k) ∧
+              G.base.q P Finset.univ d < G.q P Finset.univ d ∧
+                G.base.q P Finset.univ (d + 1) < G.q P Finset.univ (d + 1)
+NextMoment.Cover.through_three.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) (k : ℕ)
+  (hk : k ≤ 3) : G.base.q P Finset.univ k ≤ G.q P Finset.univ k
+NextMoment.Cover.connected_equal_iff.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E)
+  (hc : G.Conn Finset.univ Finset.univ) : G.q P Finset.univ = G.base.q P Finset.univ ↔ ∃ f, G.Section Finset.univ f
+NextMoment.Cover.Sparse.compare.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E] {g k : ℕ}
+  (hg : G.Sparse g) (hk : k ≤ g + 1) : G.base.q P Finset.univ k ≤ G.q P Finset.univ k
+NextMoment.Cover.Simple.through_four.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E]
+  (h : G.Simple) (k : ℕ) (hk : k ≤ 4) : G.base.q P Finset.univ k ≤ G.q P Finset.univ k
+NextMoment.Cover.physical_q.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) (G : Cover V E I) (A : Finset E) (f : ℕ → ℝ) :
+  (∀ (d : ℕ),
+      PowerSeries.X ^ (d + 1) ∣ Cover.signedSum P G A - HighField.expansion f d * Cover.sumOn P G A Finset.univ) ↔
+    f = G.q P A
+NextMoment.Cover.root_skeleton.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D S : Finset E} (h : G.Failed U D) (hm : G.Minimum U)
+  (hs : S ∈ G.options D G.a) (h0 : S ≠ ∅) (h1 : S ≠ G.star D G.a) : G.Cyclic U D
+NextMoment.Cover.acyclic_root.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D : Finset E} (h : G.Failed U D) (hm : G.Minimum U)
+  (hn : ¬G.Cyclic U D) : (G.options D G.a).card ≤ 2
+NextMoment.Cover.no_branch.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  {G : Cover V E I} {U : Finset V} {D : Finset E} {u : V} (h : G.Failed U D) (ht : ∀ v ∈ U, (G.star D v).card = 2)
+  (hu : u ∈ U) (hne : u ≠ G.a) (p : V → Prop) (b : G.Branch U D u p) : False
+NextMoment.Cover.Cyclic.rest.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D : Finset E} {u : V} (hr : G.Cyclic U D) (hm : G.Minimum U)
+  (ho : G.On U D) (hu : u ∈ U.erase G.a) : G.factor u * (G.options D u).card ≤ 4
+NextMoment.Cover.group_cost.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  {G : Cover V E I} {U : Finset V} {D : Finset E} {t : Bool} (h : G.Failed U D) (hm : G.Minimum U)
+  (hc : G.InClass U D t) (b : V → ℝ) (hb : ∀ v ∈ U, 0 ≤ b v ∧ b v ≤ 1) :
+  G.cost b U D ≤
+    4 * (↑U.card + 1) - 4 * (Cover.scale t * (1 - b G.a) + ∑ v ∈ U.erase G.a, (1 - b v)) + 2 * G.relief b U D t
+NextMoment.Cover.charge_delete.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {U : Finset V} {D : Finset E} {e : E} {A : Finset E} {t : Bool}
+  (h : D ∈ G.group A U t) (he : e ∈ G.charge U D t) : D.erase e ∈ G.group A U t
+NextMoment.Cover.charge_weight.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] (G : Cover V E I) (P : Parameters E) (A : Finset E) (U : Finset V) (t : Bool) (e : E) :
+  ∑ D ∈ {D ∈ G.group A U t | e ∈ G.charge U D t}, G.wt P A U D ≤ P.prob e * ∑ D ∈ G.group A U t, G.wt P A U D
+NextMoment.Cover.slack_pos.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  (G : Cover V E I) (P : Parameters E) (A : Finset E) (t : Bool) (v : V) (hv : (G.star A v).Nonempty) :
+  0 < G.slack P A t v
+NextMoment.Cover.type_strict.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] (G : Cover V E I) (P : Parameters E) (A : Finset E) (U : Finset V) (t : Bool) (hm : G.Minimum U)
+  (hn : (G.group A U t).Nonempty) :
+  4 * (1 - G.vertex P A G.a) * Cover.scale t * G.groupMass P A U t < G.groupNext P A U t
+NextMoment.Cover.refined.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  (G : Cover V E I) (P : Parameters E) (A : Finset E) (U : Finset V) (hm : G.Minimum U)
+  (hne : (G.family A U).Nonempty) :
+  4 * (1 - G.vertex P A G.a) * (G.mass P A U + G.groupMass P A U true) < G.nextTerm P A U
+NextMoment.Cover.q_one.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  [Fintype I] [Fintype V] [DecidableEq I] (G : Cover V E I) (P : Parameters E) (A : Finset E) :
+  G.q P A 1 = (1 - G.vertex P A G.a) / 2
+NextMoment.Cover.First.mixed.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) :
+  G.q P A 1 * (G.q P A d - G.base.q P A d + 2 * G.cycleMass P A d / 4 ^ d) + 2 * G.totalMass P A (d + 1) / 4 ^ (d + 1) <
+    G.q P A (d + 1) - G.base.q P A (d + 1)
+NextMoment.Cover.First.sharp.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) : G.q P A 1 * (G.q P A d - G.base.q P A d) < G.q P A (d + 1) - G.base.q P A (d + 1)
+NextMoment.Cover.First.twice.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} {A : Finset E} [Fintype I] [Fintype V] [DecidableEq I] {d : ℕ} (P : Parameters E)
+  (h : G.First A d) (hall : G.cycleMass P A d = G.totalMass P A d) :
+  2 * G.q P A 1 * (G.q P A d - G.base.q P A d) < G.q P A (d + 1) - G.base.q P A (d + 1)
+NextMoment.Cover.GirthGE.gap.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E] {g : ℕ}
+  (h : G.GirthGE g) :
+  2 * G.q P Finset.univ 1 * (G.q P Finset.univ g - G.base.q P Finset.univ g) ≤
+    G.q P Finset.univ (g + 1) - G.base.q P Finset.univ (g + 1)
+NextMoment.Cover.GirthGE.equality.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E] {g : ℕ}
+  (h : G.GirthGE g) :
+  2 * G.q P Finset.univ 1 * (G.q P Finset.univ g - G.base.q P Finset.univ g) =
+      G.q P Finset.univ (g + 1) - G.base.q P Finset.univ (g + 1) ↔
+    ∀ (U : Finset V), U.card ≤ g + 1 → ∀ (D : Finset E), ¬G.Failed U D
+NextMoment.Cover.GirthGE.centered.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E] {g : ℕ}
+  (h : G.GirthGE g) (hg : 1 ≤ g) :
+  G.base.q P Finset.univ (g + 1) - 2 * G.base.q P Finset.univ 1 * G.base.q P Finset.univ g +
+      G.base.q P Finset.univ 1 ^ 2 * G.base.q P Finset.univ (g - 1) ≤
+    G.q P Finset.univ (g + 1) - 2 * G.q P Finset.univ 1 * G.q P Finset.univ g +
+      G.q P Finset.univ 1 ^ 2 * G.q P Finset.univ (g - 1)
+NextMoment.Cover.second_to_third.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) :
+  2 * G.q P Finset.univ 1 * (G.q P Finset.univ 2 - G.base.q P Finset.univ 2) ≤
+    G.q P Finset.univ 3 - G.base.q P Finset.univ 3
+NextMoment.Cover.Simple.third_to_fourth.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] {G : Cover V E I} [Fintype I] [Fintype V] [DecidableEq I] (P : Parameters E) [Fintype E]
+  (h : G.Simple) :
+  2 * G.q P Finset.univ 1 * (G.q P Finset.univ 3 - G.base.q P Finset.univ 3) ≤
+    G.q P Finset.univ 4 - G.base.q P Finset.univ 4
+NextMoment.Cover.unicyclic.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  {G : Cover V E I} {U : Finset V} {D : Finset E} (h : G.Failed U D) (hm : G.Minimum U) (hc : D.card = U.card)
+  (b : V → ℝ) : 4 * (↑U.card + 1) - G.cost b U D = ∑ v ∈ U, (1 - b v) * 2 ^ G.adjusted D v
+NextMoment.Shape.connected (s : Shape) : s.net.Conn Finset.univ Finset.univ
+NextMoment.Shape.girth (s : Shape) : s.net.GirthGE s.g
+NextMoment.Shape.girth_exact (s : Shape) : ¬s.net.GirthGE (s.g + 1)
+NextMoment.Shape.first (s : Shape) : s.net.First Finset.univ s.d
+NextMoment.Shape.delta_first (s : Shape) (P : Parameters s.Node) : 4 ^ s.d * s.delta P s.d = 2 * s.weight P
+NextMoment.Shape.delta_next (s : Shape) (P : Parameters s.Node) :
+  s.delta P (s.d + 1) = (s.price P / 8 + s.net.vertex P Finset.univ s.near * P.tau s.near / 4) * s.delta P s.d
+NextMoment.Shape.Setting.mean {s : Shape} {β : ℝ} (p : s.Setting β) : s.net.q p.data Finset.univ 1 = (1 - β) / 2
+NextMoment.Shape.Setting.ratio_le {s : Shape} {β : ℝ} (p : s.Setting β) :
+  s.delta p.data (s.d + 1) ≤ (↑s.kappa * ((1 - β) / 2) + (3 * ↑s.d + 1 / β) * (1 - p.t)) * s.delta p.data s.d
+NextMoment.Shape.approach (s : Shape) {μ ε : ℝ} (h0 : 0 < μ) (h1 : μ < 1 / 2) (he : 0 < ε) :
+  ∃ P, s.net.q P Finset.univ 1 = μ ∧ s.delta P (s.d + 1) / s.delta P s.d < ↑s.kappa * μ + ε
+NextMoment.Shape.Realizes (s : Shape) (V E I : Type) [DecidableEq V] [DecidableEq E] [DecidableEq I] [Fintype V]
+  [Fintype E] [Fintype I] (μ r : ℝ) : Prop
+NextMoment.Shape.ratios (s : Shape) (μ : ℝ) : Set ℝ
+NextMoment.Shape.infimum (s : Shape) {μ : ℝ} (h0 : 0 < μ) (h1 : μ < 1 / 2) :
+  IsGLB (s.ratios μ) (↑s.kappa * μ) ∧ ↑s.kappa * μ ∉ s.ratios μ
+NextMoment.Cover.prefix_iff.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V] [DecidableEq E]
+  [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) (r : ℕ) :
+  (∀ k ≤ r, G.q P Finset.univ k = G.base.q P Finset.univ k) ↔
+    ∀ (U : Finset V), U.card ≤ r → ∀ (D : Finset E), ¬G.Failed U D
+NextMoment.Cover.prefix_plus_two.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) (r : ℕ)
+  (he : ∀ k ≤ r, G.q P Finset.univ k = G.base.q P Finset.univ k) (k : ℕ) (hk : k ≤ r + 2) :
+  G.base.q P Finset.univ k ≤ G.q P Finset.univ k
+NextMoment.Cover.spin_comparison.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [DecidableEq V]
+  [DecidableEq E] [Fintype I] [Fintype V] [DecidableEq I] [Fintype E] (G : Cover V E I) (P : Parameters E) {f g : ℕ → ℝ}
+  (hf : G.HighFieldCoefficients P f) (hg : G.base.HighFieldCoefficients P g) :
+  f = g ∨
+    ∃ d,
+      2 ≤ d ∧
+        d ≤ Fintype.card V ∧
+          (∀ k < d, f k = g k) ∧ g d < f d ∧ f 1 * (f d - g d) < f (d + 1) - g (d + 1) ∧ g (d + 1) < f (d + 1)
+'NextMoment.Shape.infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.spin_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.First.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.First.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.GirthGE.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.GirthGE.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.second_to_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.Simple.third_to_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.First.next_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.connected_equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.through_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.Simple.through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextMoment.Cover.prefix_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 785 theorems in NextMoment. Axioms used: [propext, Quot.sound, Classical.choice]

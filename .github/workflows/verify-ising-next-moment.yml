@@ -1,0 +1,49 @@
+name: Verify sharp successive moment gaps on Ising covers
+
+on:
+  push:
+    paths:
+      - 'problems/ising-next-moment/**'
+      - '.github/workflows/verify-ising-next-moment.yml'
+  pull_request:
+    paths:
+      - 'problems/ising-next-moment/**'
+      - '.github/workflows/verify-ising-next-moment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/ising-next-moment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check physical spin sums, split counts and sharpness examples
+        run: |
+          python -B tests/spins.py > "$RUNNER_TEMP/spins.log"
+          diff -u tests/spins.log "$RUNNER_TEMP/spins.log"
+          python -B tests/sharp.py > "$RUNNER_TEMP/sharp.log"
+          diff -u tests/sharp.log "$RUNNER_TEMP/sharp.log"
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean tests/Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run tests/Replay.lean

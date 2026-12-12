@@ -1,0 +1,891 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.14}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Sharp successive moment gaps on Ising covers)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/ising-next-moment/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\file}[2]{\src{NextMoment/#1.lean}{\texttt{#2}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\Delta}
+\newcommand{\del}{\partial}
+\newcommand{\degg}{\operatorname{deg}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\core}{\mathrm{core}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Sharp successive moment gaps on Ising covers\par}
+  \vspace{7pt}
+  {\large Two orders of the high-field conjecture at any root\par}
+  \vspace{9pt}
+  {\small Solved problems project \quad$\cdot$\quad December 2026}
+\end{center}
+
+\begin{abstract}
+Let \(d\) be the first moment at which the rooted Lee--Yang measures
+of a finite ferromagnetic Ising cover and its base differ.
+We prove that both this gap and the next are positive.
+At fixed first moment \(\mu\), girth \(g\) and order \(d\), the
+infimum of the ratio of these gaps is \(2\mu\) if \(d=g\) and
+\(\mu\) otherwise. Double covers suffice to approach either bound.
+The proof counts splittings of one repeated vertex in a connected
+graph expansion. Individual terms can have the wrong sign.
+Grouping the edge sets by the position of the root gives the
+sharp constants. The comparisons and optimality are verified in Lean.
+\end{abstract}
+
+\section*{1 \quad The result}
+
+Let \(G\) be a finite connected loopless multigraph with edge couplings
+\(0<J_e<\infty\). Let \(H\to G\) be a finite cover with the same
+couplings on lifted edges. Fix \(x\) above \(a\). In a uniform field \(h\),
+define \(q_j\) by the expansion at \(w=0\),
+\[
+ \langle\sigma_y\rangle_{X,h}
+   =\tanh h\sum_{j\ge0}q_j(X,y) w^j,\qquad
+ w=1-\tanh^2 h .
+\]
+Write \(\D_j=q_j(H,x)-q_j(G,a)\), \(\mu=q_1(G,a)=q_1(H,x)\).
+
+\begin{theorem}\label{main}
+Unless the component of \(x\) is a copy of the base over \(G\), the
+least \(d\) with \(\D_d\ne0\) exists. With \(g\) the girth of \(G\),
+\[
+ g\le d\le |V(G)|,\qquad
+ \D_d>0,\qquad \frac{\D_{d+1}}{\D_d}>
+ \begin{cases}
+  2\mu& d=g,\\
+  \mu& d>g .
+ \end{cases} \tag{1}
+\]
+For each pair \(2\le g\le d\) and each \(0<\mu<1/2\), the
+right-hand side is the exact infimum. It is never attained.
+\end{theorem}
+
+A pair of parallel edges is a cycle of length two. If the component
+is a copy, all gaps vanish by factorization.
+
+\newpage
+
+\section*{2 \quad High fields and the rooted measure}
+
+For \(X=G,H\) the spin weights are proportional to
+\(\exp(\sum_{e=uv}J_e\sigma_u\sigma_v+h\sum_v\sigma_v)\), with
+\(\sigma_v=\pm1\). Put
+\[
+ b_e=e^{-2J_e},\qquad b_v=\prod_{e\ni v} b_e,\qquad
+ \tau_e=b_e^{-2}-1,\qquad p_e=1-b_e^2 .
+\]
+Vertex products use all incident edges of the graph. They are
+unchanged by lifting. Normalize by the all-positive spin weight,
+set \(z=e^{-2h}\), and let \(S\) be the set of negative spins. Then
+\[
+ Z_X(z)=\sum_{S\subseteq V(X)} z^{|S|}\prod_{e\in\del S}b_e,\qquad
+ m_{X,y}(z)=\frac{\sum_S(-1)^{\ind_{y\in S}} z^{|S|}
+                           \prod_{e\in\del S}b_e}{Z_X(z)} . \tag{2}
+\]
+Here \(\del S\) consists of edges crossing the cut. In particular
+\(m_{X,y}(z)=1-2b_yz+O(z^2)\). The series in Section~1 is unique
+since
+\[
+ s=\frac{1-z}{1+z},\quad w=\frac{4z}{(1+z)^2},\qquad
+ m_{X,y}(z)=s\sum_{j\ge0}q_j(X,y)w^j.
+ \tag{3}
+\]
+Thus \(q_0=1\) and \(\mu=(1-b_a)/2\).
+
+Watanabe [W, \S12.3] uses the positive-spin set in (2), and
+\((z-1)/(z+1)\) as the prefactor in (3). Spin reversal negates
+the numerator and preserves the denominator. The two sign changes
+cancel, giving exactly [W, (12.6)--(12.8)].
+
+\caphead{Moments.}
+By [W, Lemma 12.9], \(q_j(X,y)\) is the \(j\)-th moment of
+\(t=|1+\zeta|^2/4\) under a probability measure supported on the
+zeros \(\zeta\) of \(Z_X\). Conjecture 12.11 of [W] asks for
+\(\D_j\ge0\) at every order. Theorem~\ref{main} proves the assertion
+through \(d+1\). The unrestricted question at higher orders remains
+open here. Our proof uses (2)--(3) directly and requires no location
+theorem for the zeros.
+
+\newpage
+
+\section*{3 \quad Finding the first order}
+
+Orient each labelled edge arbitrarily. Identify each fibre with
+a common finite set \(I\). A matching over an oriented edge \(e=uv\)
+is then given by a permutation \(P_e\) from \(u\) to \(v\). In reverse
+use its inverse. Let \(x=(a,i_0)\).
+
+For a vertex set \(U\) containing \(a\) and edges \(D\) internal to
+\(U\), a \emph{section} assigns \(f(v)\in I\) to each \(v\in U\), with
+\[
+ f(a)=i_0,\qquad f(v)=P_e f(u)\quad(e=uv\in D).
+\]
+On a connected graph it is unique if it exists. Write \(\F(U)\) for
+the sets \(D\) for which \((U,D)\) is connected and has no section.
+Call each such pair an \emph{obstruction}. A section on the entire
+connected base is equivalent to the chosen lift being in a one-sheet
+component. Indeed the selected vertices are closed under every
+incident matching and are connected to \(x\).
+
+\begin{lemma}\label{skeletal}
+Every obstruction contains an obstruction on the same vertices
+with exactly \(|U|\) edges. The minimum size \(d_0\) of an obstructing
+vertex set is the minimum number of vertices of a path from \(a\)
+followed by a cycle that moves the transported sheet.
+\end{lemma}
+
+\begin{proof}
+Propagate \(i_0\) along a spanning tree and take any additional edge
+on which the assignment fails. The tree and this edge give the
+first assertion. Its unique cycle, reached by the shortest tree path
+from \(a\), already forces failure. Conversely such a cycle and path
+admit no section. The path may have length zero and otherwise meets
+the cycle only at its endpoint.
+\end{proof}
+
+Hence \(g\le d_0\le |V(G)|\) whenever an obstruction exists. In the
+proof below we use \(d=d_0\). The coefficient identity in
+Section~4 will verify that it is also the first order in (1).
+
+\caphead{Independence of the couplings.}
+The integer \(d\) depends on the matchings and on \(x\) alone.
+In particular, to test equality through order \(r\) it suffices to
+look for a section on every connected induced subgraph through
+\(a\) of size at most \(r\). Adding edges on the same vertices
+preserves failure.
+
+\newpage
+
+\section*{4 \quad Two coefficient identities}
+
+For an obstruction write
+\[
+ W(D)=\prod_{v\in U}b_v\prod_{e\in D}\tau_e,\qquad
+ M_j=\sum_{\substack{U\ni a\\ |U|=j}}\ \sum_{D\in\F(U)}W(D).
+\]
+The support \(U\) is implicit in \(D\). For \(u\in U\) replace \(u\)
+by two labelled copies \(u_0,u_1\) and assign each incident edge to
+one of them. At the root we keep \(a_0\) distinguished, with prescribed
+sheet \(i_0\). Otherwise the distinguished vertex stays put. Count an
+assignment if the split graph is disconnected or if it admits a
+section. Isolated vertices count in the connectivity test. Put
+\[
+ \begin{split}
+ n_u(D)&=\#\{\text{counted assignments at }u\},\\
+ \rho_u&=1+\ind_{u=a},\qquad C(D)=\sum_{u\in U}\rho_u b_u n_u(D).
+ \end{split}
+\]
+
+\begin{proposition}\label{coeff}
+If the minimum obstructing size is \(d\), then \(\D_j=0\) for
+\(j<d\), and
+\begin{align}
+ 4^d\D_d&=2 M_d>0, \tag{4}\\
+ 4^{d+1}\D_{d+1}
+  &=2 M_{d+1}+\sum_{\substack{U\ni a\\ |U|=d}}
+          \sum_{D\in\F(U)} W(D)\bigl(4(d+1)-C(D)\bigr). \tag{5}
+\end{align}
+\end{proposition}
+
+Formula (4) was given in [R, (20)]. We derive both formulas from
+finite polynomial identities. The minus sign in (5) comes from an
+exclusion constraint. Even when all the couplings are positive,
+\(C(D)\) can exceed \(4(d+1)\), as in Section~17.
+
+\caphead{Plan.}
+Sections~5--9 prove the identities. Sections~10--14 split
+\(\F(U)\) into two classes and prove a strict bound for each nonempty
+class in (5). Sections~15--16 construct covers approaching the two
+constants. All sums in (4)--(5) involve labelled base edges and
+the specified permutations. No summation over spins of \(H\)
+is needed to evaluate them.
+
+\newpage
+
+\section*{5 \quad Coefficients with labelled occurrences}
+
+Give every vertex \(v\) of the base an indeterminate \(z_v\). The lifted
+sites above \(v\) share this variable. Let \(\ell(y)\) denote the base
+label of a physical site \(y\) on either graph \(X\). The multivariate
+version of (2) is
+\[
+ Z_X=\sum_{S\subseteq V(X)}
+   \prod_{y\in S}\bigl(b_{\ell(y)}z_{\ell(y)}\bigr)
+   \prod_{\substack{e\in E(X)\\ e\text{ internal to } S}}(1+\tau_e).
+ \tag{6}
+\]
+Indeed an internal edge contributes \(b_e^2(1+\tau_e)=1\).
+Let \(N_X\) be the sum in (6) restricted to sets containing the
+distinguished site, with its one factor \(z_a\) removed. The difference
+we study before passing to a single variable is
+\[
+ R=\frac{N_G}{Z_G}-\frac{N_H}{Z_H}.
+\]
+It is well defined formally. Under \(z_v=z\) for all \(v\), the
+magnetization difference in (2) is \(2zR(z)\).
+
+Let \(T\) be a finite set of labelled occurrences with label map
+\(\ell:T\to V(G)\). Write \(m_v=|\ell^{-1}(v)|\) and
+\[
+ J_T(F)=\left(\prod_v m_v!\right)[\mathbf z^{\mathbf m}]F .
+\]
+This is the mixed derivative at zero. In particular
+\[
+ J_T(FB)=\sum_{S\subseteq T}J_S(F)J_{T\setminus S}(B).
+ \tag{7}
+\]
+To evaluate \(J_T(Z_X)\), assign each occurrence a physical site
+over its label, with no site used twice. Give each occurrence its
+vertex factor \(b_v\) and multiply by the internal factors of (6).
+Summing these weights gives the derivative because each set is
+labelled in \(\prod_v m_v!\) ways.
+
+For \(J_T(N_X)\), include one extra occurrence \(o\) labelled \(a\),
+with its physical site fixed at the distinguished site. Use the same
+weights and exclusion rule on \(T\cup\{o\}\). The root is fixed even
+when some other occurrences also have label \(a\).
+\newpage
+
+\section*{6 \quad Connected graphs with one site fixed}
+
+We implement the exclusion in Section~5 by allowing all assignments
+and expanding a product over possible edges between occurrences.
+
+\begin{itemize}
+\item For distinct labels, each base edge between them gives an
+available edge on the two occurrences. It has weight \(\tau_e\)
+and imposes the matching \(P_e\) when selected.
+\item Between two occurrences of the same label place a single
+edge of weight \(-1\), imposing equality of their sheets when
+selected. We call this an exclusion edge.
+\end{itemize}
+
+For a fixed assignment take the product, over available edges, of
+one plus the weight times the indicator of its constraint. If two
+occurrences coincide as physical sites the product is zero. Otherwise
+it gives precisely the internal factors of (6). On the base, use one
+sheet and the identity matching on every edge.
+
+For \(S\subseteq T\), let \(B_X(S)\) be the sum over connected
+selected edge sets on \(S\cup\{o\}\), including all vertex factors
+there and summing over assignments with \(o\) fixed. A singleton
+is connected. Splitting each selection by the component of \(o\) gives
+\[
+ J_T(N_X)=\sum_{S\subseteq T} B_X(S)\,J_{T\setminus S}(Z_X).
+ \tag{8}
+\]
+No selected edge joins the two parts. Unselected edges supply the
+factor one. The second part therefore has exactly its ordinary
+unrestricted expansion.
+
+By (7), the left side also equals the same convolution with
+\(J_S(N_X/Z_X)\) in place of \(B_X(S)\). The coefficient of the
+term \(S=T\) is \(J_\varnothing(Z_X)=1\). Induction on \(|T|\),
+applied to every restriction of the label map, proves
+\[
+ J_T(R)=B_G(T)-B_H(T).
+ \tag{9}
+\]
+On a connected selection the prescribed lift determines every
+sheet, if the constraints are consistent. Hence (9) is exactly the
+sum of the weights of those connected selections that fail to lift.
+This argument is a rooted version of the connected graph expansion
+and uses no convergence hypothesis.
+
+\newpage
+
+\section*{7 \quad Which selections can contribute?}
+
+Write \(U\) for the set of labels in \(T\cup\{o\}\). Collapse all
+occurrences of each label, discard the exclusion edges and keep
+the union \(D\) of the selected ordinary edge labels. If the selection
+contributes to (9), then \(D\in\F(U)\). Indeed connectivity survives
+identification. A section on the collapsed graph would give the
+same sheet to every occurrence of a label and thereby lift the
+whole selection.
+
+Consequently \(|U|\ge d\), and \(J_T(R)=0\) for \(|T|<d-1\).
+When all occurrences, including \(o\), have distinct labels, each
+ordinary edge label is available on just one pair. Connected
+selections failing to lift are exactly the members of \(\F(U)\).
+Writing \(\mathbf z^S=\prod_{v\in S}z_v\) for a set, we obtain
+\[
+ [\mathbf z^{U\setminus\{a\}}]R=\sum_{D\in\F(U)}W(D)
+ \qquad(a\in U). \tag{10}
+\]
+All multiplicities among the free occurrences are one in (10).
+
+There are now just two possibilities when \(|T|=d\). There may be
+\(d+1\) different labels, contributing (10), or there are \(d\)
+labels, with one label \(u\) occurring twice. In the latter case
+write \(u_0,u_1\) for the two copies and \(E_*\) for the edge imposing
+equality of their sheets. When \(u=a\) take \(u_0=o\).
+
+\begin{lemma}\label{repeated}
+For \(a,u\in U\) with \(|U|=d\),
+\[
+ [z_u\mathbf z^{U\setminus\{a\}}]R
+   =-\frac{\rho_u}{2} b_u\sum_{D\in\F(U)}W(D)n_u(D). \tag{11}
+\]
+\end{lemma}
+
+The distinction between \(u=a\) and \(u\ne a\) in (11) arises
+because the root in (8) was fixed before coefficient extraction.
+The next page gives the full cancellation.
+
+\newpage
+
+\section*{8 \quad Pairing the repeated occurrences}
+
+\begin{proof}[Proof of Lemma~\ref{repeated}]
+Fix the selected ordinary edges, and pair the two possibilities
+according as \(E_*\) is absent or present. These alternatives have
+opposite weights. If the collapsed graph fails to be an obstruction,
+neither can contribute by Section~7. Suppose then that
+\(D\in\F(U)\).
+
+With \(E_*\) present, identifying its ends gives the connected
+collapsed graph, and the original selection is connected since
+those ends are joined. A lift is equivalent to a section on
+\((U,D)\). This selection therefore always contributes.
+
+If some incident ordinary edge label \(e\) was selected on both
+copies, the copies already have a path of length two between them.
+Their sheets must coincide in any lift along that path, since the
+matching over \(e\) is bijective. Thus deleting \(E_*\) preserves
+connectivity and failure. The two terms cancel. This argument
+applies even when several labels were selected twice.
+
+We are left with selections using each ordinary label of \(D\)
+exactly once. These are precisely assignments of the incidences at
+\(u\) to \(u_0\) and \(u_1\). If the split graph without \(E_*\)
+is connected and admits no section, the two terms again cancel.
+Otherwise only the selection with \(E_*\) contributes, with weight
+\(-b_u W(D)\). The number of surviving assignments is \(n_u(D)\).
+
+This proves the formula for the mixed derivative. The free
+occurrences contain \(u\) twice when \(u\ne a\), so the coefficient
+is half the derivative. When \(u=a\) all free occurrences are
+distinct and there is no division. This gives (11).
+\end{proof}
+
+After diagonal specialization \(z_v=z\), (10)--(11) give
+\[
+\begin{aligned}
+ R(z)&=M_d z^{d-1}+(M_{d+1}-B_d/2)z^d+O(z^{d+1}),\\
+ B_d&=\sum_{\substack{U\ni a\\ |U|=d}}\ \sum_{D\in\F(U)}
+                        W(D)C(D).
+\end{aligned} \tag{12}
+\]
+The term \(B_d\) is nonnegative. It is the entire subtraction at
+this order.
+
+\newpage
+
+\section*{9 \quad Returning to the high-field variable}
+
+\begin{lemma}\label{extraction}
+For the formal magnetization \(m(z)\) in (3),
+\[
+                 4^j q_j=[z^j](1+z)^{2j}m(z). \tag{13}
+\]
+\end{lemma}
+
+\begin{proof}
+Test the linear functional on the right on \(s w^k\). For \(k>j\)
+the result is zero by order, and for \(k=j\) it is \(4^j\).
+When \(k<j\), put \(r=j-k>0\). The result is
+\[
+ 4^k[z^r](1-z)(1+z)^{2r-1}
+ =4^k\left(\binom{2r-1}{r}-\binom{2r-1}{r-1}\right)=0 .
+\]
+This proves (13). Conversely these tests determine the series
+uniquely by triangularity since \([z^j]s w^j=4^j\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coeff}]
+Apply (13) to the difference \(2zR(z)\) from Section~5.
+Using (12) proves the equalities below \(d\) and gives (4).
+The minimum defining \(d\) is realized and each \(W(D)>0\).
+For \(j=d+1\) the coefficient of \(z\) in \((1+z)^{2j}\)
+is \(2(d+1)\), so
+\[
+ 4^{d+1}\D_{d+1}
+    =2M_{d+1}-B_d+4(d+1)M_d .
+\]
+Substitution of the sums gives (5).
+\end{proof}
+
+\caphead{A finite implementation.}
+For clarity, the only division needed for (9)--(12) can also be
+performed in a polynomial ring. Put
+\(Y=N_G Z_H-N_H Z_G\) and \(B=Z_G Z_H\). Then
+\[
+                  R\equiv Y\sum_{j=0}^{d}(1-B)^j
+                     \pmod{(\mathbf z)^{d+1}} .
+\]
+The discarded factor is a multiple of \((1-B)^{d+1}\) and
+\(B(0)=1\). This form is used in the formal proof. It avoids any
+need to change the order of analytic summations.
+
+\newpage
+
+\section*{10 \quad Minimal supports}
+
+Until Section~15 fix \(|U|=d\) and \(D\in\F(U)\). Every connected
+subgraph through \(a\) on fewer vertices admits a section. Two
+consequences will be used repeatedly.
+
+\begin{lemma}\label{pieces}
+Deleting \(a\) from \((U,D)\) leaves a connected graph. Deleting
+any other vertex \(u\) leaves at most two components.
+\end{lemma}
+
+\begin{proof}
+For deletion of \(a\), if there are at least two components, put
+\(a\) back in each with all its incident edges to that component.
+These proper connected subgraphs admit sections, and they agree
+at \(a\). Gluing contradicts failure.
+
+Now delete \(u\ne a\). If at least two components lie away from
+\(a\), remove one of them and, separately, another. The resulting
+two graphs, both retaining \(u\), are connected, proper and contain
+\(a\). Their intersection is connected because every remaining
+component of the deletion meets \(u\) by an edge. Their sections
+therefore agree on the intersection and again glue.
+\end{proof}
+
+Choose \(L\subseteq D\) as in Lemma~\ref{skeletal}, with \(d\)
+edges. We call such an \(L\) a witness. Write
+\[
+            h_v=\degg_L(v)+\ind_{v=a}.
+\]
+A nonroot vertex of degree one could be deleted, giving a section
+on the remaining graph, then restored by propagation along its edge.
+Hence \(h_v\ge2\) for all \(v\). The sum is \(2d+1\), so exactly
+one \(h_v\) equals three and every other equals two.
+
+All splits of \(L\) are counted. There are \(d+1\) vertices after
+splitting and only \(d\) edges, so a connected split is a tree.
+It follows that
+\[
+      \rho_v n_v(L)=2^{h_v},\qquad \sum_{v\in U}2^{h_v}=4(d+1).
+      \tag{14}
+\]
+The graph \(D\) may have many more than \(d\) edges. Bounding
+\(n_v(D)\) by all assignments would lose the comparison in (5).
+
+\newpage
+
+\section*{11 \quad Adding one edge}
+
+\begin{lemma}\label{insertion}
+Suppose \(L\subseteq K\subseteq D\), with \(L\) a witness,
+and \(e\in D\setminus K\). For any \(u\in U\),
+\[
+ \rho_u n_u(K\cup\{e\})\le
+ \rho_u n_u(K)+2\ind_{e\ni u}. \tag{15}
+\]
+For \(u\ne a\) the last term can be dropped if \(K-u\) is connected.
+\end{lemma}
+
+\begin{proof}
+Restrict any counted assignment to \(K\). It is still counted, since
+a connected graph without a section keeps these properties when an
+edge is added. A remote edge has just one possible placement.
+
+Suppose \(e\) is incident to \(u\). If a counted split of \(K\)
+is connected, its section is unique. The two copies have different
+sheets, since identifying equal sheets would give a section on \(K\).
+The matching at \(e\) permits at most one continuation.
+
+A disconnected split has exactly two components, one for each
+copy. Identifying the copies restores connectivity. In particular
+each component of \(K-u\) attaches entirely to one copy. If the
+split also lacks a section, at most one continuation can be counted.
+Indeed the other placement of \(e\) would join the two components,
+and a section on the result would restrict to the split of \(K\).
+
+At \(u=a\) the graph \(K-a\) is connected by Lemma~\ref{pieces}.
+There are only two disconnected splits. Of these, the one isolating
+\(a_1\) cannot admit a section because the component of \(a_0\)
+still contains the whole obstruction. This leaves at most one
+extra choice, with multiplier \(\rho_a=2\).
+
+At \(u\ne a\), Lemma~\ref{pieces} gives at most \(2^2=4\)
+disconnected splits. Both assignments that isolate a copy retain
+the obstruction in the other component. Thus at most two splits
+can each gain one extra continuation. If \(K-u\) is connected
+the two isolated-copy assignments exhaust the possibilities.
+This proves all assertions.
+\end{proof}
+\newpage
+
+\section*{12 \quad When a cycle passes through the root}
+
+Say \(D\) has \emph{type A} if it contains a witness \(L\)
+with \(\degg_L(a)=2\). By (14) and the degree calculation, such
+an \(L\) is a cycle through all of \(U\), moving \(i_0\). Give
+all remaining sets \emph{type B}. A type B witness consists of
+a path of positive length from \(a\) to its unique cycle.
+
+\begin{lemma}\label{special}
+If \(D\) has type A, then \(n_v(D)\le4\) for every \(v\ne a\).
+If \(D\) has type B, then \(n_a(D)=2\).
+\end{lemma}
+
+\begin{proof}
+In type A choose the spanning cycle \(L\). For \(v\ne a\), deleting
+\(v\) leaves the cycle connected, and connectivity persists upon
+adding edges. Now apply the last assertion of Lemma~\ref{insertion}
+at every step from \(L\) to \(D\). The initial count is four.
+
+For type B, consider a counted assignment with both copies of \(a\)
+incident to edges. Since \(D-a\) is connected, the split is connected
+and has a section. Write \(S\) for the incidences assigned to \(a_1\).
+The section assigns \(i_0\) to \(a_0\) and a different sheet to
+\(a_1\). Deleting \(S\) from the unsplit graph gives a connected
+spanning graph with a section. Every edge \(e\in S\) violates
+this section by bijectivity of its matching.
+
+Take a spanning tree of the graph after the deletion and restore
+one such \(e\). Propagation on the tree forces the same section,
+so we get a witness. Its root has at least two incident edges, hence
+exactly two by Section~10. This contradicts type B. The two splits
+that isolate a copy of \(a\) are always counted.
+\end{proof}
+
+\caphead{Monotonicity within the support.}
+Adding edges within \(U\) preserves type A. As a result, when
+one deletes an edge of a type B set while keeping an obstruction,
+its type remains B. We will apply the same deletion argument to
+both classes, using only deletions that preserve the class.
+
+\newpage
+
+\section*{13 \quad Which deletions to count}
+
+Fix a type and write \(\mathcal A\) for the corresponding subfamily
+of \(\F(U)\). For \(D\in\mathcal A\) and each \(v\ne a\) in \(U\),
+let \(r_v(D)\) count edges \(e\in D\cap K_v\) with
+\(D\setminus\{e\}\in\mathcal A\). The sets \(K_v\) and constants
+\(c_v,\kappa\) are given by
+\[
+\begin{array}{c|l|c|c}
+ & K_v &c_v&\kappa\\ \hline
+ \mathrm A &\text{all edges of \(G\) between \(a\) and \(v\)}
+            & b_a & 2\\
+ \mathrm B &\text{all edges of \(G\) incident to \(v\)}
+            & b_v & 1 .
+\end{array}
+\]
+In either class we claim
+\[
+ 4(d+1)-C(D)\ \ge\ 4\kappa(1-b_a)
+       +\sum_{v\in U\setminus\{a\}}\!
+              \bigl(4(1-b_v)-2c_v r_v(D)\bigr). \tag{16}
+\]
+
+\caphead{Type A.}
+Take a spanning cycle witness \(L\). The nonroot terms in
+\(C(D)\) sum to at most \(4\sum_{v\ne a} b_v\) by
+Lemma~\ref{special}. At \(a\) the initial contribution is \(8b_a\).
+By (15) each additional incident edge can increase it by at most
+\(2b_a\). All edges in \(D\setminus L\) can be removed separately
+without losing the witness. Each additional root edge is thus
+counted at its other endpoint. This proves (16).
+
+\caphead{Type B.}
+Take any witness \(L\). For each \(v\ne a\), (14)--(15) give
+\[
+         b_v n_v(D)\le b_v 2^{h_v}+2b_v r_v(D).
+\]
+Here all extra incidences count, by the last paragraph of Section~12.
+The root term equals \(4b_a\) by Lemma~\ref{special}, with no
+correction. The unique \(h_v=3\) occurs away from \(a\), so
+\(\sum_v b_v2^{h_v}\le4\sum_v b_v+4\).
+Subtracting from \(4(d+1)\) gives (16).
+
+\newpage
+
+\section*{14 \quad Averaging within each type}
+
+Write \(M=\sum_{D\in\mathcal A}W(D)\), and suppose \(M>0\).
+For a fixed edge \(e\), deletion sends every set from which \(e\)
+is removable within \(\mathcal A\) injectively into the sets in
+\(\mathcal A\) missing \(e\). If the weight of the former sets is
+\(R_e\), then
+\[
+ R_e\le\tau_e(M-R_e),\qquad R_e\le p_e M .
+\]
+Indeed \(W(D)=\tau_e W(D\setminus\{e\})\) and
+\(\tau_e/(1+\tau_e)=p_e\). Thus
+\(\sum_{D\in\mathcal A}W(D)r_v(D)\le M\sum_{e\in K_v}p_e\).
+
+For each \(v\ne a\) in \(U\), put \(B=\prod_{e\in K_v}b_e\).
+Both \(b_v,c_v\le B\). When \(K_v\ne\varnothing\),
+\[
+ \frac1B=\prod_{e\in K_v}\left(1+\frac{1-b_e}{b_e}\right)
+   >1+\frac12\sum_{e\in K_v}(1-b_e^2),
+\]
+since \((1-b)/b>(1-b^2)/2\) for \(0<b<1\). Consequently
+\[
+       \eta_v=2(1-b_v)-c_v\sum_{e\in K_v}p_e>0 .
+\]
+This also holds for empty \(K_v\), since \(v\) has an incident edge.
+Summing (16) with weights \(W(D)\) now gives
+\[
+ \sum_{D\in\mathcal A} W(D)(4(d+1)-C(D))
+ \ \ge\ M\left(4\kappa(1-b_a)+2\!\!\sum_{v\in U\setminus\{a\}}\eta_v\right).
+\]
+There is at least one nonroot vertex. Let \(M_d^\circ\) be the total
+type A weight over all supports of size \(d\). By (4)--(5),
+\[
+ \boxed{\displaystyle
+ \D_{d+1}>
+ \mu\left(\D_d+\frac{2M_d^\circ}{4^d}\right)
+          +\frac{2M_{d+1}}{4^{d+1}} .} \tag{17}
+\]
+For \(d=g\) any witness must use all \(d\) vertices on its cycle.
+Hence \(M_d^\circ=M_d\), and (17) proves both inequalities in (1).
+
+\newpage
+
+\section*{15 \quad A family with the mean fixed}
+
+Fix \(2\le g\le d\), \(0<\mu<1/2\) and put \(\beta=1-2\mu\).
+Use the path on \(0,1,\ldots,d-1\) in order, and add an edge
+from \(d-1\) to \(d-g\). Call these \(d\) edges \(L\). Attach a
+path \(0,c,y\) with two new vertices. The girth is \(g\).
+Use a double cover in which only the added edge from \(d-1\)
+to \(d-g\) switches sheets. It is connected since traversing the
+cycle exchanges the sheets. Set \(a=0\) and let \(x\) be either lift.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(340,80)
+\color{ink}\small
+\linethickness{.8pt}
+\put(12,39){\line(1,0){184}}
+\put(196,39){\line(2,1){54}}
+{\color{accent}\linethickness{1.4pt}\put(196,39){\line(2,-1){54}}}
+\put(250,12){\line(1,0){60}}
+\put(250,66){\line(1,0){60}}
+\put(310,12){\line(0,1){54}}
+\put(12,39){\circle*{5}}\put(64,39){\circle*{5}}
+\put(112,39){\circle*{5}}\put(154,39){\circle*{5}}
+\put(196,39){\circle*{5}}\put(250,12){\circle*{5}}
+\put(250,66){\circle*{5}}\put(310,66){\circle*{5}}\put(310,12){\circle*{5}}
+\put(9,24){$y$}\put(61,24){$c$}\put(105,24){$0$}
+\put(151,24){$1$}\put(191,48){$2$}
+\put(247,71){$3$}\put(307,71){$4$}
+\put(307,0){$5$}\put(247,0){$6$}
+\put(19,47){$1-t$}\put(75,47){$\beta/t$}\put(130,47){$t$}
+\put(218,11){\color{accent}$t$}
+\end{picture}
+
+\small The case \(d=7\), \(g=5\). The red edge switches sheets.
+\end{center}
+
+Write \(\kappa=2\) if \(g=d\) and \(\kappa=1\) otherwise. Choose
+\(0<t<1\) with \(t^\kappa>\beta\), and assign
+\[
+ b_e=t \quad(e\in L),\qquad b_{0c}=\beta/t^\kappa,\qquad
+ b_{cy}=1-t .
+\]
+All couplings are finite and positive. As \(\kappa\) is the degree
+of \(0\) in \(L\), the vertex product there is exactly \(\beta\).
+
+A connected obstruction at \(0\) must contain the entire cycle,
+since a tree admits a section. It also contains the stem.
+Thus \(L\) gives the unique obstruction on \(d\) vertices and
+\(L\cup\{0c\}\) the unique one on \(d+1\) vertices. The ratio
+of their weights is
+\[
+ \frac{M_{d+1}}{M_d}
+      =b_c\tau_{0c}
+      =(1-t)\left(\frac{t^\kappa}{\beta}
+                      -\frac{\beta}{t^\kappa}\right). \tag{18}
+\]
+
+\newpage
+
+\section*{16 \quad Optimality and moment comparisons}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+All splits of \(L\) survive, by (14). Thus
+\[
+ 4(d+1)-C(L)=\sum_{v\in V(L)}(1-b_v)2^{h_v}.
+\]
+The root has \(2^{h_a}=4\kappa\), and all other vertices of
+\(L\) have \(b_v=t^{\degg_L(v)}\). Equations (4), (5) and (18)
+give the exact ratio
+\[
+ \frac{\D_{d+1}}{\D_d}
+  =\kappa\mu+\sum_{v\in V(L)\setminus\{a\}}
+       \frac{2^{h_v}}{8}(1-t^{\degg_L(v)})
+     +\frac{1-t}{4}\left(\frac{t^\kappa}{\beta}
+                            -\frac{\beta}{t^\kappa}\right).
+\]
+Since \(h_v\le3\), the two additional terms together are bounded
+above by \((3d+1/\beta)(1-t)\). Taking \(t\) arbitrarily close
+to one proves sharpness with all three parameters fixed.
+\end{proof}
+
+\begin{corollary}\label{girth}
+If every cycle has length at least \(r\ge2\), then
+\[
+            \D_{r+1}\ \ge\ 2\mu\D_r\ \ge\ 0 . \tag{19}
+\]
+Equality in the first comparison holds precisely when all gaps
+through order \(r+1\) vanish. In particular (19) applies to \(r=2\)
+for every cover, and to \(r=3\) for simple bases.
+\end{corollary}
+
+\begin{proof}
+If \(d=r\), the girth equals \(r\), so use (1). If \(d=r+1\),
+only the leftmost term is positive. For larger \(d\), or if all
+gaps vanish, all terms are zero.
+\end{proof}
+
+Under the rooted measure of Section~2, (19) compares the expectations
+of \(t^{r-1}(t-\mu)^2\) since \(\D_{r-1}=0\). For any finite first
+order \(d\), the covariance of \(t^d\) with \(t\) strictly increases by
+(1). Also, if all gaps through some \(j\) vanish, both \(\D_{j+1}\)
+and \(\D_{j+2}\) are nonnegative.
+
+\newpage
+
+\section*{17 \quad A negative summand}
+
+Consider two vertices \(a,v\) joined by four parallel edges. Take
+the five sheets \(0,1,2,3,4\), with matching \((0\ i)\) on edge
+\(i=1,\ldots,4\), and root \((a,0)\). Put \(b_e=b=99/100\),
+\(B=b^4\) and \(\tau=b^{-2}-1\). Any set of \(j\ge2\) edges
+is an obstruction since the images of sheet zero are distinct.
+
+On splitting \(v\), each of the two disconnected assignments
+is counted. To admit a section in a connected split, each copy
+may receive at most one edge. Thus \(n_v=4\) for \(j=2\) and
+\(n_v=2\) for \(j\ge3\).
+
+On splitting \(a\), again count the two disconnected assignments.
+The anchored copy in a connected split must receive exactly one
+edge, say \(i\). This forces sheet \(i\) at \(v\). Every other
+matching fixes \(i\), so sheet \(i\) at the extra copy of \(a\)
+works. Thus \(n_a=2+j\).
+\[
+ \begin{array}{c|c|c|c|c}
+ j & \#D & n_a& n_v& 12-C(D)\\\hline
+ 2 & 6&4&4&12-12B\\
+ 3 & 4&5&2&12-12B\\
+ 4 & 1&6&2&12-14B
+ \end{array}
+\]
+The last entry is strictly negative. Formula (5) gives
+\[
+ 64\D_3=B^2\left(12(1-B)(6\tau^2+4\tau^3)
+                          +(12-14B)\tau^4\right)>0 .
+\]
+This example shows why bounding each summand in (5) by zero
+from below would fail.
+
+\caphead{Independent checks.}
+The script \src{tests/sharp.py}{\texttt{sharp.py}} computes this
+example by physical spin sums, then checks the exact ratio of
+Section~16 for \(180\) double covers. It uses every pair
+\(2\le g\le d\le6\), three fixed means and four values of \(t\).
+The separate script \src{tests/spins.py}{\texttt{spins.py}} checks
+both identities and the bound in each class at \(2{,}124\) nontrivial
+roots, including \(374\) where both types occur.
+
+\newpage
+
+\section*{18 \quad Verification and sources}
+
+\caphead{Lean.}
+The \src{NextMoment.lean}{formal development} uses Lean 4.19
+and Mathlib. Edge labels distinguish parallel edges and the
+permutations are arbitrary. Parameters are the numbers \(b_e\in(0,1)\).
+The proof uses finite sums and formal series over the reals.
+
+\begin{itemize}
+\item The equations \file{Physical}{physical\_q} identify the
+coefficients of the signed spin sum in (2)--(3) uniquely.
+The \file{Mayer}{Mayer} expansion, \file{Quotient}{ratio\_jet},
+\file{Repeated}{double\_defect} and
+\file{Coefficients}{response\_repeat} give the connected weights.
+\file{Moments}{Moments} proves (4)--(5).
+\item The \file{Insertion}{insertion bound}, the
+\file{Root}{root split}, the \file{Cyclic}{cycle argument} and
+the \file{CycleMass}{deletion bound} lead to
+\file{Sharp}{First.mixed}, formula (17). The
+\file{Girth}{girth comparisons} include (19).
+\item The graph \file{Lollipop}{Shape.net} and parameter family
+\file{Setting}{Setting.data} give the exact first moment and the
+upper bound in Section~16. The theorem
+\file{Infimum}{Shape.infimum} proves the greatest lower bound
+and its nonattainment over all finite bases and covers in the
+specified class.
+\end{itemize}
+
+The interpretation via Lee--Yang measures uses [W] on paper.
+The rational examples are separate tests. The
+\src{tests/Audit.lean}{axiom audit} and
+\src{tests/Replay.lean}{kernel replay} supply no mathematical inputs.
+
+\caphead{[W]}
+Yusuke Watanabe, \emph{A Covering Conjecture for the First
+Lee--Yang Zero of the Ferromagnetic Ising Model}, 2026,
+\href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1}.
+See \S12.3, especially Lemma 12.9 and Conjecture 12.11.
+
+\caphead{[R]}
+Solved problems project, \emph{Rooted Ising responses on graph
+covers}, 2026, \href{\base/blob/77e1c03e8180e4c69050f449edc698a1ba57ed3e/problems/ising-cover-responses/output/pdf/paper.pdf}{pp.~12--13}.
+The present proof is self-contained for (4).
+
+\smallskip\noindent\small
+\href{\base/tree/main/problems/ising-next-moment}{Source files, build instructions and verification logs}
+\hfill Automated contribution awaiting review
+\end{document}
