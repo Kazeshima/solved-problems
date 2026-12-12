@@ -1,0 +1,328 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (Insertion-degree spectra of binary languages)
+  /Subject (A classification and a counterexample to the No-Gap Conjecture)
+  /Author (Automated research contribution)}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{066963}
+\definecolor{ink}{HTML}{192D40}
+\definecolor{muted}{HTML}{50677A}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Formal languages\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Formal languages\hfil
+  Insertion-degree spectra of binary languages}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{10pt}\noindent
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}[1]{I_{#1}(A,B)}
+\newcommand{\spc}{D(A,B)}
+\newcommand{\g}{\mathbf g}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\refH}{\textup{[1]}}
+\newcommand{\refM}{\textup{[2]}}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries FORMAL LANGUAGES
+  \hfill 12 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\bfseries\color{ink}%
+  \resizebox{\linewidth}{!}{Insertion-degree spectra of binary languages}}\par
+\vspace{2pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+Every nonempty set of positive integers containing \(1\) occurs as the set
+of minimum insertion degrees for two binary languages. Finite sets admit
+witnesses with just one inserted word and equally long bases. Every
+individual source pair can have the same interval spectrum. A separate
+example with \(2\) inserted words and \(19\) bases realizes \(\{1,3\}\). This disproves Hughes's
+No-Gap Conjecture and answers his finite representation-erasure problem
+affirmatively. The classification and the example are formalized in Lean~4.
+
+\sect{1}{The question and the classification}
+Following Hughes \refH, \S2, for languages \(A,B\) over an alphabet
+\(\Sigma\) and a positive integer \(k\) we write
+\[
+  \I{k}=\{x_1 y_1 \cdots x_k y_k x_{k+1}
+       \mid y_1\cdots y_k\in A,\ x_1\cdots x_{k+1}\in B\}.
+\]
+All factors belong to \(\Sigma^*\) and may be empty. Thus
+\(\I{k}\subseteq\I{k+1}\), and their union \(W\) is the shuffle of
+\(A\) and \(B\). For each \(w\in W\) define the degree and let the
+spectrum record its attained values,
+\[
+  d_{A,B}(w)=\min\{k\ge1\mid w\in\I{k}\},\qquad
+  \spc=\{d_{A,B}(w)\mid w\in W\}.
+\]
+Write \(D(u,v)\) for \(D(\{u\},\{v\})\). The minimum for a language pair
+ranges over all possible source words as well as all factorizations.
+
+Hughes \refH, \S11, Conjecture~1, asked whether \(\spc\) must be an
+initial interval of positive integers. Problem~1 there asks whether a
+gap can arise even when every \(D(u,v)\) is an initial interval. Ma,
+Zhang and Hughes \refM, \S10, list the representation-erasure question
+as open. Theorem~1 gives both answers.
+
+\lead{Theorem 1}
+\emph{A set \(S\) occurs as \(\spc\) exactly when it is empty or consists
+of positive integers and contains \(1\). It occurs for finite \(A,B\)
+if and only if this condition holds and \(S\) is finite. In both assertions one may require
+\(\Sigma=\{0,1\}\), no empty source words, \(A\subseteq 0^+\), and
+every \(D(u,v)\) for \((u,v)\in A\times B\) to be an initial interval.}
+
+\lead{Necessity}
+A nonempty shuffle has some source pair \(u,v\), and \(uv\) has degree
+one. Degrees are positive by definition. Two finite languages have
+only finitely many shuffle outputs. Empty languages give the empty
+spectrum. We prove sufficiency in \S4. Theorem~3 in \S5 strengthens the finite
+case by fixing one inserted word. An alphabet of size two is necessary
+for a gap, since all shuffles of two unary words over the same letter
+equal their concatenation.
+
+\newpage
+\sect{2}{Inserting a power of zero}
+Each binary word \(v\) with \(s\) ones can be written uniquely as
+\(0^{b_0}1\,0^{b_1}1\cdots1\,0^{b_s}\). Write
+\(\g(v)=(b_0,\ldots,b_s)\) for its gap vector, including the two ends.
+Put \(z(v)=\sum_i b_i\), the number of zeros. The following argument
+is the binary case of Hughes's unary-source theorem \refH, \S11,
+Theorem~9. See also \refM, Theorem~4.
+
+\lead{Lemma 2}
+\emph{For \(n\ge1\), the outputs from \(0^n,v\) have gap vectors
+\(\g(v)+e\), where \(e\in\N^{s+1}\) and \(\sum_i e_i=n\), using
+\(0\in\N\). The minimum degree at that pair is the number of positive
+coordinates of \(e\). Hence \(D(0^n,v)=\{1,\ldots,\min(n,s+1)\}\).}
+
+\lead{Proof}
+Each nonempty inserted factor contributes to one gap. Every gap with
+a positive increment needs such a factor, and its entire increment can
+be inserted at once. For any \(j\le\min(n,s+1)\) with \(j\ge1\), put
+one zero in each of \(j\) gaps and the remaining \(n-j\) in the first
+of those gaps.\done
+
+\sect{3}{A finite counterexample}
+Let \(A=\{\w{0},\w{000}\}\). Let \(B\) consist of all words with two ones
+and either no zeros, two adjacent zeros and no other zero, or four zeros.
+These alternatives give \(1+3+\binom{6}{2}=19\) bases.
+
+\begin{center}
+  \includegraphics[width=.90\linewidth]{masks.pdf}\\[-1pt]
+  {\small\textbf{Figure 1.} Dark boxes mark inserted letters. The bottom two
+    rows emit the same word.}
+\end{center}
+
+Every output has two ones and \(1,3,5\) or \(7\) zeros. A single zero
+costs one slot. If three zeros occupy different gaps, the word is
+\(\w{01010}\). Its base has no zeros, since a base gap of
+size at least two would remain of size at least two.
+Thus the only possible pair is \(\w{000},\w{11}\), of degree three by
+Lemma~2.
+
+If three zeros include an adjacent pair, reserve the pair and delete the
+other zero. The remainder is a base. With five zeros, deleting any one
+leaves a base. With seven zeros, some gap holds at least three, and
+deleting three consecutive zeros leaves a base. Reversing any of these
+deletions is a single insertion. Thus \(\spc=\{1,3\}\), although each
+singleton spectrum is either \(\{1\}\) or \(\{1,2,3\}\).
+
+\lead{Sharp lengths}
+Degree one always occurs for nonempty languages, so the first
+possible gap is at two. A minimum representation of degree \(r>1\)
+has \(r\) nonempty inserted pieces separated by \(r-1\) nonempty
+base pieces, since otherwise a slot could be omitted. Its length
+is at least \(2r-1\). Hence \(\w{01010}\) is as short as any witness
+above a gap. We make no minimality claim about the language sizes.
+
+\newpage
+\sect{4}{Realizing the prescribed spectrum}
+Suppose \(1\in S\subseteq\N_{>0}\). Set
+\[
+  A=\{0^n\mid n\in S\}.
+\]
+Call a word eligible if it contains at least one \(1\) and either has
+no zeros or contains the factor \(\w{00}\). The second condition in gap
+coordinates is
+\[
+   z(v)=0 \qquad\text{or}\qquad \max_i\g(v)_i\ge2.
+\]
+We call an output \emph{thin} if it has no factor \(\w{00}\).
+For any source pair producing a thin word, Lemma~2 forces a base
+with no zeros. All zeros of the output are therefore inserted, in
+distinct gaps. Consequently every thin output \(w\) satisfies
+\[
+             d_{A,B}(w)=z(w)\in S.
+\]
+This conclusion holds simultaneously for all representations of \(w\).
+
+\lead{Unrestricted languages}
+Take every eligible base, with no further restrictions. For each
+\(n\in S\) insert one zero before each one of \(1^n\). This gives the thin word
+\((01)^n\) of degree \(n\).
+
+Consider an output containing \(\w{00}\). If there are exactly two
+zeros, a positive number of zeros was inserted and a base cannot have
+exactly one zero. Thus both zeros were inserted, \(2\in S\), and they
+can be inserted together. If there are at least three zeros, reserve an
+adjacent pair and delete any other zero. The resulting base still has
+an adjacent pair, so reversing the deletion with \(0\in A\) costs one
+slot. This proves \(\spc=S\) without a finiteness hypothesis.
+
+\lead{Finite languages}
+Now assume \(S\) finite and let \(M=\max S\). Retain exactly the eligible
+bases with \(M\) ones and at most \(K=(M+1)^2\) zeros. Both languages
+are finite. Each \(n\in S\) is witnessed by the thin word
+\((01)^n1^{M-n}\) from the base \(1^M\).
+
+For an output containing \(\w{00}\), let \(Z\) be its number of zeros.
+If \(Z\le K+1\), the preceding two deletion arguments still apply.
+Suppose \(Z>K+1\). No source pair can produce more than \(K+M\) zeros,
+so \(Z-M\le K\). Also
+\[
+  Z>(M-1)(M+1), \qquad Z-M>M+1 .
+\]
+The first bound guarantees a gap of size at least \(M\) among the
+\(M+1\) gaps. Delete \(M\) consecutive zeros there. The second bound
+ensures that some gap still has size at least two. The remainder is
+an allowed base and \(0^M\in A\), proving degree one. For \(M=1\)
+this last case cannot occur.
+
+Every individual source pair has an interval spectrum by Lemma~2.
+This completes the proof of Theorem~1.\done
+
+\newpage
+\sect{5}{A single inserted word and equal-length bases}
+The finite construction above varies the length of the inserted word.
+The following strengthening puts all variation into the base language.
+
+\lead{Theorem 3}
+\emph{For nonempty finite \(S\) as in Theorem~1, write
+\(M=\max S\) and \(L=2M(M+1)\). There is a language \(B\subseteq
+\{0,1\}^L\) such that \(A=\{0^M\}\) gives \(\spc=S\) and
+\(D(0^M,v)=\{1,\ldots,M\}\) for every \(v\in B\).}
+
+\lead{Proof}
+For each \(r\in S\) set \(q=M+r\). At this level every word has
+\(q\) ones, so different levels give disjoint output sets. Prescribe
+a target gap vector of length \(q+1\),
+\[
+  c=\bigl(M+L-q(M+1),\,\underbrace{M,\ldots,M}_{q\text{ entries}}\bigr).
+\]
+Since \(q\le2M\), every entry is at least \(M\), and
+\(\sum_i c_i=L+M-q\). Among all length-\(L\) bases with \(q\) ones,
+retain precisely those whose gap vectors \(b\) satisfy one of
+\[
+  \text{(i)}\quad b_i>c_i\text{ for some }i,\qquad
+  \text{(ii)}\quad b\le c\text{ and }|\{i\mid b_i<c_i\}|=r.
+\]
+Inequalities between vectors are coordinatewise. Take the union of
+the retained bases over the levels. Each singleton spectrum is as
+claimed by Lemma~2.
+
+At the target only bases of type (ii) work, all giving minimum
+degree \(r\). At least one such base exists. Subtract \(M-r+1\) from
+the first coordinate of \(c\) and one from each of the next \(r-1\).
+The resulting vector is nonnegative and sums to \(L-q\).
+
+Any other output vector \(y\) at this level has the same sum as \(c\),
+so \(y_i>c_i\) for some \(i\). If a different coordinate is at least
+\(M\), delete \(M\) zeros there, leaving coordinate \(i\) unchanged.
+Otherwise each of the other \(q\) coordinates falls short of its target
+by at least one. Thus \(y_i-c_i\ge q=M+r>M\). Deleting \(M\) zeros at
+\(i\) again leaves an excess. In either case the remainder is a base
+of type (i), giving degree one. Since \(1\in S\), this proves the
+claim.\done
+
+\lead{Size of the construction}
+There are \(\binom Lq\) candidate bases at a level. The vectors \(b\le c\)
+correspond to weak compositions of \(M\) into \(q+1\) parts via \(c-b\),
+since \(c_i\ge M\). Of those, type (ii) chooses \(r\) nonzero parts and
+a positive composition of \(M\). Hence
+\[
+  |B|=\sum_{r\in S}
+  \left[\binom{L}{q}-\binom{M+q}{q}
+         +\binom{q+1}{r}\binom{M-1}{r-1}\right],\qquad q=M+r .
+\]
+
+\newpage
+\sect{6}{Which stages change?}
+For any positive \(k\), nesting of the stages gives
+\[
+  \I{k}\subsetneq\I{k+1}
+  \quad\Longleftrightarrow\quad k+1\in\spc.
+\]
+Indeed an output in the difference has minimum degree \(k+1\), and
+each witness of this degree lies in the difference. In particular, the first two stages in \S3 coincide, and stage
+three adds exactly \(\w{01010}\).
+
+\lead{Corollary 4}
+\emph{Given any set \(P\) of positive integers, there are binary
+languages \(A,B\) with interval singleton spectra for which precisely
+the transitions indexed by \(k\in P\) are strict. If \(P\) is finite,
+the languages may both be finite.}
+
+\lead{Proof}
+Apply Theorem~1 to \(S=\{1\}\cup\{k+1\mid k\in P\}\).\done
+
+For instance, take \(S\) to be all odd positive integers in the
+unrestricted construction. Both languages are regular. The inserted
+language is \(0(00)^*\), and the base condition tests for a one and,
+if a zero occurs, a pair of consecutive zeros. Equality then holds
+at every odd index and strict inclusion at every even index. Thus an
+adjacent equality gives no general guarantee of permanent stabilization
+even for regular languages.
+
+The example settles the finite representation-erasure problem. It
+also makes the premise of Hughes's finite-to-arbitrary implication
+(\refH, \S11, Problem~2) false. We draw no conclusion about a
+finite-witness reduction. The singleton conjecture for arbitrary
+individual words (\refH, \S11, Conjecture~2) remains separate.
+The iteration depth considered in \refM, \S9, counts successive
+operations, while the degree here counts slots within one operation.
+
+\sect{7}{Verification}
+The accompanying Lean~4 proof starts with the factorization defining
+\(\I{k}\). It proves Theorems~1 and~3, Lemma~2, the strict transition criterion,
+the length bound and the unique degree-three witness in \S3.
+The enumeration formula for \(|B|\) in \S5 is a paper calculation. An independent enumeration
+of all \(1{,}498\) source masks in \S3 gives \(70\) distinct outputs.
+All \(54\) words of degree two for at least one source pair have
+degree one for the full languages.
+
+OpenAI Codex generated this note and its formal proof as an
+automated research contribution. The results address the cited
+formulations and carry no claim of priority over independent work.
+
+\par\addvspace{10pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par
+\begingroup\small
+\noindent[1]\enspace Charles E. Hughes.
+\emph{Undecidability of Adjacent Equality for Insertion, Shuffle, and
+Crossover Language Operations}. 2026.
+\link{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2}.\par
+\smallskip
+\noindent[2]\enspace Haobo Ma, Wenlin Zhang and Charles E. Hughes.
+\emph{Block-exchange descent for insertion: commuting projections
+and minimum masks}. 2026.
+\link{https://arxiv.org/abs/2610.39941v1}{arXiv:2610.39941v1}.\par
+\endgroup
+\end{document}

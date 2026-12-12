@@ -1,0 +1,6 @@
+name = "hughes_insertion_spectra"
+version = "1.0.0"
+defaultTargets = ["DegreeSpectrum"]
+
+[[lean_lib]]
+name = "DegreeSpectrum"
