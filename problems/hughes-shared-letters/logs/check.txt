@@ -1,0 +1,13 @@
+size protected pairs  beyond-clean pairs  masks  minimum-cost-above-one  jumps
+0 1 0 1 0 0
+1 2 0 2 0 0
+2 6 0 8 0 0
+3 20 0 40 2 0
+4 75 0 240 43 0
+5 304 0 1584 548 0
+6 1353 8 11822 5798 10
+7 6522 84 97430 58609 104
+8 33857 694 880374 598250 946
+ABCXABCX ABCYABCY masks=12870 nontrivial=6224 jumps=938
+ABXABXABX ABYABY masks=5005 nontrivial=2612 jumps=288
+ZABCDPAB TABCDXA masks=6435 nontrivial=4129 jumps=301

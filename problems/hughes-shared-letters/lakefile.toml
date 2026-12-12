@@ -1,0 +1,10 @@
+name = "hughes_shared_letters"
+version = "0.1.0"
+defaultTargets = ["Shared"]
+
+[[require]]
+name = "hughes_singleton_no_gap"
+path = "../hughes-singleton-no-gap"
+
+[[lean_lib]]
+name = "Shared"

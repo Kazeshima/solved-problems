@@ -1,0 +1,755 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (Exact descent for insertion with repeated common factors)
+ /Subject (Hughes Conjecture 2 and block exchanges in shuffle masks)
+ /Author (Automated research contribution)}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{10645C}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{muted}{HTML}{4F6270}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\linespread{1.05}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Formal languages\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Formal languages\hfil
+  Exact descent for insertion}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{9pt}\noindent
+  \pdfdest name {sec#1} xyz\pdfoutline goto name {sec#1}{#1. #2}%
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\result}[1]{\par\addvspace{6pt}\noindent{\color{accent}\sffamily\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\V}{\mathsf{V}}
+\newcommand{\W}{\operatorname{word}}
+\newcommand{\cost}{\operatorname{sw}}
+\newcommand{\best}{\operatorname{opt}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\alphab}{\operatorname{alph}}
+\newcommand{\ord}{\preceq}
+\newcommand{\gap}{\medskip\par}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries FORMAL LANGUAGES
+  \hfill 12 DECEMBER 2026}\par\vspace{8pt}
+\noindent{\bfseries\color{ink}\fontsize{22}{26}\selectfont
+  Exact descent for insertion with\\repeated common factors\par}
+\vspace{5pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+The insertion degree of a shuffle of two fixed words is the least positive
+number of inserted pieces. A single output can have many interleavings,
+so joining two runs can lower the minimum by more than one. We prove that
+every minimum interleaving of degree greater than one admits an exact
+block exchange in each direction under a local condition on common factors.
+It allows arbitrarily many repetitions of the same common word.
+We also prove that every order ideal and every order filter of shuffle masks
+has an interval of degrees, measured with respect to the full shuffle.
+A single adjacent transposition can skip a degree. In that case a block
+move in the same direction attains the missing value.
+All these statements have accompanying proofs in Lean 4.
+
+\sect{1}{The problem}
+Fix an ordered pair of words \(u,v\) over an arbitrary alphabet.
+A \emph{mask} is a word of tagged letters whose \(\U\)-subsequence reads
+\(u\) and whose \(\V\)-subsequence reads \(v\). The untagged word
+\(\W(M)\) is a shuffle. Write \(M_c\) for the projection on tag \(c\)
+and \(c(A)\) for a block with constant tag \(c\) and word \(A\). A string
+of tags determines a mask once its sources are fixed.
+
+An insertion with \(k\) slots chooses factorizations
+\(u=A_1\cdots A_k\), \(v=B_0\cdots B_k\), allowing empty factors,
+and emits \(B_0 A_1 B_1\cdots A_k B_k\).
+Let \(\rho(M)\) count the maximal nonempty \(\U\)-runs.
+For a shuffle \(w\) the least positive slot count satisfies
+\[
+  d(w)=\max\bigl\{1,\ \min_{\W(M)=w}\rho(M)\bigr\}.
+\]
+Indeed each nonempty inserted piece contributes at most one run, and
+the maximal inserted runs give a factorization. A mask attaining the minimum of \(\rho\) is a \emph{minimum mask}.
+The empty inserted word has degree one. We write \(d(M)=d(\W(M))\).
+
+Hughes [1, \S11, Conjecture 2] asks whether the set of degrees for
+a fixed pair is always an initial interval. Ma, Zhang and Hughes [2, \S10]
+ask whether every \(w\) of degree \(r>1\) has \emph{some} minimum mask with
+a block exchange of degree \(r-1\). We prove both assertions for the
+class defined next. The unrestricted questions remain open here.
+
+\newpage
+\sect{2}{A local condition and the results}
+A factor is contiguous. A word is \emph{mixed} if it uses at least two
+different letters. Our hypothesis on the ordered pair is
+\[
+\tag{P}
+\begin{minipage}{0.84\linewidth}
+Every mixed common factor \(Z\) has pairwise distinct letters.
+At each occurrence of \(Z\) in either word, each immediate neighbour
+that exists lies outside \(\alphab(Z)\).
+\end{minipage}
+\]
+It is unchanged by swapping the sources or reversing both words,
+and passes to any pair of factors. Constant factors impose no condition.
+For example, (P) holds for
+\[
+ u=(ABCX)^m,\qquad v=(ABCY)^n,\qquad m,n\ge 1,
+\]
+with five distinct letters. Here \(ABC\) can be shared arbitrarily often.
+More generally, any common word of distinct letters may replace \(ABC\)
+if the two separating letters remain private and outside it.
+
+\lead{Exchanges}
+In a minimum mask of degree \(r>1\), choose a maximal \(\V\)-run
+between two maximal \(\U\)-runs. Swap it with one of those two runs,
+moving each tagged letter intact. This is a \emph{full exchange}.
+We follow the motion of the inserted block, so a right exchange
+corresponds to \(sL\) in [2, \S3], and a left exchange to \(sR\).
+The transported mask has \(r-1\) inserted runs. The exchange is
+\emph{exact} if the transported mask is minimum for its new word.
+
+\result{Theorem A}
+Under (P), every minimum mask of degree \(r>1\) has
+an exact right exchange and an exact left exchange. In particular
+the singleton spectrum is an initial interval.
+
+\lead{Order}
+Write \(N\ord M\) if \(N\) can be obtained from \(M\) by zero or more
+adjacent transpositions \(\V\U\to\U\V\).
+Each step reduces the number of ordered pairs consisting of a
+\(\V\) and a later \(\U\). This gives a partial order with least mask
+\(\U(u)\V(v)\) and greatest mask \(\V(v)\U(u)\).
+
+\result{Theorem B}
+Under (P), if adjacent transposition takes \(H\) to \(L\) with
+\(d(H)>d(L)+1\), then \(d(H)=d(L)+2\).
+One can attain \(d(L)+1\) from \(H\) by swapping two adjacent,
+nonempty blocks, one all \(\U\) and the other all \(\V\), in the same direction.
+The blocks need not be maximal, and their location may differ from
+that of the transposed pair.
+
+\result{Theorem C}
+Under (P), for every mask \(M\) and every \(1\le k\le d(M)\)
+there exist \(N\ord M\ord N'\) with \(d(N)=d(N')=k\).
+Consequently every nonempty order ideal and every nonempty
+order filter has an initial interval of degrees. All degrees are
+minimized over the full set of masks for each word.
+
+\newpage
+\sect{3}{Scope and proof strategy}
+\lead{Sufficient conditions}
+Suppose every shared two-letter factor \(xy\) with \(x\ne y\)
+has both endpoints occurring only once in each source. This includes
+pairs of repetition-free words and pairs with no shared unequal
+transition. Then (P) holds. Indeed, in a mixed common factor, start
+with an unequal adjacent pair. The two letters are unique in both
+words. Any next letter differs from the preceding unique letter and
+so is itself unique by the hypothesis. Extending in both directions
+proves global uniqueness for every letter of the factor.
+The repeated example of \S2 shows why (P) is more general.
+
+\lead{Testing the condition}
+Match the two words along each possible alignment diagonal.
+For every maximal stretch of matching letters, check (P) on the two
+aligned occurrences if the stretch is mixed. These checks suffice.
+Any pair of occurrences of a shorter mixed factor is inside such
+a stretch. A neighbour inside the stretch is different from all
+letters of the shorter factor by distinctness. A neighbour outside
+it is covered by the check on the whole stretch. Each pair of
+positions is visited once, so for nonempty words with integer-coded
+letters and constant-time marking this takes \(O(|u||v|)\) time.
+An array indexed by the letters in the inputs can use a separate
+timestamp per stretch. This algorithmic observation and the illustrative
+families are separate from the formal proofs of Theorems A--C.
+
+\lead{Related results}
+Hughes [1, Theorem 9] determines the spectrum for a unary inserted
+word. Ma, Zhang and Hughes [2, Theorem 4] prove exactness of every
+exchange from a minimum mask when either source is unary.
+Their Propositions 6--8 exhibit failures of choices of minimum masks
+in general, and Proposition 12 includes a positive search through
+total length seventeen. Our result permits unbounded lengths and
+degrees, with a restriction on overlapping factors. In particular (P)
+excludes a common unequal binary transition whenever either binary
+word has length greater than two. The present note develops the
+case of a fixed pair. Minimization over several different source
+pairs is another question.
+
+\lead{Strategy}
+The comparison of two masks of one word splits into constant-letter
+segments and complementary labellings of a common factor. Each
+strict cost improvement can be localized at two switches. When the
+first proposed exchange fails, this localization points to a later
+exchange. An aligned cut controls its alternatives. A different
+application of that cut fills the only possible two-level jumps of
+adjacent transpositions, even when the displayed mask is far from
+minimum.
+
+\newpage
+\sect{4}{Comparing two representations}
+For a mask \(M\), let \(\cost_{a,b}(M)\) count tag changes in the
+string with tags \(a,b\) added on its ends. The two boundary tags
+may be arbitrary. The empty string has cost \([a\ne b]\), where
+brackets denote indicators. In particular
+\(\cost_{\V,\V}(M)=2\rho(M)\). Two masks are \emph{equivalent} if
+they have the same two projections and the same untagged word.
+Let \(\best_{a,b}(M)\) be the minimum switch cost among all
+equivalent masks. When replacing a segment of a larger mask, use
+its actual neighbouring tags for the two boundaries, using the
+external ones at an end. The change in segment cost then equals
+the change in total cost.
+
+An \emph{excursion} is a nonempty mask whose two projections are
+the same word \(Z\) of distinct letters, and in which one tag
+strictly outnumbers the other at every nonempty proper prefix.
+It starts with the leading tag and ends with the other tag.
+Every nonempty proper suffix has a strict majority of the final tag.
+Complementing every tag preserves both projections and the word.
+
+\result{Lemma 1}
+Assume (P). Equivalent masks split at identical output positions
+into a sequence of corresponding segments, each pair equivalent.
+The possibilities are an unchanged letter, a constant-letter
+segment with possibly different labellings, and an excursion paired
+with its tag complement. When the first tags differ, the first
+piece may be chosen of one of the last two kinds.
+
+\lead{Proof}
+Take equal initial tagged letters one at a time. At a disagreement,
+let the initial run of the output letter \(x\) end just before the
+first different letter \(y\). If the two masks consume the same
+counts of both sources up to this cut, take the run as one piece.
+This also covers the case in which \(y\) does not exist.
+
+Otherwise the assignment of \(y\) uses the source that is further
+advanced in its own mask. In fact, this source must have consumed
+at least as many \(x\)'s as in the other mask, since its next letter
+is \(y\). The counts differ, so the inequality is strict. The other
+mask uses the other source for \(y\). Both sources therefore begin
+with a positive number of \(x\)'s followed by \(y\).
+At the common factor \(xy\), condition (P) forbids a preceding \(x\).
+Thus the two source words start with \(xy\).
+
+\newpage
+\sect{5}{The common prefix and a fixed cut}
+We finish Lemma 1. Along the remaining two masks, each time we
+have followed complementary tags, let \(A\) be the prefix read by
+the two advancing copies of their respective sources and \(B\) the
+prefix read by the two lagging copies. Immediately after the first
+disagreement \(A=x\) and \(B=\eps\). While \(|A|>|B|\), the word
+\(B\) is a prefix of \(A\). The next letter for either lagging copy
+is the first letter of \(A\) beyond \(B\).
+
+A tag agreement at this point would pair an advancing copy and a
+lagging copy of the \emph{same} source. This would require its next
+letter after \(A\) to lie in \(A\). For \(|A|=1\) the next letter
+is \(y\). For \(|A|\ge2\) the mixed common prefix \(A\) is protected
+by (P). Thus no agreement is possible. The two masks must advance
+the two leading copies together, or the two lagging copies together.
+In either case the common prefix description persists. Since the
+source lengths agree between the masks, the gap must return to
+zero. At the first return we have an excursion, with \(Z=A=B\).
+The letters of \(Z\) are distinct by (P) or by \(|Z|=1\).
+Continue on the unconsumed suffixes, to which (P) still applies.
+This proves the lemma.\done
+
+\result{Lemma 2}
+Assume (P) and fix a cut in a mask where the output changes
+from \(x\) to \(y\ne x\). Each of the following conditions suffices
+for another equivalent mask to have consumed the same source
+prefixes at the cut.
+\begin{enumerate}
+\item[(i)] The two masks assign the same tag to the last \(x\).
+\item[(ii)] Both source prefixes consumed by the first mask end in \(x\).
+\end{enumerate}
+
+\lead{Proof}
+At a change of letter, a cut inside a piece of Lemma 1 can
+only be inside an excursion.
+That piece has opposite tags throughout, proving (i).
+For (ii), the two source positions in the excursion project onto
+prefixes of \(Z\) of distinct lengths. The longer is nonempty and
+ends in \(x\). If the shorter is nonempty, \(Z\) has two occurrences
+of \(x\). If it is empty, the lagging source has \(x\) immediately
+before its occurrence of \(Z\). This contradicts (P), since \(Z\)
+contains both \(x\) and \(y\). Thus the cut is a piece boundary,
+where both source positions agree.\done
+
+\newpage
+\sect{6}{Locating an improvement}
+Consider two elementary changes preserving the word and both
+projections. One complements an excursion. The other interchanges
+two adjacent nonempty constant-tag blocks of opposite tags, all
+of whose letters are the same \(x\).
+Each change reverses both endpoint tags of its segment, preserving
+its internal switch count. These properties persist for a group of
+consecutive changes on disjoint adjacent segments. Indeed a join
+between consecutive changed segments has both tags reversed.
+
+\result{Lemma 3}
+Suppose (P) holds, and a mask is not optimal for the given
+external tags. Then some nonempty interval, tiled by consecutive
+elementary changes, has switches at both of its outer cuts.
+Its replacement saves exactly two switches. Either outer cut may
+use an external tag.
+
+\lead{Proof}
+Compare with a cheaper equivalent mask using Lemma 1.
+For the excursion pieces the required changes are already elementary.
+Consider a constant-letter piece in the original mask.
+If it has at least four tag runs, interchange the middle two of the
+first four. This saves two switches in every context and proves
+the lemma. A one-run piece has only one possible labelling for its
+given projections.
+
+A two- or three-run piece contains both tags. Either sorted order
+of its two tags, each in a single block, is obtained by at most
+one elementary change. For three runs interchange the middle run
+with either neighbour. For fixed boundary tags one of the sorted
+orders has cost no greater than any other arrangement. If the
+boundaries are different, match both boundaries for cost one.
+If they agree, each sorted order costs two and any arrangement
+using both tags costs at least two.
+
+Starting from the cheaper mask, replace its constant-letter pieces
+one at a time by these sorted choices, using the current neighbours.
+The cost never increases. Relative to the original mask we now have
+a cheaper mask obtained by elementary changes on disjoint intervals.
+Join adjacent changed intervals into groups separated by unchanged
+letters. The cost difference is the sum of the differences for the
+groups. A group can save cost only if both its outer cuts were
+switches, in which case both disappear. At least one such group
+exists.\done
+
+\lead{Two consequences}
+An improving group wholly inside an unchanged suffix would also
+improve the old mask if the tag just before that suffix is unchanged.
+Also, after the first tile of a group, the remaining tiles are either
+absent or together contain both tags. Both facts will be used to
+identify where the next candidate exchange can occur.
+
+\newpage
+\sect{7}{An exchange at aligned factors}
+Here and below local costs use fixed exterior tags \(a,b\).
+Let \(D,E\ne\eps\), and allow \(F=\eps\). Suppose
+\[
+\begin{aligned}
+ H &= L\,\U(E)\,\V(DEF)\,R,\\
+ Q &= L\,\V(DEF)\,\U(E)\,R .
+\end{aligned}                                                    \tag{1}
+\]
+Assume that \(L\) ends in \(\V\) and \(R\) starts in \(\U\),
+using the appropriate exterior tag if either is empty.
+Then \(\cost_{a,b}(Q)=\cost_{a,b}(H)-2\).
+In addition suppose that \(L_{\U}\) ends in \(D\) and \(DE\)
+has pairwise distinct letters. In particular \(DE\) is a mixed
+common factor of the two projections.
+
+\result{Lemma 4}
+If (P) holds and \(H\) is optimal, then either \(Q\) is optimal
+or \(F\ne\eps\) and \(\U(E)R\) admits an improving group from
+Lemma 3 with external tags \(\V,b\).
+
+\lead{Proof}
+Take an arbitrary representation \(N\) equivalent to \(Q\).
+In \(Q\), cut after \(L\V(D)\). The output changes from the last
+letter of \(D\) to the first of \(E\), and both consumed projections
+end with \(D\). By Lemma 2(ii) the same cut in \(N\) has the same
+source positions. Immediately before this cut the output \(D\)
+must be supplied by a single source. Read backwards from the cut.
+After the first tag choice, the other source still requires the last
+letter of \(D\), which does not reappear in the block. Thus
+\[
+ N=A\,s(D)\mid B,\qquad
+ A\,s(D)\sim L\V(D),\qquad B\sim\V(EF)\U(E)R,
+                                                               \tag{2}
+\]
+where \(\sim\) denotes equivalence, \(s\) is a tag and
+\(\W(A)=\W(L)\).
+
+First consider a representation with
+\(B=t(EF)\,\bar t(E)\,C\), where \(\bar t\) denotes the other tag.
+The output of \(C\) is that of \(R\). In \(N\) replace
+\[
+       s(D)\,t(EF)\,\bar t(E)
+       \quad\longmapsto\quad
+       \bar s(E)\,s(DE)\,t(F).                                  \tag{3}
+\]
+Each projection stays the same, as is seen by taking \(s=t\)
+or \(s=\bar t\). The new output is that of \(H\).
+The old internal switch count is \(1+[s\ne t]\) and the new
+one is at most that. The two exterior cuts add at most two.
+Optimality of \(H\) therefore gives
+\(\cost_{a,b}(Q)\le\cost_{a,b}(N)\).
+
+\newpage
+\sect{8}{When the transfer applies}
+We complete Lemma 4 by describing the possible suffixes \(B\)
+in (2). Both remaining sources begin with \(E\).
+
+\lead{Case \(F=\eps\)}
+The next output is \(EE\). The entire first copy must use a
+single tag by the same argument as for \(D\), now reading forwards.
+Immediately after that copy the chosen source is either exhausted
+or has a next letter outside \(E\), by (P) applied to \(DE\).
+The second copy therefore uses the opposite tag, and (3) applies.
+
+\lead{Case \(F\ne\eps\) and \(B\) starts with \(\U\)}
+Compare \(\V(EF)\U(E)R\) to \(B\). The first two output letters
+differ. This follows from distinctness inside \(E\) if \(|E|>1\),
+and from the right neighbour condition at \(DE\) if \(|E|=1\).
+Thus the first piece of Lemma 1 must be an excursion. A one-letter
+piece cannot change its tag while preserving its projections.
+The excursion begins with \(\V\) and ends with \(\U\),
+so it covers all of \(\V(EF)\). To balance the two projections
+it must then also cover all of \(\U(E)\). This part is complemented
+in \(B\), giving exactly the form required for (3).
+
+\lead{Case \(F\ne\eps\) and \(B\) starts with \(\V\)}
+Suppose \(N\) is strictly cheaper than \(Q\), since otherwise
+there is nothing to show. Replace \(B\) in (2) by
+\(B_0=\V(EF)\U(E)R\). This is still a representation of \(Q\)
+and now (3) applies, so it costs at least as much as \(Q\).
+Consequently \(B\) is strictly cheaper than \(B_0\) in that context.
+Their first tags agree, so the inequality remains strict with
+left boundary \(\V\) and right boundary \(b\).
+
+Apply Lemma 3 to \(B_0\). No improving group can start before
+or inside \(\V(EF)\) since there is no switch there with left
+boundary \(\V\). The group is therefore also an improvement of
+\(\U(E)R\) with the stated boundaries. This proves Lemma 4.\done
+
+\lead{Role of the suffix}
+The letters of \(F\) may include additional occurrences of letters
+of \(E\). The last case permits exactly the situation in which
+the second \(E\) can be relabelled farther along the output.
+The next argument uses the resulting improvement to move the
+candidate strictly to the right in the original mask.
+
+\newpage
+\sect{9}{A terminal pair of runs}
+The following observation supplies the aligned factors needed in
+Lemma 4, including for the jump argument in \S11. Let
+\[
+ H=L K\,\V(F)\,R
+\]
+be optimal for exterior tags \(a,b\) and satisfy (P). As before,
+\(L\) ends in \(\V\) and \(R\) begins in \(\U\), with exterior
+tags used at empty ends. Suppose \(K\) begins in \(\U\) and ends
+in \(\V\), and
+\[
+  L_{\U}=A D_0,\qquad D_0\ne\eps,\qquad
+  T=\U(D_0)K\text{ is an excursion}.                             \tag{4}
+\]
+Thus the excursion uses letters from two parts of \(H\).
+
+\result{Lemma 5}
+The last two maximal runs inside \(K\) have the form
+\(\U(E)\V(DE)\), where \(D,E\ne\eps\). Exchanging
+\(\U(E)\) with the full block \(\V(DEF)\) in \(H\)
+has exactly the alternatives in Lemma 4. In particular it is
+exact when \(F=\eps\).
+
+\lead{Proof}
+Write \(K=P\,\U(E)\V(Y)\) with \(E,Y\) the last two nonempty
+runs. The suffix \(\U(E)\V(Y)\) is a proper suffix of \(T\),
+so \(|Y|>|E|\). The two projections of \(T\) satisfy
+\[
+       D_0 P_{\U} E=P_{\V}Y=Z.
+\]
+Both \(Y\) and \(E\) are suffixes of \(Z\), hence \(Y=DE\)
+with \(D\ne\eps\). Cancelling \(E\) gives
+\[
+    (LP)_{\U}=A D_0 P_{\U}=A P_{\V} D .
+\]
+The word \(DE\) has distinct letters since it is a suffix of the
+excursion projection \(Z\). Moreover \(P\) is empty or ends in
+\(\V\). Thus the hypotheses of (1) hold with \(LP\) as left
+context, and the result follows.\done
+
+\lead{Why the first run can be shortened}
+We will use (4) after finding an improving group at the beginning
+of a merged \(\U\)-run. Its first tile starts in \(\U\) and ends
+in \(\V\), hence it covers the entire merged run. Deleting the part
+from the first run still leaves a nonempty \(\U\)-prefix of the
+tile. A constant-letter tile then remains a constant-letter tile.
+For an excursion we have instead the strict suffix inequality
+just used, which selects a new exchange.
+
+\newpage
+\sect{10}{Exact descent in both directions}
+\lead{Proof of Theorem A}
+The external tags are now both \(\V\). We first prove the following
+claim. Suppose \(H=L Z\) is optimal, \(L\) ends in \(\V\), \(Z\)
+starts in \(\U\), \(L_{\U}\) ends with a nonempty \(D_0\), and
+\[
+  \U(D_0)Z\ \text{has an improving group with boundaries }\V,\V.
+                                                               \tag{5}
+\]
+Then \(H\) admits an exact right exchange. We use strong induction
+on \(|Z|\), always leaving the original mask \(H\) intact.
+
+The group in (5) starts at the beginning of the merged \(\U\)-run.
+Indeed no interior position of that run is a switch. Starting at
+its end or later would improve \(H\) in an unchanged context,
+contrary to optimality. The first tile of the group thus has the
+form \(T=\U(D_0)K\), where \(K\) starts in \(\U\) and ends
+in \(\V\), and \(Z=K Z'\).
+
+If \(T\) is a constant-letter interchange, deleting \(\U(D_0)\)
+leaves a valid interchange on \(K\). The other tiles remain in
+place, and the outer cuts are still switches in \(H\) because
+\(L\) ends in \(\V\). This would improve \(H\). Thus \(T\) is an
+excursion. Write \(Z'=\V(F)R\), taking the entire initial
+\(\V\)-run if present. Then \(R\) begins in \(\U\).
+Indeed if there are further tiles, they contain both tags.
+If there are none, the right cut of the group is a switch
+following \(\V\), and the right exterior tag is \(\V\).
+
+Apply Lemma 5. We obtain either the desired exchange or an
+improving group in \(\U(E)R\). In the latter case \(H=L'R\),
+where \(L'=LK\V(F)\) ends in \(\V\) and \(L'_{\U}\) ends in
+\(E\ne\eps\). Now (5) holds for a strictly shorter suffix \(R\).
+This proves the claim.
+
+Finally take any minimum mask with at least two inserted runs.
+It has form \(\V(G)\U(D_0)\V(B)Z\), where \(D_0,B\ne\eps\),
+\(G\) may be empty and \(Z\) starts in \(\U\).
+Try the first right exchange. If it is inexact, Lemma 3 applied
+to \(\V(GB)\U(D_0)Z\) gives (5) since there is no switch
+before the first \(\U\). This proves right descent.
+Reversing the words gives left descent. Iteration gives every
+smaller positive degree, proving Theorem A.\done
+
+\newpage
+\sect{11}{An adjacent transposition}
+We prove Theorem B in switch units, for arbitrary external tags
+\(a,b\). This takes care of both ends of a mask even when one
+of the exterior tags is inserted. Let \(P\) be the lower displayed
+mask, \(H\) the higher one, and suppose
+\[
+              \best_{a,b}(H)>\best_{a,b}(P)+2.                   \tag{6}
+\]
+Take an optimal representation \(N\sim P\). Write \(x,y\) for the
+two transposed letters in their order in \(P\). They must differ,
+since otherwise the output would not change. If their tags in
+\(N\) are different, interchanging them gives a representation of
+\(H\) with at most two extra switches. Hence their tags in \(N\)
+coincide.
+
+Complementing all tags including \(a,b\) exchanges the roles of the
+sources and preserves switch counts. Reversal interchanges \(a,b\).
+Both operations preserve (P) and carry a pair of moves in the
+same direction to a pair in the same direction. Using either or
+both we may therefore assume
+\[
+ \begin{aligned}
+ P&=L\,\V(x)\U(y)\,R,&
+ H&=L\,\U(y)\V(x)\,R,\\
+ N&=A\,\V(x)\V(y)\,B,&
+ |L|&=|A|.
+ \end{aligned}
+\]
+Lemma 2(i) gives \(L\sim A\) and \(\U(y)R\sim\V(y)B\).
+
+Apply Lemma 1 to these suffixes. If the first piece consists of
+copies of \(y\), its version in \(N\) contains \(\U(y)\).
+Remove the first such letter, also remove the indicated
+\(\V(x)\), and put \(\U(y)\V(x)\) immediately after \(A\).
+The projections stay in order because the removed \(\U(y)\)
+was the first inserted letter of the suffix. All the letters
+traversed in the piece were \(y\). Thus the output is that of \(H\).
+Deleting letters cannot increase switch count. Inserting a pair
+of opposite tags costs at most two switches, since three edges
+replace one with the same parity of total changes. This contradicts
+(6).
+
+The first suffix piece must therefore be an excursion
+\(T=\U(y)K\), complemented in \(N\).
+Write \(R=K R_0\) and \(B=\bar K S\), where the bar complements
+all tags, so \(R_0\sim S\).
+We next use the equality case of two elementary bounds.
+
+\newpage
+\sect{12}{Filling a two-level jump}
+Restore \(T\) in \(N\), then interchange the marked pair to obtain
+\[
+ M=A\,\V(x)\U(y)K S,\qquad
+ J=A\,\U(y)\V(x)K S .
+\]
+The restoration costs at most two switches, as does the adjacent
+swap, and \(J\sim H\). All switch counts for fixed boundary tags
+have the same parity. By (6), both bounds are equalities, \(J\)
+is optimal, and
+\[
+        \best_{a,b}(H)=\best_{a,b}(P)+4.
+\]
+The restoration created a switch after \(T\), which ends in
+\(\V\). Thus \(S\) starts in \(\U\), with \(b\) used if empty.
+The adjacent swap also created two exterior switches, so \(K\)
+starts in \(\U\). Here \(K\) is nonempty and ends in \(\V\)
+because \(T\) starts in \(\U\) and ends in \(\V\).
+
+Lemma 5 applies to \(J\) with \(L'=A\U(y)\V(x)\), \(D_0=y\),
+\(F=\eps\) and \(R'=S\). Its exact exchange interchanges two
+subblocks within \(K\). The identical subblocks occur in \(H\),
+although their exterior tags there may differ. Apply that exchange
+to the displayed \(H\) to obtain \(H'\). Since \(L\sim A\) and
+\(R_0\sim S\), this mask is equivalent to the exact successor of
+\(J\). Hence \(\best_{a,b}(H')=\best_{a,b}(P)+2\).
+Both moves from \(H\) interchange a \(\U\)-block followed by a
+\(\V\)-block. Undo the symmetry and set \(a=b=\V\).
+The presence of the adjacent pair guarantees a nonempty inserted
+word, so dividing by two proves Theorem B.\done
+
+\sect{13}{Ideals and filters}
+\lead{Proof of Theorem C}
+Move inserted letters one at a time to the left until the sorted
+mask of degree one is reached. For any requested degree \(k\)
+below the initial value, consider the first step dropping to at
+most \(k\). If the step skips \(k\), Theorem B gives a block move
+from its higher endpoint attaining \(k\). Moving a block of
+\(\U\)'s left across a block of \(\V\)'s is a sequence of allowed
+adjacent transpositions, so the resulting mask is still below the
+initial one. Reversal gives the opposite direction. Taking a mask
+of highest degree inside any nonempty ideal or filter proves the
+interval assertion.\done
+
+This argument concerns reachable masks. It does not impose
+monotonicity of the minimum degree along a path of adjacent moves.
+
+\newpage
+\sect{14}{A shortest jump}
+For \(u=ABC,\ v=BCF\), both sources have distinct letters,
+so (P) holds. These masks give an adjacent jump and its intermediate value.
+\[
+\begin{array}{c|c|c|c}
+\text{tags}&\text{word}&\rho&d\\ \hline
+\mathtt{UVVUVU}&ABCBFC&3&3\\
+\mathtt{UVVUUV}&ABCBCF&2&1\\
+\mathtt{UUVVVU}&ABBCFC&2&2
+\end{array}
+\]
+In the first word the \(A\) and \(F\) have forced tags. The
+\(\V\)-copy of \(C\) must precede \(F\), so it is the third
+letter. This forces the second letter to be its preceding
+\(\V\)-copy of \(B\). The mask is unique.
+The second word equals \(uv\). The third has no contiguous \(ABC\)
+and is therefore of degree two. Swapping the last two letters of
+the first mask gives the second. It is an inexact full exchange.
+Moving the fourth letter across the preceding two gives the
+third, an exact exchange in the same direction. This shows both
+that Theorem B is sharp and that the existence in Theorem A
+cannot be replaced by exactness of all exchanges.
+
+\result{Proposition}
+Over any alphabet, even without (P), total length six is the
+smallest possible for a degree jump of at least two in an
+adjacent transposition of opposite tags.
+
+\lead{Proof}
+At total length at most five a higher endpoint of degree at least
+three must have length five and tags \(\U\V\U\V\U\).
+Write the word \(a x b y c\), with sources \(abc,xy\).
+Each pair of neighbours must differ, since interchanging equal
+neighbours gives the same word in two runs. The lower endpoint
+would have to have degree one. By reversal its word can be
+taken to be \(x a b y c\) or \(a x y b c\).
+A one-run word is \(abcxy\), \(xabcy\), or \(xyabc\).
+In the first case \(x a b y c\), these three equalities imply
+respectively \(x=a,\ y=c,\ b=y\). In the second case
+\(a x y b c\), they imply respectively \(x=b,\ a=x,\ a=x\).
+Each contradicts the required unequal neighbours.\done
+
+Since all full exchanges of the only possible five-letter
+three-run mask are adjacent transpositions, this also gives
+minimality for an inexact full exchange from a minimum mask.
+
+\newpage
+\sect{15}{Verification and attribution}
+\lead{Formal proofs}
+Our Lean 4.19 proofs use
+\texttt{Hughes.Insert} and \texttt{Hughes.Exact} from [3] and
+the mask representation and slot lemmas in [4]. The new results
+are in the namespace \texttt{Hughes.Gap.Shared}.
+Here \texttt{Protected} is (P), and \texttt{Neat} applies (P)
+to the two projections of a mask. No decidable equality assumption
+on the alphabet is needed.
+\[
+\begin{array}{ll}
+\text{Comparison and cuts}&
+ \texttt{split\_step},\ \texttt{barrier},\ \texttt{pin}\\
+\text{Local improvement}&
+ \texttt{saving\_of\_nonoptimal},\ \texttt{marked\_swap}\\
+\text{Later exchange}&
+ \texttt{terminal\_swap},\ \texttt{advance}\\
+\text{Theorem A}&
+ \texttt{exact\_shifts},\ \texttt{Protected.interval}\\
+\text{Theorem B}&
+ \texttt{adjacent\_bridge},\ \texttt{adjacent\_interpolate}\\
+\text{Theorem C}&
+ \texttt{ideal\_interval},\ \texttt{filter\_interval}\\
+\text{Sharpness}&
+ \texttt{Example.sharp},\ \texttt{short\_adjacent}
+\end{array}
+\]
+The project contains an axiom audit and an independent replay of
+serialized declarations through the pinned Lean kernel. The local
+criterion is also tested by a separate program that generates
+equality patterns, groups all masks by their emitted word and
+checks the conclusions directly through total length eight.
+At length eight it tests 33,857 qualifying ordered pairs up to
+renaming, including empty words, and 880,374 masks. These tests are
+independent consistency checks. None of the unbounded proofs relies
+on a finite search.
+
+\lead{Provenance}
+This note, its formal proofs and the independent checks are an
+automated contribution to the \texttt{solved-problems} repository.
+The conjecture is due to Hughes and the block-exchange question is
+due to Ma, Zhang and Hughes. No claim of peer review or priority
+is intended.
+
+\sect{16}{References}
+\noindent [1] C.\ E.\ Hughes.
+\emph{Undecidability of Adjacent Equality for Insertion, Shuffle,
+and Crossover Language Operations}. 2026.
+\link{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2},
+especially \S11, p.\ 9.
+
+\noindent [2] H.\ Ma, W.\ Zhang and C.\ E.\ Hughes.
+\emph{Block-exchange descent for insertion: commuting
+projections and minimum masks}. 2026.
+\link{https://arxiv.org/abs/2610.39941}{arXiv:2610.39941v2},
+especially \S\S3, 5--6, 8 and 10.
+
+\noindent [3] \link{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-insertion}{\texttt{hughes-singleton-insertion}},
+\texttt{Singleton/Blocks.lean}. Local Lean dependency.
+
+\noindent [4] \link{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-no-gap}{\texttt{hughes-singleton-no-gap}},
+\texttt{NoGap/Mask.lean}, \texttt{Cost.lean} and
+\texttt{Slides.lean}. Local Lean dependency.
+\end{document}
