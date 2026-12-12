@@ -1,0 +1,1259 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\pdfinfo{/Title (Small-coupling spectrum of the periodic extended Nicolai model)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Uniform quartic scaling, low multiplets and finite level crossings)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  The extended Nicolai model\hfill\color{teal}MATHEMATICAL PHYSICS}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{18.0}{21.0}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\fontsize{15.2}{18.0}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ac}[2]{\{#1,#2\}}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ev}[1]{\langle #1\rangle}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\HHom}{\mathsf H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\low}{s^\uparrow}
+\newcommand{\high}{s^\downarrow}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\trace}{\mathrm{tr}}
+\newcommand{\Ker}{\mathrm{ker}}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\vv}{\varphi}
+\begin{document}
+\fontsize{13.5}{17.5}\selectfont
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Small-coupling spectrum of the\\periodic extended Nicolai model\par}
+\vspace{4pt}
+{\sffamily\color{teal}Quartic energy density, low-energy bands and two level crossings\par}
+\vspace{6pt}
+\lead{Abstract.}
+The original Nicolai chain has exponentially many zero-energy states.
+Sannomiya, Katsura and Nakayama asked how to expand around that
+point in their one-parameter extension. We construct a local
+contraction and a unitary variational state which together fix the
+small-coupling exponent of the energy density, uniformly in volume.
+At every finite size we give the first nonzero coefficient of each
+level. Exponentially many levels start at fourth order. The other
+levels coming from zero start at second order. On ten sites, exact
+calculations locate an interval with eight ground states and twelve
+at each endpoint.
+
+\thinrule
+\lead{Theorem 1.}
+Let \(N=2n\) be the number of sites and let \(E_n(g)\) be the
+ground energy in the full periodic Fock space of~[1, Eqs.~(2)--(3)].
+For every \(n\ge2\) and every real \(g\),
+\[
+ \frac{g^4}{10(|g|+4)^2}
+ \ \le\ \frac{E_n(g)}{n}
+ \le\ \min\{g^2,\,83\,000\,000\,g^4\}.
+ \eqtag{1}
+\]
+The limit \(e(g)=\lim_{n\to\infty}E_n(g)/n\) exists and obeys the
+same bounds. For \(n\ge1\),
+\[
+ \left|\frac{E_n(g)}n-e(g)\right|
+ \le\frac{128(1+|g|)+32}{n}.
+ \eqtag{2}
+\]
+Consequently \(\log e(g)/\log |g|\to4\) as \(g\to0\) through
+nonzero real values. The same holds with \(e(g)\) replaced by
+\(E_{n(g)}(g)/n(g)\) for any integers \(n(g)\ge2\).
+
+Here \(e(g)\) is per two-site cell. The physical energy per site
+is \(e(g)/2\). The constants are deliberately loose. Establishing
+a limit of \(e(g)/g^4\) would require an additional argument.
+\newpage
+\sect{1}{The model and the problem}
+
+The modes \(c_{j+2n}=c_j\) satisfy the canonical
+anticommutation relations (CAR)
+\[
+ \ac{c_i}{c_j}=0,\qquad
+ \ac{c_i}{c_j\ad}=\delta_{ij}\1 .
+\]
+In~[1] the supercharge and Hamiltonian are
+\[
+ Q(g)=\sum_{i\bmod n}\bigl(g c_{2i+1}
+       +c_{2i+1}c_{2i+2}\ad c_{2i+3}\bigr),\qquad
+ H(g)=\ac{Q(g)}{Q(g)\ad}.
+ \eqtag{3}
+\]
+We retain all directed terms, including on the four-site ring. We
+impose no restriction on charge, translation eigenvalue or parity.
+When \(n=1\) the cubic term vanishes and \(H(g)=g^2\1\) in
+dimension four. In what follows assume \(n\ge2\).
+
+Put \(x_i=c_{2i+1}\) and \(h_i=-c_{2i+2}\ad\). This is again a
+CAR family. Anticommuting the even-site operator past its odd
+neighbor absorbs the minus sign. Thus
+\[
+ q_i=x_i x_{i+1}h_i,\qquad q=\sum_i q_i,\qquad u=\sum_i x_i,
+ \qquad Q(g)=q+gu .
+ \eqtag{4}
+\]
+All summands have odd degree in mutually anticommuting generators.
+Hence \(q^2=u^2=Q(g)^2=0\). Changing the signs of the odd-site
+modes interchanges \(g\) and \(-g\) by a unitary transformation.
+
+\sub{Scope of the question}
+Reference~[1, Sec.~V, final paragraph] proposes expanding at \(g=0\),
+where the rank of the low-energy space is itself a problem. The
+authors proved finite-volume positivity for \(g>0\) and positivity
+of the limiting density for \(g>4/\pi\). Moriya~[2, Theorem IV.2]
+proved positivity for any homogeneous infinite-volume ground
+state when \(g\ne0\).
+
+Our results concern the order of this vanishing density at zero,
+the splitting of the finite-volume levels, and when small rings
+change their ground multiplicity. We do not derive a continuum
+theory of the gapless excitations or their dispersion.
+\newpage
+\sect{2}{The finite-volume expansion}
+
+Let \(E_{n,j}(g)\), \(1\le j\le4^n\), be the ordered energies
+with repetitions. Define
+\[
+ D=q+q\ad,\quad X=u+u\ad,\quad T=X^{-1}D,\quad
+ \K=\ker D,\quad W=\Pi_{\K} X|_{\K}.
+\]
+Here \(\Pi_{\K}\) is the orthogonal projection. The CAR give
+\(X^2=n\1\) and \(H(g)=(D+gX)^2\).
+Use \(d_n=\dim\K\) and \(k_n=\dim\ker W\). Write
+\(\low_j(M)\) and \(\high_j(M)\) for the \(j\)-th singular
+values in ascending and descending order respectively.
+
+\lead{Theorem 2.}
+There is a direct sum \(\ker T^2\oplus\im T^2\) of the whole
+space. Write \(P\) for the projection onto its first summand along
+the second. The operator \(A=-TPX^{-1}\) is self-adjoint and
+has rank \(k_n\). For each fixed \(n\), as \(g\to0\),
+\[
+ E_{n,j}(g)=
+ \begin{cases}
+  g^4/\high_j(A)^2+O(|g|^5) & 1\le j\le k_n,\\
+  g^2\low_j(W)^2+O(|g|^3) & k_n< j\le d_n,\\
+  \low_j(D)^2+O(|g|) & d_n< j\le4^n .
+ \end{cases}
+ \eqtag{5}
+\]
+Every displayed leading coefficient is positive. In particular
+\(E_n(g)/g^4\to1/\norm{A}^2\). Each one-sided branch admits a
+convergent expansion to arbitrary order.
+
+\lead{Theorem 3.}
+The multiplicities of the two vanishing bands are \(k_n\)
+and \(d_n-k_n\), where
+\[
+\begin{aligned}
+ d_n&=(1+\sqrt5)^n+(1-\sqrt5)^n+
+        \frac{2^n-4(-1)^n}{3},\\
+ k_n&=2\rank q-4\rank(u q)\\
+    &\ge (4/\sqrt3)^n-(2/\sqrt3)^n-2^n.
+\end{aligned}
+ \eqtag{6}
+\]
+Thus even the fourth-order band contains exponentially many levels.
+A signed polynomial gives a second, often stronger bound at small
+sizes. We prove~(5) and~(6) without having to diagonalize \(H(g)\)
+at any nonzero test coupling.
+\newpage
+\sect{3}{Small rings and crossings}
+
+\lead{Theorem 4.}
+Each positive energy has multiplicity divisible by four. For all
+\(g\ne0\) the ground multiplicity is exactly four on \(N=2,4,6,8,12\)
+sites. On \(N=10\) sites it is
+\[
+ \setlength{\arraycolsep}{8pt}
+ \begin{array}{c|ccccc}
+ |g| &(0,a)&a&(a,b)&b&(b,\infty)\\ \hline
+ \dim\text{ ground space}&4&12&8&12&4
+ \end{array}
+ \eqtag{7}
+\]
+with exactly two positive transition values, isolated by
+\[
+ \begin{aligned}
+  0.096480729020&< a <0.096480729021,\\
+  0.125905658336&< b <0.125905658337 .
+ \end{aligned}
+\]
+The values are specified by integer resultants in Section~22.
+The interval includes \(g=1/10\). The fourfold pattern discussed
+in~[1, Sec.~IV A] was studied under a large-coupling assumption
+\(g>4/\pi\), with numerical plots at \(g=2,4,6,8\).
+Equation~(7) limits the extrapolation of that pattern to all
+positive couplings. It is consistent with those data.
+
+\sub{First coefficients}
+For \(n=2,\ldots,5\) write
+\(E_n(g)=g^4(r_0+r_1g^2+r_2g^4+r_3g^6)+O(g^{12})\).
+The exact coefficients of the total ground energy are
+\[
+\renewcommand{\arraystretch}{1.5}
+\setlength{\arraycolsep}{9pt}
+\begin{array}{c|rrrr}
+ n&r_0&r_1&r_2&r_3\\\hline
+ 2&2&-4&10&-28\\
+ 3&3/2&0&-39/8&18\\
+ 4&2&-5/2&51/4&-2769/32\\
+ 5&25/4&-125/32&-5625/64&2015625/2048
+\end{array}
+\]
+At \(n=6\) the leading coefficient lies in
+\((3.826844,3.826845)\) and is specified by a quintic.
+The finite results use reproducible exact calculations. The
+general theorems are independent of these calculations.
+\newpage
+\sect{4}{Occupation spaces and locality}
+
+A finite CAR family \(a_1,\ldots,a_m\) on a nonzero finite-dimensional
+Hilbert space always has a common vacuum. Starting from a nonzero
+vector, apply a longest word of annihilators with nonzero result.
+The word has length at most \(m\), and every \(a_i\) kills its
+output. The operators \(a_i\ad a_i\) are commuting orthogonal
+projections. On their joint eigenspaces, \(a_i\) and \(a_i\ad\)
+are inverse isometries between the two occupations of mode \(i\),
+leaving all other occupations unchanged.
+
+It follows that each joint eigenspace has the same positive
+dimension. Ordering the creators on an orthonormal vacuum basis
+gives orthogonal copies of Fock space. In each copy the sign of a
+toggle at \(i\) is \((-1)^p\), where \(p\) counts the earlier occupied
+modes. This proves that the ground energy in any such realization
+is the same. Multiplicities in the statements refer to a single
+copy. We can equally take the adjoints as the annihilators when
+convenient.
+
+\sub{A bound for odd sums}
+For ordered words, swapping two disjoint supports gives the sign
+\((-1)^{ab}\) for degrees \(a,b\). This extends by linearity to
+operators of fixed parity. Let \(L=\sum_i L_i\) with \(L_i\) odd,
+supported on cells \([i-l,i+r]\) modulo \(n\), and
+\(\norm{L_i}\le M\). Then
+\[
+ \norm{L}^2\le\norm{\ac{L}{L\ad}}
+ \le 2n(2l+2r+1)M^2 .
+ \eqtag{8}
+\]
+Indeed \(L\ad L\le\ac{L}{L\ad}\). In the double sum,
+\(\ac{L_i}{L_j\ad}=0\) unless the arcs meet. For each fixed \(i\)
+there are at most \(2l+2r+1\) such \(j\), each contributing
+at most \(2M^2\). Wraparound can only reduce the count.
+
+The \(\sqrt n\) scale in~(8) will let us control a unitary
+perturbation of an extensive operator on the full ring. No
+smallness condition involving \(n|g|\) will occur.
+\newpage
+\sect{5}{A contraction of order two}
+
+With \(n_i^x=x_i\ad x_i,\ n_i^h=h_i\ad h_i\), introduce
+\[
+ t_i=n_i^x-n_i^h-n_{i-1}^h,\qquad
+ \Delta_i=t_i-t_{i+1},\qquad S_0=\sum_i\Delta_i h_i.
+\]
+We claim the identity
+\[
+ \boxed{\quad\ac{Q(g)}{S_0+gu\ad}=ng^2\1.\quad}
+ \eqtag{9}
+\]
+In fact \([t_i,x_j]=-\delta_{ij}x_j\) and
+\([t_i,h_j]=(\delta_{ij}+\delta_{i,j+1})h_j\). Hence \(t_i\)
+commutes with every cubic summand. As \(\ac{q}{h_i}=0\),
+also \(\ac{q}{S_0}=0\). The two mixed anticommutators cancel
+by the local identities
+\[
+ \ac{u}{\Delta_i h_i}=(x_i-x_{i+1})h_i,\qquad
+ \ac{q_i}{u\ad}=(x_{i+1}-x_i)h_i.
+\]
+The remaining term uses \(\ac{u}{u\ad}=n\1\).
+This gives a polynomial contraction by first summing the densities.
+The single-site identity with right side \(g\1\)
+in~[1, Eq.~(15)] contains inverse powers through \(g^{-2}\).
+
+\sub{Proof of the lower bound}
+Write \(S=S_0+gu\ad\). The common \(n_i^h\) cancels in
+\(\Delta_i\), leaving four projections with signs. The \(i\)-th
+summand of \(S\) has norm at most \(|g|+4\), is odd, and is
+supported on \([i-1,i+1]\). Thus~(8) bounds
+\(\norm{\ac{S}{S\ad}}\) by \(10n(|g|+4)^2\).
+
+For a unit vector \(v\), Cauchy--Schwarz on the two summands of
+the expectation in~(9) gives
+\[
+ n^2g^4\le
+ \bigl(\norm{Qv}^2+\norm{Q\ad v}^2\bigr)
+ \bigl(\norm{Sv}^2+\norm{S\ad v}^2\bigr).
+\]
+The first factor is the energy and the second is bounded above
+as just shown. This proves the left inequality in~(1).
+\newpage
+\sect{6}{A trial vector among independent sets}
+
+The subspace where every \(h_i\) annihilates the state will be
+called the edge vacuum. On this subspace use the odd-site
+\emph{hole} projection \(p_i=x_i x_i\ad\). For \(s\subseteq\Z/n\Z\),
+write \(V_s\) for the corresponding joint space
+\[
+ h_i v=0,\qquad p_i v=\ind_{i\in s} v\qquad\text{for all }i.
+\]
+Here \(x_i\) adds a hole and \(x_i\ad\) removes one, with the
+usual fermionic signs. A set is independent if it contains no
+pair \(i,i+1\). On independent spaces \(q\) and \(q\ad\) both
+vanish. A unit vector in any such space already gives the trial
+energy \(ng^2\).
+
+Let \(A_\pm\) be the orthogonal sums of these spaces over
+independent sets with \((-1)^{|s|}=\pm1\), and let \(P_\pm\)
+be the two projections. Their dimensions differ since
+\[
+ \sum_{s\text{ independent}}(-1)^{|s|}
+  =\trace\begin{pmatrix}1&1\\-1&0\end{pmatrix}^{\!n}
+  =2\cos(n\pi/3)\ne0.
+ \eqtag{10}
+\]
+The first equality sums cyclic binary strings, with the row for an
+occupied site carrying a minus sign and the forbidden pair carrying
+weight zero. This argument uses the hard-core chain idea of~[3].
+
+\sub{Removing the independent part}
+Choose \(\sigma\) with \(\dim A_\sigma>\dim A_{-\sigma}\).
+There exists a unit vector \(v\in A_\sigma\) satisfying
+\(P_{-\sigma}(u+u\ad)v=0\). Since deleting a hole preserves
+independence, \(u\ad v\in A_{-\sigma}\). On the other hand
+\(u\ad v\perp uv\) by \(u^2=0\). Taking the inner product with
+\(u\ad v\) therefore gives
+\[
+ u\ad v=0,\qquad uv\perp A_{-\sigma}.
+ \eqtag{11}
+\]
+Only the newly forbidden configurations require correction.
+\newpage
+\sect{7}{Correcting the forbidden pairs}
+
+Introduce the local weight and the skew-adjoint generator
+\[
+ W_i=\1-\tfrac12 p_{i-1}p_{i+1},\qquad
+ T_i=(q_i\ad+q_{i-1}\ad)W_i x_i,\qquad
+ K=\sum_i(T_i\ad-T_i).
+ \eqtag{12}
+\]
+The commuting projections make \(W_i\) a contraction. Each \(T_i\)
+has norm at most two, is even, and acts on \([i-1,i+1]\).
+The adjoint \(T_i\ad\) kills the edge vacuum.
+
+For \(w\in V_s\) we have
+\[
+ q\,q_j\ad w=\ind_{\{j,j+1\}\subseteq s}\,w .
+ \eqtag{13}
+\]
+Indeed \(q_k q_j\ad w=0\) for \(k\ne j\) by the edge occupation,
+while \(q_j q_j\ad\) acts as \(p_jp_{j+1}\) on this vacuum.
+Suppose \(s\) is independent. The vector \(x_iw\) vanishes for
+\(i\in s\). Otherwise it belongs to \(V_{s\cup\{i\}}\), where the
+only possible adjacent pairs are the two directed bonds meeting
+\(i\). Consequently
+\[
+ T_iw=q\ad W_i x_iw,\qquad q\ad T_iw=0.
+\]
+On a newly forbidden string the weight is one for one adjacent pair
+and one half for two. When \(n=2\) both directed bonds contribute
+and \(p_{i-1}p_{i+1}=p_{i+1}\), giving the correct half.
+Thus \(x_iw-qT_iw\) is the independent part of \(x_iw\).
+
+\sub{Cancellation to first order}
+Summing and applying~(11) yields
+\[
+ (u+qK)v=P_{-\sigma}uv=0,\qquad q\ad Kv=0.
+\]
+Since \(qv=q\ad v=0\) and \(K\ad=-K\), the operator
+\(u+[q,K]\) and its adjoint both kill \(v\). The same \(K\)
+works at every real coupling.
+\newpage
+\sect{8}{Uniform control of the unitary trial state}
+
+For any operator \(M\), the derivative of
+\(e^{-tK}M e^{tK}\) equals \(e^{-tK}[M,K]e^{tK}\).
+The conjugations preserve norms for real \(t\). Apply Taylor's
+formula with integral remainder through first order to \(q\)
+and through order zero to \(u\). We obtain
+\[
+\begin{aligned}
+ R_g&=e^{-gK}Q(g)e^{gK}-q-g\bigl(u+[q,K]\bigr),\\
+ \norm{R_g}&\le g^2\bigl(\tfrac12\norm{[[q,K],K]}+\norm{[u,K]}\bigr).
+\end{aligned}
+ \eqtag{14}
+\]
+The integral for the second derivative has total absolute weight
+\(g^2/2\), also for negative \(g\).
+
+\sub{Counting the commutators}
+Describe an odd sum by \((l,r,M)\) as in~(8). Its commutator with
+\(K\) has a description
+\[
+ (l+2,\ r+2,\ 8(l+r+3)M).
+\]
+For a density centered at \(i\), only centers
+\(j\in[i-l-1,i+r+1]\) of \(K\) can contribute. Each commutator
+has norm at most \(2M\cdot4\). Grouping them by \(i\) gives the
+claim, with odd parity preserved. Thus
+\[
+ \begin{array}{c|c|c|c}
+       &\text{initial}&\text{one bracket}&\text{two brackets}\\ \hline
+ u&(0,0,1)&(2,2,24)&\\
+ q&(0,1,1)&(2,3,32)&(4,5,2048)
+ \end{array}
+\]
+By~(8), the two norms needed in~(14) are bounded by
+\(12\,626\sqrt n\) and \(102\sqrt n\), in the order displayed.
+It follows that \(\norm{R_g}\le6415\sqrt n\,g^2\).
+
+The unit vector \(e^{gK}v\) has energy
+\(\norm{R_gv}^2+\norm{R_g\ad v}^2\) by Section~7.
+It is at most \(2\cdot6415^2ng^4\). Together with the undressed
+trial energy this proves the upper bound in~(1). \qed
+\newpage
+\sect{9}{Passage to infinite volume}
+
+Take two consecutive blocks of \(m,n\ge1\) cells in a periodic
+chain of \(m+n\) cells. Let \(Q'\) be the sum of the two supercharges
+obtained by closing each block separately. Their mixed
+anticommutators with one another's adjoints vanish by disjoint
+support. Thus \(H'=\ac{Q'}{(Q')\ad}\) is the sum of the two
+Hamiltonians. Ordering the modes block by block realizes these
+even operators on separate tensor factors. In particular
+\[
+ \min\operatorname{spec}H'=E_m(g)+E_n(g).
+\]
+The case of a one-cell block uses its vanishing cubic term.
+
+\sub{The two cuts}
+Write \(J=Q-Q'\). Only two cubic summands are changed, so
+\(\norm{J}\le4\), and \(J\) is odd on a set of at most four
+boundary cells. In \(\ac{Q}{J\ad}\), only densities whose support
+\(\{i,i+1\}\) touches this set can contribute. There are at most
+eight, each of norm at most \(1+|g|\) before taking the
+anticommutator. Consequently
+\[
+ \begin{aligned}
+ H-H'&=\ac{Q}{J\ad}+\ac{Q}{J\ad}^{\dagger}-\ac{J}{J\ad},\\
+ \norm{H-H'}&\le128(1+|g|)+32=:C_g.
+ \end{aligned}
+\]
+Taking minima gives
+\[
+ |E_{m+n}(g)-E_m(g)-E_n(g)|\le C_g.
+ \eqtag{15}
+\]
+
+Both \(E_n(g)+C_g\) and \(C_g-E_n(g)\) are subadditive and
+bounded below by linear functions since \(0\le E_n(g)\le ng^2\).
+Fekete's lemma shows that the two normalized sequences converge
+to their infima. Their sum tends to zero, so the limits are
+\(e(g)\) and \(-e(g)\). The two infimum inequalities give~(2).
+
+For \(0<|g|\le1\), inequality~(1) places each density between
+\(g^4/250\) and \(83\,000\,000\,g^4\), uniformly in \(n\ge2\).
+This passes to the limit and proves the logarithmic assertions.
+\qed
+\newpage
+\sect{10}{The singular part of the inverse}
+
+Fix \(n\). Write \(D_g=D+gX=X(T+g\1)\). The lower bound
+in~(1) implies, for \(|g|\le1\),
+\[
+ \norm{D_g w}\ge\tfrac1{16}g^2\norm{w}.
+ \eqtag{16}
+\]
+Suppose \(T^3w=0\). Applying \(D_g\) to
+\(T^2w-gTw+g^2w\) gives \(g^3 Xw\). Inequality~(16) and the
+limit through nonzero \(g\) force \(T^2w=0\). Hence
+\(\ker T^4=\ker T^2\) by iteration. Rank-nullity now gives
+\[
+ \HH=\ker T^2\oplus\im T^2,\qquad \im T^4=\im T^2.
+\]
+In particular a linear map \(R\) solving \(T^4 R=T^2\) exists.
+For any such choice \(P=\1-T^2 R\) is the projection specified
+in Theorem~2. Its image lies in \(\ker T^2\), and \(v-Pv\)
+always lies in \(\im T^2\).
+
+\sub{Three finite matrices}
+Put
+\[
+ B=P X^{-1},\qquad A=-TB,\qquad C=TRX^{-1},\qquad
+ F_g=A+gB+g^2 C .
+\]
+Then \(DA=0,\ DB+XA=0,\ DC+XB=\1\). These identities follow
+from \(D=XT,\ T^2P=0\) and \(T^2R+P=\1\). Thus
+\[
+ D_g F_g=g^2(\1+gXC).
+ \eqtag{17}
+\]
+For small nonzero \(g\), the right factor is invertible, giving
+\[
+ g^2 D_g^{-1}=F_g(\1+gXC)^{-1}=A+O(|g|)
+ \eqtag{18}
+\]
+in operator norm. In particular \(A=A\ad\) and its value is
+independent of any choice in the solution for \(R\).
+The upper bound in~(1) shows \(A\ne0\), since the norm on the
+left of~(18) is at least \(1/\sqrt{83\,000\,000\,n}\).
+\newpage
+\sect{11}{The fourth-order band}
+
+The range of the leading inverse coefficient is
+\[
+ \EE=\im A=T\ker T^2=\ker T\cap\im T .
+ \eqtag{19}
+\]
+Indeed \(B\) maps onto \(\ker T^2\), and \(Tw\in\ker T\)
+exactly when \(w\in\ker T^2\). Also
+\(\ker T=\ker D=\K\), and \(v\in\im T\) exactly when
+\(Xv\in\im D=\K^\perp\). Thus
+\[
+ \EE=\ker W,\qquad
+ k_n=\dim\ker T^2-\dim\ker T .
+\]
+As \(A\) is self-adjoint, its restriction to \(\EE\) is invertible.
+We will use
+\[
+ A X w=-Tw\qquad(w\in\ker T^2).
+ \eqtag{20}
+\]
+
+\sub{Singular values in reciprocal order}
+For a map \(M\), the \(j\)-th ascending singular value is the
+minimum over \(j\)-dimensional subspaces of the largest
+\(\norm{Mv}\) on their unit spheres. The descending version
+maximizes the smallest such norm. To verify either statement,
+take the corresponding \(j\) singular vectors and observe that
+any competing subspace meets the span of the complementary
+\(d-j+1\) vectors in positive dimension, where \(d=\dim\HH\).
+These formulas give the Lipschitz bound
+\(\bigl|\low_j(M)-\low_j(N)\bigr|\le\norm{M-N}\) and likewise
+in descending order.
+
+Since \(H(g)=D_g^2\) and \(D_g\) is self-adjoint, its energy
+levels are \(\low_j(D_g)^2\). At \(g\ne0\), reciprocal ordering
+gives
+\[
+ \frac{\sqrt{E_{n,j}(g)}}{g^2}
+ =\frac{1}{\high_j(g^2D_g^{-1})}.
+\]
+Equation~(18) proves the first line of~(5), since
+\(\high_j(A)>0\) for \(j\le k_n\). It also gives the claimed
+ground-energy coefficient. The final line of~(5) follows from
+the same Lipschitz bound applied directly to \(D_g\) and \(D\).
+\newpage
+\sect{12}{The second-order band}
+
+Let \(\Pi=\Pi_{\K}\) and let \(J\) be the inverse of \(D\) on
+\(\K^\perp\), extended by zero on \(\K\). For \(1\le j\le d_n\)
+put \(s_j=\low_j(W)\). We show
+\[
+ \low_j(D_g)=|g|s_j+O(g^2).
+ \eqtag{21}
+\]
+
+\sub{Upper estimate}
+Choose a \(j\)-dimensional subspace of \(\K\) on which
+\(\norm{Wv}\le s_j\norm{v}\). The trial map
+\(v\mapsto v-gJXv\) is injective and never decreases the norm,
+since \(\im J\perp\K\). Directly,
+\[
+ D_g(v-gJXv)=gWv-g^2 XJXv.
+\]
+This gives \(\low_j(D_g)\le |g|s_j+g^2\norm{XJX}\).
+
+\sub{Lower estimate}
+Take a minimizing \(j\)-dimensional subspace \(L\) for \(D_g\).
+Write \(r=\low_j(D_g)/|g|\), which stays bounded for small
+nonzero \(g\) by the upper estimate. On \(L\),
+\[
+ \begin{aligned}
+ \norm{(\1-\Pi)v}&=\norm{JDv}
+ \le |g|\norm{J}(r+\norm X)\norm v,\\
+ \norm{\Pi Xv}&=\norm{\Pi D_g v}/|g|\le r\norm v.
+ \end{aligned}
+\]
+Let \(\eta=|g|\norm J(r+\norm X)\). For sufficiently small
+\(|g|\), \(\eta<1\), so \(\Pi L\) still has dimension \(j\).
+There \(\norm{W\Pi v}\le(r+\eta\norm X)\norm v\) and
+\(\norm{\Pi v}\ge(1-\eta)\norm v\). The variational
+characterization gives \(s_j\le(r+\eta\norm X)/(1-\eta)\),
+proving~(21).
+
+Exactly the first \(k_n\) values \(s_j\) vanish by~(19).
+Squaring~(21) establishes the middle line of~(5). All estimates
+in Sections~10--12 concern a fixed \(n\), and their error constants
+can depend on that size.
+\newpage
+\sect{13}{Continuing the expansion}
+
+Here we detail a finite-dimensional form of Rellich's theorem
+[4, Theorem~1.1] to specify how higher terms can be obtained.
+The argument applies to \(D_g\), to \(H(g)\), or to the analytic
+extension of \(g^2D_g^{-1}\) in~(18).
+
+Let \(M(g)\) be a matrix analytic at zero and Hermitian for real
+\(g\). If its Taylor coefficients are scalar matrices to the desired
+order, those coefficients already give the answer to that order.
+Otherwise subtract the common scalar Taylor polynomial up to the
+first nonscalar term and divide by the corresponding power of
+\(g\). Denote the resulting analytic matrix by \(L(g)\).
+Now \(L(0)\) has at least two distinct eigenvalues.
+
+\sub{Splitting a cluster}
+Around each eigenvalue choose a small circle \(\gamma\) separating
+it from all the others. For sufficiently small \(|g|\),
+\[
+ P_\gamma(g)=\frac{1}{2\pi\mathrm i}\int_\gamma
+             (w\1-L(g))^{-1}\,dw
+\]
+is analytic by the uniformly convergent Neumann series on the
+circle. For real \(g\), diagonalization shows it is the orthogonal
+projection onto the corresponding spectral cluster. Its rank is
+locally constant by continuity of its integer trace.
+
+Let \(U\) have orthonormal columns spanning \(\im P_\gamma(0)\).
+Then
+\[
+ V(g)=P_\gamma(g)U\,\bigl(U\ad P_\gamma(g)U\bigr)^{-1/2}
+\]
+is real analytic by the binomial series about the identity, and
+its columns are orthonormal for real \(g\). Apply the procedure
+recursively to \(V(g)\ad L(g)V(g)\). Each split lowers dimension,
+so the eigenvalues have convergent real-analytic branches. Undo the
+divisions and restore the scalar terms.
+
+Distinct analytic germs have a fixed order on either sufficiently
+small punctured half-interval. Sorting therefore gives the stated
+one-sided series. The spectrum is even as a multiset. A sorted
+level can still involve powers of \(|g|\) if branches exchange at
+zero. This completes Theorem~2. \qed
+\newpage
+\sect{14}{Two differentials and two ranks}
+
+Write \(\HHom(q)=\ker q/\im q\). Every class has a unique
+representative in
+\(\ker q\cap\ker q\ad=\K\), by orthogonal projection away from
+\(\im q\). As \(qu=-uq\), the map \(u\) induces a differential
+\(\delta\) on this homology. In harmonic representatives
+\(\delta=\Pi_{\K}u|_{\K}\) and \(W=\delta+\delta\ad\).
+It follows by the same orthogonal decomposition that
+\[
+ k_n=\dim\HHom(\delta)=d_n-2\rank\delta .
+ \eqtag{22}
+\]
+
+\sub{Lifting a boundary}
+Put \(Z=\ker q,\ R=\im q,\ B=\ker u=\im u\). The last equality
+uses \(\ac{u}{u\ad}=n\1\). We claim
+\(uZ\cap R=R\cap B\). The forward inclusion is immediate.
+If \(x=qy\in B\), use Section~5 to set
+\[
+ z=\frac{u\ad x+uS_0y}{n}.
+\]
+Then \(uz=x\). Indeed \(uu\ad x=nx\). Also
+\(qu\ad x=-uS_0x\) by the mixed anticommutator identity,
+while \(quS_0y=uS_0x\). Thus \(z\in Z\), as claimed.
+
+Write \(m=4^n,\ r=\rank q,\ s=\rank(uq)\). Because
+\(qB=uR\) as subspaces, we have
+\[
+ \dim(Z\cap B)=m/2-s,\qquad
+ \dim(R\cap B)=r-s.
+\]
+The rank of \(\delta\) equals
+\(\dim uZ-\dim(uZ\cap R)=m/2-2r+2s\). Substituting
+\(d_n=m-2r\) into~(22) gives \(k_n=2r-4s\).
+
+In the exterior representation with \(x_i,h_i\) acting by
+left multiplication, eliminate \(x_{n-1}\) by imposing \(u=0\).
+The resulting cubic \(q'\) has rank \(s\). In fact
+\(\Lambda=\Lambda'\oplus u\Lambda'\) in the new basis, and
+\(uq\) maps the first summand by \(u q'\) and kills the second.
+\newpage
+\sect{15}{A graded index for the slow levels}
+
+From now on use the exterior representation of Section~14.
+The vacuum is killed by all \(x_i\ad,h_i\ad\). Write \(a,b\)
+for the exterior degrees in \(x,h\) respectively. These give
+physical particle number \(n-a+b\). The differential \(q\) has
+bidegree \((2,1)\) and \(u\) has bidegree \((1,0)\), so both
+successive homologies carry these gradings.
+
+For \(\sigma=\pm1\), let \(\Gamma\) multiply the \((a,b)\) sector
+by \(\sigma^a z^b\). Write
+\[
+ \chi_n(\sigma,z)=\sum_{a,b}\sigma^a z^b\dim\HHom(q)_{a,b}.
+\]
+The ordinary count is \(d_n=\chi_n(1,1)\). For \(\sigma=-1\)
+the terms paired by \(\delta\) have opposite signs at fixed \(b\),
+so the polynomial is unchanged on passing to \(\HHom(\delta)\).
+Thus, for \(|z|=1\),
+\[
+ k_n\ge\sum_b\bigl|[z^b]\chi_n(-1,z)\bigr|
+      \ge|\chi_n(-1,z)|.
+ \eqtag{23}
+\]
+
+\sub{An open path}
+Use a path of \(j\) vertices and \(j-1\) edges with every directed
+term present along the path. Write \(M\) for its cubic homology
+and \(a,b\) now for the induced left and right vertex
+multiplications. Both square to zero and they anticommute.
+Reversing the vertices and reversing the edges with an extra
+minus sign on each edge preserves \(q\) and \(\Gamma\).
+It exchanges \(a\) and \(b\).
+
+Let \(\chi(S)\) denote the trace of \(\Gamma\) on an invariant
+subspace \(S\). We track
+\[
+\begin{aligned}
+ F&=\chi(M),& R&=\chi(\im b)=\chi(\im a),\\
+ K&=\chi(\ker a\cap\ker b),&
+ I&=\chi(\im a\cap\im b),\qquad T=\chi(\im ab).
+\end{aligned}
+ \eqtag{24}
+\]
+The letters in this recurrence are scalars. In particular the
+trace \(T\) uses the image of the endpoint product.
+\newpage
+\sect{16}{Adding the next vertex}
+
+For \(z\ne0\) a homogeneous map \(f\) of weight \(\rho\ne0\),
+meaning \(\Gamma' f=\rho f\Gamma\), satisfies
+\[
+ \chi(fS)=\rho\bigl(\chi(S)-\chi(S\cap\ker f)\bigr).
+ \eqtag{25}
+\]
+This follows from trace additivity and the induced isomorphism
+on the quotient. In particular \(\chi(\ker b)=F-\sigma R\).
+
+Use \(d\) for the open-path differential on the exterior space \(V\)
+and \(b_0\) for right vertex multiplication before taking homology.
+Join a new vertex \(y\) by the edge generator \(e=-h_{j-1}\).
+The new cubic term is \(e y b_0\). Order the new modes first.
+In the sectors \(eV,yV,V\oplus eyV\) the differential is
+\(-d,-d\) and
+\[
+ (v,w)\longmapsto(dv,b_0v+dw).
+\]
+Call the last homology \(U\). Inclusion \(w\mapsto(0,w)\)
+and projection \((v,w)\mapsto v\) induce
+\(i:M\to U,\ p:U\to M\), with
+\[
+ \ker i=\im b,\qquad \ker p=\im i,\qquad \im p=\ker b.
+ \eqtag{26}
+\]
+For the first equality, \((0,w)\) is a boundary exactly when
+\(w=b_0v+dt\) for a cycle \(v\). For the second, if \(v=dt\),
+subtract the boundary of \((t,0)\). For the third, \(dv=0\)
+can be completed to a cycle \((v,w)\) just when \(b_0v\)
+is a boundary.
+
+On \(M\oplus M\oplus U\), the trace weights of the first two
+copies are shifted by \(z,\sigma\). Within \(U\), \(i\) has weight
+\(\sigma z\) and \(p\) has weight one. The new endpoints are
+\[
+ l(s,t,w)=(-as,-at,cw),\qquad r(s,t,w)=(0,pw,-is),
+ \eqtag{27}
+\]
+where \(c\) acts by the old left endpoint on both coordinates
+and satisfies \(ci=ia,\ pc=ap\).
+\newpage
+\sect{17}{The five trace recurrences}
+
+Start at one vertex with \((F,R,K,I,T)=(1+\sigma,\sigma,\sigma,\sigma,0)\).
+The step increasing \(j\) by one is
+\[
+\begin{aligned}
+ F'&=(1+\sigma)(1+z)F-\sigma(1+z)R,\\
+ R'&=\sigma(1+z)F-(1+\sigma z)R,\\
+ K'&=R'+z(I-\sigma T),\\
+ I'&=\sigma z F-z(1+\sigma)R-T+\sigma K,\\
+ T'&=F+\sigma(z-1)R-K-\sigma z I .
+\end{aligned}
+ \eqtag{28}
+\]
+To see this put \(J=\im i\), \(L=\im c\).
+Equation~(26) gives
+\[
+ \chi(J)=\sigma z(F-R),\qquad \chi(U)=F-\sigma R+\chi(J).
+\]
+Thus \(F'=(z+\sigma)F+\chi(U)\). Since
+\(\im r=0\oplus\ker b\oplus J\), we have
+\(R'=\sigma(F-\sigma R)+\chi(J)\). Reflection of the new path
+gives \(\chi(L)=R'-(z+\sigma)R\).
+
+By \(ci=ia\) we have \(\chi(cJ)=\sigma z(R-I)\).
+By \(pc=ap\) we have \(\chi(pL)=\sigma(F-\sigma R-K)\).
+Consequently
+\[
+ U_1:=\chi(J\cap\ker c)=\chi(J)-z(R-I),\qquad
+ U_2:=\chi(J\cap L)=\chi(L)-\sigma(F-\sigma R-K).
+\]
+Both \(\im a\cap\ker b\) and \(\im b\cap\ker a\) have trace
+\(R-\sigma T\), by~(25) and anticommutation. Reading the
+coordinate intersections in~(27) gives
+\[
+\begin{aligned}
+ K'&=z(R-\sigma T)+\sigma(F-\sigma R)+U_1,\\
+ I'&=\sigma(R-\sigma T)+U_2,\qquad
+ T'=\sigma(R'-\sigma K-U_1).
+\end{aligned}
+\]
+The last formula applies \(l\) to \(\im r\). Substitution
+proves~(28).
+\newpage
+\sect{18}{Closing the path and estimating growth}
+
+Use \(-h_{n-1}\) as the closing edge generator and \(a_0,b_0\) as
+left and right endpoint multiplication. The differential is
+\[
+ (v,w)\longmapsto(dv,a_0b_0v-dw).
+\]
+The same proof as~(26) gives a quotient
+\(\ker(ab)\) and a subspace \(\operatorname{coker}(ab)\)
+shifted in weight by \(z\). The weight of \(ab\) is one. Hence
+\[
+ \chi_n(\sigma,z)=(1+z)(F_n-T_n).
+ \eqtag{29}
+\]
+All trace identities extend to \(z=0\) as polynomial identities.
+
+For \(\sigma=z=1\), put \(m_j=4F_j-6R_j\) and \(v_j=d_j-m_j\).
+Substitution in~(28) gives
+\[
+ m_{j+2}=2m_{j+1}+4m_j,\quad v_{j+2}=v_{j+1}+2v_j,
+ \quad(m_1,m_2,v_1,v_2)=(2,12,2,0).
+\]
+Solving these recurrences gives the first line of~(6).
+
+\sub{A complex phase}
+For \(\sigma=-1\), put \(m_j=2(1+z)F_j+(1-z)R_j\) and
+\(v_j=\chi_j(-1,z)-m_j\). Again by~(28),
+\[
+ \begin{aligned}
+ m_j&=\alpha^j+\beta^j,\quad
+      \alpha+\beta=z-1,\qquad\alpha\beta=(1+z)^2,\\
+ v_{j+3}&=-3z\,v_{j+1}+z(1-z)v_j,\qquad
+ (v_1,v_2,v_3)=(1-z,4z,4z(z-1)).
+ \end{aligned}
+\]
+Indeed the \(F,R\) block has the stated trace and determinant,
+and \(m_1=z-1,\ m_2=(z-1)^2-2(1+z)^2\).
+For \(|z|=1\) induction gives \(|v_j|\le2^j\), since
+\(3\cdot2^{j+1}+2\cdot2^j=2^{j+3}\). Take
+\[
+ z=(1+2\sqrt2\,\mathrm i)/3,\qquad
+ \alpha=(-4+4\sqrt2\,\mathrm i)/3,\quad\beta=-\alpha/2.
+\]
+Then \(|\alpha|=4/\sqrt3,\ |\beta|=2/\sqrt3\).
+By~(23) and the triangle inequality,
+\[
+ k_n\ge |\alpha|^n-|\beta|^n-2^n.
+\]
+This completes Theorem~3. \qed
+\newpage
+\sect{19}{One charge per quartet}
+
+Let \(V_E\) be an eigenspace at \(E>0\). Both \(Q=Q(g)\)
+and \(Q\ad\) commute with \(H(g)\). On \(V_E\) write
+\(B=V_E\cap\ker Q\). Since \(QQ\ad v=Ev\) on \(B\), the map
+\(Q\) takes \(V_E\) onto \(B\), with kernel \(B\). Thus
+\(\dim V_E=2\dim B\).
+
+Write \(\mathsf F=\sum_j c_j\ad c_j\) for the physical number.
+It has charges \(0,\ldots,2n\), with
+\([\mathsf F,Q]=-Q\). Set
+\(b_f=\dim(B\cap\ker(\mathsf F-f\1))\), taking \(b_f=0\)
+outside the charge range. The full multiplicity in charge \(f\)
+is \(d_f=b_f+b_{f-1}\), by the same argument.
+
+\sub{The particle-hole involution}
+In each cell take \((x_i-x_i\ad)(h_i+h_i\ad)\). Its two
+factors anticommute, have squares \(-\1,\1\), and are skew-adjoint
+and self-adjoint respectively. Their product is a self-adjoint
+involution. Products in distinct cells commute. Let \(C\)
+be the product over all cells. Then
+\[
+ Cx_i C=x_i\ad,\quad Ch_i C=-h_i\ad,\quad
+ CQC=Q\ad,\quad C\mathsf F C=2n\1-\mathsf F.
+\]
+This follows by the CAR, including the minus sign from reversing
+the order of the three factors in \(q_i\ad\).
+Thus \(C\) preserves \(V_E\), and \(QC\) on \(B\) has square
+\(E\1\). It interchanges charges \(f\) and \(2n-1-f\). Hence
+\(b_f=b_{2n-1-f}\) and \(b_{2n}=0\).
+
+Summing gives the exact reduction
+\[
+ \dim V_E=4\sum_{f=0}^{n-1}b_f
+       =4\!\!\!\sum_{f=n-1,n-3,\ldots\ge0}\!\!\!d_f .
+ \eqtag{30}
+\]
+At nonzero \(g\) every energy is positive. We can compute just
+the displayed sectors to obtain the whole spectrum.
+\newpage
+\sect{20}{Integer checks at the expansion point}
+
+The standalone script \file{verification/check.py} uses exterior
+multiplication on bit masks, in the order \(x_0,\ldots,x_{n-1}\),
+then \(h_0,\ldots,h_{n-1}\). Rank is computed over \(\Q\) by sparse
+integer elimination with common divisors removed. Put
+\(d'_n=2^{2n-1}-2\rank q'\). Section~14 gives \(k_n=2d'_n-d_n\).
+The last column is the coefficient sum in~(23).
+\[
+ \setlength{\arraycolsep}{8pt}
+ \begin{array}{c|rrrrr}
+ n&d_n&d'_n&k_n&d_n-k_n&\text{signed bound}\\ \hline
+ 2&12&8&4&8&4\\
+ 3&36&24&12&24&8\\
+ 4&116&72&28&88&24\\
+ 5&364&212&60&304&60\\
+ 6&1172&680&188&984&148\\
+ 7&3756&2096&436&3320&368\\
+ 8&12116&6648&1180&10936&872
+ \end{array}
+\]
+The script also computes all homogeneous ranks of \(q\), checking
+\(\chi_n(-1,z)\) against~(28)--(29) at \(n+1\) integer arguments.
+The degree in \(z\) is at most \(n\) on both sides.
+
+\sub{A second calculation of the leading coefficients}
+For \(2\le n\le6\), form an integral basis matrix \(Y\) over
+\(\Q\) for \(\EE=\{v:Dv=0,\ Xv\perp\ker D\}\). Solve
+\(DL=XY\) by solving \(D^2U=XY\) and setting \(L=DU\),
+scaling matching columns of \(Y,L\) to clear denominators.
+Then \(TL=Y\), so \(AXL=-Y\) by~(20). Hence the matrix of
+\((A|_{\EE})^{-1}\) in these columns is
+\[
+ M=-(Y\tr Y)^{-1}Y\tr X L.
+ \eqtag{31}
+\]
+Indeed \(-XL\) projects onto the required inverse images along
+\(\ker A=\EE^\perp\). The checks include \(DY=0\),
+independence, dimension and the two linear systems.
+\newpage
+\sect{21}{Characteristic polynomials at finite coupling}
+
+Order~(31) by the parity of the \(h\) degree. The script checks
+that \(M\) has two square off-diagonal blocks \(B,C\) with both
+diagonal blocks zero. Thus
+\(\det(z\1-M)=p(z^2)\) with \(p(y)=\det(y\1-BC)\).
+The Faddeev--LeVerrier recurrence computes \(p\) exactly. With
+\(L_0=\1\), set \(c_j=-\trace(BC L_{j-1})/j\) and
+\(L_j=BC L_{j-1}+c_j\1\).
+The \(c_j\) are the successive coefficients below the leading
+one, by expanding the adjugate of \(y\1-BC\) and differentiating
+the determinant.
+
+For \(n=2,\ldots,5\), the script checks that \(p(r_0-x)\) has
+zero constant and linear terms, with every later coefficient of
+one strict sign. This proves an exactly double smallest root at
+\(r_0\). For \(n=6\) it divides \(p\) twice by
+\[
+ \begin{aligned}
+ P(y)={}&9\,947\,790 y^5-1\,778\,193\,634y^4
+       +111\,585\,765\,241y^3\\
+       &-2\,917\,034\,389\,199y^2
+       +28\,270\,143\,130\,250y\\
+       &-71\,346\,646\,339\,368 .
+ \end{aligned}
+ \eqtag{32}
+\]
+The quotient is strictly positive at \(4-x\) for all \(x\ge0\)
+by its coefficients. The polynomial \(P(4-x)\) has positive
+constant term and strictly negative later terms. Exact endpoint
+signs give the unique root below four in Section~3. In each case
+the two signs of the square root give four occurrences in~(5).
+
+\sub{The all-coupling pencil}
+The script \file{verification/spectrum.py} sets \(t=g^2\)
+and \(z=E-nt\). It forms
+\[
+ H(g)-nt\1=D^2+g(DX+XD)=H_0+gH_1.
+\]
+We take characteristic polynomials in \(z\) of the sectors in~(30).
+The product has degree \(4^{n-1}\) and counts each physical level
+with one quarter of its multiplicity for \(g\ne0\).
+\newpage
+\sect{22}{The finite certificates}
+
+To split matrices, use reflection
+\(x_i\mapsto x_{-i},\ h_i\mapsto-h_{-1-i}\).
+On six cells also use the sum of the signed cyclic shift and
+its inverse. The split is verified directly. The concatenated
+basis has full rank in each charge, and each proposed block of
+columns \(V\) satisfies \(H_j V=V M_j\) for \(j=0,1\), checked
+over \(\Q\). A second copy obtained by the difference of the
+shifts, where used, is checked by these identities as well.
+
+The parity of the \(x\) degree fixes \(H_0\) and reverses \(H_1\).
+The script verifies the two parities on each block. Hence the
+characteristic polynomial is even in \(g\). For block size \(d\)
+its \(t\)-degree is at most \(\lfloor d/2\rfloor\). Interpolation
+at \(g=0,1,\ldots,\lfloor d/2\rfloor\) determines it uniquely,
+and the script verifies the degree and each sample. Coefficients
+are integral by Gauss's lemma, since these monic factors divide
+the monic characteristic polynomial of an integral pencil.
+
+\sub{How to identify the factors}
+All factorizations are checked by multiplication. Only monicity
+in \(z\) and the displayed powers are needed. Write \(A,B,C\)
+for the three relevant factors on ten sites, ordered by when
+they furnish the minimum. The table gives the active factors'
+ \(z\)-degrees, powers and charges.
+\[
+ \begin{array}{c|c|c|c}
+ n&\deg_z&\text{power}& f\\ \hline
+ 2&2&1&1\\
+ 3&3&1&2\\
+ 4&6&1&3\\
+ 5&5,\ 34,\ 15&1,\ 2,\ 1&2,\ 4,\ 4\\
+ 6&46&1&5
+ \end{array}
+\]
+The two positive transition values are the unique positive square
+roots in the stated windows of zeros of
+\(\operatorname{Res}_z(A,B)\) and \(\operatorname{Res}_z(B,C)\)
+respectively. The next two sections verify this description.
+\newpage
+\sect{23}{Separating the roots}
+
+Count roots below each cutoff before applying the powers of the
+factors. Use \(*\) for the active factor in Section~22 when
+\(n=2,3,4,6\).
+
+For \(0<|g|\le1\) the cutoff is \(t^2 y(t)\). Each active factor
+has one root below the cutoff. Every other factor has none. We
+include finite positive endpoints in both adjoining intervals.
+\[
+ \renewcommand{\arraystretch}{1.32}
+ \begin{array}{c|c|c|c}
+ n& |g|\text{ interval}& y(t)&\text{active}\\\hline
+ 2&(0,1]&3/(1+2t)&*\\
+ 3&(0,1]&2/(1+t)&*\\
+ 4&(0,1]&3/(1+t)&*\\
+ 5&(0,.095]&(63-98t)/10&A\\
+ 5&[.095,.098]&63/10&A,B\\
+ 5&[.098,.125]&(646-2695t)/100&B\\
+ 5&[.125,.127]&61/10&B,C\\
+ 5&[.127,1]&(66+77t)/(10+77t)&C\\
+ 6&(0,1]&9/(2+3t)&*
+ \end{array}
+\]
+For \(|g|\ge1\) use the cutoff \(nt+(v-u|g|)/10\), with
+\[
+ \begin{array}{c|ccccc}
+ n&2&3&4&5&6\\\hline
+ (u,v)&(10,0)&(27,10)&(41,15)&(55,21)&(69,27)\\
+ \text{active}&*&*&*&C&*
+ \end{array}
+\]
+
+\sub{Interval test}
+Substitute the cutoff minus \(nt\) for \(z\) in each factor.
+Clear the positive denominator to its \(z\)-degree. Use the
+variable \(t\) for the first table and \(|g|\) for the second.
+For endpoints \(a/d,b/e\) in that variable, substitute
+\((a+bx)/(d+ex)\), clearing the denominator to the polynomial
+degree. Use \((b,e)=(1,0)\) for infinity. This maps \(x>0\)
+onto the interval interior. All nonzero coefficients have the
+same sign. The script also checks every finite positive endpoint.
+\newpage
+\sect{24}{Counting and locating crossings}
+
+At a single finite positive endpoint, substitute the cutoff
+minus \(nt\) minus \(x\) for \(z\), with a positive rescaling of
+\(x\) allowed. The coefficient list has zero sign variations for
+inactive factors and one for active factors, ignoring zeros.
+There is no zero constant term. These assertions are checked with
+integer arithmetic.
+
+For clarity, a single variation gives exactly one simple positive
+root. Normalize the constant term to be negative and let \(r\)
+mark the start of the positive group. Then
+\(x^{-r}\sum_i c_i x^i\) has strictly positive derivative on
+\(x>0\), by the sign of each \((i-r)c_i\) and the strict term
+at \(i=0\). The original polynomial has opposite signs at zero
+and sufficiently large \(x\).
+
+\sub{Moving away from the sample}
+Every factor is monic with real roots for real \(g\), since it
+divides the characteristic polynomial of a self-adjoint operator.
+Its ordered roots are continuous. Indeed on a compact neighborhood
+they are bounded, and every convergent subsequence of sorted
+root lists must limit to the unique sorted list of the limiting
+polynomial by multiplication of linear factors. Section~23
+therefore keeps the counts constant throughout each interval.
+
+In each two-factor window, the two continuous lowest roots
+have opposite orders at its endpoints by the neighboring
+one-factor tests. They must meet. Every meeting forces their
+resultant in \(z\) to vanish. Applying the same interval
+substitution in \(t\), the script finds one sign variation for
+each resultant, both on its full window and on the corresponding
+squared bracket from~(7). Thus each meeting is unique.
+
+In the middle phase the active factor has power two. At a meeting
+the active powers sum to three. Multiplying by four as in~(30)
+gives the multiplicities \(8\) and \(12\). Outside the meetings
+and middle phase the sole lowest root is simple in the selected
+sectors. This proves Theorem~4. \qed
+\newpage
+\sect{25}{Checking the expansion and proof scope}
+
+Let \(p(t,z)\) be the active factor for the interval adjacent to
+zero. Substitute \(z=t^2y-nt\) and divide out the maximal common
+power of \(t\), obtaining \(G(t,y)\). Then
+\[
+ G(t,E_n(g)/t^2)=0\qquad (t=g^2>0\text{ small}).
+\]
+The ratio is bounded by~(1). The script checks \(G(0,y)\) is
+linear for \(2\le n\le5\). For \(n=6\) it is a nonzero multiple
+of~(32), whose relevant root was isolated independently in
+Section~21. Thus each ratio tends to a simple root. By the
+implicit function theorem it extends analytically in \(t\).
+
+For \(2\le n\le5\), use \(S(t)=\sum_{j=0}^3r_j t^j\) from
+Section~3. The script checks that \(t^4\) divides
+\(G(t,S(t))\), clearing all rational denominators. In particular
+\(S(0)\) is the limiting root. Since \(\partial_yG\) is bounded
+away from zero in a neighborhood of that point, the mean value
+theorem gives \(E_n(g)=t^2 S(t)+O(t^6)\). Further coefficients
+can be found successively by division by \(\partial_yG(0,r_0)\).
+
+\sub{What is checked in Lean}
+Starting with the CAR, the development proves the uniform bounds,
+thermodynamic limit, error estimate and logarithmic exponents of
+Theorem~1. It proves the three leading limits and their positive
+coefficients in~(5), the multiplicities and exponential bound
+in~(6), the unit-phase estimate \(k_n\ge|\chi_n(-1,z)|\),
+and the exact charge identity~(30). It also supplies general
+sign tests and continuity arguments for the crossing proof.
+
+The error orders in~(5), analytic continuation and the
+coefficient-sum refinement of~(23) are justified in the paper.
+The matrix and polynomial calculations in Sections~20--25
+use the two separate scripts. Their concrete inputs and outputs
+are external to Lean. The accompanying README links the main
+statements to their proof files and gives reproduction commands.
+\newpage
+\sect{26}{Sources and credits}
+
+\lead{[1]} N.~Sannomiya, H.~Katsura and Y.~Nakayama,
+\emph{Supersymmetry breaking and Nambu--Goldstone fermions
+in an extended Nicolai model},
+\source{https://doi.org/10.1103/PhysRevD.94.045014}{Phys.\ Rev.\ D
+94, 045014 (2016)}.
+\refarxiv{1606.03947}. See Eqs.~(2)--(3), Sec.~IV A and the
+last paragraph of Sec.~V.
+
+\lead{[2]} H.~Moriya, \emph{Supersymmetry breakdown for an
+extended version of the Nicolai supersymmetric fermion lattice
+model}, \source{https://doi.org/10.1103/PhysRevD.98.015018}{Phys.\
+Rev.\ D 98, 015018 (2018)}. \refarxiv{1804.10884}.
+See Theorem~IV.2 for strict positivity.
+
+\lead{[3]} P.~Fendley, K.~Schoutens and J.~de Boer,
+\emph{Lattice models with \(N=2\) supersymmetry},
+\source{https://doi.org/10.1103/PhysRevLett.90.120402}{Phys.\
+Rev.\ Lett.\ 90, 120402 (2003)}. \refarxiv{hep-th/0210161}.
+This is the hard-core supersymmetric chain used as motivation
+for Section~6.
+
+\lead{[4]} G.~Barbarino and V.~Noferini, \emph{On the Rellich
+eigendecomposition of para-Hermitian matrices and the sign
+characteristics of \(*\)-palindromic matrix polynomials}.
+\refarxiv{2211.15539}. Theorem~1.1 states the real-analytic
+perturbation theorem used in Section~13.
+
+\lead{[5]} R.~La, K.~Schoutens and S.~Shadrin,
+\source{https://doi.org/10.1088/1751-8121/aaf181}{\emph{Ground
+states of Nicolai and \(\mathbb Z_2\) Nicolai models}}.
+\refarxiv{1808.02754}. Corollary~2.1.2 gives the ungraded
+recurrence on an open chain.
+
+\lead{[6]}
+\source{https://github.com/Kazeshima/solved-problems/tree/main/problems/supersymmetric-fracton-degeneracy}{\file{supersymmetric-fracton-degeneracy}}
+is a companion project that derives the ungraded periodic formula in~(6).
+We use its Lean files for the CAR, homology and endpoint
+diagrams, and develop the weighted recurrence~(28) here.
+
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+This work awaits peer review.}
+\end{document}

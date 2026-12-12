@@ -1,0 +1,9 @@
+n   d_n   d'_n   quartic   quadratic   signed lower    total coefficient
+2    12      8         4           8              4   2 (mult. 4)
+3    36     24        12          24              8   3/2 (mult. 4)
+4   116     72        28          88             24   2 (mult. 4)
+5   364    212        60         304             60   25/4 (mult. 4)
+6  1172    680       188         984            148   quintic root in (3.826844, 3.826845) (mult. 4)
+7  3756   2096       436        3320            368   not tested
+8 12116   6648      1180       10936            872   not tested
+Exact exterior-algebra checks passed.

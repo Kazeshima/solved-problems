@@ -1,0 +1,50 @@
+name: Verify the small-coupling spectrum of the extended Nicolai model
+
+on:
+  push:
+    paths:
+      - 'problems/extended-nicolai-small-coupling/**'
+      - 'problems/supersymmetric-fracton-degeneracy/**'
+      - '.github/workflows/verify-nicolai.yml'
+  pull_request:
+    paths:
+      - 'problems/extended-nicolai-small-coupling/**'
+      - 'problems/supersymmetric-fracton-degeneracy/**'
+      - '.github/workflows/verify-nicolai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/extended-nicolai-small-coupling
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check the exterior ranks and the ground spectrum for all real couplings
+        run: |
+          python verification/check.py
+          python -m pip install -r verification/requirements.txt
+          python verification/spectrum.py
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean tests/Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run tests/Replay.lean

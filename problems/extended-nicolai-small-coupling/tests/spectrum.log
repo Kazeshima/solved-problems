@@ -1,0 +1,27 @@
+n=2  computed blocks=2  factors=2  degree=4
+  |g| from 0 to 1  active z-degrees [2]
+  |g| from 1 to infinity  active z-degrees [2]
+  total coefficients from g^4 through g^10 2, -4, 10, -28
+n=3  computed blocks=3  factors=5  degree=16
+  |g| from 0 to 1  active z-degrees [3]
+  |g| from 1 to infinity  active z-degrees [3]
+  total coefficients from g^4 through g^10 3/2, 0, -39/8, 18
+n=4  computed blocks=4  factors=12  degree=64
+  |g| from 0 to 1  active z-degrees [6]
+  |g| from 1 to infinity  active z-degrees [6]
+  total coefficients from g^4 through g^10 2, -5/2, 51/4, -2769/32
+n=5  computed blocks=5  factors=11  degree=256
+  |g| from 0 to 0.095  active z-degrees [5]
+  |g| from 0.095 to 0.098  active z-degrees [5, 34]
+  |g| from 0.098 to 0.125  active z-degrees [34]
+  |g| from 0.125 to 0.127  active z-degrees [15, 34]
+  |g| from 0.127 to 1  active z-degrees [15]
+  |g| from 1 to infinity  active z-degrees [15]
+  one crossing, |g| in (0.096480729020, 0.096480729021)
+  one crossing, |g| in (0.125905658336, 0.125905658337)
+  total coefficients from g^4 through g^10 25/4, -125/32, -5625/64, 2015625/2048
+n=6  computed blocks=17  factors=28  degree=1024
+  |g| from 0 to 1  active z-degrees [46]
+  |g| from 1 to infinity  active z-degrees [46]
+  confirmed the independent quintic in check.py
+All-coupling verification passed.

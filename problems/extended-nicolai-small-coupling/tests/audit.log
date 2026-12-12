@@ -1,0 +1,134 @@
+SmallCoupling.physical_spec {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] [FiniteDimensional ℂ V] [Nontrivial V] (P : SmallCoupling.Chain n V) (g : ℝ) :
+  SmallCoupling.Ground (P.physical g) (SmallCoupling.total g n)
+SmallCoupling.Chain.physical_quartic {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (P : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (hn : 2 ≤ n) (g : ℝ) :
+  ∃ e, SmallCoupling.Ground (P.physical g) e ∧ ↑n * g ^ 4 / (10 * (|g| + 4) ^ 2) ≤ e ∧ e ≤ 83000000 * ↑n * g ^ 4
+SmallCoupling.Chain.contraction {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  (L : SmallCoupling.Chain n V) [NeZero n] (g : ℝ) : SmallCoupling.ac (L.Q g) (L.S g) = (↑n * g ^ 2) • 1
+SmallCoupling.Chain.trial {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ} [NeZero n]
+  (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (h1 : 1 ≠ 0) : Nonempty L.Trial
+SmallCoupling.cell_bounds (g : ℝ) {n : ℕ} (h : 2 ≤ n) :
+  g ^ 4 / (10 * (|g| + 4) ^ 2) ≤ SmallCoupling.perCell g n ∧ SmallCoupling.perCell g n ≤ min (g ^ 2) (83000000 * g ^ 4)
+SmallCoupling.quasi (g : ℝ) (m n : ℕ) :
+  |SmallCoupling.total g (m + n) - (SmallCoupling.total g m + SmallCoupling.total g n)| ≤ SmallCoupling.seamCost g
+SmallCoupling.perCell_tendsto (g : ℝ) :
+  Filter.Tendsto (SmallCoupling.perCell g) Filter.atTop (nhds (SmallCoupling.thermo g))
+SmallCoupling.finite_error (g : ℝ) {n : ℕ} (h : n ≠ 0) :
+  |SmallCoupling.perCell g n - SmallCoupling.thermo g| ≤ SmallCoupling.seamCost g / ↑n
+SmallCoupling.thermo_bounds (g : ℝ) :
+  g ^ 4 / (10 * (|g| + 4) ^ 2) ≤ SmallCoupling.thermo g ∧ SmallCoupling.thermo g ≤ min (g ^ 2) (83000000 * g ^ 4)
+SmallCoupling.thermo_pos {g : ℝ} (h : g ≠ 0) : 0 < SmallCoupling.thermo g
+SmallCoupling.thermo_exponent :
+  Filter.Tendsto (fun g => Real.log (SmallCoupling.thermo g) / Real.log |g|) (nhdsWithin 0 {0}ᶜ) (nhds 4)
+SmallCoupling.finite_exponent (n : ℝ → ℕ) (h : ∀ (g : ℝ), 2 ≤ n g) :
+  Filter.Tendsto (fun g => Real.log (SmallCoupling.perCell g (n g)) / Real.log |g|) (nhdsWithin 0 {0}ᶜ) (nhds 4)
+SmallCoupling.Chain.no_third {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] {w : V} (h : L.T (L.T (L.T w)) = 0) :
+  L.T (L.T w) = 0
+SmallCoupling.Chain.expansion_identity {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  {n : ℕ} [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (g : ℝ) :
+  SmallCoupling.dirac (L.Q g) * L.expansion g = g ^ 2 • (1 + g • L.residual)
+SmallCoupling.Chain.residue_inverse {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] {w : V} (h : L.T (L.T w) = 0) :
+  L.A (L.X w) = -L.T w
+SmallCoupling.Chain.finite_coefficient {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  {n : ℕ} [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (hn : 2 ≤ n) :
+  Filter.Tendsto (fun g => SmallCoupling.total g n / g ^ 4) (nhdsWithin 0 {0}ᶜ) (nhds (1 / ‖L.A‖ ^ 2))
+SmallCoupling.Chain.cell_coefficient {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (hn : 2 ≤ n) :
+  Filter.Tendsto (fun g => SmallCoupling.perCell g n / g ^ 4) (nhdsWithin 0 {0}ᶜ) (nhds (1 / (↑n * ‖L.A‖ ^ 2)))
+SmallCoupling.Chain.physical_basis {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ V] {n : ℕ} [NeZero n] (L : SmallCoupling.Chain n V) (g : ℝ) :
+  ∃ b,
+    (Monotone fun i => L.holes.level g (↑i + 1)) ∧
+      ∀ (i : Fin (Module.finrank ℂ V)), (SmallCoupling.H (L.physical g)) (b i) = ↑(L.holes.level g (↑i + 1)) • b i
+SmallCoupling.Chain.quartic_level {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] {k : ℕ} (p : 0 < k) (d : k ≤ L.slow) :
+  Filter.Tendsto (fun g => L.level g k / g ^ 4) (nhdsWithin 0 {0}ᶜ) (nhds (1 / SmallCoupling.high L.A k ^ 2))
+SmallCoupling.Chain.quadratic_level {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] {k : ℕ} (p : L.slow < k)
+  (d : k ≤ L.unperturbed) :
+  0 < SmallCoupling.low L.effective k ^ 2 ∧
+    Filter.Tendsto (fun g => L.level g k / g ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (SmallCoupling.low L.effective k ^ 2))
+SmallCoupling.Chain.separated_level {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] {k : ℕ} (p : L.unperturbed < k)
+  (d : k ≤ Module.finrank ℂ V) :
+  0 < SmallCoupling.low L.D k ^ 2 ∧ Filter.Tendsto (fun g => L.level g k) (nhds 0) (nhds (SmallCoupling.low L.D k ^ 2))
+SmallCoupling.Chain.periodic_full {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  (L : SmallCoupling.Chain (n + 1) V) [FiniteDimensional ℂ V] (d : Module.finrank ℂ V = 4 ^ (n + 1)) :
+  ↑L.unperturbed = Fracton.periodic (n + 1)
+SmallCoupling.Chain.residue_classes {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] :
+  Submodule.map L.K₀.subtype (SmallCoupling.Graded.harmonics L.δ) = LinearMap.range ↑L.A
+SmallCoupling.Chain.quartic_count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] :
+  ↑(Module.finrank ℂ ↥(LinearMap.range ↑L.A)) = 2 * Fracton.rk ↑L.Q₀ - 4 * Fracton.rk (↑L.U ∘ₗ ↑L.Q₀)
+SmallCoupling.Chain.slow_twice {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ V] {r : ℕ} [NeZero r] (R : SmallCoupling.Chain r V) [Nontrivial V] :
+  R.slow + R.unperturbed = Module.finrank ℂ ↥(LinearMap.ker ↑(R.T ^ 2))
+SmallCoupling.Chain.quadratic_count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ V] {r : ℕ} [NeZero r] (R : SmallCoupling.Chain r V) [Nontrivial V] :
+  ↑(R.unperturbed - R.slow) = 2 * Fracton.rk R.δ
+SmallCoupling.Graded.weighted_step {V W : Type} [AddCommGroup V] [_root_.Module ℂ V] [AddCommGroup W]
+  [_root_.Module ℂ W] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] {G a b : Module.End ℂ V} {F c : Module.End ℂ W}
+  {z : ℂ} {i : V →ₗ[ℂ] W} {p : W →ₗ[ℂ] V} {l r : Module.End ℂ (V × V × W)} (d : Fracton.Extension a b c i p l r)
+  (ga : SmallCoupling.Graded.Homog G G a (-1)) (gb : SmallCoupling.Graded.Homog G G b (-1))
+  (gc : SmallCoupling.Graded.Homog F F c (-1)) (gi : SmallCoupling.Graded.Homog G F i (-z))
+  (gp : SmallCoupling.Graded.Homog F G p 1)
+  (gl : SmallCoupling.Graded.Homog (SmallCoupling.Graded.triple z G F) (SmallCoupling.Graded.triple z G F) l (-1))
+  (gr : SmallCoupling.Graded.Homog (SmallCoupling.Graded.triple z G F) (SmallCoupling.Graded.triple z G F) r (-1))
+  (hz : z ≠ 0) (hr : SmallCoupling.Graded.chi G (LinearMap.range a) = SmallCoupling.Graded.chi G (LinearMap.range b))
+  (hl :
+    SmallCoupling.Graded.chi (SmallCoupling.Graded.triple z G F) (LinearMap.range l) =
+      SmallCoupling.Graded.chi (SmallCoupling.Graded.triple z G F) (LinearMap.range r)) :
+  SmallCoupling.Graded.data (SmallCoupling.Graded.triple z G F) l r =
+    SmallCoupling.Graded.Data.next z (SmallCoupling.Graded.data G a b)
+SmallCoupling.Graded.signed_closed {V : Type} [AddCommGroup V] [_root_.Module ℂ V] [FiniteDimensional ℂ V]
+  {q : Module.End ℂ V} (hq : q = 0) {z : ℂ} (hz : z ≠ 0) (n : ℕ) :
+  SmallCoupling.Graded.homTrace (Fracton.Path.line q n).close
+      (SmallCoupling.Graded.twin z (SmallCoupling.Graded.grading q z n)) =
+    ↑(Module.finrank ℂ V) * SmallCoupling.Graded.Data.close z (SmallCoupling.Graded.Data.state z n)
+SmallCoupling.Chain.signed_multiplicity {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ V] [Nontrivial V] {r : ℕ} (R : SmallCoupling.Chain (r + 1) V) {z : ℂ} (hz : ‖z‖ = 1) :
+  ‖SmallCoupling.Graded.Data.close z (SmallCoupling.Graded.Data.state z r)‖ ≤
+    ↑(Module.finrank ℂ ↥(LinearMap.range ↑R.A))
+SmallCoupling.Chain.exponential {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ V] [Nontrivial V] {r : ℕ} (R : SmallCoupling.Chain (r + 1) V) :
+  (4 / √3) ^ (r + 1) - (2 / √3) ^ (r + 1) - 2 ^ (r + 1) ≤ ↑(Module.finrank ℂ ↥(LinearMap.range ↑R.A))
+SmallCoupling.Chain.four_dvd {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] (g : ℝ) {E : ℝ} (e : E ≠ 0) :
+  4 ∣ Module.finrank ℂ ↥(SmallCoupling.space (L.Q g) E)
+SmallCoupling.Chain.eventual_fourfold {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  {n : ℕ} [NeZero n] (L : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] [Nontrivial V] (hn : 2 ≤ n)
+  (hd : 5 ≤ Module.finrank ℂ V) (gap : SmallCoupling.high L.A 5 < ‖L.A‖) :
+  ∀ᶠ (g : ℝ) in nhdsWithin 0 {0}ᶜ, L.multiplicity g = 4
+SmallCoupling.Chain.physical_quarter {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {n : ℕ}
+  [NeZero n] (P : SmallCoupling.Chain n V) [FiniteDimensional ℂ V] (g : ℝ) {E : ℝ} (e : E ≠ 0) :
+  Module.finrank ℂ ↥(SmallCoupling.space (P.physical g) E) =
+    4 * SmallCoupling.alternate (SmallCoupling.sectorDim (P.physical g) P.number E) n
+SmallCoupling.Sign.no_root {d : ℕ} {c : ℕ → ℝ} (h : ∀ i ≤ d, 0 ≤ c i) (j : ∃ i ≤ d, 0 < c i) {x : ℝ} (hx : 0 < x) :
+  0 < SmallCoupling.Sign.eval d c x
+SmallCoupling.Sign.Single.exists_pos {d r : ℕ} {c : ℕ → ℝ} (h : SmallCoupling.Sign.Single d r c) :
+  ∃ x, 0 < x ∧ SmallCoupling.Sign.eval d c x = 0
+SmallCoupling.Sign.Single.unique {d r : ℕ} {c : ℕ → ℝ} (h : SmallCoupling.Sign.Single d r c) {x y : ℝ} (hx : 0 < x)
+  (hy : 0 < y) (a : SmallCoupling.Sign.eval d c x = 0) (b : SmallCoupling.Sign.eval d c y = 0) : x = y
+SmallCoupling.Sign.Single.simple {d r : ℕ} {c : ℕ → ℝ} (h : SmallCoupling.Sign.Single d r c) {x : ℝ} (hx : 0 < x)
+  (w : SmallCoupling.Sign.eval d c x = 0) : 0 < deriv (SmallCoupling.Sign.eval d c) x
+SmallCoupling.Sign.excluded {a b d e : ℝ} {w : ℝ → ℝ} {n : ℕ} {c : ℕ → ℝ} (hd : 0 < d) (he : 0 ≤ e)
+  (test : ∀ (u : ℝ), 0 < u → w (SmallCoupling.Sign.frac a b d e u) = 0 → SmallCoupling.Sign.eval n c u = 0)
+  (h : ∀ i ≤ n, 0 ≤ c i) (j : ∃ i ≤ n, 0 < c i) {x : ℝ} (l : a < d * x) (k : e * x < b) : w x ≠ 0
+SmallCoupling.Sign.isolated {a b d e : ℝ} {w : ℝ → ℝ} {n r : ℕ} {c : ℕ → ℝ} (hd : 0 < d) (he : 0 ≤ e)
+  (test : ∀ (u : ℝ), 0 < u → w (SmallCoupling.Sign.frac a b d e u) = 0 → SmallCoupling.Sign.eval n c u = 0)
+  (h : SmallCoupling.Sign.Single n r c) {x y : ℝ} (l : a < d * x) (k : e * x < b) (s : a < d * y) (z : e * y < b)
+  (u : w x = 0) (v : w y = 0) : x = y
+SmallCoupling.constant_below {a b : ℝ} {S : Set ℝ} {g : ℝ → ℝ} {ι : Type} [Fintype ι] {roots : ι → ℝ → ℝ}
+  (c : IsPreconnected S) (u : ∀ (i : ι), ContinuousOn (roots i) S) (v : ContinuousOn g S)
+  (h : ∀ (i : ι), ∀ t ∈ S, roots i t ≠ g t) (ha : a ∈ S) (hb : b ∈ S) : {i | roots i a < g a} = {i | roots i b < g b}
+SmallCoupling.crossing {a b : ℝ} {f g w : ℝ → ℝ} (t : a ≤ b) (u : ContinuousOn f (Set.Icc a b))
+  (v : ContinuousOn g (Set.Icc a b)) (l : f a < g a) (r : g b < f b)
+  (obstruction : ∀ x ∈ Set.Ioo a b, f x = g x → w x = 0)
+  (isolated : ∀ x ∈ Set.Ioo a b, ∀ y ∈ Set.Ioo a b, w x = 0 → w y = 0 → x = y) :
+  ∃ z ∈ Set.Ioo a b, f z = g z ∧ w z = 0 ∧ (∀ x ∈ Set.Ico a z, f x < g x) ∧ ∀ x ∈ Set.Ioc z b, g x < f x
+Audited 1421 theorem entries across 119 SmallCoupling and Fracton modules.
+Axioms used: [propext, Quot.sound, Classical.choice]
