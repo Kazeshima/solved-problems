@@ -1,0 +1,1121 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\pdfinfo{/Title (Pauli periodicity and coherent control in the Clifford hierarchy)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Finite formulas, linear periods and unbounded jumps at fixed period)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Pauli periodicity and coherent control\hfill\color{teal}QUANTUM INFORMATION}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{18.0}{21.0}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\fontsize{15.2}{18.0}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal C}
+\newcommand{\ctrl}{\mathrm{C}}
+\newcommand{\mP}{m_{\!*}}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\ttm}{\mathsf T}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\pw}{\mathrm i}
+\newcommand{\uR}{\mu}
+\newcommand{\co}{\overline}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\cc}{\mathcal T}
+\newcommand{\dd}{\mathcal D}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\fontsize{13.5}{17.5}\selectfont
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Pauli periodicity and coherent control\\in the Clifford hierarchy\par}
+\vspace{4pt}
+{\sffamily\color{teal}A response to Open Problems 1 and 2 of Xu and Wang\par}
+\vspace{7pt}
+\lead{Abstract.}
+How high can a gate climb in the Clifford hierarchy when one adds
+a control? For a Clifford target this is governed by the number of
+squarings needed to reach a Pauli. Starting at the third level the
+answer changes. Even with exactly two squarings required, the
+controlled level can be arbitrarily high. With three squarings it
+can grow at least linearly in the number of target qubits.
+Our examples are permutations, and we prove that the controlled
+gates belong to the hierarchy.
+
+We also determine the order of growth of the largest periodicity
+after optimizing over global phase. At each fixed level from the
+third on, it grows linearly with the number of qubits. An explicit
+reversible circuit gives the lower bound. The upper bound uses a
+field automorphism acting on eigenvalue ratios.
+
+\thinrule
+\lead{Quantitative results.}
+Write \(n\ge1\) for the target qubit count and \(k\ge3\) for the
+allowed target level. The largest finite projective periodicity
+\(M(n,k)\) satisfies
+\[
+        \frac{n+k}{8}\ \le\ M(n,k)\ \le\ n+k .
+\]
+For the four-phase periodicity \(m\), let \(L(n,k,m)\) be the
+largest finite controlled level. We obtain
+\[
+ L(n,k,0)=2,\quad L(n,k,1)=k+1,\quad
+ \lim_{n\to\infty}L(n,k,m)=\infty\quad(m\ge2).
+\]
+We give exact finite formulas for both maxima and a terminating
+hierarchy test for algebraic gates. The search spaces are large.
+The proofs of the results displayed here and the correctness
+proofs for both formulas are formalized in Lean~4.
+\newpage
+\sect{1}{The two periodicities}
+
+For \(n\) qubits let \(V=\F^n\) and \(d=2^n\). Write
+\(\xx_v\ket{x}=\ket{x+v}\) and
+\(\zz_w\ket{x}=(-1)^{w\cdot x}\ket{x}\).
+The Pauli group and the hierarchy~[7] are
+\[
+ \begin{split}
+ \PP_n&=\{\pw^j\xx_v\zz_w:0\le j<4,\ v,w\in V\},\\
+ \HH_1(n)&=\PP_n,\\
+ \HH_{k+1}(n)&=\{U\in U(d): U P U^{-1}\in\HH_k(n)
+                       \ \text{for all }P\in\PP_n\}.
+ \end{split} \eqtag{1}
+\]
+Here \(\pw^2=-1\). These levels are nested by induction. We
+write \(\ell(U)\) for the least level, taking the value \(\infty\)
+if \(U\) lies outside the union.
+
+We use \(\N=\{0,1,\ldots\}\). A minimum over an empty set is
+infinite. Distinguish the following two exponents.
+\[
+ \begin{aligned}
+ m(U)&=\min\{t\in\N:U^{2^t}\in\PP_n\},\\
+ \mP(U)&=\min\{t\in\N:U^{2^t}\in U(1)\PP_n\}.
+ \end{aligned} \eqtag{2}
+\]
+The second equals \(\min_{|z|=1}m(zU)\), since one can take a
+\(2^t\)-th root of the correcting phase. Each level from
+\(\HH_2\) up is insensitive to an overall phase.
+
+Xu and Wang~[1, Definition~4] specify the four phases in~(1).
+Their abstract says \emph{up to phase} and the symplectic proof of
+their Theorem~4 forgets arbitrary phases. The distinction and
+the resulting qualification of the Clifford bound were already
+pointed out in~[2]. We use the four-phase convention for
+control, as in~[2]. We give both readings of the periodicity
+question. Allowing \(t=0\) treats Paulis directly.
+\newpage
+\sect{2}{The extremal problems}
+
+Write \(\ctrl U=\diag(I,U)\), with the first bit as control.
+The maximum in Open Problem~1 of~[1], as specified in~[2], is
+\[
+ \begin{split}
+ L(n,k,m)=\max\{\,\ell(\ctrl U):\ &U\in\HH_k(n),\ m(U)=m,\\
+                                  &\ell(\ctrl U)<\infty\,\}.
+ \end{split} \eqtag{3}
+\]
+Here \(k\ge2\) and \(m\ge0\). Membership in \(\HH_k\)
+includes lower levels. The finiteness condition matters. Our
+lower bounds all certify it. Changing \(U\) by a phase inserts
+a phase gate on the control bit and can change~(3).
+
+For Open Problem~2, the literal exponent \(m\) has no maximum
+at any allowed level \(k\ge2\). Indeed
+\(U=\exp(2\pi\pw/2^{m+2})I\) is Clifford and first becomes a
+four-phase Pauli after \(m\) squarings. Section~5 also treats
+exact input levels. The phase-independent question asks for
+\[
+ M(n,k)=\max\{\,\mP(U):U\in\HH_k(n),\ \mP(U)<\infty\,\}.
+ \eqtag{4}
+\]
+
+\lead{Theorem 1.}
+For all \(n\ge1\), \(k\ge2\), the sets defining~(3)
+and~(4) are nonempty. They are given by finite tests of explicitly
+bounded tables in Sections~21--22. In particular
+\[
+ L(n,2,m)=m+2,\qquad
+ L(n,k,0)=2,\qquad L(n,k,1)=k+1.
+\]
+For every fixed \(k\ge3\), \(m\ge2\), the value in~(3) tends
+to infinity with \(n\), even restricting to \(\ell(U)=k\) and
+\(\mP(U)=m\).
+
+\lead{Theorem 2.}
+Every \(U\in\HH_k(n)\) with finite \(\mP(U)\) satisfies
+\(U^{2^{n+k}}\in U(1)I\). For all \(k\ge3\) the joint bound
+\((n+k)/8\le M(n,k)\le n+k\) holds.
+\newpage
+\sect{3}{Three explicit families}
+
+Here and below \(h=\lceil\log_2 b\rceil\) when the size
+parameter is \(b\). All dimensions count target qubits only.
+The level bounds refer to the gate with one additional control.
+
+\lead{Theorem 3.}
+The following families consist of permutations of exact level
+three. The two exponents in~(2) coincide. In each row
+\(\ell(\ctrl U)\) is finite and is at least the indicated number.
+\[
+ \begin{array}{lccc}
+ \text{Family} & n & m & \ell(\ctrl U)\ \text{at least}\\ \hline
+ \text{Counter }(b\ge3) &6b-4&h+b&h+b+2\\
+ \text{Short }(r\ge0) &4\cdot2^r+5&2&r+5\\
+ \text{Long }(b\ge1)&24b-15&3&h+b+5
+ \end{array} \eqtag{5}
+\]
+The long family can be given any prescribed \(m\ge3\) by adding
+\(2^{m-1}+1\) wires. In every row we may also add \(k\) wires
+to make the input level exactly \(k\ge3\), and add any number
+of idle wires. These changes preserve the controlled lower bound.
+
+\sub{Why varying the period and fixing it differ}
+The first row gets a large jump directly from a long period.
+The last two have a second structure. A single target Pauli
+changes a fixed selector into a bit that alternates. The new
+permutation can have a long period even though the old one has
+period four or eight in the usual sense of order. Under control
+the change costs one Clifford gate and hence leaves high levels
+unchanged.
+
+Thus \(L(n,k,2)=\Omega(\log n)\), and \(L(n,k,m)=\Omega(n)\)
+for each fixed \(k,m\ge3\). We give no matching asymptotic upper
+bounds on these two growth rates. The exact finite formula for
+\(L\) is computationally expensive.
+\newpage
+\sect{4}{Control and repeated squaring}
+
+At every level one may multiply on the right by a Pauli. At
+levels at least two one may multiply on either side by a Clifford.
+For the right action this follows by substituting the conjugated
+Pauli into~(1). For the left action, Clifford conjugation preserves
+every level by induction. A Clifford permutes the finite Pauli
+group.
+
+Consider a block diagonal gate \(D=\diag(D_0,D_1)\). Testing
+\(D\in\HH_{s+1}\) amounts to testing membership in \(\HH_s\)
+of every gate with blocks
+\[
+           D_c P D_{c+a}^{-1},\qquad c=0,1,
+           \quad a\in\F,\quad P\in\PP_n .
+ \eqtag{6}
+\]
+Indeed \(a\) records whether the control flips. Pushing that
+flip and any control phase to the right leaves~(6).
+Each block of a block diagonal gate in \(\HH_s\) lies in
+\(\HH_s\) on the smaller system. This holds for Paulis by
+inspection, then by induction using \(a=0\) in~(6). Conversely
+\(I\otimes U\in\HH_s\) whenever \(U\in\HH_s\).
+
+For \(\ctrl U\), taking \(P=I,a=1\) gives the pair
+\((U^{-1},U)\). Repeating this test squares both blocks.
+Consequently, for \(s\ge2\),
+\[
+ \ctrl U\in\HH_s\quad\Longrightarrow\quad
+ U,U^{-1}\in\HH_{s-1},\qquad U^{2^{s-2}}\in\PP_n .
+ \eqtag{7}
+\]
+This is the obstruction of Anderson and Weippert~[3], together
+with block restriction as in~[1,2]. It gives a useful variant.
+For any \(P\in\PP_n\), \(\ctrl P\) is Clifford by the usual
+controlled-\(\xx\), controlled-\(\zz\) and control phase
+decomposition. Thus if \(\ctrl U\in\HH_s\), then
+\(\ctrl(UP)=(\ctrl U)(\ctrl P)\in\HH_s\), so~(7) also bounds
+the period of \(UP\).
+\newpage
+\sect{5}{The bounded cases}
+
+\lead{Pauli square.}
+If \(U\in\HH_k\) and \(U^2\in\PP_n\), then
+\(\ctrl U\in\HH_{k+1}\). The case \(k=1\) was just seen. See also~[9, Lemma~1] for \(k=2\).
+Write \(A(P)=\diag(P,I)\), also Clifford for Pauli \(P\).
+For \(k\ge2\) the two cases in~(6) factor as
+\[
+ \begin{aligned}
+ \diag(P,UPU^{-1})&=A(P)\,\ctrl(UPU^{-1}),\\
+ \diag(PU^{-1},UP)&=A(PU^{-2})(I\otimes U)\,\ctrl P.
+ \end{aligned} \eqtag{8}
+\]
+The first lies in \(\HH_k\) by induction since
+\((UPU^{-1})^2=P^2=\pm I\), the second by the Clifford
+factors. By~(7) a target of exact level \(k\ge2\) with Pauli
+square therefore gives a controlled gate of exact level \(k+1\).
+
+For sharpness let \(R(z)=\diag(z,z^{-1})\) on one bit,
+\(|z|=1\). As in the diagonal classification~[8], it belongs to \(\PP_1\) iff \(z^4=1\).
+By~(6) it belongs to \(\HH_{s+1}\) iff \(R(z^2)\in\HH_s\).
+Hence for primitive \(z\) of order \(2^{k+1}\), \(R(z)\xx_1\)
+has exact level \(k\) and square \(I\). Idle bits preserve
+the exact level by block restriction. This proves \(L(n,k,1)=k+1\).
+
+Multiplying this involution by \(\exp(2\pi\pw/2^{m+2})\)
+gives literal exponent \(m\ge2\) at the same exact level for
+\(k\ge3\). All powers from the first squaring onward are scalar,
+and the gate itself is non-Clifford. For exact level two one
+may use the scalar alone. Finally \(m=0\) gives a Clifford
+control, and \(\ctrl(\pw I)\) has exact level two.
+\qed
+\newpage
+\sect{6}{Clifford inputs and quadratic shears}
+
+\lead{The Clifford endpoint.}
+We recall the argument of~[1, Theorem~3]. If \(U\) is Clifford
+and \(U^{2^m}\in\PP_n\), induction on \(m\) gives
+\(\ctrl U\in\HH_{m+2}\). The base is a controlled Pauli. For
+\(m>0\) the first line of~(8) is Clifford. Write the second as
+\[
+ A(P)\,\ctrl(U^2)\,(I\otimes U^{-1})\,\ctrl P.
+\]
+Only \(\ctrl(U^2)\) needs the induction hypothesis. By~(7),
+the bound is sharp whenever \(m=m(U)>0\).
+The scalar examples and the endpoint \(m=0\) prove
+\(L(n,2,m)=m+2\) and nonemptiness in~(3). The identity works
+in~(4).
+
+\sub{A source of third-level permutations}
+We identify a permutation with its permutation matrix in the
+computational basis. Such a gate is Pauli, even projectively,
+exactly when it is a translation. It is Clifford exactly when
+it is affine. Indeed conjugating each translation must yield a
+translation, which says that every first difference is constant.
+Conversely an invertible affine map conjugates translations to
+translations and preserves affine sign exponents.
+
+Let \(G\) be a vector of binary polynomials of degree at most two.
+Then the shear
+\[
+           (x,y)\longmapsto(x,y+G(x))
+\]
+belongs to \(\HH_3\). Conjugating a translation gives an affine
+permutation by taking a first difference of \(G\). A Pauli sign
+becomes a quadratic sign, which is Clifford since its first
+differences are affine. These two observations cover all Paulis.
+The shear has exact level three whenever \(G\) is nonaffine.
+This criterion also follows from the wider work on permutations
+in~[4]. We will freely compose with wire swaps.
+\newpage
+\sect{7}{Why a controlled example stays in the hierarchy}
+
+Finite period alone would leave a gap in the argument. We will
+certify membership separately. Suppose there is a basis of binary
+linear coordinates in which a permutation \(\pi\) has the form
+\[
+             x_i\longmapsto x_i+g_i(x_1,\ldots,x_{i-1}).
+ \eqtag{9}
+\]
+Such permutations form a group. Composition preserves the form
+and one solves for inputs successively to obtain the inverse.
+In \(N\) coordinates the group has order
+\(\prod_{i=1}^{N}2^{2^{i-1}}\), since each Boolean function
+can be chosen independently.
+
+Adjoin arbitrary diagonal fourth-root phases. The resulting
+monomial group is still a finite \(2\)-group and contains the
+Paulis. Every element belongs to the hierarchy. Indeed finite
+\(2\)-groups are nilpotent, so there is a uniform length at which
+all successive commutators with elements of the group become
+trivial. The equivalence
+\[
+ W\in\HH_{s+1}\ \Longleftrightarrow\
+ WPW^{-1}P^{-1}\in\HH_s\quad(P\in\PP_N)
+\]
+then gives the claim. Adding a control preserves~(9) by placing
+the new coordinate first and multiplying the \(g_i\) by it.
+
+\sub{Reversible updates}
+For any map \(G\) define
+\[
+             T_G(a,b)=(b,a+G(b)).
+ \eqtag{10}
+\]
+If each \(G_i\) depends only on coordinates below \(i\), then
+\(T_G\) is triangular in the coordinates
+\(a_1+b_1,b_1,a_2+b_2,b_2,\ldots\).
+Indeed the two increments at \(i\) are
+\(G_i(b)\) and \(a_i+b_i+G_i(b)\).
+If the choice of \(G\) depends on a fixed selector bit, we
+put that bit first. For third-level membership of the target
+we require that \(G\) be quadratic jointly in all these inputs.
+\newpage
+\sect{8}{Degrees of binary time series}
+
+For a stream \(x:\N\to\F\) set
+\(\Delta x(t)=x(t+1)+x(t)\). We say \(x\) has degree \(a\)
+when \(\Delta^a x=1\) identically. Every higher difference then
+vanishes. Time shifts preserve degree. If \(\Delta^u x\) has
+degree \(a\), then \(x\) has degree \(a+u\).
+Characteristic two gives
+\[
+              \Delta^{2^p}x(t)=x(t+2^p)+x(t).
+ \eqtag{11}
+\]
+Hence a stream of degree below \(2^p\) repeats after \(2^p\)
+steps and one of degree exactly \(2^p\) flips.
+
+\lead{Lemma 4.}
+Let \(s=2^r\). Suppose \(x,y\) have degrees \(sa,sb\).
+Then \(xy\) has degree \(s(a+b)\) in either case below.
+\[
+ \begin{array}{ll}
+ \text{(i)} & a=2^p,\quad b<2^p,\\
+ \text{(ii)}& a+b+1=2^p .
+ \end{array}
+\]
+
+\lead{Proof.}
+For a power of two \(D\) above the degree of \(y\),
+periodicity in~(11) gives
+\[
+               \Delta^D(xy)=(\Delta^D x)y.
+\]
+Use \(D=s2^p\) for (i). The right side becomes \(y\).
+
+For (ii) use induction on \(p\). If \(p=0\) then both streams
+are constant one. Otherwise exactly one of \(a,b\) is at least
+\(2^{p-1}\), say \(a\). With \(D=s2^{p-1}\) the same identity
+reduces the product to streams of degrees
+\(s(a-2^{p-1})\) and \(sb\). These satisfy hypothesis (ii)
+at \(p-1\). Restore \(D\) differences to conclude.
+\qed
+
+The arguments use no assumptions on initial values. This will
+give identities of permutations on the entire input set.
+\newpage
+\sect{9}{A quadratic map with prescribed degrees}
+
+Fix \(b\ge1\). Put \(h=\lceil\log_2 b\rceil\), \(D=2^h\),
+and let \(E\) be the space of \(3b-2\) bits ordered as
+\[
+ z_1,\ldots,z_{b-1},\quad
+ p_0,a_1,p_1,a_2,\ldots,a_{b-1},p_{b-1}.
+\]
+When \(b=1\) this list consists of \(p_0\) alone.
+The two aliases \(z_0=1\), \(a_0=z_{D-b}\) use no extra
+wires since \(0\le D-b\le b-1\). Define \(f:E\to E\) by
+\[
+ \begin{aligned}
+ f_{z_i}&=z_{i-1} &&(1\le i<b),\\
+ f_{p_j}&=a_j z_{b-1-j} &&(0\le j<b),\\
+ f_{a_{j+1}}&=p_j a_j &&(0\le j<b-1).
+ \end{aligned} \eqtag{12}
+\]
+All inputs to each output are strictly earlier. For \(b\ge3\)
+the output \(f_{a_2}=p_1a_1\) makes the map nonaffine.
+
+\lead{Lemma 5.}
+Suppose an \(E\)-valued stream satisfies
+\[
+          \Delta^s x(t)=f(x(t+\delta)),\qquad
+          s=2^r,\quad \delta\in\N .
+ \eqtag{13}
+\]
+The degrees of the coordinates, divided by \(s\), are
+\[
+     z_i:i,\qquad
+     p_j:D2^j,\qquad
+     a_j:D2^j-b+j .
+ \eqtag{14}
+\]
+
+\lead{Proof.}
+The \(z_i\) follow successively, including the alias for \(a_0\).
+Suppose \(a_j\) has the stated degree. Its scaled degree plus
+\(b-1-j\) is \(D2^j-1\). Lemma~4(ii) and~(13) give the entry
+for \(p_j\). Its scaled degree is a power of two larger than
+that of \(a_j\). Lemma~4(i) and~(13) give
+\(D2^j+(D2^j-b+j)+1\) for \(a_{j+1}\) when present.
+\qed
+\newpage
+\sect{10}{The period of the counter}
+
+Let \(e\) be the unit vector on the last coordinate \(p_{b-1}\).
+In Lemma~5 that coordinate has degree \(2^{r+h+b-1}\), strictly
+larger than every other degree. By~(11) every solution of~(13)
+satisfies
+\[
+                 x(t+2^{r+h+b-1})=x(t)+e .
+ \eqtag{15}
+\]
+
+Use \(U=T_f\) from~(10) on \(E\times E\), now taking \(b\ge3\).
+Write \((A(t),B(t))=U^t(A(0),B(0))\). The first component of
+the next state equals the second component of the old one.
+Direct substitution shows that each component solves~(13)
+with \(s=2,\delta=1\). For example
+\[
+              B(t+2)+B(t)=f(B(t+1)).
+\]
+In particular
+\[
+              U^{2^{h+b}}(A,B)=(A+e,B+e).
+ \eqtag{16}
+\]
+The translation on the right is nontrivial. Its square is the
+identity, so the order of \(U\) is \(2^{h+b+1}\).
+Since the square of any binary translation is the identity,
+no earlier power of two gives a translation. This proves
+\(m(U)=\mP(U)=h+b\).
+
+By Section~6 the shear in \(U\) has exact level three. By
+Section~7 its controlled version has a finite level and by~(7)
+that level is at least \(h+b+2\). This proves the first
+row of~(5).
+
+\sub{A small instance}
+At \(b=3\) the scaled degrees along the ordered wires are
+\(1,2,4,6,8,15,16\). The reversible gate on 14 qubits has order
+64. Its 32nd power flips just the two final coordinates.
+The controlled gate has level at least seven.
+\newpage
+\sect{11}{A target with fixed exponent three}
+
+The long family uses two registers \(A,B\in E^4\) and a
+selector \(c\in\F\). Put
+\[
+ \begin{aligned}
+ G_c(X,Y,S,Z)&=((1+c)Z,\,f(X),\,Y,\,cS),\\
+ V(c,A,B)&=(c,B,A+G_c(B)).
+ \end{aligned} \eqtag{17}
+\]
+The number of target bits is \(1+8(3b-2)=24b-15\).
+The shear is jointly quadratic and nonaffine, even at \(b=1\),
+because it contains \(cS\). Thus \(\ell(V)=3\).
+For each wire of~(12) order the four corresponding bits as
+\(Y,S,Z,X\). The dependence of \(f\) on strictly earlier wires
+and this ordering make each \(G_c\) strictly lower. Section~7
+therefore certifies \(\ell(\ctrl V)<\infty\).
+
+\sub{Four and eight steps}
+Write \(A=(x,y,s,z)\), \(B=(X,Y,S,Z)\).
+For fixed \(c\), substituting~(17) four times gives the
+following increments in \(A\) and \(B\). For \(c=0\) they are
+\[
+ \begin{aligned}
+ &(0,\,f(X)+f(X+z),\,f(x+Z),\,0),\\
+ &(0,\,f(x+Z)+f(x),\,f(X+z),\,0).
+ \end{aligned}
+\]
+For \(c=1\) they are
+\[
+ \begin{aligned}
+ &(0,\,0,\,f(x),\,y+f(X)),\\
+ &(0,\,0,\,f(X),\,Y+f(x)).
+ \end{aligned}
+\]
+In each case these increments depend only on coordinates
+left fixed by the fourth power. Hence \(V^8=I\).
+The last increment at \(c=1\) varies with \(Y\), so \(V^4\)
+is not a translation. Both exponents in~(2) equal three.
+\newpage
+\sect{12}{Alternation restores a long period}
+
+Let \(P\) flip the selector and set \(W=VP\). Two steps
+restore the selector and give
+\[
+   A'=A+G_{c+1}(B),\qquad B'=B+G_c(A').
+ \eqtag{18}
+\]
+This identity works for any pair of functions \(G_0,G_1\).
+Here one time step means one application of \(W^2\).
+
+At \(c=1\) track \(X=A_X,\ Y=B_Y,\ S=A_S,\ Z=B_Z\),
+where the subscripts label components in the order of~(17).
+These four registers evolve autonomously according to
+\[
+    X'=X+Z,\qquad Y'=Y+f(X'),\qquad
+    S'=S+Y,\qquad Z'=Z+S' .
+\]
+Let \(H\) denote forward time shift. Since \(H\) commutes
+with \(\Delta\), we have
+\[
+   \Delta X=Z,\quad \Delta Z=HS,\quad
+   \Delta S=Y,\quad \Delta Y=H f(X).
+\]
+In particular \(\Delta^4 X(t)=f(X(t+2))\). Lemma~5 with
+\(r=2,\delta=2\) and~(15) now apply.
+
+At \(c=0\), on the other hand, \(A_X\) never changes under
+\(W^2\), by~(18). It follows that
+\[
+       W^{\,2^{h+b+2}}\quad\text{is not a translation}.
+ \eqtag{19}
+\]
+Indeed this is \(2^{h+b+1}\) applications of~(18). On one
+selector value the last wire of \(A_X\) flips and on the other
+it stays fixed.
+
+We already know \(\ctrl V\) has finite level. As
+\(\ctrl W=(\ctrl V)(\ctrl P)\), applying~(7) to \(W\) now gives
+\(\ell(\ctrl V)\ge h+b+5\). This proves the long row of~(5).
+\qed
+\newpage
+\sect{13}{Unbounded jumps at exponent two}
+
+For the short family set \(D=2^r\) and take a register
+\(E'=\F^{D+1}\) indexed by \(0,\ldots,D\).
+Let \(R\) shift right with a zero at index zero, so
+\((R x)_i=x_{i-1}\) for \(i>0\). Use~(17) on two registers
+\(A,B\in(E')^2\), replacing its functions by
+\[
+                 G_0(X,Y)=(0,X),\qquad
+                 G_1(X,Y)=(RY,0).
+ \eqtag{20}
+\]
+This uses \(4D+5\) bits. Each \(G_c\) is linear with square
+zero. At fixed \(c\), the square of \(V\) acts by
+\((A,B)\mapsto(A+G_c(B),B+G_c(A))\). Its square is the
+identity, and at \(c=0\) its displacement varies with \(B_X\).
+Thus \(m(V)=\mP(V)=2\). The term \((1+c)X\) makes the
+joint shear nonaffine and quadratic. The ordering \(X_i,Y_i\)
+at each successive index makes both maps strictly lower.
+Hence \(V\) has exact level three and \(\ctrl V\) has finite level.
+
+Again take \(W=VP\) with \(P\) the selector flip. Under~(18)
+at \(c=1\) the registers \(X=B_X,Y=A_Y\) obey
+\[
+              Y'=Y+X,\qquad X'=X+RY'.
+\]
+Start with \(X_0=1\), which is constant in time. For \(i>0\),
+\(\Delta^2 X_i(t)=X_{i-1}(t+1)\), since \(\Delta X=R H Y\) and \(\Delta Y=X\), with \(H\) the time shift.
+Thus \(X_i\) has degree \(2i\).
+In particular \(X_D\) flips after \(2D\) applications of \(W^2\).
+In contrast \(W^2\) fixes the all-zero state.
+Consequently \(W^{2^{r+2}}\) is not a translation.
+By~(7), \(\ell(\ctrl V)\ge r+5\). This proves the second row
+of~(5).
+\qed
+\newpage
+\sect{14}{Adjusting the parameters}
+
+\lead{Larger fixed periods.}
+Given \(m\ge3\), take a separate block with \(D+1\) bits,
+\(D=2^{m-1}\), and \(J=I+R\) for the shift in Section~13.
+Then \(J^{2^s}=I+R^{2^s}\), so \(J^{2^m}=I\) and
+\(J^D\) is a nonidentity linear map. It cannot be a translation.
+The product of the long family with \(J\) has exponent \(m\).
+
+\lead{Higher exact levels.}
+To impose \(\ell(U)=k\ge3\), add a separate \(k\)-bit gate
+that flips the last bit when all earlier bits are one. This is
+a triangular involution. CNOT has exact level two and
+successive controls give exact level \(k\) by Section~5.
+
+Here are the details ensuring that the product constructions
+preserve the conclusions. Independent products of two gates in
+\(\HH_k\) lie in \(\HH_k\) by induction on~(1) using the
+factorization of Paulis. A product of permutations cannot lower a factor's
+exact level. At level one, a product Pauli has Pauli factors up to
+phase, settling the assertion there for permutations. At higher
+levels, conjugate a Pauli on one register and the identity on the
+other and apply block restriction. For the adjusted level-three
+examples one can also see nonaffinity by restriction.
+
+A product permutation is a translation exactly when both factors
+are. This proves the exponent claims and preserves every
+obstruction in~(16), (19) and Section~13, extending the added
+Pauli by the identity. All factors use disjoint triangular
+coordinates, so the common controlled gate still has finite level.
+The same reasoning applies to idle bits. This proves Theorem~3.
+
+For each required lower level, choose \(r\) or \(b\) sufficiently
+large and use idle bits for every larger dimension. This gives
+the asserted limit in Theorem~1.
+\qed
+\newpage
+\sect{15}{A field symmetry of every hierarchy level}
+
+Write \(\mu_t=\{z:z^t=1\}\).
+For each \(r\) there is a field automorphism \(\sigma\) of
+\(\C\) fixing \(\pw\) and sending every \(z\in\mu_{2^r}\) to
+\(z^5\). Indeed, take the fifth-power action on the
+\(2^{r+2}\)-th roots using irreducibility of the cyclotomic
+polynomial. This gives an automorphism of the cyclotomic
+field fixing \(\pw\). Extend it by fixing a transcendence
+basis of \(\C\) over that field, then extend over the algebraic
+closure.
+
+These automorphisms need not preserve complex conjugation.
+Throughout, apply them entrywise to matrices and use
+\(U^{-1}\) in conjugations. This works even for transcendental
+entries.
+
+\lead{Lemma 6.}
+If \(\sigma\) is any field automorphism of \(\C\) fixing
+\(\pw\), then for every \(U\in\HH_k(n)\), \(k\ge2\),
+\[
+                 \sigma^{2^{k-2}}(U)=cU
+                 \quad\text{for some }c\ne0 .
+ \eqtag{21}
+\]
+
+\lead{Proof.}
+For a Clifford, every \(UPU^{-1}\) is fixed exactly. Since
+\(\sigma\) fixes \(P\), the conjugations by \(\sigma(U)\)
+and \(U\) coincide on the Paulis. Their quotient is scalar,
+because commuting with all \(\zz_w\) forces diagonality, and
+then commuting with all \(\xx_v\) forces constant diagonal.
+
+For \(k>2\), let \(P\) run over the Hermitian Paulis. Each
+\(A=UPU^{-1}\) has square \(I\) and belongs to \(\HH_{k-1}\).
+By induction \(\tau(A)=zA\) for \(\tau=\sigma^{2^{k-3}}\).
+Squaring gives \(z^2=1\), so \(\tau^2(A)=A\).
+The same centralizer argument proves~(21).
+\qed
+\newpage
+\sect{16}{Spectral orbits and the projective bound}
+
+For \(a\ge0\), \(u\) odd and positive, the 2-adic valuation obeys
+\[
+             \nu_2(5^{2^a u}-1)=a+2.
+ \eqtag{22}
+\]
+Start with \(5-1=4\). Doubling the exponent contributes a
+factor \(5^{2^a}+1\) divisible by two exactly once. Raising
+to an odd power adds an odd geometric sum as a factor.
+
+Suppose \(U\in\HH_k(n)\), \(k\ge2\), and \(\mP(U)=m<\infty\).
+The square of a Pauli is scalar, so \(U^{2^{m+1}}\) is scalar.
+All eigenvalue ratios therefore belong to \(\mu_{2^{m+1}}\).
+Choose \(\sigma\) acting by fifth powers on those roots as in
+Section~15. Set \(\tau=\sigma^{2^{k-2}}\).
+
+Because \(\tau(U)=cU\), the map \(\lambda\mapsto
+c^{-1}\tau(\lambda)\) permutes the distinct eigenvalues.
+This follows by applying \(\tau\) to the characteristic
+equation. Each cycle has length at most \(2^n\). Given two
+eigenvalues \(\lambda,\eta\), both cycle lengths therefore
+divide \(2^n u\) for some odd \(u\), for example the product
+of their odd parts. The scalar in the permutation cancels
+in the ratio at each step. For \(z=\lambda/\eta\) this gives
+\[
+             z=\sigma^{2^{k-2+n}u}(z)
+               =z^{\,5^{2^{k-2+n}u}}.
+\]
+By~(22) and the dyadic order of \(z\), we have \(z^{2^{n+k}}=1\).
+Thus all eigenvalues of \(U^{2^{n+k}}\) are equal. Unitarity
+gives diagonalizability, so this power is scalar.
+This proves the upper bound in Theorem~2.
+
+Using both eigenvalue orbits together is useful here. A direct
+count of ratios would give an unnecessary second factor of two
+in the coefficient of \(n\).
+\newpage
+\sect{17}{Matching linear growth}
+
+The identity and Section~16 already ensure the maximum in~(4)
+exists. For a lower bound uniform in \(k\), take
+\(R(z)=\diag(z,z^{-1})\) as in Section~5, with \(z\) primitive
+of order \(2^{k+1}\). For every \(|w|=1\) one has
+\[
+        R(w)\in U(1)\PP_1
+             \quad\Longleftrightarrow\quad w^4=1.
+\]
+The forward direction follows on squaring. The converse follows
+by inspection. Adding idle bits gives \(M(n,k)\ge k-1\) for all
+\(n\ge1\).
+
+For \(n\ge14\), set \(a=\lfloor(n-2)/6\rfloor\). The counter
+with \(b=a+1\) fits since \(6a+2\le n\). It has exact level
+three and gives
+\[
+ M(n,k)\ \ge\ 1+\lceil\log_2(a+1)\rceil+a
+                   \qquad(k\ge3).
+ \eqtag{23}
+\]
+Write \(M=M(n,k)\). Now \(n\le6a+7\) and \(k\le M+1\),
+so \(n+k\le8M\) by~(23). For \(n<14\) the same inequality
+follows from \(M\ge k-1\), \(k\ge3\).
+Together with Section~16 this proves Theorem~2.
+\qed
+
+\sub{Comparison with the Clifford case}
+Xu and Wang~[1, Theorem~4] obtain
+\(\lceil\log_2(2n)\rceil\) in the phase-independent Clifford
+case by bounding a binary symplectic matrix order. Our lower
+bound uses one more hierarchy level. It also works for exact
+level \(k\) at each fixed \(k\ge3\) and sufficiently large \(n\),
+by reserving \(k\) wires as in Section~14.
+The literal and projective periods in this construction agree.
+\newpage
+\sect{18}{A finite test for algebraic gates}
+
+We turn to the exact finite formulas. A useful intermediate
+result concerns a gate on \(N\) qubits, of matrix size \(D=2^N\).
+Write
+\[
+      B=2^{p+N+2},\qquad H(D,N,p)=1+B^{D^5}.
+ \eqtag{24}
+\]
+
+\lead{Theorem 7.}
+Suppose every entry of \(W\in U(D)\) satisfies a nonzero
+rational polynomial of degree at most \(2^p\). Then
+\[
+          \ell(W)<\infty
+          \quad\Longleftrightarrow\quad
+          W\in\HH_{H(D,N,p)}(N).
+ \eqtag{25}
+\]
+For \(W=\ctrl U\), \(U\in\HH_k(n)\), \(k\ge2\),
+\(U^{2^m}\in\PP_n\), the same holds with
+\(N=n+1,\ p=k-2+m\), without an entry degree hypothesis.
+
+\sub{The common condition}
+We say \(W\) has property \(\mathcal R_p\) if for every
+\(r\ge p\) and every field automorphism \(\sigma\) fixing
+\(\pw\) and acting by fifth powers on \(\mu_{2^r}\),
+there is an odd positive integer \(u\) with
+\[
+                       \sigma^{2^p u}(W)=W .
+ \eqtag{26}
+\]
+Paulis have the property. It is preserved by products and
+inverses, taking the product of odd multipliers when needed.
+
+An algebraic entry as in the theorem lies on a cycle of
+length at most \(2^p\), since \(\sigma\) permutes the roots of
+its defining polynomial. Taking the product of the odd parts of
+the cycle lengths gives~(26) simultaneously on all entries.
+This avoids any bound on the degree of the field generated by
+the whole matrix.
+\newpage
+\sect{19}{From controlled targets to transfer matrices}
+
+For the controlled case of Theorem~7, put
+\(\tau=\sigma^{2^{k-2}}\) and use~(21) to write
+\(\tau(U)=cU\). As \(U^{2^m}\) is Pauli, \(c^{2^m}=1\).
+Here \(r\ge p\ge m\), so \(\tau(c)=c^q\) with \(q=5^{2^{k-2}}\)
+odd. Passing to \(\tau^2\) replaces \(c\) by \(c^{q+1}\) and
+\(q\) by \(q^2\). Each step at least halves the order of the
+scalar until it is one. Hence \(\tau^{2^m}\) fixes \(U\),
+and fixes \(\ctrl U\) as required in~(26).
+
+Use the Hermitian Pauli basis
+\[
+ P(v,w)=\pw^{w\cdot v}\xx_v\zz_w,
+       \qquad v,w\in\F^N .
+ \eqtag{27}
+\]
+A binary exponent in \(\pw^a\) is read as zero or one.
+Our unnormalized transfer entries for basis Paulis \(P,R\) are
+\[
+             \ttm_W(P,R)=\tr(WPW^{-1}R).
+ \eqtag{28}
+\]
+These determine \(W\) up to phase since
+\(\tr(PR)=D\,\delta_{P,R}\) and the centralizer is scalar.
+
+\lead{Dyadic spectrum.}
+If \(W\in\HH_j\), \(j\ge2\), then \(A=WPW^{-1}R\)
+lies in \(\HH_{j-1}\) and obeys \(RAR^{-1}=A^{-1}\)
+because both factors are involutions. Thus the commutator
+with \(R\) squares \(A\). Repeating \(j-2\) times reaches a
+Pauli, whose fourth power is \(I\). It follows that
+\[
+                       A^{2^j}=I .
+ \eqtag{29}
+\]
+This first bound depends on the unknown level. We next remove
+that dependence for gates with property \(\mathcal R_p\).
+\newpage
+\sect{20}{A uniform bound on the number of levels}
+
+Suppose also that \(W\) has \(\mathcal R_p\). Then \(A\)
+in~(29) does as well. Choose \(r\ge\max(p,j)\) and
+\(\sigma\) as in Section~15. For some odd \(u\),
+\(\sigma^{2^p u}\) fixes \(A\) and thus permutes its distinct
+eigenvalues. Each cycle length divides \(2^N v\) for some odd
+\(v\). For any eigenvalue \(z\), with its corresponding \(v\),
+\[
+                  z^{\,5^{2^{p+N}uv}}=z.
+\]
+Using~(22) and~(29) gives \(z^B=1\) for \(B\) in~(24).
+Thus each transfer entry is a sum of \(D\) roots in \(\mu_B\).
+There are at most \(B^{D^5}\) possible tables, as each has
+\(D^4\) entries.
+
+\lead{The descent.}
+Let \(\ell(W)=s\ge3\). Some \(WPW^{-1}\) has exact level
+\(s-1\), since otherwise~(1) places \(W\) a level lower.
+This descendant retains property \(\mathcal R_p\).
+Repeating, one obtains gates at all levels from \(s\) down
+through two. Their transfer tables must be distinct. Indeed
+gates of different exact levels both at least two cannot be
+proportional because membership at the smaller of those levels
+is phase independent. Thus
+\[
+                   s-1\le B^{D^5}.
+\]
+Levels one and two obey the bound as well. This proves~(25)
+since the levels are nested.
+\qed
+
+Given a gate by exact algebraic numbers with defining polynomials
+and isolating data, the test in~(25) uses only finite recursion
+and exact arithmetic. If it succeeds, one can also find the first
+successful level. This gives decidability even when the input is
+not promised to belong to the hierarchy.
+\newpage
+\sect{21}{An exact formula for the controlled maximum}
+
+Set \(N=n+1\), \(D=2^N\), \(p=k-2+m\), with \(B,H\)
+as in~(24). Enumerate all \(D^4\)-entry tables \(T\) indexed
+as in~(28), in which each entry is a sum of \(D\) elements of
+\(\mu_B\), with repetitions allowed. There are \(B^{D^5}\)
+lists of choices. For \(i,j\in\F^N\) form
+\[
+       F_T(i,j)=\frac1D\sum_{v\in\F^N}
+           \pw^{v\cdot i}\,T(P(j,0),P(i,v)).
+ \eqtag{30}
+\]
+Use the candidate \(U_T(x,y)=F_T((1,x),(1,y))\) for
+\(x,y\in\F^n\). Discard nonunitaries, then keep exactly the
+candidates in \(\HH_k(n)\) with \(m(U_T)=m\).
+
+\lead{Formula.}
+For each retained table insert into \(S\) all \(1\le s\le H\)
+for which \(\ctrl U_T\in\HH_s\setminus\HH_{s-1}\), taking
+\(\HH_0=\varnothing\). Then
+\[
+                        L(n,k,m)=\max S .
+ \eqtag{31}
+\]
+All tests on the right are bounded recursions in a cyclotomic
+field. Every inserted value is attainable by construction.
+
+To see completeness take \(W=\ctrl U\) from~(3). Its true
+table is enumerated by Sections~18--20. For any matrix \(A\),
+orthogonal expansion gives
+\[
+ A_{i0}=D^{-1}\sum_v\pw^{v\cdot i}\tr(A P(i,v)).
+ \eqtag{32}
+\]
+Apply~(32) to \(A=W P(j,0)W^{-1}\).
+Since \(W^{-1}\ket{0}=\ket{0}\), one obtains
+\(A_{i0}=W_{ij}\), so~(30) recovers \(U\) exactly. Its
+controlled level is at most \(H\) by Theorem~7. This proves
+the formula and completes Theorem~1.
+\qed
+\newpage
+\sect{22}{An exact formula for the projective maximum}
+
+Use size \(d=2^n\) and enumerate tables with \(d\) summands per
+entry from \(\mu_{2^k}\). By~(29) these include the transfer table
+of every gate in \(\HH_k(n)\), regardless of its phase.
+For \(i,j,w\in\F^n\) set
+\[
+ \begin{aligned}
+ C_T(i,j,w)&=d^{-1}\sum_v\pw^{v\cdot i}T(P(j,w),P(i,v)),\\
+ A_T(i,j)&=d^{-1}\sum_w \pw^{-w\cdot j} C_T(i,j,w).
+ \end{aligned} \eqtag{33}
+\]
+Use \(A_T/\sqrt{\Re A_T(0,0)}\) when the denominator is real
+and positive. Multiply it on the left by each \(\xx_u\).
+Keep the resulting matrices that are unitary and in \(\HH_k(n)\).
+
+\lead{Formula.}
+For each retained matrix test~(2) projectively for
+\(0\le t\le n+k\). Record the first success, if any.
+Then \(M(n,k)\) is the largest recorded value.
+
+For the proof take \(T=\ttm_W\). By~(32),
+\(C_T(i,j,w)=(W P(j,w)W^{-1})_{i0}\).
+Now \(d^{-1}\sum_w \pw^{-w\cdot j}P(j,w)=\ket{j}\bra{0}\)
+by Walsh orthogonality. Consequently
+\[
+                       A_T=\overline{W_{00}}\,W.
+\]
+Given any \(U\in\HH_k(n)\), select a nonzero entry in its
+first column at row \(u\). Put \(W=\xx_u U\), still in
+\(\HH_k(n)\). Now \(A_T(0,0)=|W_{00}|^2>0\). Normalizing
+and multiplying by \(\xx_u\) yields \(U\) up to phase.
+This proves completeness by Theorem~2. Soundness follows
+from the tests. All numbers used are algebraic, and proportionality
+can be tested by cross multiplication.
+\qed
+\newpage
+\sect{23}{A way to share the recursive tests}
+
+The two finite maxima answer the extremal questions in an
+algorithmic sense. The following implementation observation makes
+clear the main source of their expense.
+
+Suppose \(W\) has \(\mathcal R_p\) and its entries are available
+for exact arithmetic. First test membership in \(\PP_N\). For all
+levels at least two, a transfer table determines membership.
+Every axis image is given directly by
+\[
+           W P W^{-1}=D^{-1}\sum_R \ttm_W(P,R)\,R.
+\]
+Thus from the table one can construct the successor tables for
+each \(WPW^{-1}\). Other Paulis are phase multiples of the
+axes, with fourth-root phases, and give the same successor
+tables.
+
+If any transfer entry cannot be written as a sum of \(D\) roots
+in \(\mu_B\), return infinite level. Any hierarchy member and its descendants
+would pass that test. At a Clifford vertex, recognized by all axis
+images being Paulis, record two and stop exploring that vertex.
+This amounts to storing \(\max(2,\ell)\) at each vertex.
+Otherwise record one plus the largest successor value.
+This rule follows from~(1), since a non-Clifford has at least one
+non-Pauli axis image.
+
+If a directed cycle occurs among nonterminal vertices, return
+infinite level. A finite input would force a strict drop in the
+stored value at every such edge. If all entries pass and there are no cycles, the graph is finite and the rule is exact by
+backward induction. Tables may be shared across different
+paths. The number of distinct tables explored is at most
+\(B^{D^5}\) before any failing table.
+
+The graph argument is optional. Formulas~(30)--(33) already use
+bounded tests by definition. Neither procedure provides the
+efficient algorithm for bounded-degree permutation gates asked for
+in Open Problem~3 of~[1].
+\newpage
+\sect{24}{Verification and scope}
+
+\lead{Formal results.}
+The accompanying Lean~4 project works with full complex
+unitary matrices. It represents the Pauli group by fourth-root
+monomial matrices with translation support and affine
+\(\Z/4\)-valued exponents. A homomorphism from a binary vector
+space to \(\Z/4\) takes values in \(\{0,2\}\), so these are
+exactly~(1). The faithful representation transfers the recursive
+tests for permutations to the full hierarchy.
+
+The definitions \file{L} and \file{M} operate on the standard binary
+register. Their specifications \file{L\_spec} and \file{M\_spec}
+state attainment and optimality over arbitrary unitaries.
+\file{L\_unbounded} and \file{linear\_estimate} give the main
+asymptotic conclusions. The three rows of~(5) are proved in
+\file{Constructions.lean}. The actual hypothesis of
+\file{algebraic\_test} bounds the degrees of the individual
+entries. The project includes the automorphism extension and
+the spectral argument.
+
+\lead{Boundary of the formalization.}
+The finite formulas are proved over \(\C\) using classical logic.
+Algorithms for exact algebraic number arithmetic,
+the optional graph optimization in Section~23 and the comparison
+with prior work are outside Lean. The included Python script checks
+small circuits independently. No numerical experiment supplies
+a hypothesis to the formal proofs.
+
+\lead{Related work.}
+The third-level permutations in~[4] can have inverses outside
+arbitrarily high prescribed levels. Our fixed-period gates exploit
+alternation after a Pauli flip. Hierarchy membership
+of adjoints cannot be taken for granted, as~[5] illustrates.
+The commutator viewpoint also appears in quantum higher-order
+Fourier analysis~[6]. The results here concern exact gates and
+make no approximate synthesis claims.
+\newpage
+\sect{25}{Sources and credit}
+
+\lead{[1]} Y.~Xu and X.~Wang,
+\emph{Controlled jump in the Clifford hierarchy}.\\
+\refarxiv{2602.22201} (2026).
+See Definition~4, Theorems~1, 3 and~4, and Open Problems~1
+and~2 in Section~5, p.~19.
+
+\lead{[2]} Quantum Information and Quantum Computation Open
+Problem Zoo,
+\source{https://qiqc-op.com/problem/op_e432fc5ff73e63be/}{\emph{Highest Clifford-hierarchy level of controlled gates with higher-level targets}}
+(15 September 2026).
+We use its formulation of \(L\) and its distinction between
+phase conventions.
+
+\lead{[3]} J.~T. Anderson and M.~Weippert,
+\emph{Controlled gates in the Clifford hierarchy}.
+\refarxiv{2410.04711}. See Theorem~2.4 and Corollary~2.4.1.
+
+\lead{[4]} Z.~He, L.~Robitaille and X.~Tan,
+\emph{Characterization of permutation gates in the third level
+of the Clifford hierarchy}. \refarxiv{2510.04993}.
+See also \source{https://doi.org/10.4230/LIPIcs.TQC.2026.2}{TQC 2026,
+LIPIcs 389, Article 2}.
+
+\lead{[5]} N.~de Silva and O.~Lautsch, \emph{The generalised
+semi-Clifford conjecture is false}.
+\refarxiv{2609.11903} (2026). See Theorems~8.1--8.2.
+
+\lead{[6]} K.~Bu, W.~Gu and A.~Jaffe,
+\emph{Quantum higher order Fourier analysis and the Clifford
+hierarchy}. \refarxiv{2508.15908}.
+
+\lead{[7]} D.~Gottesman and I.~L. Chuang,
+\emph{Quantum teleportation is a universal computational
+primitive}. \refarxiv{quant-ph/9908010}.
+
+\lead{[8]} S.~X. Cui, D.~Gottesman and A.~Krishna,
+\emph{Diagonal gates in the Clifford hierarchy}.
+\refarxiv{1608.06596}.
+
+\lead{[9]} S.~Surti, L.~Daguerre and I.~H. Kim,
+\emph{Efficient simulation of logical magic state preparation
+protocols}. \refarxiv{2512.23799}.
+
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+This manuscript awaits peer review.}
+\end{document}

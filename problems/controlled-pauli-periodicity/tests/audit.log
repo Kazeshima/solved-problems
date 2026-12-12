@@ -1,0 +1,221 @@
+PauliPeriod.Stage {G : Type} [Group G] (P : Subgroup G) : ℕ → G → Prop
+PauliPeriod.Level {G : Type} [Group G] (P : Subgroup G) (k : ℕ) (g : G) : Prop
+PauliPeriod.ExactLevel {G : Type} [Group G] (P : Subgroup G) (k : ℕ) (g : G) : Prop
+PauliPeriod.Period {G : Type} [Group G] (P : Subgroup G) (m : ℕ) (g : G) : Prop
+PauliPeriod.Paulis (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] : Subgroup ↥(PauliPeriod.Unitary V)
+PauliPeriod.ctrl {V : Type} [Fintype V] [DecidableEq V] :
+  ↥(PauliPeriod.Unitary V) →* ↥(PauliPeriod.Unitary (PauliPeriod.Bit × V))
+PauliPeriod.Witness {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] (U : ↥(PauliPeriod.Unitary V)) (n m r : ℕ) :
+  Prop
+PauliPeriod.Realized (n k m r : ℕ) : Prop
+PauliPeriod.ProjectivePeriod {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] (m : ℕ)
+  (U : ↥(PauliPeriod.Unitary V)) : Prop
+PauliPeriod.controlled_square {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {k : ℕ} (h : PauliPeriod.Stage (PauliPeriod.Paulis V) k U)
+  (t : U ^ 2 ∈ PauliPeriod.Paulis V) :
+  PauliPeriod.Stage (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (k + 1) (PauliPeriod.ctrl U)
+PauliPeriod.exact_controlled_square {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V]
+  [_root_.Module PauliPeriod.Bit V] {U : ↥(PauliPeriod.Unitary V)} {k : ℕ}
+  (h : PauliPeriod.ExactLevel (PauliPeriod.Paulis V) (k + 2) U) (t : U ^ 2 ∈ PauliPeriod.Paulis V) :
+  PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (k + 3) (PauliPeriod.ctrl U)
+PauliPeriod.sharp_zero (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] :
+  ∃ U,
+    PauliPeriod.Period (PauliPeriod.Paulis V) 0 U ∧
+      PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) 2 (PauliPeriod.ctrl U)
+PauliPeriod.sharp_one (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  (k : ℕ) :
+  ∃ U,
+    PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (k + 2) U ∧
+      PauliPeriod.Period (PauliPeriod.Paulis (PauliPeriod.Bit × V)) 1 U ∧
+        PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × PauliPeriod.Bit × V)) (k + 3) (PauliPeriod.ctrl U)
+PauliPeriod.period_necessary {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {m : ℕ}
+  (h : PauliPeriod.Stage (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (m + 1) (PauliPeriod.ctrl U)) :
+  U ^ 2 ^ m ∈ PauliPeriod.Paulis V
+PauliPeriod.clifford_rule {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {m : ℕ} (h : PauliPeriod.Level (PauliPeriod.Paulis V) 2 U)
+  (p : PauliPeriod.Period (PauliPeriod.Paulis V) (m + 1) U) :
+  PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (m + 3) (PauliPeriod.ctrl U)
+PauliPeriod.period_examples (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  (k m : ℕ) :
+  ∃ U,
+    PauliPeriod.Level (PauliPeriod.Paulis V) (k + 2) U ∧
+      PauliPeriod.Period (PauliPeriod.Paulis V) m U ∧
+        PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (m + 2) (PauliPeriod.ctrl U)
+PauliPeriod.scalar_power {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k n m : ℕ} {U : ↥(PauliPeriod.Unitary V)} (d : Fintype.card V ≤ 2 ^ n) (l : 2 ≤ k)
+  (h : PauliPeriod.Level (PauliPeriod.Paulis V) k U) (t : PauliPeriod.ProjectivePauli (U ^ 2 ^ m)) :
+  ∃ b, b ≠ 0 ∧ ↑(U ^ 2 ^ (n + k)) = b • 1
+PauliPeriod.projective_upper {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k n m : ℕ} {U : ↥(PauliPeriod.Unitary V)} (d : Fintype.card V ≤ 2 ^ n) (l : 2 ≤ k)
+  (h : PauliPeriod.Level (PauliPeriod.Paulis V) k U) (t : PauliPeriod.ProjectivePeriod m U) : m ≤ n + k
+PauliPeriod.raw_unbounded (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  (k m : ℕ) (l : 2 ≤ k) :
+  ∃ U, PauliPeriod.Level (PauliPeriod.Paulis V) k U ∧ PauliPeriod.Period (PauliPeriod.Paulis V) m U
+PauliPeriod.exact_raw (V : Type) [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  (k m : ℕ) :
+  ∃ U,
+    PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (k + 3) U ∧
+      PauliPeriod.Period (PauliPeriod.Paulis (PauliPeriod.Bit × V)) (m + 2) U
+PauliPeriod.Lead.complement {s u : PauliPeriod.Stream} {d : ℕ} (a b : ℕ) {r : ℕ} (h : PauliPeriod.Lead s (2 ^ r * a))
+  (g : PauliPeriod.Lead u (2 ^ r * b)) (eq : a + b + 1 = 2 ^ d) : PauliPeriod.Lead (s * u) (2 ^ r * a + 2 ^ r * b)
+PauliPeriod.Drives.last_degree {m r δ : ℕ} {x : ℕ → PauliPeriod.Reg m} (h : PauliPeriod.Drives r δ x) :
+  PauliPeriod.Lead (fun t => x t (Sum.inr (Sum.inl (Fin.last m)))) (2 ^ (r + PauliPeriod.height m + m))
+PauliPeriod.Drives.moves {m r δ : ℕ} {x : ℕ → PauliPeriod.Reg m} (h : PauliPeriod.Drives r δ x) (t : ℕ) :
+  x (t + PauliPeriod.clock m r) = x t + PauliPeriod.tick m
+PauliPeriod.counter_tick (m : ℕ) (x : PauliPeriod.Counter m) :
+  (PauliPeriod.mainGate m ^ PauliPeriod.clock m 1) x = x + (PauliPeriod.tick m, PauliPeriod.tick m)
+PauliPeriod.pipeline_nonconstant (m : ℕ) :
+  ¬∃ d,
+      ∀ (x : PauliPeriod.Box (PauliPeriod.Reg m)),
+        (PauliPeriod.alternate (PauliPeriod.wiring PauliPeriod.f) ^ 2 ^ (2 + PauliPeriod.height m + m + 1)) x = x + d
+PauliPeriod.belt_nonconstant (r : ℕ) :
+  ¬∃ d,
+      ∀
+        (x :
+          PauliPeriod.Bit ×
+            (PauliPeriod.Line (2 ^ r) × PauliPeriod.Line (2 ^ r)) ×
+              PauliPeriod.Line (2 ^ r) × PauliPeriod.Line (2 ^ r)),
+        (PauliPeriod.alternate (PauliPeriod.halves (PauliPeriod.conveyor (2 ^ r))) ^ 2 ^ (r + 2)) x = x + d
+PauliPeriod.exact_main {m : ℕ} (h : 2 ≤ m) :
+  PauliPeriod.ExactLevel (PauliPeriod.pauli (PauliPeriod.Counter m)) 3 (PauliPeriod.Mon.pure (PauliPeriod.mainGate m))
+PauliPeriod.exact_switch {V : Type} [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] [Nontrivial V] {F : V → V}
+  (h : PauliPeriod.Quad F) :
+  PauliPeriod.ExactLevel (PauliPeriod.pauli (PauliPeriod.Box V)) 3 (PauliPeriod.Mon.pure (PauliPeriod.switch F))
+PauliPeriod.exact_halves {V : Type} [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] (R : V →ₗ[PauliPeriod.Bit] V)
+  [Nontrivial V] :
+  PauliPeriod.ExactLevel (PauliPeriod.pauli (PauliPeriod.Bit × (V × V) × V × V)) 3
+    (PauliPeriod.Mon.pure (PauliPeriod.selectGate (PauliPeriod.halves R)))
+PauliPeriod.Flag.Tri.member {V ι : Type} [AddCommGroup V] [Finite V] {D : PauliPeriod.Flag V ι} {p : Equiv.Perm V}
+  (t : D.Tri p) : ∃ k, PauliPeriod.Level (PauliPeriod.pauli V) k (PauliPeriod.Mon.pure p)
+PauliPeriod.linear_period {m : ℕ} (h : 2 ≤ m) :
+  PauliPeriod.Witness (PauliPeriod.reprMon (PauliPeriod.Mon.pure (PauliPeriod.mainGate m))) (6 * m + 2)
+    (1 + PauliPeriod.height m + m) (1 + PauliPeriod.height m + m + 2)
+PauliPeriod.fixed_two (r : ℕ) :
+  PauliPeriod.Witness
+    (PauliPeriod.reprMon
+      (PauliPeriod.Mon.pure (PauliPeriod.selectGate (PauliPeriod.halves (PauliPeriod.conveyor (2 ^ r))))))
+    (4 * 2 ^ r + 5) 2 (r + 5)
+PauliPeriod.fixed_three (m : ℕ) :
+  PauliPeriod.Witness (PauliPeriod.reprMon (PauliPeriod.Mon.pure (PauliPeriod.switch PauliPeriod.f))) (24 * m + 9) 3
+    (1 + PauliPeriod.height m + m + 5)
+PauliPeriod.fixed_any (m r : ℕ) (l : 2 ≤ r) :
+  PauliPeriod.Witness (PauliPeriod.reprMon (PauliPeriod.Mon.pure (PauliPeriod.adjusted m r))) (24 * m + 10 + 2 ^ r)
+    (r + 1) (1 + PauliPeriod.height m + m + 5)
+PauliPeriod.linear_all {n : ℕ} (l : 14 ≤ n) :
+  let m := (n - 2) / 6;
+  PauliPeriod.Witness
+    (PauliPeriod.reprMon (PauliPeriod.Mon.pure (PauliPeriod.idle ((n - 2) % 6) (PauliPeriod.mainGate m)))) n
+    (1 + PauliPeriod.height m + m) (1 + PauliPeriod.height m + m + 2)
+PauliPeriod.padded_two (r s : ℕ) :
+  PauliPeriod.Witness
+    (PauliPeriod.reprMon
+      (PauliPeriod.Mon.pure
+        (PauliPeriod.idle s (PauliPeriod.selectGate (PauliPeriod.halves (PauliPeriod.conveyor (2 ^ r)))))))
+    (4 * 2 ^ r + 5 + s) 2 (r + 5)
+PauliPeriod.padded_any (m r s : ℕ) (l : 2 ≤ r) :
+  PauliPeriod.Witness (PauliPeriod.reprMon (PauliPeriod.Mon.pure (PauliPeriod.idle s (PauliPeriod.adjusted m r))))
+    (24 * m + 10 + 2 ^ r + s) (r + 1) (1 + PauliPeriod.height m + m + 5)
+PauliPeriod.exact_linear (m k s : ℕ) (l : 2 ≤ m) :
+  PauliPeriod.Realized (6 * m + 2 + s + (k + 3)) (k + 3) (1 + PauliPeriod.height m + m)
+    (1 + PauliPeriod.height m + m + 2)
+PauliPeriod.exact_two (r k s : ℕ) : PauliPeriod.Realized (4 * 2 ^ r + 5 + s + (k + 3)) (k + 3) 2 (r + 5)
+PauliPeriod.exact_any (m r k s : ℕ) (l : 2 ≤ r) :
+  PauliPeriod.Realized (24 * m + 10 + 2 ^ r + s + (k + 3)) (k + 3) (r + 1) (1 + PauliPeriod.height m + m + 5)
+PauliPeriod.unbounded {k m : ℕ} (h : 3 ≤ k) (t : 2 ≤ m) (r : ℕ) : ∃ n₀, ∀ n ≥ n₀, PauliPeriod.Realized n k m r
+PauliPeriod.hierarchy_action {V : Type} [Fintype V] [DecidableEq V] {σ : RingAut ℂ} [AddCommGroup V]
+  [_root_.Module PauliPeriod.Bit V] {k : ℕ} (hi : σ Complex.I = Complex.I) {U : ↥(PauliPeriod.Unitary V)}
+  (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U) :
+  PauliPeriod.Proportional ((PauliPeriod.actMat (σ ^ 2 ^ k)) ↑U) ↑U
+PauliPeriod.probe_power {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {k : ℕ} (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U)
+  (i : PauliPeriod.Test V) : PauliPeriod.probe U i ^ 2 ^ (k + 2) = 1
+PauliPeriod.ptm_rigid {V : Type} [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] [Fintype V] [DecidableEq V]
+  {U W : ↥(PauliPeriod.Unitary V)} (h : PauliPeriod.ptm U = PauliPeriod.ptm W) : PauliPeriod.Proportional ↑U ↑W
+PauliPeriod.ptm_coded {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {k n p : ℕ} (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U)
+  (s : PauliPeriod.Regular p U) (d : Fintype.card V ≤ 2 ^ n) : ∃ w, PauliPeriod.ptm U = PauliPeriod.decode w
+PauliPeriod.finite_test {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {n p : ℕ} (s : PauliPeriod.Regular p U) (d : Fintype.card V ≤ 2 ^ n) :
+  (∃ k, PauliPeriod.Level (PauliPeriod.Paulis V) k U) ↔
+    PauliPeriod.Level (PauliPeriod.Paulis V) (PauliPeriod.cutoff (Fintype.card V) n p + 1) U
+PauliPeriod.algebraic_test {V : Type} [Fintype V] [DecidableEq V] {U : ↥(PauliPeriod.Unitary V)} {n p : ℕ}
+  [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] (d : Fintype.card V ≤ 2 ^ n)
+  (h : ∀ (i j : V), PauliPeriod.DegreeAtMost (2 ^ p) (↑U i j)) :
+  (∃ k, PauliPeriod.Level (PauliPeriod.Paulis V) k U) ↔
+    PauliPeriod.Level (PauliPeriod.Paulis V) (PauliPeriod.cutoff (Fintype.card V) n p + 1) U
+PauliPeriod.controlled_test {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {U : ↥(PauliPeriod.Unitary V)} {k n m : ℕ} (d : Fintype.card V ≤ 2 ^ n)
+  (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U) (e : U ^ 2 ^ m ∈ PauliPeriod.Paulis V) :
+  (∃ t, PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Bit × V)) t (PauliPeriod.ctrl U)) ↔
+    PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Bit × V))
+      (PauliPeriod.cutoff (2 * Fintype.card V) (n + 1) (k + m) + 1) (PauliPeriod.ctrl U)
+PauliPeriod.recover_ctrl {V : Type} [AddCommGroup V] [_root_.Module PauliPeriod.Bit V] [Fintype V] [DecidableEq V]
+  (U : ↥(PauliPeriod.Unitary V)) : PauliPeriod.recover (PauliPeriod.ptm (PauliPeriod.ctrl U)) = ↑U
+PauliPeriod.Hit.encode {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {n k m j : ℕ} {U : ↥(PauliPeriod.Unitary V)} (d : Fintype.card V ≤ 2 ^ n) (h : PauliPeriod.Hit k m j U) :
+  ∃ T, PauliPeriod.candidate T = ↑U
+PauliPeriod.mem_answers {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {n k m j : ℕ} (d : Fintype.card V ≤ 2 ^ n) : j ∈ PauliPeriod.answers V n k m ↔ ∃ U, PauliPeriod.Hit k m j U
+PauliPeriod.optimum_spec {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {n k m : ℕ} (d : Fintype.card V ≤ 2 ^ n) :
+  (∃ U, PauliPeriod.Hit k m (PauliPeriod.optimum V n k m) U) ∧
+    ∀ (j : ℕ) (U : ↥(PauliPeriod.Unitary V)), PauliPeriod.Hit k m j U → j ≤ PauliPeriod.optimum V n k m
+PauliPeriod.answers_congr {V W : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  [Fintype W] [DecidableEq W] [AddCommGroup W] [_root_.Module PauliPeriod.Bit W] {n k m : ℕ}
+  (d : Fintype.card V ≤ 2 ^ n) (g : Fintype.card V = Fintype.card W) :
+  PauliPeriod.answers V n k m = PauliPeriod.answers W n k m
+PauliPeriod.L_spec {n k m : ℕ} (h : 2 ≤ k) :
+  (∃ U,
+      PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Idle n)) k U ∧
+        PauliPeriod.Period (PauliPeriod.Paulis (PauliPeriod.Idle n)) m U ∧
+          PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × PauliPeriod.Idle n)) (PauliPeriod.L n k m)
+            (PauliPeriod.ctrl U)) ∧
+    ∀ (j : ℕ) (U : ↥(PauliPeriod.Unitary (PauliPeriod.Idle n))),
+      PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Idle n)) k U →
+        PauliPeriod.Period (PauliPeriod.Paulis (PauliPeriod.Idle n)) m U →
+          PauliPeriod.ExactLevel (PauliPeriod.Paulis (PauliPeriod.Bit × PauliPeriod.Idle n)) j (PauliPeriod.ctrl U) →
+            j ≤ PauliPeriod.L n k m
+PauliPeriod.L_zero (n k : ℕ) : PauliPeriod.L n k 0 = 2
+PauliPeriod.L_one {k : ℕ} (n : ℕ) (h : 2 ≤ k) : PauliPeriod.L (n + 1) k 1 = k + 1
+PauliPeriod.L_clifford (n m : ℕ) : PauliPeriod.L n 2 m = m + 2
+PauliPeriod.L_unbounded {k m : ℕ} (h : 3 ≤ k) (t : 2 ≤ m) (r : ℕ) : ∃ n₀, ∀ n ≥ n₀, r ≤ PauliPeriod.L n k m
+PauliPeriod.hierarchy_table {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k : ℕ} {U : ↥(PauliPeriod.Unitary V)} (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U) :
+  ∃ T, PauliPeriod.ptm U = PauliPeriod.decode T
+PauliPeriod.canonical_ptm {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  (U : ↥(PauliPeriod.Unitary V)) (h : ↑U 0 0 ≠ 0) :
+  PauliPeriod.canonical (PauliPeriod.ptm U) ∈ PauliPeriod.Unitary V ∧
+    PauliPeriod.Proportional (PauliPeriod.canonical (PauliPeriod.ptm U)) ↑U
+PauliPeriod.finite_at_level {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k : ℕ} {U : ↥(PauliPeriod.Unitary V)} (h : PauliPeriod.Stage (PauliPeriod.Paulis V) (k + 1) U) :
+  ∃ v T,
+    PauliPeriod.representative v T ∈ PauliPeriod.Unitary V ∧
+      PauliPeriod.Proportional (PauliPeriod.representative v T) ↑U
+PauliPeriod.mem_periods {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k m n : ℕ} (d : Fintype.card V ≤ 2 ^ n) :
+  m ∈ PauliPeriod.periods V n k ↔
+    ∃ U, PauliPeriod.Level (PauliPeriod.Paulis V) (k + 2) U ∧ PauliPeriod.ProjectivePeriod m U
+PauliPeriod.period_spec {V : Type} [Fintype V] [DecidableEq V] [AddCommGroup V] [_root_.Module PauliPeriod.Bit V]
+  {k n : ℕ} (d : Fintype.card V ≤ 2 ^ n) :
+  (∃ U,
+      PauliPeriod.Level (PauliPeriod.Paulis V) (k + 2) U ∧
+        PauliPeriod.ProjectivePeriod (PauliPeriod.optimumPeriod V n k) U) ∧
+    ∀ (m : ℕ) (U : ↥(PauliPeriod.Unitary V)),
+      PauliPeriod.Level (PauliPeriod.Paulis V) (k + 2) U →
+        PauliPeriod.ProjectivePeriod m U → m ≤ PauliPeriod.optimumPeriod V n k
+PauliPeriod.M_spec {n k : ℕ} (h : 2 ≤ k) :
+  (∃ U,
+      PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Idle n)) k U ∧
+        PauliPeriod.ProjectivePeriod (PauliPeriod.M n k) U) ∧
+    ∀ (m : ℕ) (U : ↥(PauliPeriod.Unitary (PauliPeriod.Idle n))),
+      PauliPeriod.Level (PauliPeriod.Paulis (PauliPeriod.Idle n)) k U →
+        PauliPeriod.ProjectivePeriod m U → m ≤ PauliPeriod.M n k
+PauliPeriod.M_phase {n k : ℕ} (l : 1 ≤ n) (h : 2 ≤ k) : k - 1 ≤ PauliPeriod.M n k
+PauliPeriod.M_counter {n k : ℕ} (l : 14 ≤ n) (h : 3 ≤ k) :
+  let a := (n - 2) / 6;
+  1 + PauliPeriod.height a + a ≤ PauliPeriod.M n k
+PauliPeriod.linear_estimate {n k : ℕ} (l : 1 ≤ n) (h : 3 ≤ k) :
+  n + k ≤ 8 * PauliPeriod.M n k ∧ PauliPeriod.M n k ≤ n + k
+Audited 899 theorem entries across 71 PauliPeriod modules.
+Axioms used: [propext, Quot.sound, Classical.choice]
