@@ -1,0 +1,23 @@
+TraceSchur.Basic: 13 declarations rechecked
+TraceSchur.Cubic: 41 declarations rechecked
+TraceSchur.Quartic: 14 declarations rechecked
+TraceSchur.Quintic.Gram: 32 declarations rechecked
+TraceSchur.Quintic.Tally: 60 declarations rechecked
+TraceSchur.Quintic.Words: 103 declarations rechecked
+TraceSchur.Quintic.Collect: 30 declarations rechecked
+TraceSchur.Quintic.Combine: 21 declarations rechecked
+TraceSchur.Quintic.Reduce: 4 declarations rechecked
+TraceSchur.Quintic.Moves: 5 declarations rechecked
+TraceSchur.Quintic.Gram0: 6 declarations rechecked
+TraceSchur.Quintic.Gram1: 6 declarations rechecked
+TraceSchur.Quintic.Gram2: 6 declarations rechecked
+TraceSchur.Quintic.Gram3: 6 declarations rechecked
+TraceSchur.Quintic.Gram4: 6 declarations rechecked
+TraceSchur.Quintic.Identity: 2 declarations rechecked
+TraceSchur.Quintic: 1 declarations rechecked
+TraceSchur.Shift: 16 declarations rechecked
+TraceSchur.Suranyi: 47 declarations rechecked
+TraceSchur.Higher: 23 declarations rechecked
+TraceSchur: 4 declarations rechecked
+Kernel replay succeeded for 446 declarations across 21 project modules.
+Compiler-generated staging helpers outside the logic: 7467.

@@ -1,0 +1,47 @@
+name: Verify Masoumi's trace inequalities
+
+on:
+  push:
+    paths:
+      - 'problems/masoumi-trace-schur/**'
+      - '.github/workflows/verify-masoumi.yml'
+  pull_request:
+    paths:
+      - 'problems/masoumi-trace-schur/**'
+      - '.github/workflows/verify-masoumi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/masoumi-trace-schur
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check the integer certificate and both counterexample families
+        run: |
+          python tests/check_quintic.py
+          python tests/generate.py --check
+          python tests/check_suranyi.py
+          python tests/check_exponents.py
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean tests/Audit.lean

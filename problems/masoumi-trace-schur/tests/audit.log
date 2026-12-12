@@ -1,0 +1,25 @@
+TraceSchur.masoumi_conjecture_two.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : Mat ι} (a : Matrix.PosDef A)
+  (b : Matrix.PosDef B) (c : Matrix.PosDef C) (k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
+  0 ≤ (A ^ k * (A - B) * (A - C) + B ^ k * (B - C) * (B - A) + C ^ k * (C - A) * (C - B)).trace.re
+TraceSchur.schur_nonneg.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : Mat ι} (a : Matrix.PosSemidef A)
+  (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3) : 0 ≤ tr (schur k A B C)
+TraceSchur.schur_two.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : Mat ι} (ha : Matrix.IsHermitian A)
+  (hb : Matrix.IsHermitian B) (hc : Matrix.IsHermitian C) : 0 ≤ tr (schur 2 A B C)
+TraceSchur.schur_sharp.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : Mat ι} {t : ℝ} (ht : 0 ≤ t)
+  (a : Matrix.PosSemidef (A - t • 1)) (b : Matrix.PosSemidef (B - t • 1)) (c : Matrix.PosSemidef (C - t • 1)) (k : ℕ)
+  (hk : k = 1 ∨ k = 2 ∨ k = 3) : t ^ k * energy A B C ≤ tr (schur k A B C)
+TraceSchur.equal_pair.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (t : ℝ) (A : Mat ι) (a : Matrix.IsHermitian A)
+  (k : ℕ) : tr (schur k (shift t A) (shift t A) (t • 1)) = t ^ k * energy A A 0
+TraceSchur.energy_shift.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (t : ℝ) (A B C : Mat ι) :
+  energy (shift t A) (shift t B) (shift t C) = energy A B C
+TraceSchur.Suranyi.counterexample (m : ℕ) (hm : 8 ≤ m) : ∃ L, L.length = m ∧ (∀ A ∈ L, A.PosSemidef) ∧ Suranyi.gap L < 0
+TraceSchur.Suranyi.eight_exact : Suranyi.gap (Suranyi.word 5) = -117081044688
+TraceSchur.Higher.fixed_counterexample :
+  Matrix.PosSemidef Higher.A ∧
+    Matrix.PosSemidef Higher.B ∧
+      Matrix.PosSemidef Higher.C ∧ ∀ (k : ℕ), 5 ≤ k → tr (schur k Higher.A Higher.B Higher.C) < 0
+'TraceSchur.masoumi_conjecture_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSchur.schur_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSchur.Suranyi.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSchur.Higher.fixed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 282 theorems in TraceSchur. Axioms used: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Two trace conjectures for positive matrices)
+ /Author (Solved problems project)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cyc}{\sum_{\rm cyc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rt}{\operatorname{Re}\tr}
+\newcommand{\ip}[3]{[#1,#2,#3]}
+\newcommand{\wt}[2]{[#1\,;\,#2]}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/masoumi-trace-schur/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Two trace conjectures for positive matrices\par}
+\vspace{7pt}
+{\large Schur's inequality at three exponents and a counterexample family\par}
+\vspace{9pt}
+{\small Solved problems project \quad$\cdot$\quad 12 December 2026}
+\end{center}
+\begin{abstract}
+We prove Erfan Masoumi's trace Schur conjecture for all three proposed
+exponents and give a sharp bound in terms of a common lower spectral bound.
+At exponent three we split three linear forms into positive and negative
+parts. This yields a certificate with five small positive definite Gram
+matrices, independent of the dimension. The proposed ordered-product
+extension of Sur\'anyi's inequality fails for every length at least eight.
+Three fixed real symmetric matrices of order two suffice.
+\end{abstract}
+
+\section*{1.\quad Statements and a sharp lower bound}
+
+Masoumi posed Conjectures 2 and 3 in a July 2026 update to a
+MathOverflow answer \cite{M}. Throughout, matrices are complex, square and
+of the same finite order. We use the ordinary trace. For a triple $A,B,C$
+of Hermitian matrices write
+\[
+ F_k(A,B,C)=\rt\!\left(\cyc A^k(A-B)(A-C)\right),
+ \qquad
+ E=\tfrac12\cyc\|A-B\|_{\rm F}^2 .
+\]
+Here the sum runs through $(A,B,C),(B,C,A),(C,A,B)$.
+The original question in the thread concerns a determinant. The two
+conjectures treated here have no constraint on $A+B+C$.
+
+\begin{theorem}\label{main}
+If $A,B,C\succeq tI$ for $t\ge0$, then
+\[
+                 F_k(A,B,C)\ \ge\ t^k E \qquad (k=1,2,3).
+\]
+For each $t$ and each $k$ the coefficient $t^k$ is best possible.
+\end{theorem}
+
+\begin{proof}[Reduction to $t=0$]
+Expansion gives $F_0=E$. Put $B_1=A-tI$, $B_2=B-tI$ and $B_3=C-tI$.
+The two difference factors are unchanged by this shift, so
+\[
+ F_k(A,B,C)=\sum_{j=0}^k \binom{k}{j} t^{k-j} F_j(B_1,B_2,B_3).
+\]
+The remaining terms with $j>0$ are nonnegative by Sections 2--4.
+For $A=B=(t+s)I$ and $C=tI$ with $s>0$, only the summand with $C^k$
+survives. Its value is $t^k E$, with $E>0$.
+\end{proof}
+
+\begin{theorem}\label{counter}
+For every $m\ge8$ there exist $2\times2$ positive semidefinite
+real symmetric matrices $A_1,\ldots,A_m$ such that
+\[
+ (m-1)\sum_i\tr A_i^m +m\,\rt(A_1\cdots A_m)
+       <\tr\!\left(\Big(\sum_i A_i\Big)\Big(\sum_i A_i^{m-1}\Big)\right).
+\]
+\end{theorem}
+Section 5 proves Theorem~\ref{counter}. Section 6 discusses higher exponents
+in Theorem~\ref{main}. The electronic supplement contains the integer data
+and the proofs in Lean.
+
+\newpage
+\section*{2.\quad The cubic trace inequality}
+
+For Hermitian $U,V,W$ let
+$\ip UVW=\rt(UVW)$ and $\wt UV=\ip UVV$.
+The first form is symmetric by cyclicity and conjugation.
+If $U\succeq0$, then $\wt UV=\tr(VUV)\ge0$. This fact applies without
+requiring $V$ to commute with $U$.
+
+Write $(A_1,A_2,A_3)=(A,B,C)$, $S=A+B+C$ and $X_i=3A_i-S$.
+For $(i,j,k)$ cyclic, expand the centered differences using
+$\sum_i X_i=0$. One obtains
+\begin{equation}\label{center}
+18F_1=\sum_i \big(\wt S{X_i}+2\wt{X_i}{X_i}\big).
+\end{equation}
+Indeed, for each fixed $i$, twice the symmetrised product of
+$X_i-X_j$ and $X_i-X_k$ equals $6X_i^2-\sum_\ell X_\ell^2$.
+Substitution of $3A_i=S+X_i$ gives \eqref{center}.
+
+Split $X_i=P_i-N_i$ into its positive and negative spectral parts.
+Thus $P_i,N_i\succeq0$, $P_iN_i=N_iP_i=0$, and we have the common sum
+\[
+          L=\sum_i P_i=\sum_i N_i .
+\]
+Define $M_i=4P_i-2L-N_i$. Our certificate is
+\begin{equation}\label{cubic}
+\begin{aligned}
+288F_1=\cyc\big(&\wt{S+X_i}{M_i}+15\wt{S+X_i}{N_i}\\
+   &+4\wt{P_i}{2P_i-L}+12\wt{N_i}{L-N_i}\\
+   &+28\wt{L-N_i}{N_i}+16\wt{N_i}{P_j-P_k}\big).
+\end{aligned}
+\end{equation}
+Every first argument is positive semidefinite. In particular,
+$S+X_i=3A_i$ and $L-N_i=N_j+N_k$. Hence \eqref{cubic} proves the assertion.
+
+\caphead{Verification of the identity.}
+Suppress an index and put
+\[
+ R=16\big(\wt PP-\wt NN+\wt LP\big)+4\wt LN,\qquad
+ D=16\ip SLP-4\ip SLN-4\wt{S+X}L .
+\]
+Trilinearity and $\ip UPN=0$ for every Hermitian $U$ give
+\[
+ 16(\wt SX+2\wt XX)=\wt{S+X}M+15\wt{S+X}N+R+D .
+\]
+Summing cancels $D$ since both spectral parts sum to $L$.
+A second expansion gives
+\[
+ R=4\wt P{2P-L}+12\wt N{L-N}+28\wt{L-N}N+
+       32\wt LP-4\wt PL-12\wt NL .
+\]
+The last three terms sum to $16(2\sum_i\wt L{P_i}-\wt LL)$.
+To finish, pair $(P_j-P_k)^2=2(P_j^2+P_k^2)-(P_j+P_k)^2$
+with $N_i$. We may replace $P_j+P_k$ by $L$ inside the last square
+because $P_iN_i=0$ and the trace is cyclic. Thus
+\[
+ \sum_i\wt{N_i}{P_j-P_k}=2\sum_i\wt L{P_i}-\wt LL,
+\]
+as required. The formal calculation is in
+\src{TraceSchur/Cubic.lean}{\texttt{Cubic.lean}}.
+
+\newpage
+\section*{3.\quad An identity for arbitrary Hermitian triples}
+
+At exponent two no positivity assumption is needed. Put
+\[
+    D_{AB\mid C}=A(A-C)-B(B-C).
+\]
+Then
+\begin{equation}\label{quartic}
+                2F_2=\cyc\|D_{AB\mid C}\|_{\rm F}^2 .
+\end{equation}
+To verify this, expand one squared norm. Its two diagonal terms are
+$\tr(A^4-2A^3 C+A^2 C^2)$ and the same expression with $B$ in place
+of $A$. The cross term is minus twice
+\[
+ \rt((A-C)AB(B-C))
+   =\rt(A^2B^2-A^2BC-B^2CA+C^2AB).
+\]
+In the cyclic sum each term of type $\tr(A^2 B^2)$ cancels.
+The four-factor terms with three distinct matrices give
+$2\rt\sum_{\rm cyc} A^2BC$. This proves \eqref{quartic}.
+
+\section*{4.\quad Five Gram matrices for the quintic}
+
+We now prove $F_3\ge0$. Treat $a,b,c$ as letters evaluated at $A,B,C$.
+For a Hermitian $H$, write $H_-$ for the positive matrix obtained by
+applying $\lambda\mapsto\max(-\lambda,0)$ to its spectrum. Introduce
+three additional letters
+\[
+ x=(4a-b-c)_-,\qquad y=(4b-c-a)_-,\qquad z=(4c-a-b)_- .
+\]
+Set $p=4a-b-c+x$. Then $p$ is the positive part of $4a-b-c$, so
+$p\succeq0$ and $xp=px=0$. The coefficient four is a choice in the
+construction. These three auxiliary variables allow us to use weighted
+squares while retaining a homogeneous identity of degree five.
+
+For a real linear combination $f$ of words, let $\mathcal{T}(f)$ denote
+the sum of $\rt f$ over the six simultaneous permutations of
+$(a,b,c)$ and $(x,y,z)$. It is invariant under relabelling. On individual
+words it is also invariant under cyclic rotation and reversal. The latter
+uses Hermiticity of each letter. In particular
+\begin{equation}\label{target}
+      \mathcal{T}\big(a^3(a-b)(a-c)\big)=2F_3 .
+\end{equation}
+
+The certificate uses real quadratic polynomials $v_i$ in the six
+noncommuting letters. For a symmetric positive definite real matrix $G$
+and a positive semidefinite matrix $W$ define
+\[
+     Q(W,G,v)=\sum_{i,j}G_{ij} W v_i^* v_j .
+\]
+The adjoint reverses each two-letter word. For $G=R^{\mathsf T}R$, set
+$U_s=\sum_i R_{si}v_i$. We have
+\[
+          \rt Q(W,G,v)=\sum_s\tr(U_s W U_s^*)\ge0 .
+\]
+This argument applies separately to every relabelling in $\mathcal T$.
+
+\newpage
+\subsection*{4.1.\quad The exact certificate and how to check it}
+
+The data file \src{quintic.json}{\texttt{quintic.json}} is part of the proof.
+It gives five triples $(W_r,G_r,v_r)$ and 89 pairs $(w,h_w)$, with $w$ a
+word of length three. All coefficients are integers. The identity is
+\begin{equation}\label{quintic}
+\begin{split}
+ 4\,800\,000\,000\,\mathcal T\big(a^3(a-b)(a-c)\big)
+ &=\sum_{r=1}^5\mathcal T\big(Q(W_r,G_r,v_r)\big)\\
+ &\quad+\sum_w h_w\,\mathcal T(xp w).
+\end{split}
+\end{equation}
+The second sum vanishes. The first is nonnegative, so \eqref{target}
+and \eqref{quintic} give the desired inequality in every dimension.
+
+\begin{center}
+\begin{tabular}{c|rrrrr}
+Block $r$&1&2&3&4&5\\\hline
+Weight $W_r$&$a$&$a$&$x$&$x$&$p$\\
+Order of $G_r$&8&10&4&7&7\\
+First diagonal entry&10255654&169348344&1143357&3984481&1785538
+\end{tabular}
+\end{center}
+
+In each block, \texttt{basis} lists the $v_i$ by their nonzero coefficients.
+For example, the first two in block 1 are $-yx-zx$ and $-yz-zy$.
+The array \texttt{gram} lists the rows of $G_r$.
+The key \texttt{zero\_terms} specifies $h_w$. Two short computations suffice
+to verify the supplement.
+
+\begin{enumerate}
+\item Test symmetry and eliminate the first row and column of each $G_r$.
+For a first pivot $d$, remaining column $b$ and trailing block $H$, require
+$d>0$ and continue with $H-bb^{\mathsf T}/d$. All 36 pivots are
+positive using rational arithmetic. Completing the square at each step
+proves positive definiteness.
+\item Expand the right side of \eqref{quintic} minus the left side, replacing
+$p$ by $4a-b-c+x$. For each word take the least word among its six
+relabellings, five rotations and two orientations. Add its coefficient to
+that representative. Every resulting sum is zero. Using an orbit
+representative is legitimate even if the word has a stabiliser, since
+$\mathcal T$ sums over all six permutations with multiplicity.
+\end{enumerate}
+The independent checker \src{tests/check_quintic.py}{\texttt{check\_quintic.py}}
+implements these steps. The verification involves integers and rational
+numbers only. In Lean the Gram checks instead compare each expanded block
+with a positively weighted sum of integer outer products.
+
+\caphead{Finding the coefficients.}
+We searched for Gram representations modulo cyclicity, reversal,
+permutations and $xp=0$. Splitting each block according to the exchange
+of $b,c$ and $y,z$ reduces its size. We then projected a numerical
+solution to the rational affine space of identities and used lattice
+reduction to shrink the common multiplier. Neither the optimiser nor
+its tolerance plays any role in the two checks above.
+
+\newpage
+\section*{5.\quad Ordered products of eight or more factors}
+
+Write $\Delta_m$ for the left side of Theorem~\ref{counter} minus its
+right side. Put $k=m-3$. Take the ordered list
+\[
+            U,\ V,\ U,\ \underbrace{D,\ldots,D}_{k\text{ copies}},
+       \qquad
+ U=\begin{pmatrix}50&10\\10&2\end{pmatrix},\quad
+ V=\begin{pmatrix}36&-18\\-18&9\end{pmatrix},\quad
+ D=\begin{pmatrix}53&0\\0&27\end{pmatrix}.
+\]
+Each matrix is positive semidefinite. In fact $U=2uu^{\mathsf T}$ with
+$u=(5,1)^{\mathsf T}$, and $V=vv^{\mathsf T}$ with $v=(6,-3)^{\mathsf T}$.
+They obey
+\[
+ U^2=52U,\qquad V^2=45V,\qquad UVU=1458U.
+\]
+Only the last relation depends on the order of factors.
+Hence the product contributes
+$(k+3)1458(50\cdot53^k+2\cdot27^k)$.
+The two matrices inside the trace on the right are
+\[
+ 2U+V+kD=\begin{pmatrix}136+53k&2\\2&13+27k\end{pmatrix},
+ \qquad 2\cdot52^{k+1}U+45^{k+1}V+kD^{k+2}.
+\]
+Substitution and collection by exponential base give $\Delta_{k+3}=g(k)$,
+where
+\begin{align*}
+ g(k)={}&(218700-11370k)53^k+(32805k+8748)27^k\\
+        &-2916\cdot52^{k+1}-(126k+891)45^{k+1}.
+\end{align*}
+At $k=5$ the two sides are $3\,299\,342\,618\,169\,325$ and
+$3\,299\,459\,699\,214\,013$, respectively. Thus $g(5)=-117\,081\,044\,688$.
+
+For $k\ge5$, the $27^k$ term contributes a negative quantity to
+$g(k+1)-53g(k)$, since $27\cdot32805<26(32805k+8748)$.
+The other terms give
+\[
+ g(k+1)-53g(k)
+ \le -11370\cdot53^{k+1}+2916\cdot52^{k+1}+(1008k+1458)45^{k+1}.
+\]
+Now $(1008k+1458)(45/53)^{k+1}$ is decreasing for $k\ge5$.
+Indeed $45\cdot1008<8(1008k+1458)$, so consecutive terms have ratio
+less than one. The initial term is below $6498$. Since $2916+6498<11370$,
+we obtain $g(k+1)<53g(k)$. This proves Theorem~\ref{counter} by induction.
+
+\caphead{Scope.}
+The strict inequality persists for each fixed length if a sufficiently
+small positive multiple of the identity is added to every matrix.
+For $m=2$ the proposed difference vanishes. For $m=3$ it is $F_1$,
+by cyclicity and reversal. Our counterexamples do not address lengths
+four through seven or an average over all factor orderings.
+
+\newpage
+\section*{6.\quad A limit on increasing the exponent}
+
+Theorem~\ref{main} treats all three proposed exponents. A single
+positive semidefinite triple disproves the extension to each integer
+$k\ge5$. To see the mechanism, write $P(u)$ for the orthogonal projection
+onto $\mathbb Ru$ and take
+\[
+ A=\operatorname{diag}(1,r),\qquad B=P((1,t)^{\mathsf T}),\qquad
+ C=rP((s,1)^{\mathsf T}),\qquad 0<r<1 .
+\]
+Using $B^k=B$ and $C^k=r^{k-1}C$ for $k\ge1$, expansion gives
+\begin{align*}
+ (1+t^2)(1+s^2)F_k={}&
+ (2-2r+r^2)t^2+(r^2+r^k)st\\
+ &+r^k(1-2r+2r^2)s^2+2(1-r)(1-r^{k+1})s^2t^2.
+\end{align*}
+One can check the cross term by noting that
+$\tr(BC)=r(s+t)^2/((1+t^2)(1+s^2))$ and
+$\tr(A^k BC)=r(s+t)(s+r^kt)/((1+t^2)(1+s^2))$.
+
+With $r=1/8$, $s=1/2$ and $t=-1/512$ this simplifies to
+\[
+ (1+t^2)(1+s^2)F_k=
+ \frac{-230+6520825\cdot8^{-k}}{33554432}<0\qquad (k\ge5).
+\]
+Indeed $6520825<230\cdot8^5$. Continuity gives a positive definite
+counterexample for each such $k$. We make no assertion here at $k=4$.
+
+\renewcommand{\refname}{Sources and verification}
+\begin{thebibliography}{9}
+\bibitem{M}
+Erfan Masoumi, answer to \emph{Determinant inequality involving
+Hermitian, positive definite matrices}, MathOverflow, 21 August 2025,
+\href{https://mathoverflow.net/a/499436}{answer 499436},
+\href{https://mathoverflow.net/posts/499436/revisions}{revision of 22 July 2026},
+Conjectures 2 and 3.
+\end{thebibliography}
+
+\noindent
+The \href{\base/tree/main/problems/masoumi-trace-schur}{electronic supplement}
+provides the proof sources, a statement of the formal scope and commands
+for reproducing the checks. The SHA-256 digest of \texttt{quintic.json}
+with LF line endings is
+\begin{center}
+\footnotesize\texttt{595ddd56f343cfea6966566b39f430921926ae3c8f5d06882ac755f11c5ad702}.
+\end{center}
+
+\caphead{Provenance.}
+This research note and its verification code were produced with OpenAI
+Codex for the Solved problems collection. The results address the named
+formulations. No claim of priority or independent peer review is intended.
+
+\end{document}
