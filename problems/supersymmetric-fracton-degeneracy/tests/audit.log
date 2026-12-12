@@ -1,0 +1,38 @@
+Fracton.single_chain (n : ℕ) : ↑(Fracton.count (Fracton.Path.line 0 n).close) = Fracton.periodic (n + 1)
+Fracton.Frame.comparison {V I : Type} [AddCommGroup V] [_root_.Module ℂ V] [Fintype I] {n : ℕ} (F : Fracton.Frame V I n)
+  (M : Matrix I I ℂ) [FiniteDimensional ℂ V] [DecidableEq I] {N : Matrix I I ℂ} {s : Finset I} (hF : F.Full)
+  (h : Fracton.DualOn M N s) : Fracton.Comparison (↑(Fracton.count (F.charge M))) (n + 1) (Fintype.card I) s.card
+Fracton.square_entropy.{u_1} {X : Type u_1} {f : Filter X} {L Y : X → ℕ} {H : X → Type}
+  [(i : X) → NormedAddCommGroup (H i)] [(i : X) → InnerProductSpace ℂ (H i)] [∀ (i : X), FiniteDimensional ℂ (H i)]
+  (F : (i : X) → Fracton.Frame (H i) (Fin (Y i + 1)) (L i)) (hF : ∀ (i : X), (F i).Full)
+  (hx : Filter.Tendsto (fun i => L i + 1) f Filter.atTop) (hy : Filter.Tendsto (fun i => Y i + 1) f Filter.atTop) :
+  Filter.Tendsto (fun i => Real.log (Fracton.ground (Fracton.squareQ (F i))) / (↑(L i + 1) * ↑(Y i + 1))) f
+    (nhds (Real.log Fracton.α))
+Fracton.cubic_entropy.{u_1} {X : Type u_1} {f : Filter X} {L Y Z : X → ℕ} {H : X → Type}
+  [(i : X) → NormedAddCommGroup (H i)] [(i : X) → InnerProductSpace ℂ (H i)] [∀ (i : X), FiniteDimensional ℂ (H i)]
+  (F : (i : X) → Fracton.Frame (H i) (Fin (Y i + 1) × Fin (Z i + 1)) (L i)) (hF : ∀ (i : X), (F i).Full)
+  (hx : Filter.Tendsto (fun i => L i + 1) f Filter.atTop) (hy : Filter.Tendsto (fun i => Y i + 1) f Filter.atTop)
+  (hz : Filter.Tendsto (fun i => Z i + 1) f Filter.atTop) :
+  Filter.Tendsto (fun i => Real.log (Fracton.ground (Fracton.cubicQ (F i))) / (↑(L i + 1) * ↑((Y i + 1) * (Z i + 1)))) f
+    (nhds (Real.log Fracton.α))
+Fracton.square_volume_law.{u_1} {X : Type u_1} {f : Filter X} {L Y : X → ℕ}
+  (hx : Filter.Tendsto (fun i => L i + 1) f Filter.atTop) (hy : Filter.Tendsto (fun i => Y i + 1) f Filter.atTop) :
+  Filter.Tendsto (fun i => Real.log (Fracton.squareG (L i) (Y i)) / (↑(L i + 1) * ↑(Y i + 1))) f
+    (nhds (Real.log (1 + √5)))
+Fracton.cubic_volume_law.{u_1} {X : Type u_1} {f : Filter X} {L Y Z : X → ℕ}
+  (hx : Filter.Tendsto (fun i => L i + 1) f Filter.atTop) (hy : Filter.Tendsto (fun i => Y i + 1) f Filter.atTop)
+  (hz : Filter.Tendsto (fun i => Z i + 1) f Filter.atTop) :
+  Filter.Tendsto (fun i => Real.log (Fracton.cubicG (L i) (Y i) (Z i)) / (↑(L i + 1) * ↑((Y i + 1) * (Z i + 1)))) f
+    (nhds (Real.log (1 + √5)))
+Fracton.Cube.three_pairs : Fracton.Cube.Counts Fracton.Cube.three.R 3 ∧ Fracton.Cube.Relation Fracton.Cube.three.R
+Fracton.Cube.zero_with_spectators {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {R : Fracton.Op V} (h : Fracton.Cube.Counts R 3) :
+  2 ^ 7 * Fracton.dim (LinearMap.ker (Fracton.hamiltonian (Fracton.Cube.zeroForm R))) = 32256
+Fracton.Cube.nonzero_with_spectators {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {g : ℝ} (hg : g ≠ 0) {R : Fracton.Op V} (h : Fracton.Cube.Counts R 3) (hr : Fracton.Cube.Relation R) :
+  2 ^ 7 * Fracton.dim (Fracton.level (Fracton.Cube.active g R) (Fracton.Cube.root g ^ 2)) = 3584
+Fracton.Cube.nonzero_lower {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] {g E : ℝ}
+  (hg : g ≠ 0) {R : Fracton.Op V} {x : Fracton.Block.Duo (Fracton.Block.Quad V)}
+  (hx : x ∈ Fracton.level (Fracton.Cube.active g R) E) (hn : x ≠ 0) : Fracton.Cube.root g ^ 2 ≤ E
+Audited 682 theorem entries across 35 Fracton modules.
+Axioms used: [propext, Quot.sound, Classical.choice]

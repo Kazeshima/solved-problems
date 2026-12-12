@@ -1,0 +1,18 @@
+L=1  open=2  periodic=4
+L=2  open=6  periodic=12
+L=3  open=20  periodic=36
+L=4  open=64  periodic=116
+L=5  open=208  periodic=364
+L=6  open=672  periodic=1172
+L=7  open=2176  periodic=3756
+L=8  open=7040  periodic=12116
+(2, 2) at g=0: 160 ground states.
+(3, 2) at g=0: 1504 ground states.
+(2, 3) at g=0: 1792 ground states.
+Walsh change of the eight c modes verified.
+3×2 g=1, multiplicities by charge -3,...,6: [0, 0, 0, 1, 1, 1, 1, 0, 0, 0]
+With three spectators: 32 ground states.
+Cube g=0, multiplicities by charge -1,...,8: [1, 8, 27, 48, 42, 42, 48, 27, 8, 1]
+With seven spectators: 32256 ground states.
+Cube g=1, multiplicities by charge -1,...,8: [0, 0, 0, 0, 14, 14, 0, 0, 0, 0]
+With seven spectators: 3584 ground states.

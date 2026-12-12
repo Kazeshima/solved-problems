@@ -1,0 +1,738 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\pdfinfo{/Title (Ground-state entropy of supersymmetric fracton lattices)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Exact periodic Nicolai count, volume laws and a finite-cube correction)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Supersymmetric fracton lattices\hfill\color{teal}MATHEMATICAL PHYSICS}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{17.2}{20.4}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\begingroup\catcode`\%=12
+\gdef\kiasurl{https://events.kias.re.kr/ckfinder/userfiles/201906/files/Busan_SUSY_lattice_to_send%20%28Hosho%29.pdf}
+\endgroup
+\renewcommand{\arraystretch}{1.1}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Ground-state entropy of\\supersymmetric fracton lattices\par}
+\vspace{4pt}
+{\sffamily\color{teal}An exact periodic-chain count and a finite-cube correction\par}
+\vspace{7pt}
+\lead{Abstract.}
+Katsura and Nakayama conjectured that the entropy at \(g=0\) in
+their square and cubic fermion models grows proportionally to volume.
+We prove that its coefficient in both dimensions is \(\log(1+\sqrt5)\).
+The proof compares a singular transverse difference matrix with
+independent Nicolai chains. Tracking the two endpoint operators in
+homology gives an exact formula for a periodic chain, including the
+boundary correction. We also obtain the full lowest-level multiplicity
+of the \(2\times2\times2\) cube at every real coupling.
+\thinrule
+\sub{Main results}
+Write \(L=L_x\) and let \(t\) be the number of sites in a transverse
+slice. For periodic fermions and the full Fock space, let \(G\) be
+the ground-state multiplicity. We use natural logarithms and count
+sites, each of which supports two complex fermions.
+
+\lead{Theorem 1.}
+At \(g=0\), for all positive side lengths, with \(\alpha=1+\sqrt5\),
+\[
+ \left|\frac{\log G}{Lt}-\log\alpha\right|
+ \le \frac{\log2}{L}+\left(1-\frac rt\right)\log\frac4\alpha ,
+ \qquad
+ \begin{array}{c|cc}
+     &t&r\\ \hline
+  2\mathrm{D}&L_y&L_y-1\\
+  3\mathrm{D}&L_yL_z&(L_y-1)(L_z-1)
+ \end{array}
+\]
+Thus the entropy per site tends to \(\log\alpha\) whenever all side
+lengths tend to infinity, without restrictions on aspect ratios.
+The sharper bound in Proposition~4 uses the exact count \(D_L\) for
+one periodic row. It settles the conjectures separately from the
+behavior at fixed nonzero \(g\).
+
+\lead{Theorem 2.}
+On the periodic \(2\times2\times2\) cube, the lowest energy and
+its multiplicity are
+\[
+ E_0(g)=2\bigl(\sqrt{1+4g^2}-1\bigr)^2,\qquad
+ G(g)=\begin{cases}
+ 32\,256&g=0,\\
+ 3\,584&g\ne0 .
+ \end{cases}
+\]
+These values disagree with the count \(256\) reported in~[1] for
+\(g=0,1\). Section~10 gives an independent integer calculation.
+
+\lead{Theorem 3.}
+The \(3\times2\) square lattice has \(32\) ground states at every
+real \(g\ne0\). The general nonzero-coupling conjecture of~[1]
+remains open here.
+\newpage
+\sect{1}{The lattice and the counting problem}
+
+Take \(x\in\Z/L\Z\) and a transverse index \(u\in I\), with
+\(|I|=t\). The \(2Lt\) canonical complex fermions \(c_{xu},d_{xu}\)
+satisfy \(\{a_i,a_j\}=0\) and \(\{a_i,a_j^\dagger\}=\delta_{ij}\)
+across both species. The Hamiltonian is \(H=Q^\dagger Q+QQ^\dagger\).
+With shifts acting on the transverse coordinates, put
+\[
+ Q=\sum_{x,u}\bigl(g c_{xu}+\epsilon c_{xu}c_{x+1,u}(M d_x)_u\bigr),
+ \qquad g\in\R . \eqtag{1}
+\]
+For \(I=\Z/L_y\Z\) use \(\epsilon=-1\) and \(M=1-S_y\),
+where \((S_y v)_u=v_{u+1}\). For the product of the \(y,z\) cycles
+use \(\epsilon=1\) and \(M=(1-S_y)(1-S_z)\). These are
+Eqs.~(3.1) and~(3.7) of~[1]. We follow its periodic convention in
+all directions, including at side length two. Every directed summand
+is retained, even when two sites have the same forward and backward
+neighbors. No parity or charge sector is selected.
+
+An occupation basis is obtained by ordering all generators and
+applying the occupied creation operators in that order to the vacuum.
+On an occupied site an annihilator clears its bit with the sign
+\((-1)^p\), where \(p\) is the number of earlier occupied modes.
+On an empty site it gives zero. This fixes the boundary signs as well.
+
+\sub{Zero energy and homology}
+Since \(Q\) is odd and uses only annihilators, \(Q^2=0\).
+For a square-zero endomorphism \(q\) on a finite-dimensional complex
+space \(V\), write
+\[
+ \HH(q)=\ker q/\im q,\qquad
+ h(q)=\dim\HH(q)=\dim V-2\rank q .
+\]
+In a Hilbert space, \(\ker(q^\dagger q+qq^\dagger)=
+\ker q\cap(\im q)^\perp\). This follows by taking a quadratic
+form, and identifies the kernel with \(\HH(q)\) by orthogonal
+projection. The count equals the ground multiplicity whenever it is
+positive. We will prove positivity at \(g=0\) in every box.
+
+At \(g=0\) work with an exterior algebra on generators \(C_{xu},D_{xu}\).
+In the occupation basis these generators act by exterior multiplication,
+the creation operators. Up to the sign \(\epsilon\), the adjoint
+of~(1) multiplies by
+\[
+ \omega_M=\sum_{x,u}\left(\sum_v M_{uv}D_{xv}\right) C_{x+1,u} C_{xu}.
+ \eqtag{2}
+\]
+Our differences are real. More generally, let \(G(M)=h(\omega_M)\)
+for any complex \(t\times t\) coefficient matrix, writing a form also
+for multiplication by it. An invertible linear change of generators
+acts by similarity on this multiplication. Thus it preserves the
+homology dimension. For positive-energy spectra we use only unitary
+changes of physical modes.
+\newpage
+\sect{2}{A comparison by transverse rank}
+
+Let \(D_L\) be the total homology dimension for one periodic row
+\(\sum_x D_x C_{x+1} C_x\) on \(2L\) modes.
+
+\lead{Proposition 4.}
+For every complex \(M\) of rank \(r\),
+\[
+ \boxed{\quad D_L^{\,t}\ \le\ G(M)\ \le\ D_L^{\,r}\,4^{L(t-r)} .\quad}
+ \eqtag{3}
+\]
+
+\lead{Proof.}
+For disjoint rows with their own orthonormal generators the count
+multiplies. In fact, for two odd differentials \(q_1,q_2\), their
+sum on the graded tensor product has matrix
+\(q_1\otimes 1+P_1\otimes q_2\), with \(P_1\) the first factor's
+parity involution. Its Hamiltonian is \(H_1\otimes1+1\otimes H_2\),
+as the mixed terms cancel. Positivity identifies its kernel with the
+tensor product of the kernels. An unused generator doubles the count.
+
+Now erase a single generator \(e\) from a form by setting \(e=0\),
+keeping its two states in the ambient space. Write the original form
+as \(\omega+e b\), with \(\omega\) odd and \(b\) even, both independent
+of \(e\). On vectors \(x+e y\), the differential is
+\[
+  (x,y)\longmapsto (q x,b x-q y),\qquad q=\omega .
+\]
+The rank is at least \(2\rank q\). Projection of the image to the first
+component gives \(\im q\), while the kernel of this projection contains
+\(0\oplus\im q\). Erasure therefore only increases or preserves \(h\).
+
+A singular linear substitution on generators is a product of invertible
+maps and coordinate erasures, by rank normal form. Starting from \(t\)
+independent cycles, apply the substitution
+\(D_{xu}\mapsto\sum_v M_{uv}D_{xv}\) for each \(x\).
+This gives the first inequality of~(3).
+
+For the second, select \(r\) independent rows of \(M\) and erase all
+\(C_{xu}\) at the omitted transverse indices. At each \(x\) the selected
+linear combinations of the \(D_{xv}\) extend to a basis. In that basis
+we have \(r\) independent cycles and \(2L(t-r)\) unused generators.
+This proves~(3). \qed
+
+\sub{A second proof of the lower bound}
+The formal proof uses \(zI-M\) for generic \(z\). Outside a finite
+set, the matrix is invertible and the differential has rank at least
+its rank at \(z=0\), by a minor nonzero there. Here is the
+equivalent rank argument used in Lean. Write the differential as
+\(zB-A\). Choose a section \(s\) of \(A\) on \(\im A\) and a
+projection \(p\) onto \(\im A\). If \((zB-A)s x=0\) for nonzero
+\(x\in\im A\), then \(z\ne0\) and \(pBs x=z^{-1}x\). The forbidden
+reciprocals lie in a finite spectrum. The count at \(z=0\) is
+\(G(M)\), since the global sign has no effect.
+\newpage
+\sect{3}{Closing an open Nicolai chain}
+
+We first record the exact sequence behind a one-mode extension.
+Let \(q^2=0\) on \(U\), \(V=\HH(q)\) and \(\sigma\in\{1,-1\}\).
+Suppose \(bq=-\sigma q b\). For the square-zero operator
+\[
+ B(x,y)=(q x,b x+\sigma q y)
+\]
+put \(W=\HH(B)\), and let \(\bar b\) be the map on \(V\)
+induced by \(b\). The sequence
+\[
+ V\xrightarrow{\bar b}V\xrightarrow{\ i\ }W
+   \xrightarrow{\ p\ }V\xrightarrow{\bar b} V,\qquad
+ i[y]=[(0,y)],\quad p[(x,y)]=[x] \eqtag{4}
+\]
+is exact at the three interior terms. Indeed, \((0,y)\) is a boundary
+exactly when \(y=bz+\sigma q w\) for some cycle \(z\) and some \(w\).
+If \(x=q z\), subtracting \(B(z,0)\) leaves a cycle with first entry
+zero. Finally a cycle \(x\) lifts precisely when \(b x\) is a boundary.
+These arguments also verify that the displayed maps are well defined.
+In particular, \(W\) is an extension of
+\(\ker\bar b\) by \(V/\im\bar b\), so
+\[
+ \dim W=2(\dim V-\rank\bar b). \eqtag{5}
+\]
+
+\sub{What must be retained at the endpoints}
+Use vertices \(C_1,\ldots,C_L\) and edges \(e_1,\ldots,e_{L-1}\),
+with open differential
+\[
+ q_L=\sum_{i=1}^{L-1}e_i C_{i+1} C_i .
+\] On \(V=\HH(q_L)\)
+write \(a,b\) for the actions of \(C_1,C_L\). They descend because
+they anticommute with \(q_L\). They anticommute with one another
+and have equal rank by reversing the path and negating each edge
+generator. Define
+\[
+\begin{aligned}
+ F&=\dim V, & R&=\rank b,\\
+ K&=\dim(\ker a\cap\ker b),&
+ I&=\dim(\im a\cap\im b),\\
+ J&=K+I, & T&=\rank(ab).
+\end{aligned}
+\]
+In this section \(I\) denotes an overlap dimension. Adding the missing
+edge \(e_L\) uses~(4) with \(\sigma=-1\) and connecting map \(ab\).
+Consequently
+\[
+ D_L=2(F-T). \eqtag{6}
+\]
+At \(L=1\) the two endpoint maps coincide, \(ab=0\), and the starting
+profile \((F,R,J,T)\) is \((2,1,2,0)\). This gives \(D_1=4\), as
+required by the repeated vertex in the single periodic term.
+\newpage
+\sect{4}{The endpoint recursion}
+
+\lead{Lemma 5.}
+The profile after adjoining one edge and one vertex is
+\[
+ (F',R',J',T')=
+ (4F-2R,\ 2F-2R,\ 3F-4R+J-2T,\ F-J). \eqtag{7}
+\]
+
+\lead{Proof.}
+Call the new edge and vertex \(e,y\). The new summand is \(e y C_L\).
+Decompose by the four exterior monomials \(e,y,1,e y\) in that order.
+The first two sectors carry \(-q_L\) separately. The last two together
+carry the operator \(B\) of~(4) with \(\sigma=1\) and connecting map
+\(b\) on \(V\). The new homology is therefore \(V\oplus V\oplus W\),
+where \(\dim W=2(F-R)\). Denote the left action on \(W\) by \(c\).
+The new endpoint maps \(\ell,s\) act by
+\[
+ \ell(u,v,w)=(-a u,-a v,c w),\qquad
+ s(u,v,w)=(0,p w,-i u). \eqtag{8}
+\]
+These formulas follow by left exterior multiplication. In particular
+\(c i=i a\) and \(p c=a p\), since \(e y\) has even degree.
+Exactness gives \(\rank i=\rank p=F-R\). Hence \(F'\) and \(R'\)
+are as in~(7), and \(\rank c=R'-2R\) by reflection.
+
+Put \(E=\dim(\im i\cap\ker c)\), \(N=\dim(\im c\cap\im i)\).
+Using the two identities for \(c\) and~(4) gives
+\[
+\begin{aligned}
+ E&=F-R-\rank(i a)=F-2R+I,\\
+ N&=\rank c-\dim a(\ker b)=\rank c-F+R+K .
+\end{aligned}
+\]
+Since \(ab=-ba\), each of \(\im b\cap\ker a\) and
+\(\im a\cap\ker b\) has dimension \(R-T\).
+We can now read the required intersections directly from~(8).
+\[
+\begin{array}{c|l}
+ \text{intersection}&\text{dimension}\\ \hline
+ \im s\cap\ker\ell& K+E\\
+ \ker\ell\cap\ker s& (R-T)+(F-R)+E\\
+ \im\ell\cap\im s& (R-T)+N
+\end{array}
+\]
+Subtracting the first dimension from \(R'\) gives \(T'=F-J\).
+Adding the last two gives \(J'=3F-4R+J-2T\), proving the lemma. \qed
+
+\sub{Relation to the open model}
+Eliminating \(R\) gives \(F_{L+2}=2F_{L+1}+4F_L\). This is the
+open-chain count of La, Schoutens and Shadrin~[2], after exchanging
+particles and holes on the alternating edge sites. The extra endpoint
+data determine the correction in~(6). The particle--hole exchange
+preserves the total dimension while changing the degree convention.
+The first two open counts in~[2] correspond to \(F_2=6,F_3=20\).
+\newpage
+
+\sect{5}{Periodic counts and the two volume laws}
+
+\lead{Proposition 6.}
+With \(\alpha=1+\sqrt5\), \(\beta=1-\sqrt5\), the periodic count is
+\[
+ \boxed{\quad D_L=\alpha^L+\beta^L+
+                \frac{2^L-4(-1)^L}{3} .\quad} \eqtag{9}
+\]
+Indeed, for either \(\lambda=\alpha,\beta\), the functional
+\(2F+(\lambda-4)R\) has value \(\lambda\) at \(L=1\) and multiplies
+by \(\lambda\) in~(7), since \(\lambda^2=2\lambda+4\).
+The remaining two functionals are
+\[
+ 2(J-R-T)=2^L,\qquad 3F-10R+J+2T=2(-1)^L .
+\]
+These identities follow by the same substitution and the initial profile.
+Add the first two to obtain \(4F-6R=\alpha^L+\beta^L\).
+Adding one third of the third and subtracting two thirds of the fourth
+then gives \(2(F-T)\), as required by~(6). \qed
+
+The first six periodic values agree with~[3].
+\[
+\begin{array}{c|rrrrrrrr}
+ L&1&2&3&4&5&6&7&8\\ \hline
+ F_L&2&6&20&64&208&672&2176&7040\\
+ D_L&4&12&36&116&364&1172&3756&12116
+\end{array}
+\]
+
+\sub{Proof of Theorem 1}
+For all \(L\ge1\),
+\[
+ \tfrac12\alpha^L\le D_L\le 2\alpha^L .
+\]
+Check \(L=1\) directly. For \(L\ge2\), the last term of~(9) is
+nonnegative and bounded by \(2\cdot 2^L/3\).
+Use \(|\beta|\le\alpha/2\) and \(2/\alpha\le2/3\)
+to get the claimed bounds.
+
+The kernel of \(1-S_y\) consists of the constants. The cubic difference
+matrix is the tensor product of the two one-coordinate differences,
+so the ranks are precisely those in Theorem~1. More explicitly, on
+a cycle of length \(m+1\), keep rows \(0,\ldots,m-1\).
+Multiplication on the right by the matrix
+\(B_{ij}=\mathbf1_{i\le j}\) gives the identity on those rows.
+Taking the tensor product supplies the cubic partial inverse as well.
+
+Applying logarithms to~(3) now gives
+\[
+ \frac{\log D_L}{L}\le\frac{\log G}{Lt}
+ \le \frac rt\frac{\log D_L}{L}+\left(1-\frac rt\right)\log4 .
+\]
+The bound and limits follow. For fixed \(L\) and all transverse
+lengths tending to infinity the same squeeze gives the exact limit
+\(\log D_L/L\). If a transverse length equals one, \(M=0\) and
+\(G=4^{Lt}\) exactly. \qed
+
+The heuristic lower-bound discussion in~[1] concerns local changes of
+classical occupations. Here the exact count includes arbitrary
+superpositions through the full homology.
+\newpage
+\sect{6}{The eight-site cube}
+
+We next address the numerical claim immediately following Eq.~(3.7)
+of~[1], including footnote~6. Its seven unused \(d\) modes indeed
+supply a factor \(2^7\). The remaining nine-mode system has additional
+degeneracy. All reductions in this section are orthogonal changes of
+one-particle bases, acting unitarily on Fock space.
+
+\sub{Only one \(d\) mode is active}
+Let \(x,y,z\in\{0,1\}\), and write
+\[
+ f=\frac{1}{\sqrt8}\sum_{x,y,z}(-1)^{x+y+z}d_{xyz},
+ \qquad a=\frac{1}{\sqrt8}\sum_{x,y,z}c_{xyz}.
+\]
+For given \(x\), the transverse mixed difference at \(y,z\) equals
+\((-1)^{y+z}\sum_{j,k}(-1)^{j+k}d_{xjk}\).
+In adding the two directed edges along \(x\), reversing the order of
+the two \(c\)'s introduces a minus sign. Thus the active operator is
+\[
+ q=Q/\sqrt8=g a+ f A,\qquad
+ A=\sum_{y,z}(-1)^{y+z}c_{0yz}c_{1yz}. \eqtag{10}
+\]
+The seven modes orthogonal to \(f\) do not occur. Ordering them
+after all active modes exhibits the full Hamiltonian as \(8\{q,q^\dagger\}\)
+tensored with their identity.
+
+\sub{Four canonical pairs}
+For \(\nu\in\{0,1\}^2\), let \(w=(y,z)\) and define
+\[
+ u_\nu=\frac1{\sqrt8}\sum_{x,w}(-1)^{\nu\cdot w}c_{xw},
+ \qquad
+ v_\nu=-\frac1{\sqrt8}\sum_{x,w}(-1)^{x+(\nu+(1,1))\cdot w}c_{xw}.
+\]
+These eight Walsh modes are orthonormal. Summing \(u_\nu v_\nu\)
+over \(\nu\) forces the two transverse indices to agree. The terms
+with the same \(x\) vanish, and the two orientations with different
+\(x\)'s add. In detail the coefficient for fixed \(w\) comes from
+\[
+ -\tfrac12(-1)^{y+z}
+ \sum_{x,x'=0}^1(-1)^{x'}c_{xw}c_{x'w}
+ =(-1)^{y+z}c_{0w}c_{1w}.
+\] Consequently
+\[
+ u_0=a,\quad v_0=b,\qquad A=ab+R,\qquad
+ R=\sum_{\nu\ne0} u_\nu v_\nu . \eqtag{11}
+\]
+
+The same pairing explains the two different counting problems. At
+\(g=0\), \(f\) multiplies the four-pair lowering operator \(A\).
+For \(g\ne0\) the identity \(q=a(g-fb)+fR\) singles out \(a\).
+We will show that only the common nullspace of \(R,R^\dagger\)
+contributes at the lowest positive energy.
+\newpage
+\sect{7}{A bound for positive energies}
+
+\lead{Lemma 7.}
+Let \(q^2=0\), \(H_q=q^\dagger q+q q^\dagger\).
+Suppose \(q s+s q=1\) and \(d\,\norm{s x}^2\le\norm{x}^2\)
+for all \(x\), with \(d>0\). Then \(H_q\ge d\).
+For \(x\in\ker q\), the equation \(H_q x=d x\) is equivalent to
+\(q^\dagger x=d s x\), and implies \(d\norm{s x}^2=\norm{x}^2\).
+The multiplicity at \(d\) is twice the dimension of this solution
+space inside \(\ker q\).
+
+\lead{Proof.}
+Both \(q,q^\dagger\) commute with \(H_q\). Each nonzero eigenspace
+meets \(\ker q\) nontrivially by nilpotence. For a vector \(x\) there
+of energy \(E\), \(q s x=x\), so
+\[
+ \norm{q^\dagger x-d s x}^2
+    = (E-2d)\norm{x}^2+d^2\norm{s x}^2
+    \le (E-d)\norm{x}^2 .
+\]
+This proves the bound and the necessity of both equality conditions.
+Conversely apply \(q\) to \(q^\dagger x=d s x\).
+In an eigenspace at \(E>0\), the image of \(q\) equals its kernel,
+since any \(x\) in the latter equals \(q(q^\dagger x/E)\).
+Rank-nullity gives the factor two. \qed
+
+\sub{Splitting off one annihilator}
+In the unoccupied and occupied sectors of \(a\), suppose
+\[
+ q=\begin{pmatrix}J&T\\0&-J\end{pmatrix},
+ \qquad J^2=0,\quad JT=TJ,\quad T^\dagger T\ge d>0.
+\]
+Use \(s(X,Y)=(0,T^{-1}X)\). Invertibility follows from finite
+dimension. Since \(J\) commutes with \(T^{-1}\), direct multiplication
+gives \(q s+s q=1\). Also
+\[
+ d\norm{s(X,Y)}^2=d\norm{T^{-1}X}^2\le\norm{X}^2
+ \le\norm{X}^2+\norm{Y}^2.
+\]
+Equality forces \(Y=0\).
+The conditions \(q(X,0)=0\), \(q^\dagger(X,0)=d s(X,0)\)
+reduce to
+\[
+ JX=J^\dagger X=0,\qquad TT^\dagger X=d X. \eqtag{12}
+\]
+Hence the multiplicity at \(d\) is twice the dimension in~(12).
+When this space is nonzero, \(d\) is the lowest energy.
+
+\sub{The cube transfer operator}
+For~(10), in the \(b,f\) order \(00,01,10,11\), write \(X=(x,y,z,w)\)
+with entries in the six-mode space of \(R\). Then
+\[
+ T X=(g x-w,g y,g z,g w),\qquad J X=(R y,0,-R w,0). \eqtag{13}
+\]
+Here \(T=g-fb\) and \(J=fR\) on the \(a\)-vacuum. The two
+operators commute and \(J^2=0\).
+\newpage
+\sect{8}{The cube multiplicities}
+
+For \(g\ne0\) put \(r=(\sqrt{1+4g^2}-1)/2>0\), so
+\(g^2=r^2+r\). Direct expansion of~(13) gives
+\[
+ r\bigl(\norm{T X}^2-r^2\norm{X}^2\bigr)
+  =\norm{r x-g w}^2+r^2(\norm y^2+\norm z^2).
+\]
+Use \(d=r^2\) in~(12). Indeed
+\[
+ TT^\dagger X=((g^2+1)x-gw,\ g^2 y,\ g^2 z,\ g^2 w-gx).
+\]
+The two singleton components in \(TT^\dagger X=r^2 X\) vanish
+because \(g^2>r^2\), and the
+last component imposes \(r w=g x\). The first equation then holds
+automatically. Thus \(X=(r v,0,0,g v)\), and \(JX=J^\dagger X=0\)
+exactly when \(R v=R^\dagger v=0\).
+
+\sub{Nullities of pair lowering}
+Let \(A_m\) be a sum of \(m\) disjoint pair annihilators, with
+\(A_0=0\) on \(\C\), and put \(b_m(k)=\dim\ker A_m^k\).
+Ordering the two new modes to give a positive lowering coefficient,
+\(B=A_{m+1}\) acts by
+\[
+ B(x,y,z,w)=(A_m x+w,A_m y,A_m z,A_m w).
+\]
+For \(k\ge1\) the first component of \(B^k\) is
+\(A_m^k x+k A_m^{k-1} w\). In its kernel change variables from
+\(w\) to \(w'=A_m x+k w\). The conditions on \(x,w'\) become
+\(A_m^{k+1}x=A_m^{k-1}w'=0\). Hence
+\[
+ b_{m+1}(k)=b_m(k+1)+2b_m(k)+b_m(k-1).
+\]
+From \(b_m(0)=0,\ b_0(k)=1\) for \(k>0\) this gives
+\(b_3(1)=35,\ b_3(2)=56,\ b_4(1)=126\).
+
+For \(K=\ker R\) and \(L=K\cap\im R\), \(\dim L=56-35=21\)
+by applying \(R\) to \(\ker R^2\). The identity
+\([R,[R,R^\dagger]]=-2R\) follows on a single pair by direct
+multiplication and adds across commuting pairs. Thus
+\(RR^\dagger K\subseteq L\). Its kernel on \(K\) is
+\(K\cap\ker R^\dagger\), orthogonal to \(L\). The inclusion gives a lower bound \(\dim K-\dim L\) for the kernel
+dimension. Orthogonality gives the reverse inequality. Therefore
+\[
+ \dim(K\cap\ker R^\dagger)=35-21=14 .
+\]
+
+\lead{Conclusion.}
+At nonzero \(g\) there are \(2\cdot14\) active ground states at
+energy \(r^2\). At zero \(g\) the two \(f\) sectors have Hamiltonians
+\(AA^\dagger,A^\dagger A\), giving \(2\cdot126\) zero states.
+Restoring the factor \(8\) in energy and \(2^7\) in multiplicity
+proves Theorem~2. \qed
+\newpage
+\sect{9}{A nonzero-coupling square lattice}
+
+We prove Theorem~3 for \(L_x=3,L_y=2\). Set
+\(a_x=(c_{x0}+c_{x1})/\sqrt2\), \(b_x=(c_{x0}-c_{x1})/\sqrt2\),
+\(f_x=(d_{x0}-d_{x1})/\sqrt2\). The three complementary \(d\)
+modes are free. The reduced charge is
+\[
+ q=Q/\sqrt2=\sum_x\bigl[g a_x-(a_x b_{x+1}+b_x a_{x+1})f_x\bigr].
+\]
+Write \(a_x=3^{-1/2}\sum_p\omega^{px}a_p\) with
+\(\omega=e^{2\pi\mathrm i/3}\), and likewise for \(b,f\).
+Momenta are \(0,+,-\) modulo three. The coefficient of
+\(a_p b_j f_{-p-j}\) is \((\omega^p-\omega^j)/\sqrt3\).
+It vanishes for equal indices and otherwise has modulus one.
+Rephasing gives \(q=a_0 T+J\), where
+\[
+ \begin{aligned}
+ T&=\sqrt3\,g+b_+f_-+b_-f_+,\\
+ J&=\sum_{p=\pm}a_p(\lambda_p b_0 f_{-p}+\mu_p b_{-p} f_0)
+ \end{aligned}
+\]
+with nonzero coefficients. In the \(a_0\) splitting, \(J\) denotes
+its action on the unoccupied sector. It squares to zero and commutes
+with \(T\).
+
+\sub{The least singular direction}
+The four modes in \(T\) split into two pairs. The lowering part
+maps the fully paired state to \(\sqrt2\) times the symmetric
+one-pair state and that state to \(\sqrt2\) times the vacuum,
+with phases chosen accordingly. Blocking one pair by a single
+occupancy gives four two-state chains with coefficient one.
+The antisymmetric one-pair state and the four doubly blocked states
+give five one-dimensional blocks.
+
+Put \(t=\sqrt3|g|>0\). Up to phases the three-state block of \(T\)
+is \(B=tI-\sqrt2\,N\) with \(N\) the upper shift. Explicitly
+\[
+ B^{-1}=\frac1t
+ \begin{pmatrix}
+  1&\sqrt2/t&2/t^2\\
+  0&1&\sqrt2/t\\
+  0&0&1
+ \end{pmatrix}.
+\] Thus
+\((BB^\dagger)^{-1}=(B^{-1})^\dagger B^{-1}\) is strictly
+positive entrywise. Its largest eigenvalue is simple, with an
+eigenvector having no zero entries. Indeed absolute values can
+only increase the Rayleigh quotient, strictly for opposite signs,
+and any nonnegative maximizing vector is strictly positive.
+Orthogonality rules out a second maximizing direction.
+
+Each shorter block has inverse bounded entrywise in absolute value
+by the corresponding leading submatrix of \(B^{-1}\). Its norm
+is strictly smaller, since a maximizing vector extended by zeros
+cannot maximize \(\norm{B^{-1}x}\). Thus the least eigenspace
+of \(TT^\dagger\) on these four modes is spanned by a vector \(w\)
+with nonzero vacuum and full components.
+\newpage
+\sub{Counting the remaining occupations}
+
+Use~(12) with \(d\) the least eigenvalue of \(TT^\dagger\).
+Any candidate has the form \(w\otimes\eta\), with \(\eta\) on the
+four modes \(a_+,a_-,b_0,f_0\). The four annihilators
+\(b_\pm,f_\pm\) acting on \(w\) give independent vectors,
+as seen by projecting to the three-particle sector. The four creators
+also give independent vectors by projection to the one-particle sector.
+The parity of \(w\) is even, so grouping the two sets of modes
+affects only fixed signs in the equations.
+
+It follows that \(J,J^\dagger\) both kill \(w\otimes\eta\)
+exactly when each \(a_p b_0,a_p f_0\) and each adjoint kills
+\(\eta\). Each such pair annihilator is injective on the span of
+occupations where both modes are filled. Its adjoint is injective
+where both are empty. Therefore each \(a_p\) must have occupancy
+opposite to both \(b_0\) and \(f_0\). There are exactly two allowed
+strings. Lemma~7 and the three spectators give \(2\cdot2\cdot2^3=32\)
+ground states, at physical energy \(2d\). \qed
+
+\thinrule
+\sect{10}{Independent checks in occupation coordinates}
+
+The script \file{verification/check.py} applies fermionic monomials
+right to left, with sign given by the number of earlier occupied modes.
+It computes integer column ranks by gcd-normalized elimination for the
+first eight open and periodic rows. The square-lattice zero counts
+\(160,1504,1792\) for \(2\times2,3\times2,2\times3\) reproduce
+the values in~[1].
+
+For the cube and \(3\times2\) rectangle it checks \(Q,Q^\dagger\)
+on every one of the \(512\) active basis vectors against the original
+\(16\)- and \(12\)-mode actions. Unnormalized differences keep
+the entries integral. The script checks self-adjointness in the
+resulting positive diagonal Gram metric and computes characteristic
+polynomials by Newton identities in each \(N_c-N_d\) sector.
+The extracted factors are
+\[
+\begin{array}{c|c|c|c}
+\text{box and coupling}&\text{factor}&\text{power, summed}&\text{cutoff}\\ \hline
+ 2^3,\ g=0 & X &252&0\\
+ 2^3,\ g=1 & X^2-24X+64 &28&4\\
+ 3\times2,\ g=1 & X^3-26X^2+172X-216 &4&2
+\end{array}
+\]
+The least root lies at or below the cutoff. The cubic is strictly
+increasing up to \(2\) and changes sign from \(0\) to \(2\).
+Every residual polynomial \(P\) has all coefficients of
+\((-1)^{\deg P}P(\text{cutoff}-X)\) positive, excluding further
+low eigenvalues. In particular the cube at \(g=1\) has lowest
+energy \(12-4\sqrt5\), and its active multiplicity splits as
+\(14+14\) across the two central charge sectors.
+\newpage
+\sect{11}{Formal verification and scope}
+
+\lead{Theorem 1.}
+The Lean 4 development starts with finite-dimensional complex CAR
+representations. In \file{ZeroCoupling.lean}, \file{squareQ} and
+\file{cubicQ} are the adjoints of the creation-operator sums with
+the signs in~(1). The ground count is the dimension of the kernel of
+the anticommutator. The proofs of \file{square\_entropy} and
+\file{cubic\_entropy} quantify over full-dimensional frames at every
+size. Their only model assumptions are the canonical anticommutation
+relations and the Fock dimension. The dual operators need not be
+Hilbert-space adjoints for these two results.
+
+\file{Fock.lean} constructs full representations with the usual adjoints
+by adjoining modes one at a time. \file{Physical.lean} takes one such
+choice at each size and states \file{square\_volume\_law} and
+\file{cubic\_volume\_law} with just the side-length limit hypotheses.
+In Lean, \(n,m,k\) denote lengths minus one.
+The chain induction allows an arbitrary square-zero background, so the
+independent-row multiplication rule is also checked within the proof.
+
+\lead{Theorems 2 and 3.}
+The formal part of Theorem~2 begins at the active normal forms of
+Sections~6--8. It verifies the bound, saturation and doublet argument,
+the common-kernel and pair-power identities, and the two counts with
+the factor \(2^7\). The passage from the original cube to the normal
+forms, including the spectator factor, uses the written proof.
+The Walsh change is also checked over the integers. Lemma~7 is
+formalized generally. The \(3\times2\) application in Theorem~3
+uses the written argument. The exact small-box checks are independent
+of the Lean proofs.
+
+\sub{References}
+{\small
+[1] H. Katsura and Y. Nakayama.
+\emph{Spontaneously broken supersymmetric fracton phases with
+fermionic subsystem symmetries}.
+\source{https://doi.org/10.1007/JHEP08(2022)072}{JHEP 08 (2022) 072},
+Sec.~3, pp.~6--8. \refarxiv{2204.01924}, Eqs.~(15), (21).
+
+[2] R. La, K. Schoutens and S. Shadrin.
+\emph{Ground states of Nicolai and \(\Z_2\) Nicolai models}.
+\source{https://doi.org/10.1088/1751-8121/aaf181}{J. Phys. A 52 (2019) 02LT01}.
+\refarxiv{1808.02754}, Corollary~2.1.2.
+
+[3] H. Katsura.
+\source{\kiasurl}{\emph{Supersymmetry breaking and Nambu--Goldstone
+fermions in lattice models}}. KIAS Workshop, Busan, 31 May 2019,
+slide~6.
+}
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+The results await independent peer review.}
+\end{document}
