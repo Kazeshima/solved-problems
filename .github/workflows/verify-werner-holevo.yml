@@ -1,0 +1,51 @@
+name: Verify optimal decompositions of symmetric Werner-Holevo channels
+
+on:
+  push:
+    paths:
+      - 'problems/symmetric-werner-holevo/**'
+      - '.github/workflows/verify-werner-holevo.yml'
+  pull_request:
+    paths:
+      - 'problems/symmetric-werner-holevo/**'
+      - '.github/workflows/verify-werner-holevo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: '3'
+    defaults:
+      run:
+        working-directory: problems/symmetric-werner-holevo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check Laurent polynomial identities and exact integer witnesses
+        run: |
+          python -I -S tests/check_packets.py > "$RUNNER_TEMP/packets.log"
+          diff -u verification/packets.log "$RUNNER_TEMP/packets.log"
+          python -I -S tests/check_small.py > "$RUNNER_TEMP/small.log"
+          diff -u verification/small.log "$RUNNER_TEMP/small.log"
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean tests/Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run tests/Replay.lean

@@ -1,0 +1,102 @@
+WernerHolevo.channel {n : ℕ} (X : WernerHolevo.Operator n) : WernerHolevo.Operator n
+WernerHolevo.mixture {n : ℕ} {R : Type} [Fintype R] (w : R → ℂ) (U : R → WernerHolevo.Operator n)
+  (X : WernerHolevo.Operator n) : Matrix (Fin n) (Fin n) ℂ
+WernerHolevo.Operator (n : ℕ) : Type
+WernerHolevo.target (n : ℕ) : ℕ
+WernerHolevo.Uniform (n : ℕ) : Prop
+WernerHolevo.Good {V : Type} [Fintype V] (M : WernerHolevo.Mat V) : Prop
+WernerHolevo.Table (V R : Type) [Fintype V] [Fintype R] : Type
+WernerHolevo.Optimal (V : Type) [Fintype V] : Prop
+WernerHolevo.implements_iff {n : ℕ} {R : Type} [Fintype R] (w : R → ℂ) (U : R → WernerHolevo.Operator n) :
+  (∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X) ↔
+    ∀ (a b c d : Fin n), WernerHolevo.amplitude w U a b c d = (↑n + 1)⁻¹ * WernerHolevo.pair a b c d
+WernerHolevo.rank_lower {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n}
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X) :
+  WernerHolevo.target n ≤ Fintype.card R
+WernerHolevo.reconstruct {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n}
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (X : WernerHolevo.Operator n) (a b : Fin n) :
+  ∑ i, w i * U i a b * WernerHolevo.hs X (U i) = (↑n + 1)⁻¹ * (X a b + X b a)
+WernerHolevo.forced_symmetry {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n}
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) (i : R) : Matrix.transpose (U i) = U i
+WernerHolevo.weighted_hs {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n}
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) (i j : R) :
+  w i * WernerHolevo.hs (U i) (U j) = 2 * (↑n + 1)⁻¹ * WernerHolevo.pick (i = j)
+WernerHolevo.hs_orthogonal {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n}
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) {i j : R} (hij : i ≠ j) : WernerHolevo.hs (U i) (U j) = 0
+WernerHolevo.weight_unique {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n} (hn : 0 < n)
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) (hu : ∀ (i : R), U i ∈ Matrix.unitaryGroup (Fin n) ℂ) (i : R) :
+  w i = (↑(WernerHolevo.target n))⁻¹
+WernerHolevo.Packet (V : Type) [Fintype V] : Type
+WernerHolevo.Valid {V : Type} [Fintype V] (P : WernerHolevo.Chart V) (width : ℕ) : Prop
+WernerHolevo.Packet.table {V : Type} [Fintype V] (P : WernerHolevo.Packet V) (hne : Fintype.card V ≠ 0) :
+  WernerHolevo.Table V (Bool × Fin (Fintype.card V))
+WernerHolevo.Five.good : WernerHolevo.Good WernerHolevo.Five.M
+WernerHolevo.Ports.grow_alloc {k : ℕ} {C : Type} {L : C → WernerHolevo.Mark} {d : ℕ} (hk : 3 ≤ k)
+  (p q : Fin k → WernerHolevo.Mark) (h : ∀ (i : Fin k), ↑i = 0 → q i = WernerHolevo.Ports.A)
+  (hL : WernerHolevo.Allocation (Sum.elim L (WernerHolevo.Ports.net hk p q).label) d) :
+  WernerHolevo.Allocation (Sum.elim L (WernerHolevo.Ports.grow hk p q d).label) (d + 4)
+WernerHolevo.Ports.main_cycle {k : ℕ} (hk : 3 ≤ k) :
+  WernerHolevo.Feasible (WernerHolevo.disjoint WernerHolevo.Ports.K5 (WernerHolevo.Ports.cyclic k))
+WernerHolevo.Ports.even_cycle {k : ℕ} (hk : 4 ≤ k) (he : k % 2 = 0) :
+  WernerHolevo.Feasible (WernerHolevo.Ports.cyclic k)
+WernerHolevo.Loops.last_pack (I : Type) [Fintype I] (hi : 3 ≤ Fintype.card I) :
+  WernerHolevo.Feasible
+    (WernerHolevo.disjoint WernerHolevo.Loops.triEdge (WernerHolevo.copies I WernerHolevo.Loops.Square.Adj))
+WernerHolevo.Schedule.solve {I : Type} [Fintype I] {R : I → WernerHolevo.Route (WernerHolevo.Points I)}
+  (h : WernerHolevo.Schedule R) : WernerHolevo.Optimal (WernerHolevo.Sites (WernerHolevo.Points I))
+WernerHolevo.Schedule.promote {I : Type} [Fintype I] {R : I → WernerHolevo.Route (WernerHolevo.Points I)}
+  (h : WernerHolevo.Schedule R) (e : (i : I) → Fin (R i).k) (hr : WernerHolevo.Rainbow R e) :
+  ∃ f, WernerHolevo.SchedulePlus (fun i => (R i).split (e i)) f
+WernerHolevo.SchedulePlus.solve {I : Type} [Fintype I] {R : I → WernerHolevo.Route (Option (WernerHolevo.Points I))}
+  {e : WernerHolevo.Points I ≃ WernerHolevo.Points I} (h : WernerHolevo.SchedulePlus R e) (hi : 3 ≤ Fintype.card I) :
+  WernerHolevo.Optimal (WernerHolevo.EndRound.V I)
+WernerHolevo.Rounds.odd_solutions (t : ℕ) :
+  WernerHolevo.Optimal (WernerHolevo.Sites (WernerHolevo.Points (WernerHolevo.Rounds.Z t))) ∧
+    WernerHolevo.Optimal (WernerHolevo.EndRound.V (WernerHolevo.Rounds.Z t))
+WernerHolevo.Rounds.even_solution (t : ℕ) :
+  WernerHolevo.Optimal (WernerHolevo.Sites (WernerHolevo.Points (WernerHolevo.Rounds.Color t)))
+WernerHolevo.Nineteen.solution : WernerHolevo.Optimal (WernerHolevo.EndRound.V WernerHolevo.Nineteen.I)
+WernerHolevo.Rounds.plus_solution {t : ℕ} (ht : 0 < t) :
+  WernerHolevo.Optimal (WernerHolevo.EndRound.V (WernerHolevo.Rounds.Color t))
+WernerHolevo.even_order {V : Type} [Fintype V] (hn : 0 < Fintype.card V) (he : Fintype.card V % 2 = 0) :
+  WernerHolevo.Optimal V
+WernerHolevo.odd_large {V : Type} [Fintype V] (hn : 13 ≤ Fintype.card V) (ho : Fintype.card V % 2 = 1) :
+  WernerHolevo.Optimal V
+WernerHolevo.Quad.valid {N : ℕ} {D : WernerHolevo.Quad.Data} {sys : Fin N → WernerHolevo.Quad.Poly} (hN : N ≤ 128)
+  (hc : WernerHolevo.Quad.Checked D sys) : WernerHolevo.Quad.ExistsSolution sys
+WernerHolevo.Quad.no_carry (D : WernerHolevo.Quad.Data) (i j : ℕ) (p : WernerHolevo.Quad.Poly)
+  (h : List.length p ≤ 64) :
+  0 ≤ WernerHolevo.Quad.bias + WernerHolevo.Quad.defect D i j p ∧
+    WernerHolevo.Quad.bias + WernerHolevo.Quad.defect D i j p < WernerHolevo.Quad.radix
+WernerHolevo.Quad.checked_of_fast {D : WernerHolevo.Quad.Data} {n : ℕ} {sys : Fin n → WernerHolevo.Quad.Poly}
+  (h : ∀ (i : Fin n), WernerHolevo.Quad.fast D n (↑i) (sys i) = true) : WernerHolevo.Quad.Checked D sys
+WernerHolevo.Small.solved3 : WernerHolevo.Small.Solved 1
+WernerHolevo.Small.solved5 : WernerHolevo.Small.Solved 2
+WernerHolevo.Small.solved7 : WernerHolevo.Small.Solved 3
+WernerHolevo.Small.solved9 : WernerHolevo.Small.Solved 4
+WernerHolevo.Small.solved11 : WernerHolevo.Small.Solved 5
+WernerHolevo.Small.Root.package {r : ℕ} {x : ℕ → ℝ} (h : WernerHolevo.Small.Root r x) (hr : 0 < r) :
+  WernerHolevo.Table (WernerHolevo.Small.D r) (WernerHolevo.Small.Half r × Fin (WernerHolevo.Small.n r))
+WernerHolevo.Small.construct {r : ℕ} (hr : 0 < r) (h : WernerHolevo.Small.Solved r) :
+  WernerHolevo.Optimal (Fin (WernerHolevo.Small.n r))
+WernerHolevo.optimal (n : ℕ) (hn : 0 < n) : WernerHolevo.Optimal (Fin n)
+WernerHolevo.girard_conjecture (n : ℕ) (hn : 0 < n) :
+  WernerHolevo.Uniform n ∧
+    ∀ (R : Type) [inst : Fintype R] (w : R → ℂ) (U : R → WernerHolevo.Operator n),
+      (∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X) →
+        WernerHolevo.target n ≤ Fintype.card R
+WernerHolevo.equality_case (n : ℕ) (hn : 0 < n) {R : Type} [Fintype R] (w : R → ℂ) (U : R → WernerHolevo.Operator n)
+  (hu : ∀ (i : R), U i ∈ Matrix.unitaryGroup (Fin n) ℂ)
+  (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) :
+  (∀ (i : R), w i = (↑(WernerHolevo.target n))⁻¹ ∧ Matrix.transpose (U i) = U i) ∧
+    (∀ (i j : R), WernerHolevo.hs (U i) (U j) = ↑n * WernerHolevo.pick (i = j)) ∧
+      ∀ (X : WernerHolevo.Operator n),
+        Matrix.transpose X = X → ∀ (a b : Fin n), ∑ i, WernerHolevo.hs X (U i) * U i a b = ↑n * X a b
+Audited 906 theorem entries across 61 WernerHolevo modules.
+Axioms used: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,1176 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\pdfinfo{/Title (Optimal decompositions of symmetric Werner-Holevo channels)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Sparse symmetric unitary bases in all large odd dimensions)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Symmetric Werner--Holevo channels\hfill\color{teal}QUANTUM INFORMATION}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{18.0}{21.0}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\fontsize{15.2}{18.0}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\nobreak\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\co}{\overline}
+\newcommand{\pw}{\mathrm i}
+\newcommand{\wh}{\Phi_n}
+\newcommand{\hs}[2]{\langle #1,#2\rangle}
+\newcommand{\SY}{\mathcal S_n}
+\newcommand{\blank}{\varnothing}
+\newcommand{\lo}{^{\circ}}
+\newcommand{\uu}[1]{u_{#1}}
+\newcommand{\vv}[1]{v_{#1}}
+\newcommand{\xx}[2]{(#1,#2)}
+\newcommand{\dbl}[1]{C_{#1}[2]}
+\newcommand{\op}{\mathcal U}
+\newcommand{\zet}[1]{\zeta_{#1}}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\fontsize{13.5}{17.5}\selectfont
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Optimal decompositions of symmetric\\Werner--Holevo channels\par}
+\vspace{4pt}
+{\sffamily\color{teal}Sparse symmetric unitary bases in all large odd dimensions\par}
+\vspace{7pt}
+\lead{Abstract.}
+We prove the conjecture of Girard, Leung, Levick, Li, Paulsen,
+Poon and Watrous on the mixed-unitary rank of the symmetric
+Werner--Holevo channel. For every positive integer \(n\), the map
+\[
+  \wh(X)=\frac{(\tr X)I_n+X^{\mathsf T}}{n+1}
+\]
+is an equally weighted average of \(N=n(n+1)/2\) unitary
+conjugations, and every such representation needs at least
+\(N\) terms. Equivalently, the space of complex symmetric
+\(n\times n\) matrices has a Hilbert--Schmidt orthogonal basis
+of unitary matrices.
+
+For odd \(n\ge13\) we construct the matrices explicitly.
+Each row has at most four nonzero entries. The key step is
+to distribute the edges of a five-vertex complete graph and a
+doubled cycle among pairs of Fourier coefficients. Adding two
+vertices to the cycle preserves the allocation. A matching
+across the cycle decompositions handles the orders
+\(n\equiv3\pmod4\).
+
+\thinrule
+\lead{Scope.}
+The five smaller nontrivial odd orders were already known.
+For a self-contained verification we give new integer
+certificates in a specialization of Ma's chirped-circulant
+construction. The proof for odd \(n\ge13\) uses only closed
+formulas and small fixed tables.
+
+The accompanying Lean~4 development proves the channel identity,
+minimality, and the structure of every minimizer in all
+dimensions. The integer tests for the five small cases are
+also checked by the Lean kernel.
+\newpage
+\sect{1}{The problem}
+
+The mixed-unitary rank of a channel on \(M_n(\C)\) is the
+minimum number of positive \(p_i\) needed in
+\[
+        X\longmapsto\sum_i p_i U_i X U_i^\dagger,\qquad
+        U_i^\dagger U_i=I_n,\qquad \sum_i p_i=1.
+\]
+We use transpose in the computational basis. Put
+\(\SY=\{X:X^{\mathsf T}=X\}\) and
+\(\hs{X}{Y}=\sum_{a,b} X_{ab}\co{Y_{ab}}\), linear in \(X\).
+
+\lead{Theorem 1.}
+For all \(n\ge1\), the mixed-unitary rank of \(\wh\) is
+\(N=n(n+1)/2\). There are \(N\) symmetric unitaries \(U_i\)
+with \(\hs{U_i}{U_j}=n\delta_{ij}\), and
+\[
+               \wh(X)=\frac1N\sum_{i=1}^{N}U_i X U_i^\dagger.
+               \eqtag{1}
+\]
+For \(n\ge13\) each \(U_i\) can be taken to have at most
+four nonzeros per row, with entries in
+\(\Q(\zet{48n},\sqrt{-7})\), where
+\(\zet m=\exp(2\pi\pw/m)\).
+
+\sub{Previous results}
+Girard et al.~[1, \S6] proved the basis criterion, the even
+orders, and order three. They conjectured the general result
+after Theorem~23. See also the public problem record~[2].
+Levick and Rahaman~[3] treated primes congruent to \(7\pmod8\). Ma~[4]
+gave an algebraic basis for order five and reported
+computer-assisted proofs through order 67. The trureturing
+atlas~[5] records further special families and orders 69 and 73.
+
+The new step here is a uniform construction for all odd
+\(n\ge13\). The parallel-class approach in~[5] suggested
+organizing the supports into rounds. We build our rounds from
+cycles of variable lengths. No assumption on primality or
+prime-power structure enters the proof.
+
+\lead{Guide.}
+The coefficient identity in \S2 is the only channel calculation
+needed for the construction. Sections 5--11 build the unitary
+blocks, \S\S12--17 partition their supports, and \S\S18--22
+supply the finite small cases.
+\newpage
+\sect{2}{Coefficients and the lower bound}
+
+Write the row and column of a matrix entry as \(a,b\), and set
+\[
+   P_{ab,cd}=\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}.
+\]
+It vanishes unless the unordered pairs coincide, and
+\(P_{ab,ab}=1+\delta_{ab}\).
+Testing a representation on matrix units \(E_{bd}\) and reading
+the \(a,c\) entry shows that
+\[
+  \sum_i w_i U_i X U_i^\dagger=\wh(X)\quad\text{for all } X
+\]
+is equivalent to
+\[
+  \sum_i w_i U_i(a,b)\co{U_i(c,d)}
+        =\frac{P_{ab,cd}}{n+1}
+        \quad\text{for all }a,b,c,d. \eqtag{2}
+\]
+Indeed the trace contributes the first product of deltas
+and the transpose contributes the second.
+
+\lead{Lower bound.}
+Choose an ordering of the \(n\) vertices. Restrict both
+coordinate pairs in (2) to upper-triangular entries. The
+right side is an invertible diagonal matrix of order \(N\).
+Each summand on the left has rank at most one. This proves
+minimality as soon as (1) is established, even allowing
+arbitrary \(w_i\in\C\) and arbitrary complex matrices \(U_i\).
+
+\sub{The construction target}
+For \(N\) equally weighted matrices it suffices to obtain
+\[
+  2\sum_i U_i(a,b)\co{U_i(c,d)}=n P_{ab,cd}.       \eqtag{3}
+\]
+A family supported on an undirected graph, possibly with
+loops, will be required to give (3) on the graph and zero
+on all missing entries. The families then concatenate over
+an edge partition, including the loops. Every matrix must
+still be unitary on the entire vertex set.
+\newpage
+\sect{3}{What equality forces}
+
+We include a direct proof of the equality case of
+[1, Theorem~19]. It also gives a weighted statement for general
+matrices. Suppose (2) holds with exactly \(N\) terms.
+The rows
+\[
+    v_{ab}=\big(w_i U_i(a,b)\big)_{i=1}^N,\qquad a\le b,
+\]
+span \(\C^N\), by the invertible diagonal matrix in \S2.
+Subtract the equations with \(cd\) and \(dc\). The column
+with entries \(\co{U_i(c,d)-U_i(d,c)}\) is annihilated
+by all these rows. Thus each \(U_i\) is symmetric.
+
+Multiply (2) by \(X_{cd}\) and sum over \(c,d\). This gives
+the reconstruction identity
+\[
+    \sum_i w_i\hs X{U_i} U_i =
+      \frac{X+X^{\mathsf T}}{n+1}.                    \eqtag{4}
+\]
+Take \(X=U_j\) and multiply by \(w_j\). The right side
+becomes \(2w_j U_j/(n+1)\). Reading upper-triangular entries
+and using the same spanning argument gives
+\[
+       w_j\hs{U_j}{U_i}=\frac{2}{n+1}\delta_{ji}.
+\]
+In particular every \(w_j\) is nonzero. For unitary matrices,
+\(\hs{U_j}{U_j}=n\), so \(w_j=1/N\). The \(U_i\) are
+orthogonal and (4) expands every \(X\in\SY\) in them.
+
+Conversely, an orthogonal basis of symmetric unitaries has
+squared norms \(n\). Orthogonal projection onto \(\SY\) is
+\(X\mapsto(X+X^{\mathsf T})/2\). Expanding that projection
+in the basis and setting \(X=E_{cd}\) gives (3).
+Thus the two formulations of the question agree. \qed
+\newpage
+\sect{4}{The diagonal and the even orders}
+
+We recall a Fourier fact. For integers \(0\le a,b<m\),
+\[
+    \sum_{j=0}^{m-1}\zet m^{ja}\co{\zet m^{jb}}=m\delta_{ab}.
+    \eqtag{5}
+\]
+For \(a=b\) each summand is one. Otherwise this is the sum
+of a geometric progression with ratio different from one
+and \(m\)-th power one.
+
+Number the \(n\) vertices from 0 to \(n-1\). On the loops take
+the \(n\) diagonal unitaries
+\[
+        D_j(a,a)=\zet n^{ja},\qquad 0\le j<n.
+\]
+These realize (3) on the loops, including the factor of two
+when the two pairs are the same loop. This already proves
+the result for \(n=1\).
+
+\sub{One-factorization}
+For \(n=2m\), use the matching construction of [1, Theorem~21].
+Label the vertices by \(\infty\) and \(\Z_{2m-1}\).
+In round \(i\in\Z_{2m-1}\) take the pairs
+\[
+      \{\infty,i\},\qquad \{i-d,i+d\},\quad 1\le d<m.
+\]
+They form a perfect matching. Every finite pair of distinct
+vertices has a unique midpoint \(i\) because \(2m-1\) is odd.
+Hence the matchings partition the off-diagonal edges.
+
+Number the pairs of a round by \(d=0,\ldots,m-1\) in the order
+shown. For each \(0\le j<m\) put \(\zet m^{jd}\) in both
+positions of pair \(d\), and zero elsewhere. These matrices
+are symmetric and monomial unitary. By (5) they give (3)
+on their matching, since \(2m=n\).
+With the diagonal family the count is
+\((n-1)m+n=N\). This includes \(m=1\). Every row has one nonzero entry,
+which is an \(n\)-th root of unity since \(m\) divides \(n\). \qed
+\newpage
+\sect{5}{Two layers of Fourier coefficients}
+
+Take an undirected support graph on \(n\) vertices. Assign
+to each edge \(e=\{a,b\}\), possibly a loop, one frequency
+\(0\le f_e<n\) and a vector
+\(\alpha_e=(\alpha_{e,0},\alpha_{e,1})\in\C^2\).
+Use the same data in both orientations. Define
+\[
+     M_t(z)_{ab}=\alpha_{e,t}z^{f_e},\quad t\in\{0,1\},
+     \qquad |z|=1,
+\]
+with zero on missing edges. We call such data a \emph{packet}
+if both matrices are unitary for every \(z\), and
+\[
+ \begin{split}
+        2\|\alpha_e\|^2 &= 1+\delta_{ab},\\
+        \hs{\alpha_e}{\alpha_{e'}}&=0
+             \quad(e\ne e',\ f_e=f_{e'}).
+ \end{split} \eqtag{6}
+\]
+
+\lead{Lemma 2.}
+A packet yields \(2n\) symmetric unitaries satisfying (3)
+on its support. Disjoint packets on disjoint vertex sets
+combine into one packet.
+
+\lead{Proof.}
+Take \(z=\zet n^j\) for \(0\le j<n\) in both layers.
+Summing in \(j\) gives zero for different frequencies by (5).
+For a shared frequency the left side of (3) is
+\(2n\hs{\alpha_e}{\alpha_{e'}}\), exactly as required by (6).
+
+To combine packets, order the components. In each, add the
+number of vertices in all preceding components to every
+frequency. This multiplies the corresponding block by a
+common unit scalar and makes the frequency ranges disjoint.
+Use the same \(z,t\) in all blocks. The block diagonal
+matrices are unitary. \qed
+
+The graphs below have \(2n\) unordered edges per packet. Each
+frequency occurs twice. Thus a pair of layers is enough to
+separate all collisions.
+\newpage
+\sect{6}{Phases on five vertices}
+
+Most packets below have both layers nonzero on each edge.
+Use a mark \(p=(f,\theta)\), where the frequency \(f\) is
+integral and the angle \(\theta\) is read modulo 16. Put
+\[
+     [p]_t(z)=z^f\xi^{t\theta},\qquad \xi=\zet{16}.
+\]
+Marks add under multiplication. An edge with base entry \(b_e\)
+and mark \(p_e\) contributes \(b_e[p_e]_t(z)\).
+For (6) we need \(|b_e|=1/2\) on ordinary edges and
+\(1/\sqrt2\) on loops. Two edges at one frequency give
+orthogonal vectors if their angles differ by 8.
+
+\lead{Vertex phases.}
+Assign marks \(p_a\) to vertices and use edge marks
+\[
+             p_a+p_b-(h,0)                              \eqtag{7}
+\]
+with a fixed integer \(h\) on a block. This sends a base matrix
+\(B\) to \(z^{-h}DBD\), with diagonal \(D_{aa}=[p_a]_t(z)\).
+It preserves symmetry and unitarity. We require the resulting
+frequencies on active edges to be nonnegative.
+
+\sub{A five-vertex block}
+For \(K_5\), with vertices numbered \(0,\ldots,4\), take
+\(B_{aa}=0\) and \(B_{ab}=\zet3^{c_{ab}}/2\) for \(a\ne b\).
+The color table is
+\[
+  (c_{ab})=
+  \begin{pmatrix}
+    -&0&0&0&0\\
+    0&-&0&2&1\\
+    0&0&-&1&2\\
+    0&2&1&-&0\\
+    0&1&2&0&-
+  \end{pmatrix}.
+\]
+Every row has norm one. For any two different rows the three
+color differences on their common columns are \(0,1,2\)
+in some order modulo three. Their inner product vanishes. We
+will choose vertex marks jointly with the next block.
+\newpage
+\sect{7}{Doubled cycles}
+
+For \(k\ge3\), write \(\dbl k\) for the graph obtained by
+replacing each vertex of a cycle by two independent vertices
+and each edge by a complete bipartite graph \(K_{2,2}\).
+Label the new vertices \((i,x)\), with \(i\in\Z_k\),
+\(x\in\{0,1\}\). From \((i,x)\) to \((i+1,y)\) assign
+\[
+       b_e=\tfrac12(-1)^y,\qquad
+       p_e=L_i+x R_i+y R_{i+1}.                         \eqtag{8}
+\]
+Use that same value in the reverse position. Here \(L_i,R_i\)
+are arbitrary marks. There is just one forward orientation per
+edge, even for \(k=3\).
+
+\lead{Lemma 3.}
+The matrices in (8) are unitary in each layer for each unit
+\(z\), independently of the marks.
+
+\lead{Proof.}
+Remove the vertex phases from \(x R_i\) using (7). Write
+\(A_{ij}=[L_i]_t(z)\delta_{j,i+1}\) and \(s_x=(-1)^x\).
+The matrix left over is
+\[
+     S_{(i,x),(j,y)}
+       =\tfrac12\big(A_{ij}s_y + A_{ji}s_x\big).
+\]
+In the row inner product of \((i,x)\) with \((l,u)\), the two
+mixed terms vanish on summing over \(y\), since \(s_0+s_1=0\).
+The remaining sum is
+\[
+ \frac12\sum_j \left(A_{ij}\co{A_{lj}}+
+                       s_xs_u A_{ji}\co{A_{jl}}\right)
+   =\frac{\delta_{il}}2(1+s_xs_u)
+   =\delta_{il}\delta_{xu}.
+\]
+Here both the rows and columns of \(A\) are orthonormal, since
+it is a weighted cyclic permutation. \qed
+
+The figure shows the order-13 support. Solid lines are edges.
+Dotted lines identify the copies of one point.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
+ v/.style={circle,draw=white,fill=ink,minimum size=6pt,inner sep=0pt},
+ wire/.style={line width=.75pt,draw=teal}]
+\foreach \j in {0,...,4}{
+  \coordinate (x\j) at ({90-72*\j}:1.06);
+}
+\foreach \j in {1,...,4}{
+  \pgfmathtruncatemacro{\prev}{\j-1}
+  \foreach \k in {0,...,\prev}{\draw[wire] (x\j)--(x\k);}
+}
+\foreach \j in {0,...,4}{\node[v] at (x\j) {};}
+\foreach \j in {0,...,3}{
+  \foreach \k/\rad in {0/1.26,1/.71}{
+    \coordinate (y\j\k) at ({5+\rad*cos(135-90*\j)},{\rad*sin(135-90*\j)});
+  }
+}
+\foreach \j in {0,...,3}{
+  \pgfmathtruncatemacro{\next}{mod(\j+1,4)}
+  \foreach \a in {0,1}\foreach \b in {0,1}{
+    \draw[wire] (y\j\a)--(y\next\b);
+  }
+  \draw[draw=ink,line width=.6pt,densely dotted] (y\j0)--(y\j1);
+}
+\foreach \j in {0,...,3}{
+  \foreach \k in {0,1}{\node[v] at (y\j\k) {};}
+}
+\node[ink] at (0,-1.46) {\(K_5\)};
+\node[ink] at (5,-1.46) {\(\dbl4\)};
+\node[ink] at (2.5,0) {\(\sqcup\)};
+\end{tikzpicture}
+\end{center}
+\newpage
+\sect{8}{Two initial allocations}
+
+\lead{Lemma 4.}
+There is a packet on \(K_5\sqcup\dbl k\) for every \(k\ge3\),
+and on \(\dbl k\) alone for every even \(k\ge4\).
+
+\lead{Proof, initial cases.}
+For the union use (7) on \(K_5\) and (8) on the cycle.
+The marks \(p\) on \(K_5\) are listed in vertex order. The
+cycle lists start at vertex 0.
+
+\sub{Order 11. \(\boldsymbol{k=3}\)}
+\[
+ \begin{aligned}
+  h&=1,\quad p=((0,0),(1,8),(1,0),(2,0),(4,0)),\\
+  L&=((7,0),(3,8),(6,4)),\\
+  R&=((1,4),(2,0),(3,4)).
+ \end{aligned}
+\]
+\sub{Order 13. \(\boldsymbol{k=4}\)}
+\[
+ \begin{aligned}
+  h&=2,\quad p=((0,4),(2,8),(2,0),(3,0),(6,0)),\\
+  L&=((9,4),(7,8),(5,8),(1,12)),\\
+  R&=((1,4),(2,4),(3,8),(3,0)).
+ \end{aligned}
+\]
+
+\sub{Checking the collisions}
+For each \(i\) take the four marks \(L_i\),
+\(L_i+R_i\), \(L_i+R_{i+1}\), \(L_i+R_i+R_{i+1}\).
+Include the ten marks from (7). At frequencies \(0,1,\ldots\)
+the resulting angle pairs are \(\{a,a+8\}\) with
+\[
+ \begin{array}{c|l}
+ k & \text{successive values of }a\\ \hline
+ 3 & 0,\ 0,\ 0,\ 0,\ 0,\ 0,\ 4,\ 0,\ 4,\ 0,\ 4\\
+ 4 & 4,\ 4,\ 0,\ 0,\ 4,\ 0,\ 0,\ 0,\ 0,\ 4,\ 0,\ 0,\ 4
+ \end{array}
+\]
+This checks every mark, since the total is \(10+4k\). The
+row inner products were proved in \S\S6--7. Each edge has
+base modulus \(1/2\), so (6) holds.
+\newpage
+\sect{9}{Growing the cycles}
+
+\lead{A doubled even cycle alone.}
+Use the two marks \(A=(1,4)\), \(B=(0,8)\). For even \(k\)
+put
+\[
+      L_i=(2i,0),\qquad
+      R_i=\begin{cases}A&i\ \text{even},\\ B&i\ \text{odd}.
+          \end{cases}
+\]
+The two consecutive \(R\)'s in (8) are \(A,B\) in some
+order, also at the wrap. At frequency \(2i\) the angles are
+\(0,8\), and at frequency \(2i+1\) they are \(4,12\).
+Thus the frequencies run from 0 to \(2k-1\), correctly paired.
+
+\sub{Extension by two}
+Now take either initial case of the union. Suppose a cycle
+of length \(k\) has been marked, with \(R_0=A\). Put
+\(m=5+2k\), the current number of frequencies.
+Insert two new cycle vertices \(k,k+1\) just before 0 and
+append the marks
+\[
+     L_k=(m,0),\quad L_{k+1}=(m+2,0),\qquad
+     R_k=A,\quad R_{k+1}=B.
+\]
+At step \(k-1\) the target has changed from 0 to \(k\), but
+both have mark \(A\). The four marks arising there are
+unchanged. All earlier contributions and the five-vertex
+block are untouched.
+
+The two new steps have consecutive \(R\)'s equal to \(A,B\)
+and \(B,A\). As above they supply precisely the four new
+paired frequencies \(m,\ldots,m+3\). Adding two vertices to
+the cycle adds four vertices to its doubling, so this is
+the required width. The starting mark is still \(A\).
+
+This proves Lemma~4 for both parities. \qed
+
+By Lemma~2 one may adjoin any further doubled even cycles.
+Only one cycle of odd length ever needs to share frequencies
+with the \(K_5\).
+\newpage
+\sect{10}{A packet carrying all loops}
+
+Write \(G^\circ\) for \(G\) with one loop at each vertex.
+We need the following packet to complete the orders
+\(n=4r+3\).
+
+\lead{Lemma 5.}
+There is a packet on
+\(K_3^\circ\sqcup r C_4^\circ\) for every \(r\ge3\).
+
+\lead{Proof, base matrices.}
+On the triangle set every diagonal entry to
+\(b=(-1+\pw\sqrt7)/4\) and every off-diagonal entry to \(1/2\).
+A row has squared norm \(1/2+2/4=1\). Distinct rows have
+inner product \(\Re b+1/4=0\).
+
+On a square order the vertices as left 0, left 1, right 0,
+right 1. Put
+\[
+   H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+   B=\begin{pmatrix}
+          \pw I_2/\sqrt2&H/2\\
+          H/2&\pw I_2/\sqrt2
+      \end{pmatrix}.
+\]
+Since \(H=H^{\mathsf T}\), \(H^2=2I_2\), we have \(BB^\dagger=I_4\).
+The loop and ordinary edge moduli in both blocks meet (6).
+
+\sub{Joint frequencies on fifteen vertices}
+Use (7) on the triangle and the first three squares. Each row
+of the table gives \(h\) and the two lists of vertex coordinates
+\(p_a=(f_a,\theta_a)\).
+\[
+ \begin{array}{c|c|c|c}
+       & h &(f_a)&(\theta_a)\\ \hline
+   K_3^\circ &1 &(1,2,4)&(5,11,15)\\
+   C_4^\circ\ (1)&0&(0,3,1,5)&(14,8,4,4)\\
+   C_4^\circ\ (2)&0&(0,6,3,7)&(2,6,12,4)\\
+   C_4^\circ\ (3)&0&(4,6,5,7)&(10,2,0,0)
+ \end{array}
+\]
+Here a square has four cross edges and four loops. No
+same-side off-diagonal entry is present.
+\newpage
+\sect{11}{Completing the loop packet}
+
+Computing (7) on the six triangle entries and the eight
+entries of each square gives the angle pairs
+\(\{a,a+8\}\). For frequencies \(0,\ldots,14\), the values
+of \(a\) are
+\[
+   4,\ 2,\ 0,\ 6,\ 4,\ 2,\ 0,\ 6,\ 4,\ 2,\ 0,\ 2,\ 4,\ 2,\ 0.
+\]
+For instance, frequency zero comes from the first left
+loop of each of squares 1 and 2, at angles 12 and 4.
+Frequency 14 comes from the last right loops of squares
+2 and 3, at angles 8 and 0. This verifies (6) on the
+order-15 block.
+
+\sub{Each further square}
+Take a packet of width four. Here each edge is nonzero
+in exactly one layer. Write the vertices as \((x,y)\), where
+\(x=0\) denotes the left side and \(y\) is the local index.
+
+In layer 0 use the diagonal entries \(z^{2x+y}\) and no
+off-diagonal entries. In layer 1 use only the cross edges.
+In the left-to-right block put
+\[
+          M_1(z)_{(0,x),(1,y)}
+                =\frac{\pw}{\sqrt2}(-1)^{xy}z^{2x+y}.
+\]
+Use the transpose in the reverse block. This cross block is
+\(\pw H/\sqrt2\) multiplied by diagonal unitaries on the
+left and right. Its transpose is also unitary. Thus the
+whole layer is unitary.
+
+Every frequency is used by one loop and one cross edge,
+with orthogonal layer vectors. The squared norms are 1 and
+\(1/2\), respectively. Lemma~2 adjoins these packets to the
+first fifteen vertices, proving Lemma~5. \qed
+
+All blocks in Lemmas~4 and~5 have at most four nonzero
+entries per row. Their constants belong to
+\(\Q(\zet{48},\sqrt{-7})\). The only further phases needed
+to evaluate a packet are powers of \(\zet n\).
+\newpage
+\sect{12}{The support partition}
+
+We now specify which edges receive which packets. Write
+\(n=4r+1\) or \(4r+3\), with \(r\ge3\).
+Take \(r\) group labels in a set \(I\). Each \(i\in I\)
+contains two points \(i_0,i_1\). Each point is then doubled,
+giving two physical vertices. There are four vertices in a
+group. Add one central vertex \(\ast\).
+
+\sub{Order \(4r+1\)}
+We will use \(r\) rounds. In round \(c\), place a \(K_5\)
+on the central vertex and group \(c\). On the remaining
+\(2r-2\) points use disjoint even cycles of lengths at least
+four, covering every remaining point once. Double these
+cycles as in \S7.
+
+The point cycles, taken across all rounds, must partition
+the edges between points of different groups. The \(K_5\)'s
+already account for every edge within one group and every
+edge incident with the center. Doubling a point edge supplies
+the four physical edges between its endpoint pairs. Hence the
+rounds partition all off-diagonal entries.
+
+In each round choose any cycle to go with the \(K_5\) in
+Lemma~4. Add all other doubled cycles by Lemma~2. Each
+round thus gives a packet on the full vertex set. The diagonal
+family in \S4 completes (3). The number of matrices is
+\[
+             r\cdot 2n+n=n(2r+1)=N.
+\]
+
+\sub{The remaining task}
+For the orders \(4r+3\) we will also want a choice of one
+point edge in each round such that all the chosen edges form
+a perfect matching of the \(2r\) points. We call this a
+rainbow matching, with a round regarded as a color.
+An explicit exception for \(r=4\) will be given in \S17.
+\newpage
+\sect{13}{Inserting one doubled point}
+
+\lead{Order \(4r+3\).}
+Add one point \(w\), again doubled. Suppose first that we have
+the rounds of \S12 and a rainbow matching. In each round
+subdivide the chosen edge \(\{a,b\}\) by \(w\).
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
+ v/.style={circle,draw=teal,fill=white,minimum size=18pt,inner sep=0pt,
+            text=ink,font=\small},
+ wire/.style={line width=.9pt,draw=teal}]
+\draw[wire] (0,0)--(2,0);
+\node[v] at (0,0) {\(a\)};
+\node[v] at (2,0) {\(b\)};
+\draw[->,line width=.7pt,ink] (2.9,0)--(3.9,0);
+\draw[wire] (4.8,0)--(6.4,0)--(8,0);
+\node[v] at (4.8,0) {\(a\)};
+\node[v,fill=teal,text=white] at (6.4,0) {\(w\)};
+\node[v] at (8,0) {\(b\)};
+\node[teal,font=\sffamily\small] at (1,-.77) {Chosen edge};
+\node[teal,font=\sffamily\small] at (6.4,-.77) {New path};
+\end{tikzpicture}
+\end{center}
+This covers \(w\) once in that round. Exactly one cycle is
+now odd. Use this cycle together with \(K_5\) in Lemma~4,
+and adjoin the remaining doubled even cycles.
+
+Across the rounds, all edges from \(w\) to old points are
+used exactly once, since the chosen edges were a matching.
+The only missing edges among different old groups are now
+the doubled edges of that matching.
+
+\sub{One more round}
+The center and the two vertices of \(w\) still lack the three
+edges of their triangle. On each matched pair of old points
+the four missing physical edges form a square. These \(r\)
+squares are disjoint and exhaust all old vertices except the
+center. Include every loop, giving
+\[
+                   K_3^\circ\sqcup r C_4^\circ .
+\]
+Lemma~5 provides this last packet. The count is
+\[
+                 (r+1)\cdot 2n=N,
+\]
+and (3) follows from the partition.
+
+\sub{Example in order 15}
+Use three groups modulo three. In round \(i\) omit group \(i\)
+from the point cycles and take the square alternating between
+groups \(i-1\) and \(i+1\). Choose its edge
+\(\{(i-1)_0,(i+1)_1\}\). After inserting \(w\) each round
+consists of \(K_5\) and a doubled pentagon. The last round
+uses exactly the fifteen-vertex block of \S10. The four
+rounds give \(4\cdot30=120\) unitaries.
+\newpage
+\sect{14}{Odd numbers of groups}
+
+Let \(r\) be odd and use \(I=\Z_r\). In round \(i\), omit
+group \(i\) from the point cycles. For each
+\(1\le d\le (r-1)/2\) put \(a=i-d,\ b=i+d\) and use the square
+\[
+                     (a_0,b_1,a_1,b_0).
+\]
+Our cycle lists always close back to the first point. This
+square uses exactly the four edges between the two groups.
+Every label other than \(i\) occurs in one pair \(\{a,b\}\).
+Each unordered pair of different group labels has a unique
+midpoint modulo \(r\). Thus every required edge occurs once.
+
+Choose the edge \(\{(i-1)_0,(i+1)_1\}\) in round \(i\).
+The first endpoints run over all points with bit 0, and the
+second endpoints run over all points with bit 1. This gives
+the promised matching, including for \(r=3\). It settles
+\(n=8t+13\) and \(n=8t+15\) for \(t\ge0\).
+
+\sub{Preparing the even case}
+When \(r\) is even there would be an odd number of groups
+after omitting one. Set \(s=r-1\) and use
+\(I=\Z_s\cup\{\infty\}\).
+Write \(h=(s+1)/2\), so \(2h=1\) modulo \(s\).
+Index the finite rounds by \(i\in\Z_s\), omitting
+\[
+                         c=i+h
+\]
+from the point cycles. This omits each finite label exactly once.
+The remaining round omits the label \(\infty\).
+
+The pairs of finite labels with sum \(2i+1\), excluding the
+fixed point \(c\), are
+\[
+        \{i-d,i+1+d\}, \qquad 0\le d\le(s-3)/2.
+\]
+Indeed \(x\mapsto2i+1-x\) is an involution with just the
+one fixed point. The displayed pairs are disjoint and use
+\(s-1\) labels.
+\newpage
+\sect{15}{Even numbers of groups}
+
+In each finite round \(i\), take the square from \S14 on
+\(a=i-d,\ b=i+1+d\) for every \(1\le d\le(s-3)/2\).
+Use the remaining pair \(i,i+1\) together with \(\infty\)
+in the hexagon
+\[
+    \big(i_0,(i+1)_0,\infty_1,i_1,(i+1)_1,\infty_0\big).
+\]
+In the round omitting \(\infty\), take the single cycle of
+length \(2s\) with \(j\)-th point
+\[
+       (j\bmod s)_{j\bmod2},\qquad 0\le j<2s.
+\]
+It visits every finite point once because \(s\) is odd.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ v/.style={circle,draw=teal,fill=white,minimum size=21pt,inner sep=1pt,
+            text=ink,font=\small},
+ wire/.style={line width=.85pt,draw=teal}]
+\draw[wire] (120:1.28) \foreach \a in {60,0,-60,-120,-180}{--(\a:1.28)} --cycle;
+\foreach \a/\symbol in {120/0_0,60/1_0,0/\infty_1,-60/0_1,-120/1_1,-180/\infty_0}{
+  \node[v] at (\a:1.28) {\(\symbol\)};
+}
+\begin{scope}[shift={(4.5,0)}]
+\draw[wire] (-.99,-.99) rectangle (.99,.99);
+\foreach \x/\y/\symbol in {-1/1/4_0,1/1/2_1,1/-1/4_1,-1/-1/2_0}{
+  \node[v] at (.99*\x,.99*\y) {\(\symbol\)};
+}
+\end{scope}
+\node[teal,font=\sffamily\small] at (2.25,-1.98)
+  {\(s=5\), round \(i=0\). Group 3 is omitted.};
+\end{tikzpicture}
+\end{center}
+\sub{Verification of the edge partition}
+A pair of different finite groups \(x,y\) determines the
+unique finite round with \(2i+1=x+y\) modulo \(s\).
+If the groups are nonconsecutive, their four point edges
+are all in the square for that pair. For a consecutive pair
+\(i,i+1\) the hexagon gives the two equal-bit edges. The
+long cycle gives the other two, one on each pass through
+\(i\), with opposite bits.
+
+For a fixed finite group \(x\), the hexagon of round \(x\)
+gives the two equal-bit edges to \(\infty\), one in the
+middle of the displayed list and one closing the cycle.
+Round \(x-1\) gives the two opposite-bit edges.
+No other hexagon meets both groups. This checks all point
+edges, including \(s=3\), where there are no squares.
+
+Thus \S12 gives the required decomposition in orders
+\(n=8t+17\), \(t\ge0\). To insert \(w\) we next choose a
+matching for \(s\ge5\). For \(s=3\), order 19, we give
+the rounds directly.
+\newpage
+\sect{16}{A matching for the even case}
+
+Use representatives \(0,\ldots,s-1\) and suppose \(s\ge5\).
+For \(0\le i\le s-5\) choose
+\[
+              \{i_b,(i+1)_b\},\qquad b=i\bmod 2,
+\]
+in the hexagon of round \(i\). Use the following edges
+in the remaining rounds.
+\[
+ \begin{array}{c|c|c}
+ \text{round}&\text{endpoints}&\text{cycle}\\ \hline
+ s-4&\infty_1,\ (s-4)_1&6\\
+ s-3&(s-3)_1,\ (s-2)_1&6\\
+ s-2&(s-3)_0,\ 0_1&4\\
+ s-1&\infty_0,\ (s-1)_0&6\\
+ \infty&(s-2)_0,\ (s-1)_1&2s
+ \end{array}
+\]
+The right column records lengths. In round \(s-2\) the edge
+comes from \(d=1\), since the paired labels are \(s-3\) and
+0. In the long cycle take the occurrence of \(s-2\) with
+bit 0, whose successor has label \(s-1\) and bit 1.
+The other rows follow immediately from the hexagon.
+
+\sub{Endpoint check}
+The initial run covers both bits of each label
+\(1,\ldots,s-5\), with just bit 0 at each of its two ends
+\(0,s-4\). Indeed the bit alternates and \(s-5\) is even.
+The remaining ten points are
+\[
+  0_1,\ (s-4)_1,\quad
+  \{x_0,x_1:x\in\{s-3,s-2,s-1,\infty\}\}.
+\]
+Each appears exactly once in the table. For \(s=5\) the
+initial run consists of a single edge and the same check
+applies.
+
+Now insert \(w\) as in \S13. If the chosen edge is in a
+square, use the resulting doubled pentagon alongside \(K_5\)
+and keep the hexagon as a separate doubled even cycle.
+This settles \(n\equiv3\pmod8\) for \(n\ge27\).
+\newpage
+\sect{17}{The exceptional order 19}
+
+For this table put \(u_i=i_0,\ v_i=i_1\) with labels
+\(0,1,2,3\). Include \(w\) from the start. In round \(c\)
+use the usual \(K_5\) on group \(c\) and the center.
+The point cycles to double are
+\[
+ \begin{array}{c|l}
+ c &\text{cycles}\\ \hline
+ 0 &(u_3,w,u_1,u_2,v_3,v_1,v_2)\\
+ 1 &(v_3,w,v_2,v_0,u_3,u_2,u_0)\\
+ 2 &(v_0,u_1,v_3),\quad (u_0,w,v_1,u_3)\\
+ 3 &(v_2,u_0,u_1),\quad (u_2,w,v_0,v_1).
+ \end{array}
+\]
+For the last round use \S13 with matching
+\[
+        M=\{u_0v_1,\ u_3u_1,\ v_3v_2,\ u_2v_0\}.
+\]
+Each earlier round has exactly one odd cycle. Lemmas~4
+and~5 therefore apply.
+
+\sub{Incidence check}
+Each group pair \(i<j\) in the table below is followed by
+the rounds containing \(u_i u_j,u_i v_j,v_i u_j,v_i v_j\),
+in that order. The symbol \(M\) denotes the last round.
+\[
+ \begin{array}{c|cccc@{\qquad}c|cccc}
+  01&3&M&2&3 & 12&0&3&3&0\\
+  02&1&3&M&1 & 13&M&2&2&0\\
+  03&2&1&1&2 & 23&1&0&0&M
+ \end{array}
+\]
+The two neighbors of \(w\) in the four rounds are
+\((u_3,u_1),(v_3,v_2),(u_0,v_1),(u_2,v_0)\).
+This checks all required edges once. The last round also
+supplies the triangle and all loops.
+
+The cases of \S\S12--17 exhaust all odd \(n\ge13\).
+This completes the sparse construction in Theorem~1. \qed
+\newpage
+\sect{18}{Five small orders}
+
+It remains to treat \(n=3,5,7,9,11\). These cases already
+follow from [4, Theorem~10]. We give independent integer
+certificates and a complete proof to keep the formalization
+self-contained. We specialize the chirped circulants of
+[4, Theorem~5] to a single twisted row and use quadratic
+equations in the entries.
+
+Write \(n=2r+1\) and \([a]=\min(a',n-a')\) for the least
+nonnegative representative \(a'\) of \(a\in\Z_n\). Thus
+\([a]=[b]\) exactly when \(a=\pm b\).
+Seek complex numbers \(k_{id}\), \(0\le i,d\le r\), with
+\(k_{i0}\) real. Also seek \(g_j\) on \(\Z_n\), taking
+\(g_0=1\) and imposing
+\[
+          g_j g_1=g_{j+1},\qquad 1\le j<n .             \eqtag{9}
+\]
+The last equation wraps to 0. Hence \(g_j=g_1^j\),
+\(g_1^n=1\), and \(g\) is a unitary character.
+
+Put \(\chi_i=g\) for \(i=r\), and \(\chi_i=1\) otherwise.
+Introduce the entries
+\[
+                 h_{id}=k_{id}\chi_i(d^2).               \eqtag{10}
+\]
+Use fresh variables only for \(h_{rd}\), \(1\le d\le r\).
+All other \(h\)'s equal their corresponding \(k\)'s.
+Set \(w_0=1,\ w_d=2\) for \(1\le d\le r\). Require
+\[
+ \begin{aligned}
+ \Re\sum_{y\in\Z_n} k_{i,[y+d]}\co{k_{i,[y]}}
+       &=0  &&(0\le i\le r,\ 1\le d\le r),\\
+ w_d\sum_{i=0}^r |h_{id}|^2&=1 &&(0\le d\le r),\\
+ \sum_{i=0}^r h_{id}\co{h_{ie}}&=0 &&(0\le d<e\le r).
+ \end{aligned}                                           \eqtag{11}
+\]
+The use of only the real autocorrelations will be justified
+next.
+\newpage
+\sect{19}{From a root to a basis}
+
+\lead{Lemma 6.}
+A solution of (9)--(11) gives the desired \(N\) symmetric
+unitaries. The character \(g\) need not be primitive.
+
+\lead{Proof.}
+For each \(i\) form the symmetric circulant
+\(C_i(a,b)=k_{i,[a-b]}\). The autocorrelation at shift \(d\)
+is real, since \(y\mapsto-y-d\) interchanges the two factors
+before conjugation. The shift \(-d\) gives the conjugate of
+the same sum. Thus the first equation of (11) gives every
+off-diagonal row inner product of \(C_i\) as zero.
+
+Write \(H=(h_{id})\) and \(W=\diag(w_0,\ldots,w_r)\).
+The last two equations of (11) say \(H^\dagger H=W^{-1}\).
+Since the matrices are square, \(HW H^\dagger=I\).
+Consequently
+\(\sum_d w_d|k_{id}|^2=\sum_d w_d|h_{id}|^2=1\), the
+squared row norm of \(C_i\). It is unitary.
+
+For \(0\le i\le r\), \(j\in\Z_n\), take
+\[
+ U_{ij}(a,b)=k_{i,[a-b]}\,\chi_i(2a^2+2b^2)\zet n^{j(a+b)}.
+                                                               \eqtag{12}
+\]
+This is a diagonal unitary congruence of \(C_i\). By (10)
+and \(2(a^2+b^2)=(a+b)^2+(a-b)^2\), the first two
+factors in (12) combine to
+\(h_{i,[a-b]}\chi_i((a+b)^2)\).
+
+In (3) the sum over \(j\) now forces \(a+b=c+d\) and
+gives a factor \(n\). The characters cancel. Summing over
+\(i\) gives zero unless \([a-b]=[c-d]\), and otherwise
+gives \(1/w_{[a-b]}\). Since 2 is invertible modulo \(n\),
+the two conditions identify exactly the same unordered
+pair. Finally \(2/w_{[a-b]}=1+\delta_{ab}\), proving (3).
+The count is \(n(r+1)=N\). \qed
+\newpage
+\sect{20}{An integer existence test}
+
+Take real and imaginary parts of the complex equations.
+This gives \(q=2r^2+9r+1\) real variables and as many
+equations. Use two extra coordinates fixed to 1 and 0,
+multiplying linear terms by the first coordinate and
+constants by its square. Each left side \(p_i\), with the
+right side subtracted, is now a homogeneous quadratic
+polynomial. Let \(p\) denote the column of these polynomials.
+
+\lead{Lemma 7.}
+Assume \(q\le128\) and each \(p_i\) is a sum of at most
+64 signed monomials \(\pm x_a x_b\), counting repetitions.
+Set
+\[
+       Q=2^{100},\qquad A=2^{130},\qquad B=2^{42}.
+\]
+Let \(Y\) be an integral column of length \(q+2\) with
+first two entries \(Q,0\). Let \(C\) be an integral
+\((q+2)\times q\) matrix with its first two rows zero.
+Use the full Jacobian \(J\) of \(p\). If entrywise
+\[
+       |C|\le B,\qquad |p(Y)|\le 2^{127},\qquad
+       |AI-J(Y)C|\le2^{119},                            \eqtag{13}
+\]
+then there is a real zero with prescribed first coordinates
+\(1,0\).
+
+\lead{Proof.}
+Write \(E=AI-J(Y)C\). On the closed unit cube in
+\(\R^q\), with its sup norm, define
+\[
+        T(u)=\frac{Eu-p(Y)-p(Cu)}{A}.
+\]
+Put \(M=128B\). For \(u,v\) in the cube we have
+\(\|Cu\|_\infty,\|Cv\|_\infty\le M\) and
+\(\|Cu-Cv\|_\infty\le M\|u-v\|_\infty\).
+The difference of two evaluations of a single monomial
+at \(Cu,Cv\) is bounded by \(2M^2\|u-v\|_\infty\),
+by changing one factor at a time.
+\newpage
+\sect{21}{The contraction and its witnesses}
+
+Thus the Lipschitz constant of \(T\) on the cube is at most
+\[
+        \frac{128\cdot 2^{119}+128 M^2}{A}<\frac12.
+\]
+Also \(\|T(0)\|_\infty\le1/8\), so \(T\) maps the cube into
+itself. Completeness and the contraction mapping theorem
+give a fixed point \(u\). Its equation is exactly
+\[
+        p(Y)+J(Y)Cu+p(Cu)=p(Y+Cu)=0.
+\]
+By homogeneity, \(x=(Y+Cu)/Q\) is the asserted zero.
+The two constant coordinates are unchanged. \qed
+
+\sub{The five certificates}
+The directory \file{WernerHolevo} contains the witnesses
+in \file{Order3.lean} through \file{Order11.lean} for odd orders. The following entries
+are bit lengths of the largest absolute residual and
+Jacobian defect components. Thus 101 denotes an integer
+strictly below \(2^{101}\).
+\[
+ \begin{array}{c|r|r|r}
+    n&q & p(Y) & AI-J(Y)C\\ \hline
+     3&12&100&101\\
+     5&27&100&101\\
+     7&46&101&101\\
+     9&69&101&102\\
+    11&96&101&102
+ \end{array}
+\]
+These data were obtained by numerical root search and
+refinement, rounding a root at scale \(Q\), then rounding \(A\) times the inverse
+of the Jacobian on the free coordinates at \(Y\). Only the integer tests (13) are
+used in the proof. Neither convergence of the search nor
+invertibility of the rounded matrix is an assumption.
+
+The exact checks described next give (13) in every case.
+Lemmas~6 and~7 thus complete Theorem~1. \qed
+\newpage
+\sect{22}{How to check the integers}
+
+Use zero-based indices throughout. After the two constant
+positions, take the \(k_{id}\) in row-major order, then
+\(h_{r1},\ldots,h_{rr}\), then \(g_1,\ldots,g_{n-1}\).
+Use real part followed by imaginary part, omitting the fixed
+imaginary part of each \(k_{i0}\).
+
+Read equations (9), (10) for the new entries, and the three
+lines of (11) in order. Within a line use lexicographic
+index order and real part before imaginary part. For
+complex products \(u\co v\), for example, use the terms
+\(u_R v_R+u_I v_I\) and \(u_I v_R-u_R v_I\).
+Duplicate the norm terms when \(w_d=2\). The longest list
+has at most \(4(r+1)+1\le25\) signed terms.
+
+\lead{Decoding.}
+The integer \file{center} encodes \(Y\) with width \(b=103\).
+The \(j\)-th integer in \file{directions} encodes column
+\(C_{\cdot j}\) with \(b=43\). For packed value \(D\) the
+entry at position \(a\) is
+\[
+           \big(\lfloor D/2^{ba}\rfloor\bmod2^b\big)-2^{b-1}.
+\]
+Check the first two positions explicitly. For each signed
+term \(\epsilon x_a x_b\) in \(p_i\), add
+\[
+   \epsilon Y_aY_b\ \text{ to the residual, and }\quad
+   \epsilon(Y_a C_{bj}+Y_b C_{aj})\ \text{ to }(J(Y)C)_{ij}.
+\]
+Subtract the latter sum from \(A\delta_{ij}\), take absolute
+values and compare with (13). This is the entire witness
+test in \file{tests/check\_small.py}.
+
+The Lean decoder sets the two constant positions by definition.
+The independent Python checker also verifies their packed
+values and the exact number and width of all columns.
+\newpage
+\sect{23}{Formal verification}
+
+The Lean project uses Mathlib with Lean~4.19.0. Its two final
+statements are \file{WernerHolevo.girard\_conjecture} and
+\file{WernerHolevo.equality\_case}. They use the actual matrix
+map on \(M_n(\C)\), equality for every input, and membership
+in the matrix unitary group.
+
+The formal proof follows the coefficient, packet and cycle
+arguments. It can check coverage without a separate
+uniqueness proof. If edge \(ab\) occurs with multiplicity
+\(m_{ab}\), summing the coefficient identities at \(ab,ab\)
+over \(b\) uses the unit row norms and gives
+\[
+      n\sum_b m_{ab}(1+\delta_{ab})=2N=n(n+1).
+\]
+Since every \(m_{ab}\ge1\), equality forces each to be one.
+The sparsity and field description in \S1 are direct
+observations about the displayed construction.
+
+\sub{Kernel evaluation of the small cases}
+The verifier evaluates a row of \(J(Y)C\) in a single large
+integer. Let \(D=2^{156}\), \(L=2^{154}\). Form
+\(v=\sum_{j=0}^{q-1}C_{\cdot j}D^j\).
+By linearity, the integer
+\[
+     \sum_{j=0}^{q-1}(L+A\delta_{ij})D^j - J_i(Y)v
+       =\sum_{j=0}^{q-1}(L+E_{ij})D^j
+\]
+has the desired shifted defects as digits. Indeed
+\(|Y_a|\le 2^{102}\), so
+\(|E_{ij}|\le 2^{130}+64\cdot 2^{145}<L\).
+All digits are in \([0,D)\), with no carry or borrow.
+The kernel checks the digit bounds by division with remainder
+and proves that they imply the needed inequalities.
+
+A separate script checks the graph partitions and both
+layer Gram identities for every odd order 13 through 101
+by exact Laurent polynomial arithmetic. The general proof
+in Lean is independent of this finite test.
+\newpage
+\sect{24}{Sources and credit}
+
+\lead{[1]} M.~Girard, D.~Leung, J.~Levick, C.-K.~Li,
+V.~Paulsen, Y.~T.~Poon and J.~Watrous,
+\emph{On the mixed-unitary rank of quantum channels}.
+\source{https://doi.org/10.1007/s00220-022-04412-y}{Commun.\ Math.\ Phys.\ 394, 919--951 (2022)}.
+See \refarxiv{2003.14405}, \S6, Theorems~19 and 21--23,
+and the conjecture on p.~29 of that version.
+
+\lead{[2]} Quantum Information and Quantum Computation
+Open Problem Zoo,
+\source{https://qiqc-op.com/problem/op_a40ad449c54093d7/}{\emph{Optimal random-unitary decomposition of symmetric
+Werner--Holevo channels}}.
+The entry states the odd-dimensional problem starting
+at order five.
+
+\lead{[3]} J.~Levick and M.~Rahaman,
+\emph{An extension of Bravyi--Smolin's construction for UMEBs}.
+\source{https://doi.org/10.1007/s11128-021-03312-9}{Quantum Inf.\ Process.\ 20, 369 (2021)}.
+See \refarxiv{2105.00975}, Theorem~3.8 and Corollary~3.12.
+
+\lead{[4]} Q.~Ma, \emph{Orthogonal bases of symmetric unitary
+matrices in odd dimensions and the mixed-unitary rank of
+the symmetric Werner--Holevo channel}.
+\source{https://hexagonmath.org/pdf/2611.00505v1}{Hexagon 2611.00505v1},
+15 November 2026. See Theorems~5, 8 and~10.
+The small-order construction here uses Ma's idea of
+chirped circulants. Its five witnesses were computed
+independently.
+
+\lead{[5]} trureturing mathematical atlas,
+\source{https://www.trureturing.org/knowledge/node/80488a47a0c6cd081e7a01656b5fe801b5e613f518b4e5329f380e2ad65650c2/}{\emph{Symmetric unitary bases from parallel classes}},
+and the entries for
+\source{https://www.trureturing.org/knowledge/node/dee96dbf14c853135c731185b7106bd7912d35d9a8add6acac0c10e212840a19/}{powers of nine},
+\source{https://www.trureturing.org/knowledge/node/8ff134e7233eb7d691c4c87433e6a15e8f9366bf13cba4286db7ca5a26e23fbc/}{order 69} and
+\source{https://www.trureturing.org/knowledge/node/a873b5c6b94dec88cb3aa61e85434fafa187d72348baa71091e407a4a4f91307/}{order 73}.
+These records provided context for the search. No result or
+code from the atlas is needed to verify the construction.
+
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+This manuscript awaits peer review. The references give the
+prior results located in the literature search.}
+\end{document}

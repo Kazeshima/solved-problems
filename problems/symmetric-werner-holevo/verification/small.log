@@ -1,0 +1,5 @@
+n= 3  variables=12  residual=100 bits  defect=101 bits
+n= 5  variables=27  residual=100 bits  defect=101 bits
+n= 7  variables=46  residual=101 bits  defect=101 bits
+n= 9  variables=69  residual=101 bits  defect=102 bits
+n=11  variables=96  residual=101 bits  defect=102 bits
