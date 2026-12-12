@@ -1,0 +1,100 @@
+Toothpick.Ordinary (32 theorem declarations)
+checked Toothpick.speed with [propext, Classical.choice, Quot.sound]
+Toothpick.Front (39 theorem declarations)
+checked Toothpick.ordinary_eq with [propext, Classical.choice, Quot.sound]
+Toothpick.Straight (29 theorem declarations)
+checked Sieve.original with [propext, Classical.choice, Quot.sound]
+checked Sieve.axisY with [propext, Quot.sound, Classical.choice]
+checked Sieve.bounds with [propext, Classical.choice, Quot.sound]
+checked Sieve.axisX with [propext, Quot.sound]
+Dyadic.Core (47 theorem declarations)
+Dyadic.State (37 theorem declarations)
+Dyadic.Upper (57 theorem declarations)
+Dyadic.Lower (39 theorem declarations)
+checked Sieve.Base.split with [propext, Classical.choice, Quot.sound]
+Dyadic.Junction (27 theorem declarations)
+Dyadic.Freeze (33 theorem declarations)
+checked Sieve.dyadic with [propext, Quot.sound, Classical.choice]
+checked Sieve.Base.double with [propext, Quot.sound, Classical.choice]
+Dyadic.Side (61 theorem declarations)
+Dyadic.Power (19 theorem declarations)
+checked Sieve.Power.column with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.row with [propext, Quot.sound, Classical.choice]
+Dyadic.Endpoints (70 theorem declarations)
+checked Sieve.Face.unique with [propext, Quot.sound, Classical.choice]
+checked Sieve.face_geom with [Quot.sound, propext, Classical.choice]
+Dyadic.Faces (70 theorem declarations)
+Dyadic.Mirror (31 theorem declarations)
+Dyadic.Transfer (70 theorem declarations)
+checked Sieve.Base.wallV with [propext, Quot.sound]
+checked Sieve.Power.rowH with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.columnH with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.columnV with [propext, Quot.sound, Classical.choice]
+checked Sieve.Base.wallH with [propext, Quot.sound]
+checked Sieve.Power.rowV with [propext, Quot.sound, Classical.choice]
+Dyadic.Axes (45 theorem declarations)
+Dyadic.Central (26 theorem declarations)
+checked Sieve.Power.cutRight with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.cutLowerRight with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.cutDown with [propext, Quot.sound, Classical.choice]
+checked Sieve.Power.cutLeft with [propext, Quot.sound, Classical.choice]
+Dyadic.Joints (64 theorem declarations)
+Dyadic.Bars (52 theorem declarations)
+Dyadic.Internal (43 theorem declarations)
+checked Sieve.part_face with [propext, Quot.sound, Classical.choice]
+checked Sieve.chart_face with [propext, Quot.sound, Classical.choice]
+Dyadic.Charts (76 theorem declarations)
+Dyadic.Zones (158 theorem declarations)
+checked Sieve.zone_cover with [Classical.choice, propext, Quot.sound]
+Dyadic.Cover (18 theorem declarations)
+checked Sieve.locate_size with [propext, Classical.choice, Quot.sound]
+Dyadic.Labels (34 theorem declarations)
+checked Sieve.locate_spec with [propext, Classical.choice, Quot.sound]
+checked Sieve.tile_cover with [propext, Classical.choice, Quot.sound]
+Dyadic.Tiling (12 theorem declarations)
+checked Sieve.locate_inj with [propext, Classical.choice, Quot.sound]
+checked Sieve.tile_distinct with [propext, Quot.sound, Classical.choice]
+checked Sieve.tile_exact with [propext, Classical.choice, Quot.sound]
+Dyadic.Distinct (16 theorem declarations)
+checked Sieve.Face.persist with [propext, Quot.sound, Classical.choice]
+Dyadic.Persist (47 theorem declarations)
+checked Sieve.Face.at_dyadic with [propext, Classical.choice, Quot.sound]
+checked Sieve.dyadic_exact with [propext, Classical.choice, Quot.sound]
+checked Sieve.rectangles with [propext, Classical.choice, Quot.sound]
+Dyadic.Classification (25 theorem declarations)
+checked Sieve.birth with [propext, Classical.choice, Quot.sound]
+Dyadic.Birth (16 theorem declarations)
+Dyadic.Rewind (29 theorem declarations)
+Dyadic.Delays (39 theorem declarations)
+checked Sieve.thick_release with [propext, Classical.choice, Quot.sound]
+checked Sieve.thin_release with [propext, Classical.choice, Quot.sound]
+Dyadic.Threshold (27 theorem declarations)
+checked Sieve.spectrum with [propext, Classical.choice, Quot.sound]
+checked Sieve.possible with [propext, Classical.choice, Quot.sound]
+Dyadic.Spectrum (11 theorem declarations)
+checked Sieve.words_card with [Quot.sound, propext, Classical.choice]
+Dyadic.Paths (11 theorem declarations)
+checked Sieve.cross_size with [propext, Quot.sound, Classical.choice]
+checked Sieve.cross_disjoint with [propext, Quot.sound, Classical.choice]
+checked Sieve.cluster_count with [propext, Quot.sound, Classical.choice]
+checked Sieve.cross_partition with [propext, Classical.choice, Quot.sound]
+checked Sieve.level_count with [Quot.sound, propext, Classical.choice]
+Dyadic.Crosses (14 theorem declarations)
+checked Sieve.pol with [propext, Quot.sound, Classical.choice]
+Dyadic.Pol (8 theorem declarations)
+Dyadic.Relocate (32 theorem declarations)
+checked Sieve.corner_iff with [propext, Classical.choice, Quot.sound]
+Dyadic.Relief (47 theorem declarations)
+checked Sieve.Split.turn_iff with [Classical.choice, propext, Quot.sound]
+Dyadic.Rotate (45 theorem declarations)
+checked Sieve.Debut.chart with [propext, Quot.sound, Classical.choice]
+Dyadic.Debut (40 theorem declarations)
+checked Sieve.first_part with [propext, Quot.sound, Classical.choice]
+Dyadic.ArmTime (44 theorem declarations)
+checked Sieve.first_locate with [propext, Classical.choice, Quot.sound]
+checked Sieve.clock_consistent with [propext, Classical.choice, Quot.sound]
+checked Sieve.chronology with [propext, Classical.choice, Quot.sound]
+Dyadic.Chronology (9 theorem declarations)
+Dyadic (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+1649 theorem declarations passed, including 55 principal claims

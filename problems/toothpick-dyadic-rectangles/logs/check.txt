@@ -1,0 +1,13 @@
+n=  2   sticks=    3   faces=    0
+n=  4   sticks=   11   faces=    4
+n=  8   sticks=   43   faces=   24
+n= 16   sticks=  171   faces=  108
+n= 32   sticks=  683   faces=  448
+n= 64   sticks= 2731   faces= 1812
+n=128   sticks=10923   faces= 7272
+n=256   sticks=43691   faces=29116
+A160124 at 0..56 and A211016 rows 1..8 agree.
+Face persistence, Euler and ordered dimensions at stages 1..256.
+Rectangles checked with multiplicity: 1908746
+Exact locations, births, groups and tilings at 8 checkpoints.
+Split comparisons through stage 257: 2485404

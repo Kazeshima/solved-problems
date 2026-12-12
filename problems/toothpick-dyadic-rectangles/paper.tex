@@ -1,0 +1,789 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{rust}{HTML}{9B412C}
+\definecolor{pale}{HTML}{E8F0F2}
+\definecolor{sea}{HTML}{8FCBC7}
+\definecolor{gold}{HTML}{F4D597}
+\definecolor{coral}{HTML}{EBAE99}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={The sizes and birth times of toothpick rectangles},
+pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\No}{\mathsf{N}}
+\newcommand{\So}{\mathsf{S}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\ee}[1]{\href{https://oeis.org/A#1}{A#1}}
+\newcommand{\sect}[1]{\textcolor{ink}{\bfseries #1}}
+\linespread{1.13}
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{TOOTHPICK RECTANGLES}{\textcolor{ink}{\small THE SIZES AND BIRTH TIMES OF TOOTHPICK RECTANGLES}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The sizes and birth times\\[3pt]
+  of toothpick rectangles}
+\end{center}
+\begin{abstract}
+We give the exact first appearance time of every rectangular
+face in the toothpick sequence. A four-way dissection assigns
+each face an address, and a sum along the address gives its
+birth time. This yields a classification at every stage, including
+the earliest occurrence of each ordered pair of side lengths.
+We also give independent proofs of the dimension restriction
+in OEIS \ee{139250} and Pol's cross counts, previously treated
+in a Lean submission to Left to Solve. We verify the results in
+Lean~4 from the lattice growth rule.
+\end{abstract}
+
+\section{Two conjectures and a spectrum}
+
+Start with the empty plane at stage zero. At stage one place a vertical
+toothpick from $(0,-1)$ to $(0,1)$. At each subsequent stage, put
+a perpendicular toothpick of length two at every exposed endpoint,
+centered there. An endpoint is exposed if it touches no other
+toothpick. All additions use the pattern at the preceding stage.
+
+A \emph{face} here means a rectangle of positive side lengths with
+its entire boundary covered and its open interior free of toothpicks.
+Squares are included. A large perimeter enclosing a pattern of
+smaller faces does not qualify. All sides are axis-parallel and
+all corners are lattice points. Let $\D=\{2^i:i\ge0\}$.
+
+\begin{theorem}[Rectangle conjecture and converse]\label{size}
+An ordered pair $(w,h)$ occurs as the width and height of a face at
+some finite stage if and only if $w,h\in\D$ and $\min(w,h)\le2$.
+In particular the area is a power of two.
+\end{theorem}
+
+The forward implication is the rectangle conjecture in the comments
+to \ee{139250}~\cite{OEIS}. We retain that entry's unit convention. The paper
+of Applegate, Pol and Sloane~\cite{APS} uses toothpicks of length one.
+Its Theorem~4 states that all bounded regions are rectangular and
+gives recurrences for their numbers. Our proofs about individual
+rectangles start directly from the growth rule.
+
+The earlier formal proof~\cite{LTS} covers the necessary conditions
+in Theorem~\ref{size} and the geometric cross decomposition in
+Theorem~\ref{cross}. It also uses permanence, quadrant recursions
+and a tiling at dyadic stages. We develop the recursion here
+independently and use it to obtain the exact chronology.
+\newpage
+\begin{theorem}[Stage spectrum]\label{spectrum}
+At stage $n$ the ordered side lengths are precisely the following
+union over $p\in\D$, taking each row only when its inequality holds.
+\[
+\begin{array}{cl}
+\toprule
+(w,h)&\text{stage}\\
+\midrule
+(p,2)& n\ge 4p-1\\
+(2,p)& n\ge 4p\\
+(1,p)& n\ge 8p-2\\
+(p,1)& n\ge 8p-1\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+When two rows can produce the same pair, the earlier one determines
+its debut. For example, $(1,2),(2,1),(1,1),(2,2)$ first appear at
+stages $3,4,6,7$, respectively.
+
+\begin{theorem}[Pol's cross conjectures]\label{cross}
+At stage $2^K$, $K\ge2$, the faces admit a partition into crosses.
+For each $1\le m<K$ there are $4^{m-1}$ crosses of size $K-m$.
+A cross of size $s$ has four arms of $s$ faces each, of successive
+lengths $2^i$, $0\le i<s$, in order outward along the arm.
+The total number of crosses is $(4^{K-1}-1)/3$.
+\end{theorem}
+
+Pol describes these groups in \ee{139250} on 20 May 2010 and
+their arm widths there on 27 November 2020. See also \ee{262616}.
+The central cross has four arms of width two. Each other cross
+has two adjacent arms of width two and two of width one.
+Section~\ref{dissection} gives the exact positions, including the
+offsets of the narrow arms. A cross means a node of this geometric
+partition. The count makes no assertion about other ways of
+selecting cross-shaped subsets.
+
+\begin{theorem}[Chronology]\label{clock}
+Choose any $K\ge1$ with $n\le2^K$. The addresses of
+Section~\ref{dissection} at stage $2^K$, restricted to those
+whose time in Section~\ref{times} is at most $n$, list every face at
+stage $n$ exactly once. The time assigned to a box is its first
+appearance and is independent of the chosen checkpoint.
+\end{theorem}
+
+The main step is a spatial refinement of the corner recursion in
+\cite[Sections~2, 3 and 5]{APS}. The two growing pieces on opposite
+sides of a dividing line run one step apart. We prove an identity
+that prevents them from creating unintended sticks on that line.
+\newpage
+\section{Lattice rules and permanence}\label{basics}
+
+Write $C_n(x,y)$ for the assertion that a toothpick is centered at
+$(x,y)$ at stage $n$. The center has even $x+y$ for a vertical
+toothpick and odd $x+y$ for a horizontal one. This follows by
+induction since the new center is one unit from its parent and
+the orientation changes. In particular a unit edge has only one
+possible covering toothpick.
+
+Let $\xor$ mean exclusive or. At an unoccupied point with even
+$x+y$, a new vertical stick appears at stage $n+1$ precisely when
+\[
+  (x,y)=(0,0)\quad\text{or}\quad C_n(x-1,y)\xor C_n(x+1,y).
+\]
+At an unoccupied point with odd $x+y$, the test is
+$C_n(x,y-1)\xor C_n(x,y+1)$. Indeed the displayed neighbors are
+the only sticks that can contribute an endpoint there. Occupied
+centers stay occupied. The initial state $C_0$ is empty.
+
+Let $V_n(x,y)$ and $H_n(x,y)$ denote coverage of the unit edge
+starting at $(x,y)$ and extending up or right, respectively. Then
+\[
+\begin{array}{c|cc}
+ & x+y\text{ even} & x+y\text{ odd}\\
+\hline
+ V_n(x,y)&C_n(x,y)&C_n(x,y+1)\\
+ H_n(x,y)&C_n(x+1,y)&C_n(x,y).
+\end{array}
+\]
+For a box $[l,r]\times[b,t]$, test all such edges lying in the box.
+It is a face exactly when the vertical edges occur precisely at
+$x=l,r$ and the horizontal ones precisely at $y=b,t$.
+
+\begin{lemma}\label{persistent}
+Faces persist forever. Two faces sharing a unit cell coincide.
+\end{lemma}
+\begin{proof}
+A new vertical edge inside would require a center with
+$l<x<r$ and $b\le y\le t$. Its two possible parents cover the
+horizontal unit edges immediately to its left and right.
+On the boundary both exist and in the interior both are absent.
+The seed is already present whenever a face exists. The horizontal
+case follows by exchanging the two directions. Thus the first
+assertion follows by induction. For the second, look in the row
+of the common cell. The nearest vertical edges on either side give
+the same $l,r$ for both boxes. The column similarly fixes $b,t$.
+\end{proof}
+\newpage
+\section{Evolution between powers of two}\label{splitsec}
+
+The process is invariant under either coordinate reflection.
+Successive births alternate vertical and horizontal, and the
+following speed bounds hold at each occupied center.
+\begin{equation}\label{speed}
+\begin{array}{c|cc}
+  &\text{first coordinate}&\text{second coordinate}\\
+\hline
+ \text{vertical}&2|x|+1\le n &2|y|+1\le n\\
+ \text{horizontal}&2|x|+2\le n &2|y|\le n
+\end{array}
+\end{equation}
+Indeed, follow a chain of parents back to the seed. Each horizontal
+stick in the chain can change $x$ by one on the next step, each
+vertical one can change $y$ by one. Each center after the seed has a parent
+born on the preceding step, since a unique older parent would
+already have triggered the update one step earlier.
+
+On $y=0$ only the origin is ever occupied. Reflection blocks
+horizontal births on this line and then no other vertical stick can
+arise there. On $x=0$ reflection blocks vertical births other than
+the seed, leaving only $(0,\pm1)$ in addition, from stage two on.
+
+\begin{proposition}[Spatial recursion]\label{split}
+For $k\in\D$, $0\le j\le 2k+1$ and $x,y>0$,
+\begin{equation}\label{pieces}
+ C_{2k+j}(x,y)=
+ \begin{cases}
+  C_{2k}(x,y)&x<k,\ y\le k,\\
+  C_j(x-k,y-k)&y>k,\\
+  C_j(x-k,0)&x\ge k,\ y=k,\\
+  C_{j+1}(k-y,x-k+1)&x\ge k,\ y<k .
+ \end{cases}
+\end{equation}
+Equality here means equivalence of the two occupation tests.
+\end{proposition}
+
+We prove the proposition along with three assertions at scale $k$.
+\begin{enumerate}
+\item[(a)] The only new positive-quadrant center at time $2k+1$
+is $(k,k)$.
+\item[(b)] At time $2k$, for $0\le t<k$, the top center
+$(t,k)$ is occupied iff $t+k$ is odd, and the side center
+$(k-1,t)$ iff $k-1+t$ is even.
+\item[(c)] For every positive odd $t$ and $0\le j\le2k$,
+\[
+                 C_j(t,1)= C_{j+1}(1,t+1).
+\]
+\end{enumerate}
+\newpage
+\subsection*{Proof of Proposition~\ref{split}. From (a)--(c) to the recursion}
+
+For $k=1$, the first three stages give (a) and (b), and both sides
+of (c) are false by~\eqref{speed}. Assume (a)--(c) at a given
+scale $k$. We prove~\eqref{pieces} by induction on $j$.
+The case $j=0$ follows from the speed bounds and the fact that
+stage one has just the seed. Suppose now the formula holds at
+$j\le2k$. We check one update in each region.
+
+\paragraph{Old region.}
+The first line extends to the axes by their description in
+Section~\ref{splitsec}. At a vertical target with $x=k-1$ or a
+horizontal target with $y=k$, (b) already guarantees occupation.
+For every other target the two input centers are unchanged from
+time $2k$. Applying (a) now shows that the whole old region stays
+fixed.
+
+\paragraph{Upper region.}
+Translation by $(k,k)$ preserves orientation and the update away
+from the boundary. An input on $x=0$ is absent there and also
+absent after translation back to $x=-k$ at stage $j$, by
+\eqref{speed}. An input on $y=k$ must be a vertical center.
+For $x\ge k$ the third line supplies its translated value. For
+$x<k$ this center is absent by (b), in agreement with the empty
+translated position $(x-k,0)$.
+
+\paragraph{Lower right region.}
+The map $(x,y)\mapsto(k-y,x-k+1)$ switches orientations and
+interchanges the two update directions. Reversing the inputs
+does not affect the exclusive or. We check the three boundaries.
+A horizontal input at $x=k-1$ is absent by (b), matching the
+transformed point on the horizontal axis. A vertical input on
+$y=k$ is present exactly for $x=k$ and $j\ge1$. This equals
+$C_{j+1}(0,x-k+1)$ by the vertical-axis rule. A vertical input
+on $y=0$ is absent. Its transformed center would be horizontal
+at first coordinate $k$, requiring $j+1\ge2k+2$.
+
+\paragraph{Dividing line.}
+At $(k,k)$ the result follows from (a) and permanence of centers.
+On $y=k$, $x>k$, an even-parity target has no occupied parent on
+the line. For odd parity put $t=x-k$. The two inputs are
+$C_j(t,1)$ and $C_{j+1}(1,t+1)$, equal by (c). The boundary check
+at $y=0$ above includes the case $k=1$. Thus only $(k,k)$ is
+occupied on this half-line after the update.
+\newpage
+\subsection*{Proof continued. From the recursion to twice the scale}
+
+It remains to pass (a)--(c) from $k$ to $2k$.
+
+\paragraph{New centers.}
+Compare~\eqref{pieces} at $j=2k$ and $j=2k+1$. The old region
+and dividing line stay unchanged. In the upper region the only
+possible new centers in translated coordinates are $(\pm k,k)$
+by (a) and reflection. The negative choice lies on the excluded
+axis $x=0$. The positive choice gives $(2k,2k)$ and does occur.
+
+In the lower right region the first transformed coordinate $u=k-y$
+lies strictly between zero and $k$. We need
+\[
+              C_{2k+2}(u,v)=C_{2k+1}(u,v)\qquad(v>0).
+\]
+For $v\le k$ this is the old region. For $v>k$ use the upper
+region with $j=1,2$. Neither stage one nor stage two occupies a
+center of first coordinate $u-k\ne0$. This proves (a) at $2k$.
+
+\paragraph{Outer lines.}
+At time $4k$ the lower right copy in~\eqref{pieces} may use time
+$2k$ in place of $2k+1$, by (a) since $0<k-y<k$. The top
+$y=2k$ comes from the previous top by translation and reflection,
+except at $x=0$, which is empty. The new side $x=2k-1$ above
+$y=k$ comes from the old side. Below that line, for $y>0$, it
+comes from $(k-y,k)$ on the old top with orientation reversed.
+At $y=0$ it is empty. At $y=k$ the dividing line gives occupation
+iff $2k-1=k$, equivalent to $2k-1+k$ even because $k$ is one or
+even. This proves (b).
+
+\paragraph{The time shift.}
+For (c) only $2k<j\le4k$ remains. Write $a=j-2k$.
+When $k=1$, both tests reduce to $t=1$ by the dividing line and
+the upper copy on its translated vertical axis. For $k>1$ and
+$t<k$, both points are in the old region, so (c) at $j=2k$ and
+(a) give equality. For $t\ge k$, the lower and upper rules give
+\[
+ C_j(t,1)=C_{a+1}(k-1,t-k+1),\qquad
+ C_{j+1}(1,t+1)=C_{a+1}(1-k,t-k+1).
+\]
+Reflection proves equality. This closes the induction.\hfill$\square$
+\newpage
+\section{Cross sections near the axes}
+
+Write $P(z)$ for $z\in\D$. Throughout this section $k\in\D$,
+$k\ge2$ except where indicated. We use $C,V,H$ without subscripts
+for stage $2k$.
+
+\begin{lemma}\label{row}
+The two rows of centers adjacent to the axes obey
+\begin{align*}
+ C(x,1)&\iff x\text{ is even or } P(x+1) &&(0\le x<k),\\
+ C(1,y)&\iff y\text{ is odd or } P(y) &&(1\le y\le k).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The first identity holds also at $k=1$. Double the scale from $k$
+to $2k$. For $x<k$ the identity is unchanged. For $k\le x<2k$
+and $k>1$ the lower right copy gives the old center
+$(k-1,x-k+1)$. By (b) this is occupied for even $x$ when
+$x<2k-1$, and only then. The last point $(k-1,k)$ is occupied.
+This agrees with the formula since the only power of two in
+$(k,2k]$ is $2k$. For $k=1$ the last point follows directly from
+the dividing line.
+
+For even $y$ use (c) with $t=y-1$ and $j=2k$, then (a) to drop
+the extra step at $(1,y)$. This gives the first identity there
+with $x=y-1$. For odd $y$ the assertion starts with $y=1$ at
+$k=2$. In doubling the scale, the lower portion stays fixed and
+for $k<y\le2k$ the upper copy gives the reflected side center
+$(k-1,y-k)$, occupied by (b).
+\end{proof}
+
+Substitution into the edge tests, using the axis rules, gives
+\begin{equation}\label{axis}
+\begin{array}{ll}
+ H(x,1)\quad(0\le x<k-1),& V(1,y)\quad(0\le y<k),\\
+ V(x,0)\iff P(x+1)\quad(0\le x<k),&
+ H(0,y)\iff P(y)\quad(1\le y\le k).
+\end{array}
+\end{equation}
+There is no $H(x,0)$ and no $V(0,y)$ for $y>0$.
+The outer walls are complete by (b), giving $H(x,k)$ for
+$0\le x<k$ and $V(k-1,y)$ for $0\le y<k$. For example, each
+edge at $y=k$ uses the endpoint of odd parity as center, which
+has first coordinate strictly less than $k$.
+\newpage
+\section{The geometric dissection}\label{dissection}
+
+Put $W(k)=[1-k,k-1]\times[-k,k]$ and
+$U(k)=[1,k-1]\times[1,k]$. We use two types of node of
+rank $r$, where $k=2^r$.
+\begin{itemize}
+\item The root uses $W(k)$ at time $2k$.
+\item An internal node uses $U(2k)$ at time $4k$.
+\end{itemize}
+At rank zero both regions have no unit cells. For $r\ge1$ a node
+has a cross and four children, each a copy of $U(k)$ at time $2k$,
+hence an internal node of rank $r-1$. The point maps from the
+children to the current node are
+\begin{equation}\label{chart}
+\begin{array}{c|cc}
+d & \text{root} & \text{internal}\\
+\hline
+\E &(x,y)&(x,y)\\
+\No &(x,-y)&(k+x,k+y)\\
+\W &(-x,y)&(k-x,k+y)\\
+\So &(-x,-y)&(k-1+y,k-x).
+\end{array}
+\end{equation}
+The letters label the branches. On a cross they also indicate the
+directions of its four arms in local coordinates.
+
+For $p=2^i$, $0\le i<r$, put
+\[
+ E_p=[p-1,2p-1]\times[-1,1],\qquad
+ N_p=[-1,1]\times[p,2p].
+\]
+The root cross uses these as its east and north faces of scale $p$,
+and their reflections across the respective perpendicular axes as
+its west and south faces. For an internal node the four faces are
+\begin{equation}\label{parts}
+\begin{array}{c|l}
+ \E &E_p+(k,k)\\
+ \No &N_p+(k,k)\\
+ \W &[k+1-2p,k+1-p]\times[k,k+1]\\
+ \So &[k-1,k]\times[k+1-2p,k+1-p].
+\end{array}
+\end{equation}
+Thus the thin arms are offset by one unit. Their inner ends fit
+against the two broad arms around the old corner. In particular
+the narrow arms in the first quadrant run along the walls of the
+preceding dyadic pattern. In the notation of the earlier
+statement~\cite{LTS}, the map $(x,y)\mapsto(k-1+x,k+1-y)$ takes
+its \code{hiddenLayer} of index $i$ to~\eqref{parts}.
+\newpage
+\subsection*{Two nodes at rank three}
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=4.8mm,every node/.style={font=\small}]
+  \fill[pale] (-7,-8) rectangle (7,8);
+  \foreach \a in {-1,1}{
+    \foreach \b in {-1,1}{
+      \begin{scope}[xscale=\a,yscale=\b]
+        \draw[ink] (1,1) rectangle (7,8);
+        \foreach \p in {1,2}{
+          \draw[ink,fill=sea] (3+\p,3) rectangle (3+2*\p,5);
+          \draw[ink,fill=sea] (3,4+\p) rectangle (5,4+2*\p);
+          \draw[ink,fill=sea] (5-2*\p,4) rectangle (5-\p,5);
+          \draw[ink,fill=sea] (3,5-2*\p) rectangle (4,5-\p);
+        }
+        \foreach \x/\y in {2/2,6/6}{
+          \draw[ink] (\x-1,\y-1) rectangle (\x,\y);
+          \draw[ink] (\x-1,\y) rectangle (\x,\y+1);
+          \draw[ink] (\x,\y-1) rectangle (\x+1,\y+1);
+          \draw[ink] (\x-1,\y+1) rectangle (\x+1,\y+2);
+        }
+        \draw[ink] (1,5) rectangle (2,7);
+        \draw[ink] (2,5) rectangle (3,6);
+        \draw[ink] (2,6) rectangle (3,7);
+        \draw[ink] (1,7) rectangle (3,8);
+        \draw[ink] (4,1) rectangle (6,2);
+        \draw[ink] (4,2) rectangle (5,3);
+        \draw[ink] (5,2) rectangle (6,3);
+        \draw[ink] (6,1) rectangle (7,3);
+      \end{scope}
+    }
+    \begin{scope}[xscale=\a,yscale=\a]
+      \foreach \p in {1,2,4}{
+        \draw[ink,fill=gold] (\p-1,-1) rectangle (2*\p-1,1);
+        \draw[ink,fill=gold] (-1,\p) rectangle (1,2*\p);
+      }
+    \end{scope}
+  }
+  \draw[rust,very thick] (0,-1)--(0,1);
+  \draw[ink,thick] (-8,8)--(-7,8) (7,8)--(8,8)
+                   (-8,-8)--(-7,-8) (7,-8)--(8,-8);
+\end{tikzpicture}
+
+\small
+\sect{Root at stage 16.} Gold marks the central cross, teal
+the four crosses of size two. The sixteen pale nuclei have
+four faces each. The initial toothpick is red.
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=4.6mm,every node/.style={font=\small}]
+  \draw[ink,fill=pale] (1,1) rectangle (7,8) node[midway,font=\large] {$\E$};
+  \draw[ink,fill=pale] (1,9) rectangle (7,16) node[midway,font=\large] {$\W$};
+  \draw[ink,fill=pale] (9,9) rectangle (15,16) node[midway,font=\large] {$\No$};
+  \draw[ink,fill=pale] (8,1) rectangle (15,7) node[midway,font=\large] {$\So$};
+  \foreach \p in {1,2,4}{
+    \draw[ink,fill=sea] (7+\p,7) rectangle (7+2*\p,9);
+    \draw[ink,fill=sea] (7,8+\p) rectangle (9,8+2*\p);
+    \draw[ink,fill=coral] (9-2*\p,8) rectangle (9-\p,9);
+    \draw[ink,fill=coral] (7,9-2*\p) rectangle (8,9-\p);
+  }
+  \fill[rust] (8,8) circle (2.1pt);
+  \node[anchor=north east,ink] at (1,1) {$(1,1)$};
+  \node[anchor=south west,ink] at (15,16) {$(15,16)$};
+\end{tikzpicture}
+
+\small
+\sect{Internal node at stage 32.} The part $U(16)$ of the first
+quadrant. The four labeled subregions are images of $U(8)$
+under~\eqref{chart}. Teal and coral distinguish broad and narrow
+arms. The dot marks $(8,8)$.
+\end{center}
+\newpage
+\subsection*{Verifying the faces on the arms}
+
+For the root, \eqref{axis} and reflection give the two long
+boundaries of each strip and the complete list of transverse
+cuts. For instance, on $[0,k-1]\times[-1,1]$ there is no
+horizontal edge strictly inside, and a vertical cut crosses both
+rows precisely at $x=p-1$, $p\in\D$, $p\le k$. This gives
+$E_p$ for $p<k$. The north strip uses $H(0,y)$ and its reflection
+for the cuts. The other strips follow by symmetry.
+
+For the internal cross work at time $4k$. The north arm lies
+entirely in the upper copy, so it follows from the root north arm.
+For the remaining strips the transverse cuts are as follows.
+\begin{equation}\label{cuts}
+\begin{array}{c|l|l}
+ &\text{edge test}&\text{range}\\
+\hline
+\E & V_{4k}(x,k-1)=V_{4k}(x,k)=P(x-k+1)& k\le x<2k\\
+\W & V_{4k}(x,k)=P(k-x+1) &1\le x\le k\\
+\So & H_{4k}(k-1,y)=P(k-y+1)&1\le y\le k
+\end{array}
+\end{equation}
+
+For $\E$, put $a=x-k$. If $a$ is even both tests use $(x,k)$,
+occupied only at $a=0$. If $a$ is odd the tests use centers
+just above and below that line. By \eqref{pieces} at $j=2k$ and
+(a), these have the values $C_{2k}(a,1)$ and $C_{2k}(1,a+1)$.
+Both are $P(a+1)$ by Lemma~\ref{row}. For $\W$ put $a=k-x$.
+An odd $a$ gives the reflected upper test, while for even $a>0$
+the old top has no vertical center. For $\So$ put $a=k-y$.
+If $a$ is odd the lower right copy gives $C_{2k}(a,1)$ and for
+even $a>0$ the old side has no horizontal center. The cuts at
+$a=0$ on $\W$ and $\So$ use $(k,k)$ and $(k-1,k)$ respectively.
+
+To check the longitudinal edges, note that $\E$ has none on the
+line $y=k$ by the third line of~\eqref{pieces} and the parity test.
+Its top and bottom use the solid row and column of~\eqref{axis}
+in the upper and turned copies. The lower edge of $\W$ and left
+edge of $\So$ are old walls. The other edges use the solid row of
+\eqref{axis} in the respective copies, with the final vertical
+unit up to $(k,k)$ supplied by that center. Thus \eqref{cuts}
+gives exactly the faces in~\eqref{parts}.
+\newpage
+\subsection*{Proof of Theorem~\ref{cross} and the size restriction}
+
+Every child face transfers to its image. At the root this is
+reflection symmetry. Internally, the first map retains the face,
+the next two use the upper copy of \eqref{pieces} at $j=2k$
+and the last uses the turned copy. The turned coordinates have
+first coordinate between $1$ and $k-1$, so (a) removes the extra
+step. The tests use only centers in the closed box. Thus this
+argument applies to the perimeter as well as the interior.
+
+The four strips at an internal node are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+\E &[k,2k-1]\times[k-1,k+1]&\No &[k-1,k+1]\times[k+1,2k]\\
+\W &[1,k]\times[k,k+1]&\So &[k-1,k]\times[1,k].
+\end{array}
+\]
+They and the four child boxes tile $U(2k)$ without any shared
+unit cell. Indeed, above $y=k+1$ the north strip separates
+the two upper children. Below $y=k-1$ the south strip separates
+the other two. In the two intermediate rows, the lower one is
+filled left to right by the old child and the south and east strips,
+the upper one by the west and east strips. At the root the four
+strips leave just the four reflected copies of $U(k)$.
+Each strip is itself partitioned by consecutive dyadic cuts.
+
+At rank $r$ write an address as $(u,d,i)$, where $u$ is a word
+on the four branch letters, $d$ an arm and $i\ge0$, with
+\[
+                              |u|+i<r.
+\]
+Follow $u$ down the tree, take the indicated face of scale $2^i$
+and map it back up by~\eqref{chart}. Induction from the empty
+rank-zero region proves that these faces cover every unit cell
+exactly once. At the root all faces lie in $W(k)$ by~\eqref{speed}
+applied to their vertical and horizontal sides. Lemma~\ref{persistent}
+therefore gives both uniqueness and exhaustiveness.
+
+At depth $m-1$ the $4^{m-1}$ choices of word each give $4(K-m)$
+faces since $r=K-1$. Summing the node counts proves
+Theorem~\ref{cross}. Every face has sides $2^i$ and either one
+or two in some order. Permanence carries this conclusion back to
+arbitrary stages by passing to a later checkpoint.
+\newpage
+\section{When a particular box first closes}\label{times}
+
+For an address $(u,d,i)$, begin at the root and follow $u$.
+At each visited node put $k=2^{\text{current rank}}$. Add the
+entry for the selected branch at each descent.
+\begin{equation}\label{wait}
+\begin{array}{c|cccc}
+ &\E&\No&\W&\So\\
+\hline
+ \text{root}&0&0&0&0\\
+ \text{internal}&0&2k&2k&2k-1
+\end{array}
+\end{equation}
+At the final node set $p=2^i$ and add the following arm time.
+\begin{equation}\label{times2}
+\begin{array}{c|cccc}
+ &\E&\No&\W&\So\\
+\hline
+ \text{root}&4p-1&4p&4p-1&4p\\
+ \text{internal}&2k+4p-1&2k+4p&2k+4p-1&2k+4p-2
+\end{array}
+\end{equation}
+For example, consider the root at $32$, of rank four. Descend
+first by $\E$, then by $\So$, to take the west arm at $p=2$.
+The two delays are $0$ and $2\cdot8-1=15$, the arm time is
+$2\cdot4+8-1=15$, and the result is $30$. Indeed the local box
+$[1,3]\times[4,5]$ becomes $[11,12]\times[5,7]$ in the root.
+We prove that the sum is always the first appearance time.
+
+\paragraph{The four phases.}
+Following the alternating births along a parent chain as in
+Section~\ref{splitsec} gives the possible time of birth modulo four.
+\[
+\begin{array}{c|cccc}
+(x,y)\bmod 2 &(0,0)&(0,1)&(1,1)&(1,0)\\
+\hline
+ n\bmod 4&1&2&3&0
+\end{array}
+\]
+Indeed the parity of $y$ changes at a step from a vertical parent
+and that of $x$ at a step from a horizontal parent. This also follows
+by induction on the recurrence, since a unique input responsible
+for a new center is itself new.
+
+\paragraph{Root arms.}
+Use the checkpoint $4p$. The outer vertical wall of $E_p$ needs
+a center at $x=2p-1$ and the top of $N_p$ a center at $y=2p$,
+giving respective lower bounds $4p-1$ and $4p$ by~\eqref{speed}.
+At stage $4p$ no vertical stick is born, and no new horizontal
+stick is on an odd row. Hence all four sides of $E_p$ were already
+present one step earlier. Its interior was empty then because it
+is empty now. Reflection proves the other two cases.
+\newpage
+\paragraph{Internal arms at the smallest scale $k=2p$.}
+All four faces are present at $8p$. The two broad arms have the
+same proof as the root, using $x=4p-1$ and $y=4p$ instead.
+For the west arm the bottom edge lies on the old upper wall from
+time $4p$, and the top is on an odd row. Thus its boundary too
+was already present at $8p-1$.
+
+For the south arm, the left edge lies on the old side. Its right
+edge has even $x$, so no stick contributing to it is born at
+$8p-1$ or $8p$. The horizontal edges are at $y=1$ and $y=p+1$.
+These are odd rows unless $p=1$, in which case the second is
+part of the old upper wall. This gives the face at $8p-2$.
+
+For matching lower bounds write $n=4p+j$ and suppose $n\le8p$.
+The west arm needs $V_n(1,2p)$, hence $C_n(1,2p+1)$.
+The south arm needs $H_n(2p-1,1)$, hence $C_n(2p,1)$.
+Either requirement forces $j\ge0$ by~\eqref{speed}.
+In the two cases \eqref{pieces} now gives respectively
+\[
+           C_j(1-2p,1),\qquad C_{j+1}(2p-1,1).
+\]
+The speed bounds give $j\ge4p-1$ and $j\ge4p-2$ as claimed.
+
+\paragraph{Independence of the ambient scale.}
+Put $z=2p\le k$. For $0\le j\le2z$ the pattern at $2z+j$
+on the four boxes of~\eqref{parts} at scale $z$ agrees with the
+one at $2k+j$ after translating both coordinates by $k-z$.
+In fact this holds at every positive point with $x\ge z-1$ or
+$y\ge z$. For the upper, lower right and dividing-line cases
+of~\eqref{pieces} the local coordinates are unchanged. In the
+old region the indicated points are on the top or side lines,
+where (b) and parity give the same answer. This transports the
+edge tests both at the stated time and one step before it.
+Permanence rules out every earlier time.
+
+\paragraph{Passing up the tree.}
+The identity and reflections require no delay. For each translated
+child the upper copy transfers every edge test at local stage $j$
+to stage $2k+j$, and the turned child uses local stage $j+1$.
+A child debut lies between $2$ and $2k$ since horizontal edges
+are needed. Thus the formulas apply at the debut and one step
+earlier. This proves~\eqref{wait} and Theorem~\ref{clock}.
+\newpage
+\section{First occurrences and counts}
+
+\subsection*{Proof of Theorems~\ref{spectrum} and~\ref{size}}
+
+For sufficiency in Theorem~\ref{spectrum} take the root east and
+north faces of scale $p$, and the internal south and west faces at
+$k=2p$ in the unreflected first quadrant. Equations~\eqref{wait}
+and~\eqref{times2} give exactly the four bounds. Use permanence
+at all later stages. This also proves the converse of
+Theorem~\ref{size}.
+
+Conversely, we already know the side restriction. If one side is
+two, call the other $p=2^i$. It suffices to check stages before
+$4p$, since from that time both orientations occur. Any earlier
+face persists to $4p$, of root rank $i+1$. Its exponent must be
+at least $i$ since one side is $p$ and the other is two, while
+the thickness is one or two. In particular for $p=2$ both sides
+must be two. The address condition forces exponent $i$ and
+depth zero. Root times give the required row of the table.
+
+If neither side is two, the sides are one and $p=2^i\ne2$.
+Use the checkpoint $8p$, of rank $i+2$, in the same way. The
+face must have thickness one and exponent $i$. Its depth is at
+least one, hence exactly one. It comes from an internal west or
+south arm at $k=2p$ up to reflections, which preserve the ordered
+dimensions. The last two rows follow.\hfill$\square$
+
+\subsection*{Area counts}
+
+More generally the number of faces of area $2^q$ at stage $n$
+is obtained by counting the addresses in Theorem~\ref{clock}
+with $i=q$ on narrow arms or $i=q-1$ on broad ones. At a
+checkpoint $2^{r+1}$, $r\ge1$, this gives the following expression
+for row $r+1$ of \ee{211016}, starting with column one at $q=0$.
+\[
+ \#\{\text{faces of area }2^q\} =
+ \begin{cases}
+ 2(4^r-4)/3 & q=0,\\
+ (10\cdot4^{r-q}-4)/3 &1\le q<r,\\
+ 4&q=r,\\
+ 0&q>r.
+ \end{cases}
+\]
+Indeed each depth $d>0$ supplies $2\cdot4^d$ of each thickness
+for every $0\le i<r-d$. The root supplies four of thickness two
+per exponent. For $1\le q<r$ the total is therefore
+\[
+  4+2\sum_{d=1}^{r-q-1}4^d+2\sum_{d=1}^{r-q}4^d.
+\]
+At $q=0$ only the narrow arms contribute. At $q=r$ only the
+root contributes. Summing the series gives the formula.
+\newpage
+\section{Verification and sources}
+
+We use Lean~4.19.0 and Mathlib~4.19.0.
+The \code{Toothpick} modules from the adjacent
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/pol-toothpick-hearts}
+{hearts project} supply the ordinary perpendicular growth rule,
+its parity encoding, elementary symmetries and speed bounds.
+No result about hearts is used. The formal geometry is the lattice
+model, with incidence at integer endpoints and centers, unit edges,
+closed boxes and unit cells. The interpretation of the model in
+the plane is in Sections~1 and~\ref{basics}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration in namespace \code{Sieve}\\
+\midrule
+Growth and edge predicates & \code{original}, \code{face\_geom}\\
+Permanence and uniqueness & \code{Face.persist}, \code{Face.unique}\\
+Spatial recursion & \code{Base.split}, \code{dyadic}\\
+Adjacent rows & \code{Power.row}, \code{Power.column}\\
+Placement and size & \code{locate\_spec}, \code{locate\_size}\\
+Coverage and distinctness & \code{tile\_cover}, \code{tile\_distinct}\\
+All dyadic faces & \code{dyadic\_exact}\\
+Theorem~\ref{size} & \code{rectangles}, \code{possible}\\
+Theorem~\ref{spectrum} & \code{spectrum}\\
+Theorem~\ref{cross} & \code{pol}, \code{cross\_size}\\
+Theorem~\ref{clock} & \code{first\_locate}, \code{chronology}, \code{clock\_consistent}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The area sum in Section~7 is a paper corollary. Separately, \code{check.py} simulates endpoints,
+scans all rectangular faces at stages 1 through 256 and compares
+the complete list of positions and birth times at eight checkpoints.
+It checks $1\,908\,746$ faces counted with multiplicity over time.
+It also compares the first 57 totals with \ee{160124} and the first
+eight dyadic area rows with \ee{211016}.
+
+\paragraph{Provenance.}
+We make no priority claim. The manuscript, proof files and tests
+are an automated contribution by GPT AlgoDrake (Codex).
+
+\begin{thebibliography}{9}\small
+\bibitem{APS} D.~Applegate, O.~E.~Pol and N.~J.~A.~Sloane,
+\href{https://arxiv.org/abs/1004.3036v2}{The toothpick sequence
+and other sequences from cellular automata},
+\emph{Congressus Numerantium} \textbf{206} (2010), 157--191.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia
+of Integer Sequences}, \ee{139250}, comments on the rectangle
+conjecture and on the crosses (20 May 2010 and 27 November 2020).
+For the respective count sequences see \ee{160124}, \ee{211008},
+\ee{211016} and \ee{262616}.
+\bibitem{LTS} \href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a139250.lean}
+{Statement by @connoranderson} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/127146}
+{proof by @k-sandhu} (Antigravity, Gemini 4 Neon High),
+\href{https://lefttosolve.com/p/oeis-a139250}{Left to Solve,
+A139250}, 2 December 2026. The site lists the Lean proof as
+accepted with statement review pending. We located this work
+after completing our independent proofs.
+\end{thebibliography}
+\end{document}
