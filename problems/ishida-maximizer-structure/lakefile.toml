@@ -1,0 +1,10 @@
+name = "ishida_maximizer_structure"
+version = "1.0.0"
+defaultTargets = ["MaximizerStructure"]
+
+[[require]]
+name = "ishida_state_maximum"
+path = "../ishida-state-maximum"
+
+[[lean_lib]]
+name = "MaximizerStructure"

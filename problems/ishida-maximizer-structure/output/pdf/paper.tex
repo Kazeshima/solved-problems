@@ -1,0 +1,870 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\pdfinfo{/Title (State maximizers in deferred acceptance)
+  /Subject (Insertion, double primeness and a sharp shifted product bound)
+  /Author (Automated research contribution)}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{glyphtounicode}
+\definecolor{accent}{HTML}{275E7A}
+\definecolor{ink}{HTML}{192D40}
+\definecolor{muted}{HTML}{50677A}
+\newcommand{\link}[2]{\leavevmode
+  \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}%
+  \textcolor{accent}{#2}\pdfendlink}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{\dimexpr 29mm-1in\relax}
+\setlength{\topmargin}{\dimexpr 19mm-1in\relax}
+\setlength{\headheight}{13pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{30pt}
+\linespread{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\makeatletter
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{muted}
+  Algorithms and combinatorics\hfil\thepage}}
+\def\@oddhead{\small\sffamily\color{muted}Algorithms and combinatorics\hfil
+  State maximizers in deferred acceptance}
+\def\@oddfoot{\small\sffamily\color{muted}12 December 2026\hfil\thepage}
+\makeatother
+\newcommand{\sect}[2]{\par\addvspace{10pt}\noindent
+  \pdfdest name {sec#1} xyz\pdfoutline goto name {sec#1}{#1. #2}%
+  {\large\sffamily\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par
+  \nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\refI}{\textup{[1]}}
+\newcommand{\refG}{\textup{[2]}}
+\newcommand{\refC}{\textup{[3]}}
+\newcommand{\step}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{accent}#1}\quad\ignorespaces}
+\newcommand{\nextsect}[2]{\sect{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\addr}{\operatorname{addr}}
+\newcommand{\del}{\setminus}
+\newcommand{\R}{\mathcal R}
+\newcommand{\emptyhist}{\varnothing}
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\small\sffamily\color{accent}\bfseries ALGORITHMS AND COMBINATORICS
+  \hfill 12 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\bfseries\color{ink}%
+  \resizebox{\linewidth}{!}{State maximizers in deferred acceptance}}\par
+\vspace{2pt}\hrule height .5pt\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+Let \(M(n)\) be the maximum number of states reachable under
+serial deferred acceptance on a strict complete \(n\)-by-\(n\)
+market. Every maximizer is doubly prime in Ishida's sense.
+It has a unique proposer who visits all receivers. Every complete
+schedule ends with the same offer, and deleting any single
+proposer leaves the same receiver unoccupied. We count the
+states gained and lost on inserting an offer. Applying the
+insertion to both summands proves strict supermultiplicativity.
+For positive \(a,b\) with \(a+b\ge4\), the largest uniform shift
+\(c\ge0\) in
+\[
+  (M(a)+c)(M(b)+c)\le M(a+b)+c
+\]
+is \(\sqrt{86}-8\). Only \(\{a,b\}=\{1,3\}\) gives equality at
+this shift. Lean checks the results, including the small exact
+values needed for sharpness, without an external census.
+
+\sect{1}{The question}
+Fix \(n\ge1\) proposers and \(n\) receivers with strict complete
+lists. At each step any free proposer may make its next offer.
+The receiver keeps its favourite offer so far, freeing any
+displaced proposer. A state records the proposal counts and
+held offers. Let \(N(I)\) count all states reachable by this
+algorithm \refG\ on market \(I\), including the empty and final
+states, and put \(M(n)=\max_I N(I)\).
+
+Ishida \refI, \S7, Question B, asks for the exact maximum.
+Near Proposition 21.4 he notes that doubly prime examples
+attain the known small maxima. We prove necessity in every
+size. The general value remains open. Question E concerns
+another statistic, the number of stable matchings.
+
+\sect{2}{Main results}
+Call a proposer a \emph{row}. An offer is \emph{sole} if it is
+the only offer its receiver ever gets in a complete run. The set
+of all offers and the winning matching are independent of the
+schedule. Below, deleting rows means that only the remaining rows
+may propose, with the original lists and all receivers retained.
+
+\lead{Theorem 1}
+In every market attaining \(M(n)\), precisely one row addresses
+all \(n\) receivers. Precisely one offer is sole. It is the last
+offer of the full row and is the last step of every complete run.
+Deleting any one row leaves the destination of this sole offer vacant.
+Every maximizer is doubly prime.
+
+Every inclusion-maximal family of feasible proposal counts
+comes only from doubly prime markets. Given a market \(I\)
+and a row \(p\) making a sole offer among \(q_p\) offers in all,
+there is a doubly prime market \(J\) of the same size and final
+matching retaining every feasible count vector of \(I\), with
+\[
+  N(J)-N(I)\ \ge\ n-q_p .
+  \eqn{1}
+\]
+\lead{Theorem 2}
+For all positive \(a,b\), put
+\[
+  G(n)=
+  \begin{cases}
+  0 & n=1,\\
+  4 & n=2,\\
+  9M(n)/8 & n=3,\\
+  21M(n)/16 & n\ge4 .
+  \end{cases}
+\]
+Then
+\[
+ M(a+b)\ \ge\ M(a)M(b)+G(a)+G(b)+1 .
+ \eqn{2}
+\]
+For \(c\ge0\), the inequality
+\[
+ (M(a)+c)(M(b)+c)\ \le\ M(a+b)+c
+ \eqn{3}
+\]
+holds for every such pair with \(a+b\ge4\) if and only if
+\(c\le\sqrt{86}-8\). At the endpoint the only equality pairs are
+\((1,3)\) and \((3,1)\). Even the shift \(1\) fails at totals
+two and three.
+
+The argument also gives restrictions on every winning row
+(\S8) and the precise occupancy histograms of all four-row
+maximizers (\S13). We use the reachable-set model and grid
+formula from the companion notes [3,4], recalling their short
+proofs where needed.
+
+\sect{3}{Offers and histories}
+An offer \(e=(p,s)\) is identified by its row \(p\) and its
+receiver \(s\). A \emph{history} is the set \(X\) of offers made,
+forgetting their order. Write \(\HH_I\) for the reachable
+histories, \(\addr X\) for the receivers addressed and \(H(X)\)
+for the rows currently held. In each row the offers form an
+initial segment of its list. Their counts determine \(X\), which
+in turn determines the holds, so \(N(I)=|\HH_I|\).
+
+Call \(e\) \emph{ready} at \(X\) if each earlier offer of its row
+belongs to \(X\) and has a strictly better rival in \(X\) at its
+receiver. The definition makes sense even for sets that are
+unreachable. On a reachable history this condition, together
+with \(e\notin X\), permits precisely the ordinary next moves.
+Readiness persists when a set grows. Thus one may replay a
+schedule after any other reachable prefix, skipping repeats.
+In particular \(\HH_I\) is closed under union.
+
+Write \(T\) for the terminal history. It contains every
+reachable history by replay, so it is unique. An unheld row can
+always propose, since exhausting its list would leave all \(n\)
+receivers occupied by other rows. At termination the held
+offers form a perfect matching \(F\). Any reachable history
+occupying every receiver is terminal. In a restriction with only
+rows in \(S\) allowed, replay gives the analogous terminal
+history \(T_S\) containing every history on those rows. Exactly
+\(|S|\) receivers are then occupied. If \(S\ne\emptyhist\), the
+last step must occupy a new receiver, for otherwise the run
+would already have stopped. Hence some offer in \(T_S\) is sole
+in that restriction.
+
+\lead{Double primeness}
+Use the two meanings of primeness in \refI, \S4. An input
+decomposition partitions both sides into corresponding balanced
+blocks, with everyone ranking the entire opposite part of their
+block before all outsiders. A behavioural decomposition is a
+Cartesian product of the feasible sets on a nontrivial partition
+of the actual events \(T\). Equivalently, for some nonempty
+proper \(A\subset T\), the mixed set
+\((X\cap A)\cup(Y\del A)\) is feasible for every
+\(X,Y\in\HH_I\). Double primeness excludes both decompositions.
+
+No event cut of this kind splits a row, since mixing \(T\) with
+the empty history would retain a later offer without an earlier
+one. Nor can rows on opposite sides have a common receiver.
+Indeed each projection of \(T\) is feasible and contains the
+terminal winner of every row it retains. These winners still
+hold in that projection. A receiver occupied in both projections
+would have two terminal winners. Conversely, if no receiver is
+shared, schedules project and combine freely, since every
+rejection witness stays on its side of the cut. In an input
+decomposition no offer crosses blocks. The first crossing would
+require all the block's receivers already to be occupied by
+other rows of the block. Thus a row addressing everyone implies
+both kinds of primeness, including the case \(n=1\).
+
+\sect{4}{The single insertion}
+Fix a terminal winner \(f=(p,s)\in F\) and a missing offer
+\(g=(p,t)\notin T\). Row \(p\) ranks \(t\) after \(s\). In
+\(p\)'s list move \(t\) immediately before \(s\), and at
+receiver \(t\) move \(p\) to last place. Keep all other pairwise
+comparisons unchanged. Denote the new market by \(J\). All tests
+in the following formula refer to the old market \(I\).
+
+For \(X\in\HH_I\), write \(X^-=X\del\{f\}\). Say that \(X\)
+\emph{survives} if either
+\[
+ X^-\in\HH_I
+ \quad\text{or}\quad
+ \exists Z\in\HH_I,\quad Z\subseteq X^-,\quad t\in\addr Z .
+ \eqn{4}
+\]
+It earns a \emph{bonus} if \(f\in X,\ t\in\addr X\) and
+\(X^-\in\HH_I\). Let \(L\) count nonsurviving histories and
+\(B\) count bonuses.
+
+\lead{Theorem 3}
+Project a new history to the old event set by renaming \(g\)
+as \(f\), identifying the two if both occur. Its image is
+reachable in \(I\). Each surviving old history has one preimage
+plus one more if it earns a bonus. The remaining histories have
+none. In particular
+\[
+ N(J)-N(I)=B-L .
+ \eqn{5}
+\]
+
+\lead{Proof}
+Every new history lies inside \(T\cup\{g\}\). Consider the first
+step outside. If made by \(p\), it follows \(f\) and would
+require a better rival to \(f\), impossible in \(T\cup\{g\}\).
+In any other row, each earlier offer is in \(T\) and all its
+rejection witnesses also lie there, since \(g\) defeats nothing.
+The step would have been ready at \(T\) in \(I\).
+
+To project a new schedule, use \(f\) at the step \(g\) and skip
+the subsequent \(f\), if any. At the renamed step the old
+predecessors of \(f\) have been rejected. Other steps keep
+their rejection witnesses, since \(g\) was never a witness.
+This proves reachability of the projection. In a prefix before
+the actual new step \(f\), one may even delete \(g\) without
+replacement. None of the other offers needs it.
+
+Above \(X\), the \emph{lower} candidate \(D(X)\) simply replaces
+\(f\) by \(g\) if present. A second candidate can arise only for
+\(f\in X\) and \(t\in\addr X\), since \(g\) must be rejected
+before \(f\). In that case put \(U(X)=D(X)\cup\{f\}\).
+Otherwise put \(U(X)=D(X)\).
+
+If the lower candidate occurs, deleting \(g\) gives a reachable
+\(X^-\). If the distinct upper one occurs, take its prefix just
+before \(f\) and delete \(g\). This gives a reachable
+\(Z\subseteq X^-\) already addressing \(t\), because a rival
+has defeated \(g\). Thus every projection survives.
+
+Conversely, if \(X^-\) is reachable, replay it unchanged.
+When \(f\in X\), append \(g\), which is ready since no earlier
+offer in this row could have used \(f\) as its rejection witness.
+This gives \(D(X)\). If \(t\) has already been addressed, one
+may also restore \(f\). For the second alternative in (4), replay
+\(Z\) first, then replay an old schedule to \(X\), skipping
+repeats and inserting \(g\) immediately before \(f\) if the
+latter occurs. The rival at \(t\) is already present. The result
+is \(U(X)\). This proves the asserted multiplicities.\done
+
+\sect{5}{A test for loss}
+An \emph{obstruction} consists of \(X\in\HH_I\) with
+\(t\notin\addr X\) and a fresh offer \(x\) ready at \(X\)
+but not at \(X^-\). Thus some earlier offer \(a\) of the row of
+\(x\) has \(f\) as its only defeating rival in \(X\).
+Indeed \(f\) itself cannot be such an earlier offer, since it
+is never rejected in the old market.
+
+\lead{Proposition 4}
+There is a loss if and only if there is an obstruction.
+Without an obstruction the insertion strictly increases
+\(N\), preserves the final matching and increases the terminal
+offer count by one.
+
+\lead{Proof}
+Given an obstruction, \(X\cup\{x\}\) is lost. No reachable
+subset of \((X\cup\{x\})\del\{f\}\) can contain \(x\), since
+\(a\) has no defeating rival there. The offer \(x\) itself is
+in the same row as \(a\) at a different receiver. Any subset
+avoiding \(x\) cannot address \(t\). This proves failure of
+both alternatives in (4), even if \(x\) first addresses \(t\).
+
+With no obstruction, follow any old schedule, deleting \(f\)
+as long as \(t\) has not yet been addressed. Every next step
+other than \(f\) is ready after the deletion. If an offer to
+\(t\) occurs, the retained prefix up to and including that offer
+is a witness \(Z\) for (4). Otherwise the whole erased history
+is reachable. Thus \(L=0\).
+
+Whenever \(T\) survives, a bonus exists. If \(T^-\) is reachable
+use \(T\) itself. Otherwise take a witness \(Z\) from (4).
+Unite \(Z\) with a prefix just before \(f\) in an old complete
+schedule, then append \(f\). This earns a bonus. Also \(U(T)\)
+is reachable by Theorem 3 and equals \(T\cup\{g\}\). It covers
+all receivers and the new offer is beaten at \(t\), so the
+matching is unchanged. This proves the proposition.\done
+
+\sect{6}{Deleting one row}
+Write \(d(p)\) for the unique receiver left vacant after deleting
+\(p\). This quantity also detects exactly when the insertion
+changes the final matching.
+
+\lead{Lemma 5}
+The receiver \(d(p)\) has a sole bidder in the full terminal
+history. Every row-\(p\) offer of \(T\) is present in any
+reachable history addressing \(d(p)\). Conversely a receiver
+that forces even one specified offer of row \(p\) in this way
+must be \(d(p)\).
+
+\lead{Proof}
+Let \(V\) be the terminal history with \(p\) deleted. For any
+reachable \(X\) visiting \(d(p)\), the union \(X\cup V\)
+occupies all receivers, hence equals \(T\). The claims follow
+since \(V\) contains no row-\(p\) offer and visits every other
+receiver. Applying the union argument to a prefix ending with
+the very first visit to \(d(p)\) shows that there is only one
+such visit in \(T\).\done
+
+Conversely, if \(f=(p,s)\) is sole then \(d(p)=s\), since the
+run without \(p\) lies inside \(T\). Thus the range of \(d\) is
+exactly the set of receivers with sole bids. A sole offer can
+be deleted from any reachable history that contains it. It is
+the last offer of its own row and witnesses no rejection.
+In particular it can be scheduled last. Every possible last
+offer is sole, since its deletion must leave a receiver vacant.
+It follows that the last offer is unique precisely when \(d\)
+is constant. In that case the unique offer occurs only in \(T\).
+
+\lead{Theorem 6}
+For an insertion \(g=(p,t)\) before \(f=(p,s)\), the following
+are equivalent.
+\[
+ \begin{gathered}
+ t\ne d(p),\qquad T\text{ survives},\qquad B>0,\\
+ \text{the final matching is unchanged}.
+ \end{gathered}
+\]
+In this case the terminal history becomes \(T\cup\{g\}\).
+If \(t=d(p)\), then \(p\) ends at \(t\) and \(N\) strictly
+decreases.
+
+\lead{Proof}
+If \(t\ne d(p)\), use \(V\) as the witness in (4) for \(T\)
+and apply the proof of Proposition 4. Suppose \(t=d(p)\).
+By Lemma 5 no old reachable history omitting \(f\) can visit
+\(t\). Thus \(T\) is lost, \(B=0\), and (5) gives strict decrease.
+Also \(f\) can never be restored, since the projection argument in
+Theorem 3 would supply a reachable \(Z\) visiting \(t\)
+without \(f\). The new offer \(g\) is reachable by replaying
+the old prefix before \(f\) and appending \(g\). No other
+offer can reach \(t\) in the new market, as deleting \(g\)
+would leave an old history visiting \(t\) without \(f\).
+So \(g\) wins. Deleting it from the new terminal history gives
+the largest old history omitting \(f\), because every such old
+history replays unchanged.\done
+
+For each winning \(f=(p,s)\) with competitors, \(d(p)\ne s\)
+and \(p\) has never proposed to \(d(p)\). Indeed \(d(p)\)
+receives a sole offer which must win there. Thus exactly one
+insertion into this row changes the matching. For a sole winner
+there is none.
+
+\sect{7}{Proof of Theorem 1}
+For a sole offer \(f\), every erasure \(X^-\) is reachable. The
+insertion into this row therefore gives
+\[
+ N(J)=N(I)+
+   |\{X\in\HH_I\mid f\in X,\ t\in\addr X\}| .
+ \eqn{6}
+\]
+The increment is positive, since \(T\) contributes. The lower
+representatives \(D(X)\) are all feasible and preserve the
+entire count vector. Thus the new family of feasible vectors
+strictly contains the old one. The final matching is unchanged
+and \(f\) remains sole.
+
+Starting with any sole \(f\), insert the missing receivers of
+its row one at a time. This adds exactly \(n-q_p\) terminal
+offers and proves (1). The resulting market has a full row,
+so it is doubly prime by \S3. It follows already that in any
+market maximal for inclusion of count vectors every sole
+bidder must be full.
+
+In particular this holds in every state maximizer. A sole offer
+exists by \S3. Every full row must be its sender, and this
+sender cannot have two sole offers, since each would still
+be held. The row and the offer are therefore unique. The claims
+about the last step and all single deletions follow from
+Lemma 5 and the paragraph after it.\done
+
+\sect{8}{Other restrictions on every maximizer}
+Every insertion into a maximizing market has \(L\ge B\).
+If \(T\) survives then \(B>0\), and otherwise \(T\) itself
+is lost. Thus \(L>0\) in all cases. By Proposition 4, every
+missing offer forces an obstruction. The following consequences
+hold for any market with this last property, which we call
+\emph{protected}.
+
+\lead{Proposition 7}
+Let \(f=(p,s)\) win in a protected market. For every receiver
+\(t\) skipped by \(p\), there is a prefix avoiding \(t\) in
+which \(f\) and a rival at \(s\) have both occurred. In fact
+\(f\) is then the only defeating rival of an earlier offer of
+a row that can take a step. In particular the following hold.
+
+\step{(i)}
+Remove all rows starting at \(t\). Every row that skipped \(t\)
+still reaches its original partner and faces competition there.
+If any row remains, some row visits \(t\) as its second or
+a later proposal in the full market.
+
+\step{(ii)}
+Every receiver that precedes \(s\) on the lists of \emph{all}
+other bidders at \(s\) occurs on \(p\)'s list before \(s\).
+Here the intersection is taken among receivers other than
+\(s\). If there are exactly two bidders at \(s\), the position
+of \(s\) on the winner's list is at least its position on the
+other list, with positions numbered from one.
+
+\lead{Proof}
+Take the obstruction given by the missing offer \((p,t)\).
+The earlier offer \(a\) it identifies must be at \(s\) and
+its only defeating rival is \(f\). The prefix avoids \(t\)
+and is therefore contained in the restricted run of (i).
+The offer \(f\) still wins, since the restricted run is a
+subset of \(T\). If the restriction is nonempty it has a sole
+bidder. That row could not have skipped \(t\) in the full
+market, and it did not start at \(t\). This proves (i).
+If a skipped \(t\) preceded \(s\) on every rival list, the
+prefix containing \(a\) would already visit \(t\), a
+contradiction. This proves the prefix inclusion and its
+two-bidder specialization.\done
+
+\sect{9}{Combining two markets}
+In a market \(A\), let \(R_A(L)\) denote the sum, over nonempty
+prefixes of a list \(L\) of distinct receivers, of the numbers
+of histories visiting every receiver in that prefix. Thus
+\[
+ R_A([t,s])=|\{X\in\HH_A\mid t\in\addr X\}|
+       +|\{X\in\HH_A\mid t,s\in\addr X\}|.
+\]
+This sum bounds the gain from successive insertions before a sole offer.
+
+\lead{Lemma 8}
+Let \(A,B\) have positive sizes \(a,b\), and choose sole offers
+\(f_A,f_B\) with destinations \(s_A,s_B\). For any lists \(L_A,L_B\)
+of distinct receivers of the corresponding markets omitting
+\(s_A,s_B\), respectively,
+\[
+ M(a+b)\ge N(A)N(B)+R_A(L_A)+R_B(L_B)+1 .
+ \eqn{7}
+\]
+
+\lead{Proof}
+Take disjoint copies of \(A,B\) and let each agent rank its
+own block first, with the old internal comparisons. Histories
+are exactly pairs of component histories. Before \(f_A\) insert
+the receivers in \(L_B\), one at a time in list order.
+By (6) the gain at step \(j\) is at least the number of
+\(B\)-histories visiting the first \(j\) targets. Indeed, pair
+each such history with \(A\)'s terminal history. At all previous
+steps the representatives \(U(X)\) contain all old offers and
+are distinct by projection. In particular they retain \(f_A\)
+and still visit the \(j\)-th target. The offer \(f_A\)
+remains sole throughout.
+
+The second stage reverses the roles of the blocks. The offer
+\(f_B\) is still sole because the first list omitted \(s_B\).
+Every pair consisting of any \(A\)-history and the terminal
+\(B\)-history still has a distinct representative retaining
+all its offers, since the latter visits all of \(L_B\).
+The same reasoning gives at least \(R_A(L_A)\) more states by
+inserting the receivers in \(L_A\) before \(f_B\). The sender
+of \(f_B\) has still not visited \(s_A\). Insert that receiver
+too. Formula (6) gives at least one further state.\done
+
+\sect{10}{Choosing the lists}
+First take \(a=b=1\) and empty lists in Lemma 8.
+A one-row market has two states. A two-row market has at most
+four binary count vectors and only one further possible state,
+since any second offer fills both receivers. Thus \(M(2)=5\).
+For size two an optimum has both rows starting together,
+giving a list of one target visited by \(4\) histories.
+Using sizes one and two in (7) gives \(M(3)\ge15\).
+The identical-order example in \S13 gives \(M(4)\ge52\).
+Equation (7) with empty lists shows that \(M(n)\) is increasing,
+so \(M(n)\ge52\) for \(n\ge4\).
+
+\lead{Lemma 9}
+In a maximizing market of size \(n\) with sole offer \(f\)
+there is a list of at most three distinct receivers, avoiding
+the destination of \(f\), with reward at least \(G(n)\).
+
+\lead{Proof}
+The cases \(n=1,2\) were treated above. Write \(m=M(n)\) and
+suppose \(n\ge3\). The sole destination is last on the full
+row and is visited by no one else, so it is never a first
+choice. Hence two first offers share a destination \(t\).
+
+In a family of histories closed under adjoining a specified
+first offer, at least half the histories contain that offer,
+by pairing histories lacking it with their extensions. If
+\(k\) different first offers go to the same receiver, the
+fraction missing all of them is at most \(2^{-k}\) in any
+family closed under adjoining those offers. Apply the pairing
+successively to the subfamily missing the preceding offers.
+Conditions requiring visits to other receivers are preserved by
+adjoining first offers.
+
+Suppose another first choice \(s\ne t\) occurs. Then \([t,s]\)
+has reward at least
+\((3/4)(1+1/2)m=9m/8\). For \(n\ge4\), select a fourth first
+offer distinct from the three just used. If it goes to \(t\)
+or \(s\), the same list gives at least
+\((7/8)(1+1/2)m\) or \((3/4)(1+3/4)m\), respectively.
+If it goes to a third receiver \(u\), append \(u\) to the list,
+giving at least \((3/4)(1+1/2+1/4)m\). All three bounds
+are \(21m/16\).
+
+It remains to consider a common first choice \(t\).
+Let \(e\) be the least preferred of the first offers there,
+and \(b\) the second offer of that same row, to \(s\).
+This offer is made, since \(e\) loses, and \(s\) cannot be
+the sole destination since \(2<n\).
+
+Consider the histories containing a first offer different from
+\(e\). These are all except the empty set and \(\{e\}\).
+In each of the \(m-2\) histories, adjoining \(e\) if necessary and then \(b\) if
+necessary is always possible. The image visits \(t,s\).
+It has at most three preimages per history, since only \(e,b\)
+can vary and having \(b\) requires \(e\). Thus at least
+\((m-2)/3\) histories visit both. The initial reward for
+\(t\) is \(m-1\). At \(n=3\) the sum is at least \(9m/8\)
+using \(m\ge15\). At \(n\ge4\) append a third target distinct
+from \(t,s\) and the sole destination. The terminal history
+contributes at least one, so the reward is at least
+\[
+ (m-1)+(m-2)/3+1=(4m-2)/3\ \ge\ 21m/16 ,
+\]
+using \(m\ge32\).\done
+
+Taking optimal factors in Lemma 8 proves (2). In order to find
+the best shift in (3) we next give proofs of the numerical
+inputs \(M(3)=15\), \(M(4)=52\), both reported in \refI.
+
+\sect{11}{An occupancy formula}
+Let \(P\) be the set of rows. For \(p\in S\subseteq P\), let
+\(q_p(S)\) be its count at the end of the run with only \(S\)
+active. Put \(q_p(S)=0\) outside \(S\). Write \(N_h\) for the
+number of histories with exactly \(h\) occupied receivers.
+We use the formula of [4, Theorem 3],
+\[
+  N_h=\sum_{\substack{H\subseteq P\\ |H|=h}}
+        \ \prod_{p\notin H}q_p(H\cup\{p\}).
+  \eqn{8}
+\]
+
+Here is the argument. For prescribed holders \(H\), the possible
+counts of the other rows \(p\) vary independently from \(0\) to
+\(q_p(H\cup\{p\})-1\). Given those counts as caps, let \(H\)
+propose freely and run the others up to their caps, stopping
+when no permitted move is left. By replay this history contains
+every history respecting the caps. It holds every row in \(H\).
+If a further \(p\) were held, the history would contain
+\(T_{H\cup\{p\}}\). Indeed, a history holding all rows in a set
+contains their restricted run, by replay with everyone else
+capped at their current counts. The extra hold would therefore
+contradict the cap on \(p\). Exactly \(H\) is held, and the
+others must have reached their caps.
+
+Conversely every history with holders \(H\) is stopped with
+its actual free-row counts as caps and hence is uniquely
+determined by those counts. If the count of any free \(p\)
+reached the claimed upper endpoint plus one, then
+\(T_{H\cup\{p\}}\) would respect the caps and be contained in
+the history, contradicting occupancy \(h\). This proves (8).
+
+We have \(q_p(S)\le |S|\). At most one row attains this bound
+when \(S\) is nonempty, since it must bid at the last receiver
+occupied. In particular
+\[
+  N_n=1,\qquad N_{n-1}=\sum_p q_p(P).
+  \eqn{9}
+\]
+Put \(L_0=N_0+N_1\). The histories counted by \(L_0\) are the
+empty history and the nonempty sets of first offers to a
+single receiver. They give \(L_0\le2^n\) with equality exactly
+for a common first choice.
+
+At \(n=3\), (9) gives \(N_2\le3+2+2=7\). If \(L_0=8\)
+then some row wins the common first choice without advancing,
+so \(N_2\le3+2+1=6\). In either case \(N\le15\). Together
+with the preceding lower bound this proves \(M(3)=15\).
+
+\sect{12}{The two-holder layer at four rows}
+For the rest of this section \(n=4\). Write
+\[
+ m_{ij}=q_j(P\del\{i\}),\qquad E_i=\sum_j m_{ij}^2 .
+\]
+The diagonal entries vanish. Call a triple \emph{rich} if its
+three nonzero ranks are \(3,2,2\) in some order. We identify
+it by the omitted row \(i\). We have \(E_i\le17\), or
+\(E_i\le14\) for a triple that is not rich. By (8),
+\[
+ 2N_2=\sum_{i,j}m_{ij}m_{ji}
+       \ \le\ \sum_i E_i .
+ \eqn{10}
+\]
+Equality requires a symmetric matrix, by the identity for the
+sum of squared differences. We also use the following sharper
+version. When \(m_{iw}=c\) for every \(i\ne w\), keep the
+products involving \(w\) exact and apply the same bound on the
+other three indices. This gives
+\[
+  2N_2+3c^2\ \le\ 2c\sum_j m_{wj}+\sum_{i\ne w}E_i .
+  \eqn{11}
+\]
+
+\lead{Lemma 10}
+If \(N_2\ge29\) then \(N_3\le12\). If \(N_2\ge30\) then
+all rows have a common unordered pair in the first two
+positions and \(N_3\le11\). If two first offers agree in
+destination then \(N_2\le33\).
+
+\lead{Proof}
+When a row makes three offers in a triple, the receiver reached
+last is visited only by that row, in third place. Every row that
+makes at least two offers must therefore have the other two
+receivers as its top pair. In particular the three rows in a
+rich triple have the same unordered top pair.
+
+By (10), \(N_2\ge29\) forces at least one rich triple.
+In the full market, at least one receiver of its pair is held
+by a member of that triple. Its rank is at most two, giving
+\(N_3\le2+3+3+4=12\). If \(N_2\ge30\), then at least two
+triples are rich, since \(17+3\cdot14=59\). Their overlap
+forces the same pair on every row, giving two winning ranks at
+most two and \(N_3\le2+2+3+4=11\).
+
+Finally \(N_2=34\), the upper endpoint in (10), requires all
+four triples to be rich and the matrix symmetric. Two rows
+starting together have the same second choice. The less
+preferred there, say \(p\), is forced to make three offers in
+each of the two triples containing both rows. Column \(p\)
+then contains two entries equal to three. Symmetry gives two
+threes in a row, a contradiction.\done
+
+\sect{13}{The four-row maximum and equality}
+\lead{Theorem 11}
+The maximum is \(52\). In every maximizing market there is
+a pair of receivers containing every first choice and every
+second choice actually reached. All the following cases occur,
+and the occupancy counts of a maximizer are forced by its
+first-choice partition.
+\[
+\begin{array}{c|rrrrr}
+\text{partition} & N_0 & N_1 & N_2 & N_3 & N_4\\ \hline
+ 2+2 &1& 6&33&11&1\\
+ 3+1 &1& 8&31&11&1\\
+ 4   &1&15&25&10&1
+\end{array}
+\]
+
+\lead{Examples}
+Label both sides from \(0\) to \(3\). For \(k=2,3,4\), the
+first \(k\) rows use \(0,1,2,3\) and the rest use \(1,0,2,3\).
+At receivers \(0,1\), second offers outrank first offers.
+Higher row labels break ties and are preferred at \(2,3\).
+Here are the three matrices \((m_{ij})\) in order. Each line
+is obtained by suppressing the corresponding row and running
+the other three to completion.
+\[
+\begin{pmatrix}
+0&2&3&2\\2&0&3&2\\3&2&0&2\\3&2&2&0
+\end{pmatrix}\qquad
+\begin{pmatrix}
+0&3&2&2\\3&0&2&2\\3&2&0&2\\3&2&1&0
+\end{pmatrix}\qquad
+\begin{pmatrix}
+0&3&2&1\\3&0&2&1\\3&2&0&1\\3&2&1&0
+\end{pmatrix}.
+\]
+The terminal rank vectors are
+\((4,2,3,2),(4,3,2,2),(4,3,2,1)\), respectively.
+Equations (9) and (10) with the direct count of \(L_0\) give
+the table. In particular \(M(4)\ge52\).
+
+\lead{Proof of the upper bound}
+Take a maximizer. By Theorem 1 some receiver is no one's
+first choice, so another is named first at least twice.
+Let \(k\) be the largest multiplicity.
+
+\step{\(k=2\)}
+We have \(L_0\le7\), \(N_2\le33\) and \(N_3\le13\).
+Since \(N\ge52\), we must have \(N_2\ge31\). Lemma 10 gives a
+common top pair and \(N_3\le11\), so
+\(N\le7+33+11+1=52\). Equality forces the first line.
+
+\step{\(k=3\)}
+Here \(L_0=9\). Write \(w\) for the exceptional row.
+In the triple omitting \(w\), one of the three ranks is one,
+so \(\sum_j m_{wj}\le6\) and \(E_w\le14\).
+We claim \(N_2\le31\). Otherwise (10) requires all three
+remaining triples to be rich, since
+\(14+14+17+17=62<64\). In each such triple \(w\) is held at
+the common first choice of the other two, which both advanced.
+Its rank is two by the shared top pair in the triple.
+Thus (11) applies with \(c=2\) and gives
+\[
+ 2N_2+12\le 4\cdot6+3\cdot17=75,
+\]
+contradicting \(N_2\ge32\).
+Now \(N\ge52\) and \(N_3\le13\) give \(N_2\ge29\). Lemma 10
+gives \(N_3\le12\), hence \(N_2\ge30\), and then a common
+top pair and \(N_3\le11\). So \(N\le9+31+11+1=52\), giving
+the second line.
+
+\newpage
+\step{\(k=4\)}
+We have \(L_0=16\). Let \(w\) be the highest-priority row at
+the common first choice. It finishes at rank one in every
+restriction containing it. Hence \(N_3\le1+3+3+4=11\).
+Each triple has a rank one, with rank sum at most six and
+energy at most fourteen. By (11) with \(c=1\),
+\[
+  2N_2+3\le 2\cdot6+3\cdot14=54 ,
+\]
+so \(N_2\le25\). We need \(N_2\ge24\) to reach \(52\).
+Every triple containing \(w\) must then have a rank three.
+Otherwise its energy is at most \(1+4+4=9\), reducing the
+right hand side to \(49\).
+
+Take any two rows other than \(w\). In the triple with \(w\)
+both make at least two offers and one makes three. Their top
+pairs agree by the proof of Lemma 10, so their second choices
+coincide. Consequently all three losing bidders at the common
+first choice share a second choice. One of them holds it at
+termination. This proves the claimed property of the used
+positions, and \(N_3\le1+2+3+4=10\). The bound is now
+\(16+25+10+1=52\), forcing the third line.\done
+
+\sect{14}{Proof of Theorem 2}
+It remains to determine the sharp shift. Put \(c_*=\sqrt{86}-8\).
+Taking \((a,b)=(1,3)\) in (3) and using the first four exact
+values gives
+\[
+  (2+c)(15+c)\le52+c
+  \quad\Longleftrightarrow\quad c^2+16c\le22.
+\]
+For \(c\ge0\) this is precisely \(c\le c_*\), with equality
+only at the endpoint.
+
+For every other pair up to order, with \(a+b\ge4\), we show
+that even the larger rational shift \(r=51/40\) works. After
+clearing denominators this asks for
+\[
+ \begin{split}
+  1600 M(a+b)\ \ge\ &1600 M(a)M(b)\\
+                    &{}+2040(M(a)+M(b))+561 .
+ \end{split}
+ \eqn{12}
+\]
+To see how the constants enter, set
+\(D(n)=1600G(n)-2040M(n)\). At sizes \(1,2,3\) this is
+\(-4080,-3800,-3600\), respectively. For \(n\ge4\),
+\[
+  D(n)=60M(n)\ge3120 .
+\]
+Thus if either size is at least four, (2) gives (12), since
+\(3120-4080+1600=640>561\).
+
+Up to exchanging the sizes there remain only
+\((2,2),(2,3),(3,3)\). Direct substitution in (12) suffices,
+using respectively \(M(4)=52\), \(M(5)\ge104\) and
+\(M(6)\ge318\). The last two inequalities follow already from
+Lemma 8 with empty lists at \(1+4\), and (2) at \(2+4\).
+
+For \(0\le c\le c_*<r\), the difference between
+\((M(a)+r)(M(b)+r)-r\) and the analogous expression for \(c\)
+is
+\[
+ (r-c)(M(a)+M(b)+r+c-1)>0 .
+\]
+This proves the sharpness and equality claims. At shift one,
+\((1,1)\) would require \(9\le6\), and \((1,2)\) would
+require \(18\le16\). This finishes the proof.\done
+
+\sect{15}{Verification and scope}
+All numbered results are proved in the accompanying Lean 4
+project [5]. In particular the shift is a theorem for the
+actual maximum over all strict complete markets. The values
+through four and the three examples in \S13 require no
+external computation. The human proof gives the example
+matrices as a convenient way to compute their counts. Lean
+instead checks the lower bounds from explicit assignments
+in the holder formula and deduces the histograms from equality.
+
+The independent program \texttt{check.py} enumerates every
+market through size three and every possible insertion there,
+comparing the predicted histories with a direct search of
+the new schedules. It also checks the three four-row examples
+and illustrates that a matching-preserving insertion can raise,
+preserve or lower the count. These program outputs serve as
+cross-checks and are not premises of the theorems.
+
+\lead{An illustration}
+Write the rows and receiver lists in label order, best first,
+using labels \(0,1,2,3\). Take
+\[
+\begin{array}{c|rrrr}
+\text{rows}&0321&0213&1230&0231\\
+\text{receivers}&0132&1230&3201&3021 .
+\end{array}
+\]
+There are \(32\) states. For \((p,s,t)\) as in \S4, the three
+independent insertions \((0,0,1),(0,0,2),(3,2,1)\) give
+\(32,28,35\) states, respectively. All four markets have the
+same terminal matching. The winners in order of receiver label
+are \(0,1,3,2\).
+
+\par\addvspace{12pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par\nobreak\medskip
+\begingroup\raggedright
+\noindent[1]\enspace Yoshiteru Ishida.
+\emph{Prime factorisation of stable-matching instances: uniqueness,
+simultaneous products, and an exact census}. 2026.
+\link{https://arxiv.org/abs/2610.05617v1}{arXiv:2610.05617v1}.
+See the state model in \S2, double primeness in \S4,
+the discussion of Proposition 21.4 and
+\link{https://arxiv.org/pdf/2610.05617v1\string#page=26}{Question B in \S7}.\par
+
+\medskip\noindent[2]\enspace David Gale and Lloyd S. Shapley.
+College admissions and the stability of marriage.
+\link{https://doi.org/10.1080/00029890.1962.11989827}{\emph{American Mathematical Monthly} 69 (1962), 9--15}.\par
+
+\medskip\noindent[3]\enspace \emph{Reachable states in serial deferred acceptance}.
+Automated research contribution, 2026.
+\link{https://github.com/Kazeshima/solved-problems/tree/main/problems/ishida-stable-matching}{State model, event cuts and double primeness}.\par
+
+\medskip\noindent[4]\enspace \emph{Extremal state counts in deferred acceptance}.
+Automated research contribution, 2026.
+\link{https://github.com/Kazeshima/solved-problems/tree/main/problems/ishida-state-maximum}{Grid formula and proof library}.\par
+
+\medskip\noindent[5]\enspace \emph{State maximizers in deferred acceptance}.
+\link{https://github.com/Kazeshima/solved-problems/tree/main/problems/ishida-maximizer-structure}{Formal proofs and auxiliary checks}.
+Automated research contribution, 2026.\par
+\endgroup
+
+\par\addvspace{12pt}\noindent
+This paper and its accompanying files were prepared by OpenAI
+Codex as an automated research contribution. No claim of
+priority or peer review is intended.
+\end{document}
