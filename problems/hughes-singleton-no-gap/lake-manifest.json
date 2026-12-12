@@ -1,0 +1,12 @@
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "hughes_singleton_insertion",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "./../hughes-singleton-insertion",
+   "configFile": "lakefile.toml"}],
+ "name": "hughes_singleton_no_gap",
+ "lakeDir": ".lake"}

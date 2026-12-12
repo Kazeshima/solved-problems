@@ -1,0 +1,490 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={The first possible gap in singleton insertion spectra},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{d_{u,v}}
+\newcommand{\spec}{D(u,v)}
+\newcommand{\es}{\varepsilon}
+\newcommand{\cost}{\rho}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\V}{\mathsf{V}}
+\newcommand{\LL}[1]{\texttt{#1}}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{SINGLETON INSERTION SPECTRA}{\textcolor{ink}{\small THE FIRST POSSIBLE GAP IN SINGLETON INSERTION SPECTRA}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The first possible gap in\\[2pt] singleton insertion spectra}
+\end{center}
+\begin{abstract}
+For two fixed words, if every shuffle using at most two inserted blocks
+can be made with one, then every shuffle can. We classify these pairs.
+Thus a missing degree below an attained one must be at least three.
+We also prove the full interval property in three unbounded classes,
+including the case where either word consists of a constant run and one
+exceptional letter at an end. A single adjacent exchange can change the
+minimum degree by an arbitrarily large amount even within this class.
+\end{abstract}
+
+\section{The spectrum of a pair of words}
+
+Let $u$ be the inserted word and $v$ the base, over any alphabet. A
+\emph{mask} labels each letter of a word $w$ by $\U$ or $\V$ so that
+the two subsequences spell $u$ and $v$, respectively. Call $w$ a
+\emph{shuffle} when at least one such mask exists. Write $\cost(M)$ for
+the number of maximal runs of $\U$ in a mask $M$. Define
+\[
+  \dd(w)=\min_{M\text{ a mask of }w}\max(1,\cost(M)),
+  \qquad
+  \spec=\{\dd(w): w\text{ a shuffle of }u,v\}.
+\]
+This is the positive degree convention of Hughes \cite[\S11]{H}.
+Indeed $\dd(w)\le k$ for $k\ge1$ precisely when one can write
+\[
+  u=a_1\cdots a_k,\quad v=b_0\cdots b_k,\quad
+  w=b_0 a_1 b_1\cdots a_k b_k
+\]
+with empty pieces allowed. Each decomposition gives such a mask.
+Conversely group the $\U$-runs and pad with empty pieces. In particular
+$D(\es,v)=\{1\}$, and $uv$ always has degree one.
+
+Hughes's Singleton No-Gap conjecture \cite[Conjecture~2]{H} asks
+whether $\spec$ always contains every integer from $1$ to its maximum.
+The unary cases are known \cite[Theorem~9]{H}, \cite[Theorem~4]{MZH}.
+Ma, Zhang and Hughes \cite[\S10]{MZH} ask for the stronger existence of
+a suitable exchange of whole runs from a minimum mask. Our results
+concern the spectrum itself.
+
+\begin{theorem}\label{main}
+For every pair $u,v$, if $\spec$ contains any $n>1$, it contains $2$.
+Furthermore $\spec$ is an initial interval whenever at least one of the
+following conditions holds.
+\begin{enumerate}
+\item No factor $xy$ with distinct letters $x,y$ occurs in both $u$ and $v$.
+\item Each word has at most two maximal constant runs.
+\item Either word has the form $x^p y$ or $y x^p$ for letters $x,y$ and $p\ge0$.
+\end{enumerate}
+\end{theorem}
+
+The unrestricted conjecture remains open. Any counterexample would
+have maximum degree at least four and a common nonconstant factor of
+length two.
+
+\newpage
+\section{Exactly when two slots add nothing}
+
+Say that the pair \emph{stalls} if every shuffle with a two-slot
+decomposition has a one-slot decomposition. This is equivalent to
+$2\notin\spec$. Here and below a factor is contiguous.
+
+\begin{theorem}\label{classification}
+The following are equivalent.
+\begin{enumerate}
+\item The pair stalls.
+\item Every shuffle has degree one.
+\item The pair belongs to the following list, where all exponents
+are nonnegative integers and $x\ne y$ in the last three rows.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Inserted $u$ & Base $v$ & Conditions\\
+\midrule
+$|u|\le1$ & any & \\
+any & $\es$ & \\
+at most one non-$x$ position & $x^n$ & $n>0$\\
+$xy$ & $x^c y^d$ & $c,d>0$\\
+$x^p y$ & $x^c y$ & $2\le p\le c+1$\\
+$x y^q$ & $x y^d$ & $2\le q\le d+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Assume the pair stalls, $|u|\ge2$ and $v\ne\es$. For any split $u=ab$,
+the shuffle $avb$ is obtained by inserting $u$ once at some cut
+$v=PQ$. Thus $aPQb=PabQ$. Cutting after $|a|+|P|$ letters gives
+\begin{equation}\label{bare}
+  aP=Pa,\qquad Qb=bQ .
+\end{equation}
+A word commuting with a nonempty power of $x$ contains only $x$.
+Indeed its first non-$x$ letter would have different positions in
+the two products. So if $v=x^n$ and $u$ contains two letters different
+from $x$, a split between them forces both $P,Q$ empty. This settles
+necessity for a constant base.
+
+Now let $v$ be nonconstant, and let $x,y$ be the first and last letters
+of $u=Ay=xB$. For any factorization $v=LSR$ with $S$ ending in a
+letter $z\ne y$, test the shuffle
+\[
+                    L\,A\,S\,y\,R .
+\]
+A one-slot insertion at or before the end of $L$ would leave $z$
+immediately before $R$, which is impossible. The insertion cut must be
+strictly after $L$. Comparing the first letters following $L$ shows that
+$S$ starts with $x$. Applying this to single letters gives
+$v\in\{x,y\}^*$ and hence $x\ne y$. Applying it to a putative factor
+$yx$ rules that out. Therefore $v=x^c y^d$ with $c,d>0$.
+
+Take $L=x^{c-1}$, $S=x$ and $R=y^d$. The one-slot cut is now after
+$x^c y^i$ for some $0\le i\le d$. Cancelling the exterior words leaves
+$Axy^{i+1}=xy^iAy$, so $A$ commutes with $xy^i$.
+The same reasoning on reversed words shows that $B$ commutes with
+$x^j y$ for some $0\le j\le c$.
+\newpage
+If $i,j>0$, then $B$ starts with $x$. In particular $|u|>2$, as the
+last letter is $y$. Comparing second letters in the commutation for
+$A$ gives $y$ as the second letter of $u$, a contradiction.
+Consequently $i=0$ or $j=0$. Thus $u=x^p y$ or $u=x y^q$.
+
+Suppose $u=x^p y$ with $p\ge2$ and use \eqref{bare} with $a=x$ and
+$b=x^{p-1}y$. The prefix $P$ consists only of $x$'s, so $Q=x^r y^d$
+for $0\le r\le c$. Comparing the first $y$ in $Qb=bQ$ gives
+$r=p-1$. Comparing the last two letters then gives $d=1$. The last
+row follows by reversal.
+
+Conversely, short inputs and the empty base are immediate. For $v=x^n$
+a possible exceptional letter of $u$ separates the base letters before
+it from those after it. Commuting the $x$'s on each side brings $u$
+together. For $u=xy$, the base factor separating $x$ and $y$ has the
+form $x^i y^j$, and $x(x^i y^j)y=x^i(xy)y^j$.
+
+Finally any shuffle of $x^p y$ and $x^c y$ has the form $x^a y x^b y$
+with $a+b=p+c$. If $a\ge p$, remove $x^p y$ at the first $y$.
+Otherwise the first $y$ came from the base, so $a\ge c$. From
+$a<p\le c+1$ we get $a=c$ and $b=p$. Remove the second $x^p y$.
+Reversal handles the last row. This proves that every pair in the
+list has only degree one, which implies stalling.
+\end{proof}
+
+\section{Changes of letter determine the source positions}
+
+For a cut of a mask, its \emph{coordinates} are the numbers of
+$\U$ and $\V$ letters used before the cut. For a fixed output these
+coordinates determine both remaining source words.
+
+\begin{lemma}\label{rigid}
+Every cut between distinct consecutive letters in every shuffle has
+the same coordinates in all its masks if and only if $u,v$ have no
+common factor $xy$ with $x\ne y$.
+\end{lemma}
+
+\begin{proof}
+For necessity, suppose $u=a\,xy\,b$ and $v=c\,xy\,d$. In
+$a c\,xy\,xy\,b d$, use the two displayed copies in either order of
+source. The cut inside the first copy has different coordinates.
+
+For sufficiency, scan two masks for the same word in parallel. At any
+disagreement of coordinates, one mask has read an extra nonempty word
+$P$ of $u$ and the other an extra word $Q$ of $v$ of equal length.
+We claim that these words are both $z^h$, where $z$ is the letter just
+read and $h>0$.
+
+Indeed, on first leaving equal coordinates the claim holds with
+$h=1$. While the coordinates differ, a mask that advances on the
+source on which it is behind must read $z$. If both advance on the
+sources on which they lead, the next letter follows $z$ in \emph{both}
+sources, hence it too is $z$. Deleting the leading $z$ of an extra word
+when the lagging mask advances, and appending $z$ when the leading mask
+advances, proves the claim by induction. In particular a change of
+letter can occur only from equal coordinates.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{edges}
+Under the condition in Lemma~\ref{rigid}, swapping two adjacent
+opposite tags together with their letters in any mask changes the
+minimum degree by at most one.
+\end{proposition}
+
+\begin{proof}
+Equal letters give the same output. Otherwise consider the direction
+with $x$ from $u$ followed by $y$ from $v$.
+Write the original word as $L x^a y^b R$ with the two runs maximal.
+Apply Lemma~\ref{rigid} at their boundary and at their outer ends,
+where the word endpoints have fixed coordinates too. Every mask has the
+same counts of each tag within each of the two runs. Thus in a minimum
+mask we can delete a $\U$-tagged $x$ from the first and a $\V$-tagged
+$y$ from the second. Deletion cannot increase the number of $\U$-runs.
+Reinsert the two letters with their original tags, in the order $yx$,
+at the seam between the remaining runs. This preserves both source
+projections and gives exactly the desired word
+$L x^{a-1}yx y^{b-1}R$. Inserting $\V\U$ anywhere adds at most one
+$\U$-run. The same holds for $\U\V$, so both directions follow.
+\end{proof}
+
+All masks are reachable from the mask of $uv$ by adjacent exchanges of
+opposite tags. For example, move the base letters to their prescribed
+positions in order from left to right. The initial degree is one, so
+Proposition~\ref{edges} proves the interval assertion of
+Theorem~\ref{main}(1). This includes any pair whose alphabets share at
+most one letter.
+
+\paragraph{Example.}
+Take $u=xyy$, $v=xxx$. The chosen exchange in the first row is
+unavailable at those positions in the minimum mask in the second row.
+The proof instead deletes the two underlined letters there and
+reinserts them at the seam in the third row.
+\[
+\begin{array}{c|cccccc|c}
+ & 1&2&3&4&5&6&\cost\\ \hline
+  \text{given} &
+  x_{\V}& x_{\V}& x_{\U}& x_{\V}& y_{\U}& y_{\U}&2\\
+  \text{minimum} &
+  x_{\V}& x_{\V}& \underline{x_{\V}}& x_{\U}& \underline{y_{\U}}& y_{\U}&1\\
+  \text{after exchange} &
+  x_{\V}& x_{\V}& x_{\U}& \underline{y_{\U}}& \underline{x_{\V}}& y_{\U}&2
+\end{array}
+\]
+
+\section{Two runs in each source}
+
+If each source has at most two constant runs, Lemma~\ref{rigid} and
+Proposition~\ref{edges} already suffice except when a transition is
+shared. In that case the words must be aligned. Write
+\[
+  u=x^p y^q,\quad v=x^c y^d,\qquad
+  H=\max\bigl\{\min(q,c),\min(p,d)\bigr\},\qquad x\ne y.
+\]
+Let $s(w)$ count occurrences of $yx$ in $w$. We call these descents.
+We allow zero exponents in the following bounds.
+\newpage
+\begin{proposition}\label{aligned}
+Every shuffle of the aligned pair satisfies
+\[
+   s(w)\le \dd(w)\le s(w)+1,\qquad s(w)\le H .
+\]
+For every $1\le k\le H$ a shuffle of degree $k$ exists.
+\end{proposition}
+
+\begin{proof}
+For any mask, the $y$ and $x$ of a descent come from opposite sources.
+After the first descent the source of its $y$ cannot supply any further
+$x$. Consequently every descent has this same orientation. The
+letters in the descents are disjoint, which proves $s(w)\le H$.
+Each descent either ends a $\U$-run or starts one, consistently in
+that orientation, so the first inequality follows as well.
+
+For the other inequality, cut $w$ at all descents. Each resulting
+piece has the form $x^a y^b$. Given any mask, its two projections on
+this piece have the same form. Reorder the tags within each constant
+run of the piece, first putting the base $x$'s, then the inserted
+projection, then the base $y$'s. This gives at most one inserted run
+per piece and preserves the output and both projections. This upper
+bound works for arbitrary binary sources.
+
+If $1\le k\le\min(q,c)$ use the word
+\[
+  \underbrace{x^{c-k}}_{\V}
+  \underbrace{x^p y^{q-k}}_{\U}
+  \bigl(\underbrace{y}_{\U}\underbrace{x}_{\V}\bigr)^k
+  \underbrace{y^d}_{\V}.
+\]
+It has at least $k$ descents, and the indicated mask has $k$ inserted
+runs. For $1\le k\le\min(p,d)$ use
+\[
+  \underbrace{x^c}_{\V}
+  \bigl(\underbrace{y}_{\V}\underbrace{x}_{\U}\bigr)^k
+  \underbrace{x^{p-k}y^q}_{\U}
+  \underbrace{y^{d-k}}_{\V}.
+\]
+Again the descent count and the mask certify degree $k$.
+\end{proof}
+
+Every degree is at most $H+1$, so the witnesses prove
+Theorem~\ref{main}(2), including $H=0$.
+
+\section{A constant run and one exceptional letter}
+
+Fix distinct letters $x,y$. For any word $a$, let $s_x(a)$ be the
+number of positions carrying letters different from $x$. Write
+\[
+  a=x^{a_0} z_1 x^{a_1} z_2 \cdots z_s x^{a_s},
+  \qquad z_i\ne x,\qquad s=s_x(a).
+\]
+Call a word $e$ an \emph{expansion} of $a$ if obtained by adding $b_i$
+copies of $x$ to gap $i$ for $0\le i\le s$. For fixed $a,e$, each $b_i$
+is determined by their gap lengths. This includes gaps of original
+length zero.
+\newpage
+\subsection{The marker in the inserted word}
+
+Let $u=x^p y$ and let $v$ be arbitrary. In any mask, cut at the
+inserted $y$. Then $v=ab$ and the output has the form $e y b$, where
+$e$ expands $a$ by $p$ copies. Put
+\[
+        h=\#\{i:0\le i<s_x(a),\ b_i>0\}.
+\]
+Within the masks with the marker at this position, the minimum number
+of inserted runs is exactly $h+1$. Every enlarged nonfinal gap requires
+a run, separated from subsequent inserted letters by a base $z_i$.
+The marker requires a further run. Conversely group the added letters
+within each gap, moving any added $x$'s of the last gap up to the
+marker. This also proves the upper bound
+\begin{equation}\label{upper}
+          \dd(w)\le 1+\min\{p,s_x(v)\}.
+\end{equation}
+
+We show that every positive integer strictly below the right-hand side
+of \eqref{upper} is attained. Fix $h<\min\{p,s_x(v)\}$, $h\ge0$. If
+$a$ has at least $h$ non-$x$ letters, expand it by placing one extra
+$x$ before each of the first $h$ such letters and all remaining
+$p-h$ extra letters at its end. In particular $e$ ends in $x$.
+
+\paragraph{No final $y$ in $v$.}
+Use $a=v$ and output $ey$. Its final $y$ must be the inserted marker.
+The fixed-position calculation gives degree $h+1$.
+
+\paragraph{At least two final $y$'s in $v$.}
+Again use $a=v$ and output $ey$. If the last letter came from the
+base, both remaining source words would end in $y$, whereas the
+preceding output ends in $x$. Thus the marker is forced as before.
+
+\paragraph{Exactly one final $y$ in $v$.}
+Write $v=ay$ and expand $a$ as above. This is possible since
+$s_x(a)=s_x(v)-1\ge h$. Output $eyy$. At least one of the last two
+letters comes from $u$, since $v$ does not end in $yy$. Hence its
+marker is in this pair. Taking it first gives $h+1$ runs. Taking it
+last cannot remove any of the $h$ earlier enlarged gaps or their
+separating non-$x$ letters, so the degree is $h+1$.
+
+This proves the interval property when $u=x^p y$.
+
+\subsection{The marker in the base}
+
+Now let $v=x^p y$ and put $s=s_x(u)$. We must count runs of the
+other source. Cutting at the base $y$ gives $u=ab$ and the same output
+form $eyb$, with $e$ expanding $a$ by $p$ letters.
+\newpage
+Within $e$ one can group all $\U$-letters in each gap immediately
+before its following $z_i$, so that each nonfinal gap and its $z_i$
+use one $\U$-run. In the last gap place all $\U$-letters first, to
+merge with the preceding $z_i$ when present. This needs at most
+$\max(1,s_x(a))$ runs. Since only an enlarged gap can separate two
+such runs, the same arrangement also needs at most $p+1$ runs. The
+suffix $b$ costs at most one more, and costs nothing if empty. Thus
+\begin{equation}\label{dualbound}
+  \dd(w)\le \min\{p+2,\max(2,s+1)\},
+  \quad
+  \dd(w)\le\max(2,s)\;\text{if $u$ ends in $z\ne x$}.
+\end{equation}
+For the latter bound, a nonempty $b$ then contains a non-$x$ letter.
+
+Suppose a degree $n$ is attained and let $2\le k<n$.
+Then $p\ge k-1$ and $s\ge k$. We use the following feature of an
+expansion of a word $a$ with at least one non-$x$ letter. If its
+initial gap is untouched and $j$ internal gaps grow, any mask with
+these projections needs at least $j+1$ inserted runs. The first
+$z_i$ requires a run, and the added base letters between successive
+$z_i$'s separate subsequent runs. If the last gap also grows and
+some $\U$-letter follows the expansion, one more run is forced.
+
+If $u$ does not end in $y$, expand $u$ by $p$ letters in exactly
+$k-1$ internal gaps. This is possible since $s-1\ge k-1$. Append
+$y$, necessarily from the base. The preceding observation gives the
+lower bound $k$, attained by grouping the added letters within each
+chosen gap and placing them next to the following $z_i$.
+
+Suppose $u$ ends in $y$. Then $s\ge k+1$ by \eqref{dualbound}.
+Choose $r=2$ if $u$ ends in $xyy$, and $r=1$ otherwise. Write
+$u=a y^r$. By construction $u$ does not end in $xy^{r+1}$. Since
+$s_x(a)\ge k-1$, we may expand $a$ with one base $x$ in each of
+$k-2$ internal gaps and the remaining $p-k+2\ge1$ in the last gap.
+Call this expansion $e$ and output
+\[
+                            e\, y^{r+1}.
+\]
+The word ends in $xy^{r+1}$. The base marker must be in the final
+$y$-run, since otherwise the entire displayed suffix $xy^{r+1}$ would
+be from $u$. Thus the projections of $e$ are exactly $a$ and $x^p$,
+and at least one $\U$-letter follows it. The lower bound is
+$1+(k-2)+1=k$. Group the added letters and put the marker before the
+final $r$ inserted $y$'s to attain this bound.
+
+Reversing the words and the masks preserves the degree, and the case
+$x=y$ follows from Theorem~\ref{main}(1). This finishes the proof of
+Theorem~\ref{main}.
+\newpage
+\section{Unbounded jumps across a single exchange}
+
+The transition restriction in Proposition~\ref{edges} matters even
+when the spectrum is a complete interval. Let $x\ne y$, $n\ge1$ and set
+\[
+  A_n=(x^{n-1}y)(x^{n-2}y)\cdots(x^0y),
+  \qquad B_n=(x^ny)(x^{n-1}y)\cdots(xy).
+\]
+For $n=1$ these words are $y$ and $xy$, respectively.
+
+\begin{proposition}\label{jumps}
+With $u=x^ny$ and $v=A_nx$, there are two masks differing only by an
+exchange of their final opposite tags and letters whose outputs satisfy
+\[
+               \dd(B_n yx)=1,\qquad \dd(B_n xy)=n+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Take one inserted $x$ before each of the $n$ factors of $A_n$.
+This spells $B_n$. The remaining letters are the inserted $y$ and
+the base $x$. Ending in $yx$ gives $B_n yx=uv$, of degree one.
+Ending in $xy$ forces the last $y$ to be inserted, since $v$ ends in
+$x$. In the preceding expansion of $v$ each of the $n$ nonfinal gaps
+has grown by one. The calculation of Section~5.1 gives $n+1$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.66cm,y=0.67cm]
+  \foreach \h/\e in {0/1,-1.15/3}{
+    \foreach \j/\c/\k in {1/0/ink,2/0/warm,3/1/warm,4/0/ink,5/1/warm}{
+       \node[fill=\k!10,draw=\k!65,minimum size=5.8mm,rounded corners=1.2pt,
+             text=\k] at (\j,\h) {\bfseries\c};
+    }
+    \node[anchor=west] at (8,\h) {minimum degree $\e$};
+  }
+  \foreach \j/\h/\c/\k in {6/0/1/ink,7/0/0/warm,6/-1.15/0/warm,7/-1.15/1/ink}{
+    \node[fill=\k!10,draw=\k!65,minimum size=5.8mm,rounded corners=1.2pt,
+          text=\k] at (\j,\h) {\bfseries\c};
+  }
+  \node[anchor=east,text=ink] at (0,0) {$\U=001$};
+  \node[anchor=east,text=warm] at (0,-1.15) {$\V=0110$};
+\end{tikzpicture}
+
+{\small The case $n=2$. Color gives the two source tags.}
+\end{center}
+
+The initial displayed mask is nonminimum. Ma, Zhang and Hughes ask
+for a suitable whole-block exchange from \emph{some minimum} mask
+\cite[\S10]{MZH}. Proposition~\ref{jumps} leaves that question open.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4.19 sources check the results over lists with an
+arbitrary letter type. The source index lists the formal statements and the commands for
+checking their transitive axioms. Independent enumeration checks the
+classification and the cut criterion on all binary pairs of combined
+length at most ten and all ternary pairs of combined length at most
+eight. An automated assistant prepared this note and the formalization.
+
+\begin{thebibliography}{9}
+\bibitem{H} C. E. Hughes. \emph{Undecidability of Adjacent Equality for
+Insertion, Shuffle, and Crossover Language Operations}.
+\href{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2} (2026).
+\bibitem{MZH} H. Ma, W. Zhang and C. E. Hughes. \emph{Block-exchange
+descent for insertion: commuting projections and minimum masks}.
+\href{https://arxiv.org/abs/2610.39941v2}{arXiv:2610.39941v2} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,68 @@
+Singleton.Blocks (55 theorem declarations)
+NoGap.Words (17 theorem declarations)
+NoGap.Weave (19 theorem declarations)
+checked Hughes.Gap.Shape.all_one with [propext, Quot.sound]
+NoGap.Shape (18 theorem declarations)
+NoGap.Probe (9 theorem declarations)
+NoGap.Unary (6 theorem declarations)
+NoGap.Terminal (19 theorem declarations)
+checked Hughes.Gap.through_three with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.stabilization with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.Stalled.shape with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.two_iff with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.no_gap_two with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.all_one_iff with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.stalled_iff with [propext, Quot.sound, Classical.choice]
+NoGap.Classification (17 theorem declarations)
+NoGap.Drops (18 theorem declarations)
+checked Hughes.Gap.lower with [propext, Quot.sound]
+NoGap.Lower (7 theorem declarations)
+checked Hughes.Gap.Weave.upper with [propext, Quot.sound]
+NoGap.Upper (9 theorem declarations)
+checked Hughes.Gap.Weave.capacity with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.source_bound with [Classical.choice, propext, Quot.sound]
+NoGap.Capacity (11 theorem declarations)
+checked Hughes.Gap.aligned_witness with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.aligned_interval with [Classical.choice, propext, Quot.sound]
+NoGap.Aligned (16 theorem declarations)
+NoGap.Mask (31 theorem declarations)
+NoGap.Cost (8 theorem declarations)
+NoGap.Slides (3 theorem declarations)
+NoGap.Apart (13 theorem declarations)
+checked Hughes.Gap.buffer with [propext, Quot.sound]
+NoGap.Buffer (3 theorem declarations)
+checked Hughes.Gap.Same.split with [propext, Quot.sound]
+NoGap.Rigid (8 theorem declarations)
+checked Hughes.Gap.slide_transfer with [Classical.choice, propext, Quot.sound]
+NoGap.Transfer (6 theorem declarations)
+checked Hughes.Gap.apart_interval with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.one_common_interval with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.adjacent_bound with [propext, Quot.sound, Classical.choice]
+NoGap.Interval (14 theorem declarations)
+checked Hughes.Gap.two_runs_interval with [Classical.choice, propext, Quot.sound]
+NoGap.TwoRuns (2 theorem declarations)
+checked Hughes.Gap.rigid_cuts_iff with [Classical.choice, propext, Quot.sound]
+NoGap.Converse (1 theorem declarations)
+checked Hughes.Gap.terminal_bound with [propext, Classical.choice, Quot.sound]
+NoGap.Expansion (26 theorem declarations)
+NoGap.ExpansionBound (9 theorem declarations)
+NoGap.Tails (4 theorem declarations)
+checked Hughes.Gap.initial_interval with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.terminal_witness with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.terminal_interval with [Classical.choice, propext, Quot.sound]
+NoGap.Marker (10 theorem declarations)
+checked Hughes.Gap.jump_family with [propext, Quot.sound]
+checked Hughes.Gap.adjacent_jump with [propext, Quot.sound]
+NoGap.Jump (11 theorem declarations)
+checked Hughes.Gap.base_terminal_bound with [propext, Classical.choice, Quot.sound]
+NoGap.DualUpper (20 theorem declarations)
+NoGap.DualBound (13 theorem declarations)
+NoGap.DualWitness (4 theorem declarations)
+NoGap.DualTail (8 theorem declarations)
+checked Hughes.Gap.dual_witness with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.base_initial_interval with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.base_terminal_interval with [Classical.choice, propext, Quot.sound]
+NoGap.Dual (12 theorem declarations)
+NoGap (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+427 theorem declarations passed, including 32 principal claims

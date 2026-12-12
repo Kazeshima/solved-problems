@@ -1,0 +1,10 @@
+name = "hughes_singleton_no_gap"
+version = "0.1.0"
+defaultTargets = ["NoGap"]
+
+[[require]]
+name = "hughes_singleton_insertion"
+path = "../hughes-singleton-insertion"
+
+[[lean_lib]]
+name = "NoGap"

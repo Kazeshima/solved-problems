@@ -1,0 +1,10 @@
+Alphabet 01, total length 0..10, both empty sources allowed
+  20481 ordered pairs   1398101 masks   319379 outputs across pairs
+  12437 transition-disjoint pairs   748080 adjacent exchanges
+  2201 pairs with at most two runs each   13172 pairs with an endpoint marker
+Alphabet 012, total length 0..8, both empty sources allowed
+  83653 ordered pairs   2015539 masks   1019515 outputs across pairs
+  66787 transition-disjoint pairs   2019189 adjacent exchanges
+  5173 pairs with at most two runs each   52620 pairs with an endpoint marker
+Aligned exponents 0..4   625 pairs   10575 outputs
+Adjacent jumps n = 0..30   all degree pairs (1, n+1) verified
