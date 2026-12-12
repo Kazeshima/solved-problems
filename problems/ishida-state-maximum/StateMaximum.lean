@@ -1,3 +1,5 @@
+-- Audit.lean and Replay.lean also check the entire companion library.
+import StableMatching
 import StateMaximum.High
 import StateMaximum.Residual
 import StateMaximum.Compressed
