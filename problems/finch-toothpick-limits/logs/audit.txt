@@ -1,0 +1,182 @@
+Finch.Lattice (17 theorem declarations)
+checked Finch.Lattice.generation_color with [propext, Quot.sound]
+Finch.Generation (10 theorem declarations)
+Finch.Midpoint (8 theorem declarations)
+checked Finch.Lattice.step_union with [propext, Quot.sound, Classical.choice]
+Finch.Split (4 theorem declarations)
+checked Finch.Lattice.doubling with [propext, Quot.sound, Classical.choice]
+Finch.Doubling (11 theorem declarations)
+checked Finch.Lattice.has_parent with [propext, Classical.choice, Quot.sound]
+Finch.Parents (7 theorem declarations)
+checked Finch.Lattice.incidence with [propext, Quot.sound, Classical.choice]
+Finch.Incidence (6 theorem declarations)
+checked Finch.Lattice.count_odd with [propext, Quot.sound, Classical.choice]
+checked Finch.Lattice.same_degree with [propext, Quot.sound, Classical.choice]
+checked Finch.Lattice.count_even with [propext, Quot.sound, Classical.choice]
+Finch.Degree (22 theorem declarations)
+checked Finch.ulam_rule with [propext, Quot.sound, Classical.choice]
+checked Finch.square_degree with [Quot.sound, propext, Classical.choice]
+Finch.Square (21 theorem declarations)
+checked Finch.A_scale with [propext, Quot.sound, Classical.choice]
+checked Finch.profile with [propext, Quot.sound, Classical.choice]
+Finch.Digital (32 theorem declarations)
+checked Finch.weight_bound with [propext, Quot.sound, Classical.choice]
+checked Finch.A_block with [propext, Quot.sound, Classical.choice]
+Finch.Blocks (28 theorem declarations)
+Toothpick.Ordinary (32 theorem declarations)
+Toothpick.Front (39 theorem declarations)
+checked Toothpick.ordinary_eq with [propext, Classical.choice, Quot.sound]
+Toothpick.Straight (29 theorem declarations)
+Dyadic.Core (47 theorem declarations)
+Dyadic.State (37 theorem declarations)
+Dyadic.Upper (57 theorem declarations)
+Dyadic.Lower (39 theorem declarations)
+Dyadic.Junction (27 theorem declarations)
+Dyadic.Freeze (33 theorem declarations)
+Dyadic.Side (61 theorem declarations)
+checked Sieve.power with [propext]
+Dyadic.Power (19 theorem declarations)
+checked Finch.toothpick_count with [Quot.sound, propext, Classical.choice]
+Finch.Centers (21 theorem declarations)
+checked Finch.sites_card with [Quot.sound, propext, Classical.choice]
+Finch.Reflect (17 theorem declarations)
+Finch.Maps (23 theorem declarations)
+checked Finch.quad_size with [propext, Quot.sound, Classical.choice]
+checked Finch.quad_union with [propext, Quot.sound, Classical.choice]
+Finch.Quad (14 theorem declarations)
+checked Finch.T_recur with [propext, Quot.sound, Classical.choice]
+checked Finch.T_double with [Quot.sound, propext, Classical.choice]
+checked Finch.toothpick_rec with [propext, Quot.sound, Classical.choice]
+Finch.Recurrence (29 theorem declarations)
+checked Finch.toothpick_profile with [Quot.sound, propext, Classical.choice]
+checked Finch.B_pow with [Quot.sound, propext, Classical.choice]
+checked Finch.B_block with [propext, Quot.sound, Classical.choice]
+Finch.Shifted (17 theorem declarations)
+checked Finch.toothpick_drift with [propext, Quot.sound, Classical.choice]
+checked Finch.Cascade.compare with [propext, Quot.sound]
+Finch.Cascade (32 theorem declarations)
+checked Finch.mass_cascade with [propext, Quot.sound, Classical.choice]
+Finch.Mass (30 theorem declarations)
+Finch.Cyclic (15 theorem declarations)
+checked Finch.Cascade.window with [propext, Classical.choice, Quot.sound]
+checked Finch.Cascade.wrap with [propext, Classical.choice, Quot.sound]
+Finch.Tail (27 theorem declarations)
+checked Finch.Lattice.digital with [propext, Quot.sound, Classical.choice]
+checked Finch.weight_formula with [propext, Quot.sound, Classical.choice]
+checked Finch.A_mass with [propext, Quot.sound, Classical.choice]
+Finch.Universal (15 theorem declarations)
+checked Finch.Frame.degree with [propext, Quot.sound, Classical.choice]
+Finch.Frame (29 theorem declarations)
+checked Finch.twisted_count with [propext, Quot.sound, Classical.choice]
+checked Finch.cubic_formula with [propext, Quot.sound, Classical.choice]
+Finch.Cubic (18 theorem declarations)
+checked Finch.shifted_error with [propext, Quot.sound, Classical.choice]
+checked Finch.Cascade.tail_scale with [propext, Classical.choice, Quot.sound]
+checked Finch.Cascade.modulus with [propext, Quot.sound, Classical.choice]
+checked Finch.A_le_B with [propext, Quot.sound, Classical.choice]
+Finch.Modulus (23 theorem declarations)
+Finch.Normalized (9 theorem declarations)
+checked Finch.Cascade.profile_error with [propext, Quot.sound, Classical.choice]
+checked Finch.Cascade.uniform with [propext, Quot.sound, Classical.choice]
+Finch.Drift (3 theorem declarations)
+checked Finch.avg_square with [propext, Quot.sound, Classical.choice]
+Finch.Average (14 theorem declarations)
+checked Finch.coupled with [propext, Quot.sound, Classical.choice]
+Finch.Coupling (14 theorem declarations)
+checked Finch.deficit with [propext, Quot.sound, Classical.choice]
+Finch.Deficit (13 theorem declarations)
+Finch.PowerBound (7 theorem declarations)
+checked Finch.uniform_upper with [propext, Quot.sound, Classical.choice]
+checked Finch.uniform_lower with [propext, Quot.sound, Classical.choice]
+Finch.Uniform (6 theorem declarations)
+checked Finch.peak_estimate with [propext, Quot.sound, Classical.choice]
+Finch.Peak (9 theorem declarations)
+checked Finch.peak_error with [propext, Quot.sound, Classical.choice]
+Finch.Variance (7 theorem declarations)
+checked Finch.peak_relative with [propext, Quot.sound, Classical.choice]
+Finch.RelPeak (9 theorem declarations)
+checked Finch.peak_limit with [Quot.sound, propext, Classical.choice]
+Finch.PeakLimit (1 theorem declarations)
+checked Finch.first_phase with [propext, Quot.sound, Classical.choice]
+checked Finch.tail_sum with [propext, Quot.sound, Classical.choice]
+checked Finch.complement with [propext, Quot.sound]
+checked Finch.second_phase with [propext, Quot.sound, Classical.choice]
+Finch.Fluctuations (16 theorem declarations)
+checked Finch.sample_eq with [propext, Quot.sound, Classical.choice]
+Finch.Cover (11 theorem declarations)
+checked Finch.global_lower with [propext, Quot.sound, Classical.choice]
+checked Finch.cut_sound with [propext, Quot.sound, Classical.choice]
+Finch.Lower (11 theorem declarations)
+checked Finch.locate_sound with [propext, Quot.sound, Classical.choice]
+Finch.Locator (10 theorem declarations)
+Finch.Prefix (18 theorem declarations)
+Finch.Quarter (25 theorem declarations)
+checked Finch.step_test with [propext, Quot.sound, Classical.choice]
+Finch.Support (18 theorem declarations)
+checked Finch.greedy_eq with [propext, Quot.sound, Classical.choice]
+Finch.Greedy (12 theorem declarations)
+checked Finch.Winner.support with [propext, Quot.sound, Classical.choice]
+Finch.Objective (8 theorem declarations)
+checked Finch.Winner.odd with [propext, Quot.sound, Classical.choice]
+checked Finch.ulam_odd with [propext, Quot.sound, Classical.choice]
+Finch.Odd (14 theorem declarations)
+checked Finch.round_down with [propext, Quot.sound, Classical.choice]
+Finch.Witness (6 theorem declarations)
+checked Finch.candidates_length with [propext]
+checked Finch.Winner.candidate with [propext, Quot.sound, Classical.choice]
+Finch.Candidates (5 theorem declarations)
+Finch.SearchGrid (4 theorem declarations)
+checked Finch.gridSearch_spec with [propext, Quot.sound, Classical.choice]
+checked Finch.gridSearch_nonempty with [propext, Quot.sound, Classical.choice]
+checked Finch.gridSearch_U with [propext, Quot.sound, Classical.choice]
+Finch.Searcher (6 theorem declarations)
+Finch.Rounding (2 theorem declarations)
+checked Finch.gap_limit with [Quot.sound, propext, Classical.choice]
+checked Finch.scale_gap with [propext, Quot.sound, Classical.choice]
+Finch.Gap (7 theorem declarations)
+checked Finch.T_limit with [Quot.sound, propext, Classical.choice]
+checked Finch.U_limit with [Quot.sound, propext, Classical.choice]
+checked Finch.U_liminf with [propext, Quot.sound, Classical.choice]
+checked Finch.difference_limit with [Quot.sound, propext, Classical.choice]
+checked Finch.T_liminf with [propext, Quot.sound, Classical.choice]
+checked Finch.finch with [propext, Quot.sound, Classical.choice]
+Finch.Limits (10 theorem declarations)
+checked Finch.grid_interval with [propext, Quot.sound, Classical.choice]
+checked Finch.effective with [propext, Quot.sound, Classical.choice]
+Finch.Computable (3 theorem declarations)
+checked Finch.strict_min with [propext, Quot.sound, Classical.choice]
+Finch.Strict (4 theorem declarations)
+checked Finch.interval_of_certificate with [propext, Quot.sound, Classical.choice]
+Finch.Bounds (3 theorem declarations)
+checked Finch.digits_U with [propext, Quot.sound, Classical.choice]
+checked Finch.upperCheck with [propext]
+checked Finch.digits with [propext, Quot.sound, Classical.choice]
+checked Finch.lowerCheck with [propext]
+Finch.Digits (8 theorem declarations)
+checked Finch.sampleCheck with [propext, Quot.sound, Classical.choice]
+checked Finch.location with [propext, Quot.sound, Classical.choice]
+checked Finch.location_natural with [propext, Quot.sound, Classical.choice]
+checked Finch.locationCheck with [propext]
+checked Finch.witness_above with [propext, Quot.sound, Classical.choice]
+Finch.Location (7 theorem declarations)
+Finch.Minimizers (4 theorem declarations)
+checked Finch.toothpick_positions with [propext, Quot.sound, Classical.choice]
+checked Finch.ulam_positions with [propext, Quot.sound, Classical.choice]
+Finch.Positions (5 theorem declarations)
+checked Finch.U_limsup with [propext, Quot.sound, Classical.choice]
+checked Finch.T_limsup with [propext, Quot.sound, Classical.choice]
+Finch.Maximum (9 theorem declarations)
+Finch.Density (9 theorem declarations)
+checked Finch.joint_iff with [propext, Quot.sound, Classical.choice]
+Finch.Joint (4 theorem declarations)
+checked Finch.ratio with [Quot.sound, propext, Classical.choice]
+Finch.Ratio (7 theorem declarations)
+checked Finch.mean_pow with [propext, Quot.sound, Classical.choice]
+checked Finch.mean_liminf with [propext, Quot.sound, Classical.choice]
+Finch.Mean (9 theorem declarations)
+checked Finch.ties₈ with [propext, Quot.sound, Classical.choice]
+checked Finch.ties₄ with [propext, Quot.sound, Classical.choice]
+Finch.Ties (6 theorem declarations)
+Finch (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+1249 theorem declarations passed, including 102 principal claims

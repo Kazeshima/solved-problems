@@ -1,0 +1,1109 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{rust}{HTML}{9B412C}
+\definecolor{pale}{HTML}{E8F0F2}
+\definecolor{sea}{HTML}{8FCBC7}
+\definecolor{gold}{HTML}{F4D597}
+\definecolor{coral}{HTML}{EBAE99}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={Toothpicks and live cells at the same scale},
+pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ee}[1]{\href{https://oeis.org/A#1}{A#1}}
+\newcommand{\sect}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lf}[1]{\lfloor #1\rfloor}
+\newcommand{\clp}[2]{[#1]_{#2}}
+\newcommand{\ttx}[1]{\text{\normalfont#1}}
+\linespread{1.17}
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{1.22em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{TOOTHPICKS AND LIVE CELLS}{\textcolor{ink}{\small TOOTHPICKS AND LIVE CELLS AT THE SAME SCALE}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Toothpicks and live cells\\[2pt]
+  at the same scale}
+\end{center}
+\begin{abstract}
+We answer a question of Finch about the toothpick sequence and
+the Ulam--Warburton cellular automaton. Their totals are asymptotic
+in ratio 1 to 2, even though neither has a limiting quadratic density.
+We obtain a first-order equivalent for the maximum discrepancy and
+a polynomial-time algorithm for the common normalized lower limit.
+A separate argument identifies each minimizing position by its
+binary digits and proves it transcendental. Lean~4 verifies the main
+comparison, the discrepancy equivalent, the finite search and numerical
+bounds from the two growth rules.
+\end{abstract}
+
+\section{Finch's question}
+
+Start at stage one with one vertical toothpick. At every later stage
+center a perpendicular toothpick of the same length at each exposed
+endpoint, simultaneously. An endpoint is exposed if it touches
+no other toothpick. Write $T(n)$ for the total at stage $n$.
+In the Ulam--Warburton process the seed is one live square on
+the square grid. A dead square becomes live when exactly one of
+its four edge neighbors is live. Updates are simultaneous. Write
+$U(n)$ for the total. Both rules retain old objects, and both totals
+are zero at stage zero. The sequences are \ee{139250} and \ee{147562}.
+
+Let $\wt(j)$ count the ones in the base-two expansion of $j$, including
+$\wt(0)=0$. Put
+\[
+  A(n)=\sum_{0\le j<n}3^{\wt(j)},\qquad
+  \mu=\inf_{n\ge1}\frac{A(n)}{n^2},\qquad c=\frac23\mu .
+\]
+
+\begin{theorem}\label{main}
+As $n\to\infty$ we have $U(n)/T(n)\to2$. The set of joint
+accumulation points of $(T(n)/n^2,U(n)/n^2)$ is the closed segment
+$\{(x,2x): c\le x\le 2/3\}$. In particular
+\[
+ \liminf_{n\to\infty}\frac{U(n)}{n^2}
+  =2\liminf_{n\to\infty}\frac{T(n)}{n^2}
+  =2c .
+\]
+\end{theorem}
+
+Finch asked for this last equality in 2015 \cite[p.~2]{Finch}.
+He credits Robert Price with checking it to high precision.
+\newpage
+\section{Quantitative results}
+
+For $n\ge1$ put $B(n)=(3T(n)-1)/2$ and set $B(0)=0$.
+The known identity $4A(n)=3U(n)+1$ gives
+\[
+ 2T(n)-U(n)=1+\frac43\bigl(B(n)-A(n)\bigr),\qquad n\ge1 .
+\]
+Measure the error by $M_r=\max_{0\le n\le2^r}(B(n)-A(n))$.
+For integer $t\ge0$ let
+\[
+ L_r(t)=A(2^r)-A\bigl(\max(2^r-t,0)\bigr),\qquad
+ \alpha=\log_2(4/3).
+\]
+\begin{theorem}\label{peak}
+We have $B\ge A$ and
+\[
+ M_r=L_r(\lf{r/3})+O(3^r r^{\alpha/2})
+       \sim L_r(\lf{r/3})\asymp 3^r r^\alpha .
+\]
+The ratio $M_r/(3^r r^\alpha)$ does not converge.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=12.4cm,y=1.68cm,font=\small]
+\foreach \y/\v in {0.5/0.45,1/0.50,1.5/0.55,2/0.60,2.5/0.65}{
+  \draw[black!14] (0,\y)--(1,\y);
+  \node[left] at (0,\y) {\v};
+}
+\foreach \x/\v in {0/1,0.25/1.25,0.5/1.5,0.75/1.75,1/2}{
+ \draw[black!40] (\x,0.2)--(\x,0.26);
+ \node[below] at (\x,0.2) {\v};
+}
+\draw[black!40] (0,2.8)--(0,0.26)--(1,0.26);
+\draw[ink,thick] plot coordinates {(0.00000,2.6666) (0.00781,2.5648) (0.01563,2.4678) (0.02344,2.3729) (0.03125,2.2870) (0.03906,2.1962)
+(0.04688,2.1141) (0.05469,2.0337) (0.06250,1.9745) (0.07031,1.8908) (0.07813,1.8152) (0.08594,1.7412)
+(0.09375,1.6870) (0.10156,1.6157) (0.10938,1.5636) (0.11719,1.5125) (0.12500,1.5143) (0.13281,1.4414)
+(0.14063,1.3755) (0.14844,1.3110) (0.15625,1.2641) (0.16406,1.2018) (0.17188,1.1567) (0.17969,1.1123)
+(0.18750,1.1153) (0.19531,1.0564) (0.20313,1.0137) (0.21094,0.9717) (0.21875,0.9747) (0.22656,0.9335)
+(0.23438,0.9361) (0.24219,0.9383) (0.25000,1.0666) (0.25781,1.0062) (0.26563,0.9514) (0.27344,0.8976)
+(0.28125,0.8582) (0.28906,0.8061) (0.29688,0.7679) (0.30469,0.7304) (0.31250,0.7316) (0.32031,0.6821)
+(0.32813,0.6458) (0.33594,0.6101) (0.34375,0.6114) (0.35156,0.5763) (0.35938,0.5774) (0.36719,0.5781)
+(0.37500,0.6831) (0.38281,0.6361) (0.39063,0.6012) (0.39844,0.5668) (0.40625,0.5662) (0.41406,0.5324)
+(0.42188,0.5316) (0.42969,0.5306) (0.43750,0.6250) (0.44531,0.5909) (0.45313,0.5885) (0.46094,0.5859)
+(0.46875,0.6748) (0.47656,0.6708) (0.48438,0.7564) (0.49219,0.8399) (0.50000,1.1851) (0.50781,1.1332)
+(0.51563,1.0852) (0.52344,1.0379) (0.53125,1.0007) (0.53906,0.9546) (0.54688,0.9185) (0.55469,0.8828)
+(0.56250,0.8746) (0.57031,0.8307) (0.57813,0.7962) (0.58594,0.7622) (0.59375,0.7545) (0.60156,0.7211)
+(0.60938,0.7136) (0.61719,0.7059) (0.62500,0.7731) (0.63281,0.7317) (0.64063,0.6990) (0.64844,0.6667)
+(0.65625,0.6588) (0.66406,0.6271) (0.67188,0.6193) (0.67969,0.6115) (0.68750,0.6730) (0.69531,0.6415)
+(0.70313,0.6331) (0.71094,0.6247) (0.71875,0.6832) (0.72656,0.6740) (0.73438,0.7306) (0.74219,0.7860)
+(0.75000,1.0340) (0.75781,0.9929) (0.76563,0.9594) (0.77344,0.9263) (0.78125,0.9143) (0.78906,0.8818)
+(0.79688,0.8700) (0.80469,0.8583) (0.81250,0.9068) (0.82031,0.8747) (0.82813,0.8628) (0.83594,0.8508)
+(0.84375,0.8970) (0.85156,0.8846) (0.85938,0.9295) (0.86719,0.9734) (0.87500,1.1852) (0.88281,1.1515)
+(0.89063,1.1367) (0.89844,1.1219) (0.90625,1.1617) (0.91406,1.1466) (0.92188,1.1852) (0.92969,1.2229)
+(0.93750,1.4179) (0.94531,1.4006) (0.95313,1.4353) (0.96094,1.4692) (0.96875,1.6555) (0.97656,1.6868)
+(0.98438,1.8681) (0.99219,2.0464) (1.00000,2.6666) };
+\draw[rust,thick] plot coordinates {(0.00000,2.6669) (0.00781,2.5663) (0.01563,2.4704) (0.02344,2.3790) (0.03125,2.2896) (0.03906,2.2044)
+(0.04688,2.1278) (0.05469,2.0549) (0.06250,1.9770) (0.07031,1.8986) (0.07813,1.8281) (0.08594,1.7632)
+(0.09375,1.7015) (0.10156,1.6511) (0.10938,1.6155) (0.11719,1.5763) (0.12500,1.5165) (0.13281,1.4483)
+(0.14063,1.3870) (0.14844,1.3306) (0.15625,1.2771) (0.16406,1.2335) (0.17188,1.2031) (0.17969,1.1713)
+(0.18750,1.1277) (0.19531,1.0865) (0.20313,1.0595) (0.21094,1.0410) (0.21875,1.0341) (0.22656,1.0546)
+(0.23438,1.0933) (0.24219,1.1054) (0.25000,1.0684) (0.25781,1.0118) (0.26563,0.9608) (0.27344,0.9136)
+(0.28125,0.8688) (0.28906,0.8320) (0.29688,0.8058) (0.30469,0.7786) (0.31250,0.7417) (0.32031,0.7068)
+(0.32813,0.6834) (0.33594,0.6671) (0.34375,0.6603) (0.35156,0.6761) (0.35938,0.7070) (0.36719,0.7174)
+(0.37500,0.6923) (0.38281,0.6586) (0.39063,0.6355) (0.39844,0.6188) (0.40625,0.6108) (0.41406,0.6235)
+(0.42188,0.6513) (0.42969,0.6675) (0.43750,0.6677) (0.44531,0.6793) (0.45313,0.7147) (0.46094,0.7685)
+(0.46875,0.8560) (0.47656,0.9929) (0.48438,1.1355) (0.49219,1.2046) (0.50000,1.1864) (0.50781,1.1371)
+(0.51563,1.0917) (0.52344,1.0490) (0.53125,1.0081) (0.53906,0.9728) (0.54688,0.9452) (0.55469,0.9168)
+(0.56250,0.8818) (0.57031,0.8481) (0.57813,0.8228) (0.58594,0.8026) (0.59375,0.7893) (0.60156,0.7921)
+(0.60938,0.8061) (0.61719,0.8055) (0.62500,0.7797) (0.63281,0.7478) (0.64063,0.7236) (0.64844,0.7041)
+(0.65625,0.6909) (0.66406,0.6929) (0.67188,0.7059) (0.67969,0.7107) (0.68750,0.7040) (0.69531,0.7058)
+(0.70313,0.7250) (0.71094,0.7578) (0.71875,0.8155) (0.72656,0.9096) (0.73438,1.0083) (0.74219,1.0544)
+(0.75000,1.0397) (0.75781,1.0068) (0.76563,0.9806) (0.77344,0.9586) (0.78125,0.9421) (0.78906,0.9387)
+(0.79688,0.9450) (0.80469,0.9442) (0.81250,0.9337) (0.82031,0.9305) (0.82813,0.9425) (0.83594,0.9664)
+(0.84375,1.0120) (0.85156,1.0895) (0.85938,1.1718) (0.86719,1.2126) (0.87500,1.2102) (0.88281,1.2036)
+(0.89063,1.2112) (0.89844,1.2301) (0.90625,1.2692) (0.91406,1.3389) (0.92188,1.4186) (0.92969,1.4764)
+(0.93750,1.5227) (0.94531,1.5946) (0.95313,1.7029) (0.96094,1.8505) (0.96875,2.0637) (0.97656,2.3358)
+(0.98438,2.5737) (0.99219,2.6797) (1.00000,2.6667) };
+\draw[rust,very thick] (0.32,2.9)--(0.39,2.9);
+\node[right] at (0.39,2.9) {$T(n)/n^2$};
+\draw[ink,very thick] (0.62,2.9)--(0.69,2.9);
+\node[right] at (0.69,2.9) {$U(n)/(2n^2)$};
+\end{tikzpicture}
+
+\small Two finite profiles against $n/128$, for $128\le n\le256$.
+\end{center}
+
+\begin{theorem}\label{algorithm}
+On $2^r\le n<2^{r+1}$, every minimizer of either $U(n)/n^2$ or
+$A(n)/n^2$ is odd. A common list of at most $(r+1)^2+1$ integers
+suffices to find all ties for both objectives. The search gives
+a polynomial-time algorithm for approximating $c$ to any prescribed
+number of bits.
+\end{theorem}
+
+Section~\ref{digits} gives the first 101 decimal places of $c$.
+It also confines all limiting positions of block minima of either
+process to a single interval of width $10^{-100}$.
+\newpage
+\section{Earlier work and a short comparison}\label{short}
+
+Applegate, Pol and Sloane \cite{APS} give the toothpick recursion
+in Corollary~3, the upper limit in Theorem~5 and the binary formula
+for live cells in Theorem~6. Their equation~(33) gives the corresponding
+formula in dimension $d$. Their Section~5 reports Beno\^it Jubin's
+observations of the limiting graph and its minimum near
+$(0.427451,0.4513058)$, with horizontal coordinate $n/2^r-1$.
+James Coe \cite{OEIS} later suggested a biased coin distribution to
+describe the shape. We quantify that connection in
+Section~\ref{shape}. The two numerical constants are recorded in
+\ee{195853} and \ee{261313}.
+
+Here is a short way to see the factor two using only the recurrences.
+Write $N=2^r$. Both profiles are nondecreasing. They have
+\[
+ A(N)=B(N)=4^r,\quad
+ \begin{aligned}
+ A(N+j)&=4^r+3A(j),\\
+ B(N+j)&=4^r+2B(j)+B(j+1)
+ \end{aligned}
+ \qquad(0<j<N).
+\]
+The formula for $A$ holds also at $j=0,N$. The shift by one is
+the only difference within the block. The function $A$ has increments
+$3^{\wt(j)}$ at $j$, bounded by $3^r$ for $0\le j<N$.
+Subtracting the formulas and writing $D=B-A$ gives
+\[
+ D(N+j)=2D(j)+D(j+1)+3^{\wt(j)} .
+\]
+Thus $D\ge0$, $M_0=0$ and $M_{r+1}\le3M_r+3^r$.
+Consequently $M_r\le r3^{r-1}$ for $r\ge1$.
+This is $o(4^r)$. Comparing $n$ to the nearest powers of two now
+gives $2T(n)-U(n)=o(n^2)$. As $A(n)\ge4^r$ for $n\ge2^r$,
+both totals on $[2^r,2^{r+1})$ are bounded below by a positive
+constant times $n^2$. The ratio and the lower-limit equality follow.
+
+The short bound overestimates the maximum by an unbounded
+factor. Sections~\ref{drift}--\ref{terminal} sharpen it for a much
+larger family of recurrences. Sections~\ref{coupling}--\ref{peakproof}
+determine the leading term for the particular shift above.
+First we derive the discrete formulas from the local growth rules.
+\newpage
+\section{Live cells beyond the square grid}\label{group}
+
+Let $G$ be an abelian group with injective doubling. Take a finite
+set of directions $D=-D$ of size $q+1\ge2$. Assume
+\begin{itemize}
+\item the classes of $d,e\in D$ in $G/2G$ coincide only if $d=\pm e$,
+\item a two-coloring of $G$ is zero on $2G$ and changes color on
+every step by a direction in $D$.
+\end{itemize}
+The neighbors of $x$ are the $x+d$ with $d\in D$. In particular
+$0\notin D$. Let $P(S)$ keep $S$ and add all points with exactly
+one neighbor in $S$. Use zero-based time $S_0=\{0\}$,
+$S_{i+1}=P(S_i)$, so the count at stage $n\ge1$ is
+$U_D(n)=|S_{n-1}|$.
+
+Points born together are nonadjacent. Indeed a point born at time
+$i+1$ has a unique older neighbor, born at $i$. For $i>0$ an
+earlier birth of this neighbor would have forced the point itself
+to appear by $i$. Thus birth time modulo two agrees with color.
+
+For a finite set $S$ write $2S=\{2x:x\in S\}$ and
+$E(S)=\{2x+d:x\in S,\ d\in D\}$.
+A midpoint $2x+d$ in $E(S)$ has as possible sources just $x,x+d$.
+In fact $2x+d=2y+e$ implies $e=d$ or $e=-d$, and injective
+doubling then gives $y=x$ or $y=x+d$, respectively.
+Doubled points and midpoints have opposite colors.
+
+\begin{lemma}\label{step}
+For $V\subseteq S$ with $S\setminus V$ independent,
+\[
+ P(2S\cup E(V))=2\bigl(S\cup P(V)\bigr)\cup E(S).
+\]
+\end{lemma}
+\begin{proof}
+For $x\notin S$, the neighbor $2x+d$ of $2x$ is present exactly
+when $x+d\in V$. This gives the doubled points. A midpoint in
+$E(S)\setminus E(V)$ has one source in $S\setminus V$ and cannot
+have two by independence. Only doubled sources can contribute live
+neighbors there, so it is added.
+
+Conversely, an added point $z$ adjacent to a doubled point lies
+in $E(S)$. If $z+d=2y+e$ with $y\in V$, then
+$z-e=2y-d$ is also a live neighbor. Uniqueness forces $d=-e$,
+whence $z=2(y+e)$. This exhausts the possibilities.
+\end{proof}
+\newpage
+\begin{theorem}\label{digital}
+Under the hypotheses of Section~\ref{group}, for $n\ge1$ we have
+\[
+ q\,U_D(n)+1=(q+1)A_q(n),\qquad
+ A_q(n)=\sum_{0\le j<n}q^{\wt(j)} .
+\]
+\end{theorem}
+\begin{proof}
+Alternating the cases $(S,V)=(S_i,S_i)$ and $(S_{i+1},S_i)$ of
+Lemma~\ref{step}, starting with $S_1=2S_0\cup E(S_0)$, gives
+\[
+ S_{2i+1}=2S_i\cup E(S_i),\qquad
+ S_{2i+2}=2S_{i+1}\cup E(S_i).
+\]
+To count midpoints, start with $(q+1)|S_i|$ choices of a source
+and direction. A midpoint occurs twice precisely for an edge with
+both ends in $S_i$. Orient these edges from younger to older.
+Every point other than the seed has one outgoing edge, and
+none joins points of the same age. Hence there are $|S_i|-1$
+duplicates and $|E(S_i)|=q|S_i|+1$.
+
+It follows for $n\ge1$ that
+\[
+ \begin{aligned}
+ U_D(2n)&=(q+1)U_D(n)+1,\\
+ U_D(2n+1)&=qU_D(n)+U_D(n+1)+1 .
+ \end{aligned}
+\]
+Grouping the binary summands in pairs yields
+$A_q(2n)=(q+1)A_q(n)$ and
+$A_q(2n+1)=qA_q(n)+A_q(n+1)$.
+The identity follows by strong induction from $n=1$.
+\end{proof}
+
+\paragraph{Examples.}
+In $\Z^d$, select distinct binary vectors of odd Hamming weight
+and take both signs of each vector. The parity of the sum of
+coordinates is a valid coloring, and reduction modulo two separates
+the selected vectors. Choosing the $d$ coordinate vectors gives
+$q=2d-1$. Choosing the three coordinate vectors and $(1,1,1)$
+in $\Z^3$ gives exactly the same counts as the four coordinate
+vectors in $\Z^4$. Here the three-dimensional graph has
+a dependence among four directions.
+
+For the square grid $q=3$, $A=A_3$. Separating a leading bit
+gives $A_q(2^r+j)=(q+1)^r+qA_q(j)$ for $0\le j\le2^r$.
+\newpage
+\section{Counting toothpick centers}\label{sticks}
+
+We use length two with the first center at the origin. Write $C_n$
+for the set of occupied centers at stage $n$. Orientation is vertical
+at even $x+y$ and horizontal at odd $x+y$ by induction on births.
+For a vacant point of even parity the two possible incident endpoints
+come from centers $(x\pm1,y)$, and for odd parity from $(x,y\pm1)$.
+Exactly one must be present. With integer coordinates these incidence
+tests include every possible contact with an endpoint.
+
+The following derivation of the recurrence in \cite[Cor.~3]{APS}
+uses the spatial dissection proved in \cite{rect}. Let $Q_n$ and
+$H_n$ be the portions of $C_n$ in $x,y>0$ and $y>0$, respectively.
+By symmetry, only the origin and $(0,\pm1)$ can appear on the axes,
+at stages 1 and 2. Indeed the two predecessors of any other potential
+axis center are either paired by reflection or lie on the axis,
+where induction leaves only those three centers. Consequently
+\[
+ \begin{aligned}
+ T(n)&=4|Q_n|+2[n\ge2]+[n\ge1],\\
+ |H_n|&=2|Q_n|+[n\ge2].
+ \end{aligned}
+\]
+Here and below brackets around a condition give its indicator.
+
+Let $k$ be a power of two, $0\le j\le2k$ and $b=\min(j+1,2k)$.
+In this notation the dissection is the disjoint union
+\[
+ Q_{2k+j}=Q_{2k}\ \sqcup\ u(H_j)\ \sqcup\ v(Q_b)\
+                \sqcup\ \{(k,k): j\ge1\},
+\]
+where $u(x,y)=(k+x,k+y)$ and $v(x,y)=(k-1+y,k-x)$.
+The old centers have $x<k$, $y\le k$. The translated set lies
+above $y=k$, and the turned set lies in $x\ge k$, $y<k$.
+At $j=2k$ the turned piece uses stage $2k$ since the next center
+in the positive quadrant is outside its source strip.
+Substituting the two cardinality formulas gives
+\[
+ T(2k+j)+1=T(2k)+2T(j)+T(b).
+\]
+In particular $T(4k)+1=4T(2k)$. Together with $T(1)=1$,
+$T(2)=3$, this proves $3T(2^r)=2\cdot4^r+1$. The axis count
+also proves that $T(n)$ is odd for $n\ge1$, so $B$ is integral.
+Substitution yields the shifted recursion of Section~\ref{short}.
+\newpage
+\section{Variable shifts in binary recurrences}\label{drift}
+
+Fix $q\ge1$ integral and let $a=A_q$, $d=q+1$. Suppose
+$f$ is a sequence of nonnegative integers with $f(0)=0$,
+$f(1)=1$. At each level $r\ge0$ allow an arbitrary integer
+$h_r\ge0$. Require only that, for $N=2^r$ and $0\le j\le N$,
+\begin{equation}\label{band}
+ d^r+q f\bigl((j-h_r)_+\bigr)
+ \le f(N+j)
+ \le d^r+qf\bigl(\min(j+h_r,N)\bigr).
+\end{equation}
+Here $x_+=\max(x,0)$. We impose no separate monotonicity on $f$.
+For example, the expression between the bounds can depend on the
+argument and the level. Let $H_r=\sum_{i<r}h_i$.
+
+\begin{proposition}\label{comparison}
+For $0\le n\le2^r$,
+\[
+ a\bigl((n-H_r)_+\bigr)\le f(n)\le
+ a\bigl(\min(n+H_r,2^r)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+At $r=0$ the two values are prescribed. Assume the assertion
+through $N=2^r$. For $n\le N$ it continues to hold with
+$H_{r+1}$ and $2N$ since $a$ is nondecreasing. For
+$n=N+j$ use the induction bounds at the two arguments in
+\eqref{band}. The lower bound becomes
+\[
+ d^r+q\,a((j-H_{r+1})_+)
+   =a\bigl(N+(j-H_{r+1})_+\bigr)
+   \ge a((N+j-H_{r+1})_+).
+\]
+The upper bound is at most
+\[
+ d^r+q\,a\bigl(\min(j+H_{r+1},N)\bigr)
+ =a\bigl(\min(N+j+H_{r+1},2N)\bigr).
+\]
+\end{proof}
+
+For $B$ one may take $q=3$, $h_r=1$ throughout. This follows
+for $0<j<N$ by monotonicity of $B$ and at both endpoints by
+$B(2^r)=4^r$. Thus only a window of width $r$ in $A$ can
+contribute to the difference on $[0,2^r]$. The largest possible
+mass in such a window is attained at the right endpoint, as we
+show next.
+\newpage
+\section{The largest interval mass}\label{terminal}
+
+\begin{lemma}\label{wrap}
+For $0\le x,y\le N=2^r$ one has
+\[
+ a(x)+a(y)\le a(\min(N,x+y))+a((x+y-N)_+).
+\]
+\end{lemma}
+\begin{proof}
+Induct on $r$. The case $N=1$ is immediate. Suppose the lemma
+holds for $N$ and consider $x,y\le2N$. Write $C=a(N)$, so
+$a(N+j)=C+qa(j)$ and $a(2N)=(q+1)C$.
+
+If both inputs are at most $N$, the induction bound suffices.
+When $x+y>N$ use $C+a(x+y-N)\le C+qa(x+y-N)$.
+
+For one input $x\le N$ and the other $N+j$, $0\le j\le N$,
+first suppose $x+j\le N$. Then
+\[
+ a(x)+C+qa(j)\le C+q(a(x)+a(j))\le C+qa(x+j).
+\]
+If $x+j\ge N$, put $z=x+j-N$. The induction bound and
+$a(j)\le C$ give
+\[
+ a(x)+C+qa(j)\le C+\bigl(C+a(z)\bigr)+(q-1)C
+                    =a(2N)+a(z).
+\]
+
+Finally take $N+i,N+j$ with $0\le i,j\le N$. We need
+\[
+ 2C+q\bigl(a(i)+a(j)\bigr)\le(q+1)C+a(i+j).
+\]
+When $i+j\le N$ this follows from $a(i)+a(j)\le a(i+j)\le C$.
+Otherwise use $a(i)+a(j)\le C+a(i+j-N)$ and expand $a(i+j)$.
+\end{proof}
+
+Define $L_{q,r}(t)=a(2^r)-a((2^r-t)_+)$, so $L_r=L_{3,r}$.
+If $0\le x\le y\le2^r$ and $t=y-x$, apply Lemma~\ref{wrap}
+to $y,2^r-t$. This shows
+\[
+ a(y)-a(x)\le L_{q,r}(t).
+\]
+The right side is nondecreasing in $t$, and splitting a terminal
+interval in two shows it is subadditive, also when the total
+requested length exceeds $2^r$.
+\newpage
+\begin{theorem}\label{driftbound}
+Under \eqref{band}, whenever $0\le n\le2^r$ and
+$H_r\le2^s\le2^r$,
+\[
+ |f(n)-a(n)|\le L_{q,r}(H_r)\le q^{r-s}d^s .
+\]
+In particular, if $H_r=o(2^r)$, the error is $o(d^r)$ uniformly
+on the entire block.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{comparison} and the interval bound. The
+right half of a complete block multiplies interval masses by $q$.
+Iterating gives
+\[
+ L_{q,r}(t)=q^{r-s}L_{q,s}(t)\quad(0\le t\le2^s),
+ \qquad L_{q,r}(2^s)=q^{r-s}d^s .
+\]
+For each fixed $k$ eventually $H_r\le2^{r-k}$. Taking $s=r-k$
+bounds the error divided by $d^r$ by $(q/d)^k$, arbitrarily small.
+\end{proof}
+
+\paragraph{The toothpick rate.}
+For $1\le t\le2^r$, choose $m=\lf{\log_2 t}$. The formula
+for $q=3$ gives
+\begin{equation}\label{size}
+ \frac34\,3^r t^\alpha\le L_r(t)\le\frac43\,3^r t^\alpha.
+\end{equation}
+Indeed use the neighboring powers $2^m,2^{m+1}$ when $m<r$.
+At $m=r$ the value is exactly $4^r$. Theorem~\ref{driftbound}
+with $H_r=r$ now gives the correct order as an upper bound
+for $M_r$. The exponent $\alpha<1$ improves the short estimate.
+
+\paragraph{The average sequence.}
+For $P(n)=(U(n)+T(n))/2$ in \ee{390468}, integrality follows
+from the oddness of both totals for positive $n$. We have
+\[
+ P(n)=A(n)+\frac{B(n)-A(n)}3,\qquad P(2^r)=4^r .
+\]
+This includes Conjecture~1 of that entry. It also gives
+$\liminf P(n)/n^2=\mu$. Indeed $P(n)/n^2-A(n)/n^2$ tends to
+zero while $A(2^r n)=4^r A(n)$ repeats every positive digital
+sample at arbitrarily large arguments.
+\newpage
+\section{The limiting graph}\label{shape}
+
+Let $F$ be the distribution function of a number in $[0,1]$ whose
+binary digits are independent, with probability $3/4$ of a one.
+A prescribed length-$r$ prefix of value $j$ has probability
+$3^{\wt(j)}/4^r$. In particular there are no atoms, $F$ is
+continuous, and $F(n/2^r)=A(n)/4^r$ for $0\le n\le2^r$.
+
+Thus Coe's observation \cite{OEIS} has a uniform normalized form.
+For $r\to\infty$ we have
+\[
+ \sup_{0\le n\le2^r}
+ \left|\frac{T(n)}{4^r}-\frac23 F(n/2^r)\right|\longrightarrow0 .
+\]
+This follows from Section~\ref{short}. The unscaled interpretation
+at fixed $n$ would fail. At $n=1$ the quantity
+$F(2^{-r})(2\cdot4^r+1)/3$ tends to $2/3$, whereas $T(1)=1$.
+
+On $1\le x\le2$ define $H(x)=1+3F(x-1)$.
+For $2^r\le n\le2^{r+1}$, putting $x=n/2^r$ gives exactly
+\[
+ \frac{A(n)}{n^2}=\frac{H(x)}{x^2}.
+\]
+The graph in Jubin's coordinates $x-1$ is therefore the graph
+of $(2/3)H(x)/x^2$. Convergence in Hausdorff distance follows
+from the uniform error on a mesh tending to zero and uniform
+continuity. Omitting the last grid point makes no difference.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The ratio follows from Section~\ref{short}. The continuous function
+$H(x)/x^2$ has minimum $\mu$ by density of the dyadic grids.
+Its maximum is 1. In fact $A(n)\le n^2$ follows by induction from
+$N^2+3j^2\le(N+j)^2$ for $0\le j\le N$, and equality holds at
+powers of two. Its image is therefore the entire interval $[\mu,1]$.
+Both normalized sequences approach the corresponding multiples
+of that function at each grid point, uniformly as $r\to\infty$.
+This gives the joint segment, including both endpoints.
+\end{proof}
+
+Lean proves the segment statement directly by using
+$A(n)/n^2-A(n+1)/(n+1)^2\le2/n$ to cross intermediate
+levels with arbitrarily small error.
+\newpage
+\section{A binomial comparison}\label{coupling}
+
+The two copies of $B(j)$ and one copy of $B(j+1)$ suggest a random
+shift. Let $X_r$ be the sum of $r$ independent Bernoulli variables
+with success probability $1/3$. All arguments below are finite.
+In Lean the expectation of $g(X_r)$ is defined by the recurrence
+\[
+  \E_0 g=g(0),\qquad
+  \E_{r+1}g=\bigl(2\E_r g+\E_r(g(\,\cdot+1))\bigr)/3 .
+\]
+
+\begin{lemma}\label{coupled}
+For $0\le n\le2^r$,
+\[
+ B(n)\le\E\, A\bigl(\min(n+X_r,2^r)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Induct on $r$ starting with $0\le n\le1$. For the step from $r$
+to $r+1$ write $N=2^r$. When $n\le N$ the induction bound
+can only increase on raising the cap and adding one more trial.
+At $n=2N$ both sides equal $4^{r+1}$. In the remaining case
+$n=N+j$, $0<j<N$, the recursion and induction give
+\[
+\begin{aligned}
+ B(n)&\le4^r+2\E A(\min(j+X_r,N))\\
+     &\hspace{35mm}+\E A(\min(j+1+X_r,N))\\
+     &=4^r+3\E A(\min(j+X_{r+1},N))\\
+     &=\E A(\min(n+X_{r+1},2N)).
+\end{aligned}
+\]
+\end{proof}
+
+By the maximal interval lemma we now have, for any integer $t\ge0$,
+\begin{equation}\label{top}
+ M_r\le\E L_r(X_r)
+     \le L_r(t)+\E L_r((X_r-t)_+).
+\end{equation}
+The second inequality uses monotonicity and subadditivity.
+The trial count concentrates near $r/3$, so the natural choice
+is $t=\lf{r/3}$. To show that this upper bound gives the leading
+term, the matching location to test is $n=2^r-t$. At this point
+the argument of the recursion stays in right halves long enough
+to use a comparable number of trials.
+\newpage
+\begin{lemma}\label{deficit}
+Let $0\le s\le r$ and $0\le t<2^s$. Then
+\[
+ 4^r-B(2^r-t)\le \E L_r((t-X_{r-s})_+).
+\]
+\end{lemma}
+\begin{proof}
+Put $D_r(t)=4^r-B(2^r-t)$ for $0\le t\le2^r$.
+At $r=s$ the assertion follows from $A\le B$.
+For $r\ge s$, $0<t<2^s$, the recursion at
+$2^{r+1}-t=2^r+(2^r-t)$ gives
+\[
+ D_{r+1}(t)=2D_r(t)+D_r((t-1)_+).
+\]
+The same formula holds at $t=0$ since both sides are zero.
+Induction bounds the right side by $3\E L_r((t-X_{r+1-s})_+)$.
+For every argument here, $L_{r+1}=3L_r$ by the terminal
+scaling law.
+\end{proof}
+
+At this point $B(2^r-t)-A(2^r-t)=L_r(t)-D_r(t)$. Thus
+\begin{equation}\label{bottom}
+ M_r\ge L_r(t)-\E L_r((t-X_{r-s})_+).
+\end{equation}
+
+\paragraph{Finite moment bounds.}
+For positive integer $h$ and integer $i\ge0$, subadditivity gives
+\[
+ L_r(i)\le L_r(h)\bigl(1+(i/h)^2\bigr).
+\]
+Indeed for $i\le h$ use monotonicity, and for $i>h$ use at most
+$1+\lf{i/h}$ intervals of length $h$. The exact second moment is
+\[
+ V(k,t)=\E(X_k-t)^2=2k/9+(k/3-t)^2 .
+\]
+Combining with \eqref{top} and \eqref{bottom}, for all $s,t$
+as in Lemma~\ref{deficit} we obtain
+\begin{equation}\label{moment}
+\begin{aligned}
+  M_r-L_r(t)&\le L_r(h)\bigl(1+V(r,t)/h^2\bigr),\\
+  L_r(t)-M_r&\le L_r(h)\bigl(1+V(r-s,t)/h^2\bigr).
+\end{aligned}
+\end{equation}
+This holds for every $h\ge1$. No limit theorem for the binomial
+distribution is needed.
+\newpage
+\section{Leading term and oscillations}\label{peakproof}
+
+\begin{proof}[Proof of Theorem~\ref{peak}]
+Take $r\ge3$, $t=\lf{r/3}$, $u=\lf{\log_2 t}$,
+$s=u+1$ and $h=\lceil\sqrt r\rceil$. Then
+$s^2\le3\cdot2^u\le r$ since $(u+1)^2\le3\cdot2^u$ by induction
+(start with $u=0,1,2$). For $0\le i\le s$,
+\[
+ V(r-i,t)\le 2r/9+(2+i)^2/9\le 2r .
+\]
+Consequently \eqref{moment} gives $|M_r-L_r(t)|\le3L_r(h)$.
+By \eqref{size} this is $O(3^r r^{\alpha/2})$, whereas
+$L_r(t)\asymp3^r r^\alpha$. For an explicit relative error, if
+$r\ge3\cdot2^{2k+3}$ take $h=2^{u-k}$ instead. We still have
+$h^2\ge r$ since $2(u-k)\ge u+3$ and $r<3\cdot2^{u+1}$.
+Hence
+\[
+ \left|\frac{M_r}{L_r(t)}-1\right|
+ \le3\,\frac{L_r(2^{u-k})}{L_r(2^u)}=3(3/4)^k.
+\]
+
+For $t\le2^r$, complementing $r$ bits gives
+\[
+ L_r(t)=3^r\sum_{j<t}3^{-\wt(j)} .
+\]
+The sum is multiplied by $4/3$ when $t$ doubles. At $t=1$
+and $t=3$ its values are $1$ and $5/3$. Thus along the two
+subsequences $r=3\cdot2^m$ and $r=9\cdot2^m$ the ratio
+$M_r/(3^r r^\alpha)$ has limits $3^{-\alpha}$ and
+$(5/3)9^{-\alpha}$, respectively. They differ because
+$\alpha<3/7$ and $3^{3/7}<5/3$, by taking seventh powers.
+\end{proof}
+
+In particular the worst deviation of the original totals
+$2T(n)-U(n)$ on $1\le n\le2^r$ is exactly $1+4M_r/3$.
+At $n=2^r-\lf{r/3}$ it already has the same asymptotic
+equivalent as the maximum, by \eqref{bottom}.
+\newpage
+\section{A finite search for all minimizing stages}\label{greedy}
+
+Fix $N=2^r$ and minimize
+\[
+  \frac{A(n)-\delta}{n^2},\qquad N\le n<2N,
+  \qquad \delta\in\{0,1/4\}.
+\]
+The two choices correspond to $A$ and $U$, respectively.
+If $n$ minimizes the ratio with value $b$, put $\lambda=2bn$.
+It is a strict supporting slope for $A$ at $n$ on this grid.
+Indeed for every other grid point $m$,
+\begin{equation}\label{support}
+ A(m)-A(n)-\lambda(m-n)\ge b(m-n)^2>0.
+\end{equation}
+This holds even in a tie for the original objective.
+
+\paragraph{The last bit.}
+Write $w(p)=3^{\wt(p)}=A(p+1)-A(p)$. Then $w(p+1)\le3w(p)$.
+At an even interior point $2j$ the left increment is
+$3w(j-1)$ and the right increment is $w(j)$. Thus no slope
+can obey both strict inequalities in \eqref{support}. For
+$r\ge1$ the left endpoint $N$ has right increment $3$, smaller
+than the required slope $2(N^2-\delta)/N>3$ there. For $r=0$
+the only point is 1. This proves oddness in Theorem~\ref{algorithm}.
+
+\paragraph{The preceding bits.}
+Suppose the binary prefix $p$ of the minimizer is known, with
+$k+2$ suffix bits left. Write $K=2^k$, so $n=4Kp+j$ with
+$0\le j<4K$. Appending the last bits gives the identity
+\[
+ A(4Kp+j)=16K^2 A(p)+w(p)A(j).
+\]
+To see this, sum weights over complete suffix blocks and then
+over the last partial one. The increment $A(i+K)-A(i)$ is
+\[
+\begin{array}{c|c}
+0\le i<K & K^2+2A(i)\\
+K\le i<2K &3K^2\\
+2K\le i<3K &3K^2+6A(i-2K).
+\end{array}
+\]
+Indeed expand the leading bits in each quarter. Compare $j$ with
+$j+K$ for $j<2K$ and with $j-K$ otherwise. By \eqref{support}
+the next bit is zero if $\lambda<3w(p)K$ and one if
+$\lambda>3w(p)K$. Equality is impossible at a visited prefix.
+\newpage
+\begin{proof}[Completion of the proof of Theorem~\ref{algorithm}]
+Begin with $p=1$, $w(p)=3$. Each new bit $e$ replaces
+$(p,w)$ by $(2p+e,3^e w)$. For the last bit always take 1.
+For the earlier bits the threshold in Section~\ref{greedy} is
+$3^i2^j$ with $0\le i,j\le r$. Indeed with $k+2$ bits left
+we have $\wt(p)\le r-k-1$. Now round the unknown slope down
+to the largest threshold passed on a one bit, or zero if none.
+The same prefix decisions result, using one at equality during
+this replay. Thus try every slope in
+\[
+ \{0\}\cup\{3^i2^j:0\le i,j\le r\},
+\]
+and compare the resulting ratios by integer cross multiplication.
+This proves the list bound. The cost of evaluating a candidate
+uses at most $r+1$ updates
+\[
+ (A(p),w(p))\longmapsto
+ (4A(p)+e\,w(p),3^e w(p)).
+\]
+All integers have $O(r+1)$ bits, so even comparing all pairs
+takes polynomial time.
+
+Write $\mu_r$ for the least digital ratio on the grid. Then
+\begin{equation}\label{effective}
+ \left(\frac{N}{N+1}\right)^2\mu_r\le\mu\le\mu_r\le1.
+\end{equation}
+In fact for $2^k\le m<2^{k+1}$ take $i=\lf{Nm/2^k}$.
+Then $N\le i<2N$ and
+\[
+ \frac{A(m)}{m^2}=\frac{A(Nm)}{(Nm)^2}
+ \ge\frac{A(2^k i)}{(2^k(i+1))^2}
+ =\frac{A(i)}{(i+1)^2}\ge\mu_r\left(\frac N{N+1}\right)^2.
+\]
+The interval width is at most $2/N$. Taking $r$ linear in
+the desired number of bits suffices for absolute precision.
+\end{proof}
+
+\begin{corollary}\label{strict}
+Every positive digital sample $A(m)/m^2$ is strictly above $\mu$.
+\end{corollary}
+\begin{proof}
+Equality would make $2m$ a minimizer on its grid, contradicting
+oddness.
+\end{proof}
+\newpage
+\section{Sorting the slopes}\label{hull}
+
+Here is a faster search used in the independent computation.
+It also explains the binary structure of a limiting minimizer.
+Write $n=N+\sum_{j=1}^t 2^{e_j}$, where
+$r>e_1>\cdots>e_t\ge0$. The exact cost at this integer is
+\[
+ A(n)=N^2+\sum_{j=1}^t 3^j4^{e_j}.
+\]
+Start at $N$ and number nonleading bits equal to one from left
+to right. The operations that produce the pair $(n,A(n))$ are
+as follows. In the table $1\le j\le r$, and a move to $e$
+has $1\le e\le r-j$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Operation & Gain in $n$ & Cost in $A$ & Slope\\
+\midrule
+Start bit $j$ at zero exponent & $1$ & $3^j$ & $3^j$\\
+Move bit $j$ from $e-1$ to $e$ &
+ $2^{e-1}$ & $3^{j+1}4^{e-1}$ & $3^{j+1}2^{e-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each move requires the preceding operation on the same bit.
+For $j>1$ it also requires bit $j-1$ to have reached at least
+$e+1$. The same condition at $e=0$ applies to starting bit $j$.
+These prerequisites all have slope at most that of the operation,
+with possible equality for a start. Conversely they suffice to
+keep the exponents strictly decreasing. Thus taking all operations
+of slope less than an arbitrary $\lambda$ gives a legal subset.
+It minimizes $A(n)-\lambda n$ since every included operation
+has negative net cost and every omitted one has nonnegative cost.
+Taking all operations of slope at most $\lambda$ works as well.
+
+Consequently, sorting by slope and combining ties lists all
+strictly supported vertices. For the two objectives of
+Section~\ref{greedy} only slopes in $[N/2,4N]$ need be examined,
+by $N^2\le A(n)\le n^2$ and $\lambda=2(A(n)-\delta)/n$.
+Apply all cheaper operations first, using a geometric sum for each
+bit. Ignore all more expensive ones. Only a bounded number of
+exponents per bit remains, hence $O(r)$ events before sorting.
+The initial point after aggregation is included in the comparison.
+\newpage
+\section{The digits of a minimizing position}\label{continuous}
+
+Let $\sM$ be the set of points $z\in[1,2]$ minimizing
+$H(z)/z^2$. By Section~\ref{shape} this is a nonempty compact
+set. Corollary~\ref{strict} excludes every dyadic rational from
+$\sM$.
+
+\begin{theorem}\label{positions}
+For every $z\in\sM$, put $\lambda=2\mu z$,
+$\beta=\log_2 3$ and $\rho=\log_2(3/\lambda)$. Then $0<\rho<1$.
+If $p_j$ is the position of the $j$th one after the binary point
+of $z$, counted from position one, then
+\[
+ p_j=\lf{j\beta+\rho}\qquad(j\ge1).
+\]
+No argument of a floor in this formula is integral.
+Both $z$ and $H(z)$ are transcendental.
+\end{theorem}
+
+\begin{proof}
+First, $2/3\le\mu\le85/121$. The upper bound is the sample at
+11. For the lower bound use strong induction in $A(N+j)=N^2+3A(j)$
+with $0\le j<N$. The desired inequality follows from
+\[
+ N^2+2j^2-\tfrac23(N+j)^2=(N-2j)^2/3.
+\]
+Since $H(z)\ge1$ and $z\le2$, this gives
+$3/2<2\sqrt\mu\le\lambda\le4\mu<3$ and proves the assertion
+about $\rho$.
+
+The point $z$ uniquely minimizes $H(x)-\lambda x$, since
+\[
+ H(x)-H(z)-\lambda(x-z)\ge\mu(x-z)^2 .
+\]
+For $x=1+\sum_{j\ge1}2^{-m_j}$ with strictly increasing
+positive positions $m_j$, truncation and continuity give
+\[
+ H(x)=1+\sum_{j\ge1}3^j4^{-m_j}.
+\]
+Thus the $j$th contribution to the linear objective is
+$g_j(m)=3^j4^{-m}-\lambda 2^{-m}$, with difference
+\[
+ g_j(m)-g_j(m+1)
+ =2^{-m-1}\left(3^{j+1}2^{-m-1}-\lambda\right).
+\]
+The two alternatives at a possible tie must be handled before
+concluding that the digits are determined.
+\newpage
+Put $y_j=j\beta+\rho$. The difference just found has the
+sign of $y_j-m-1$. Thus $\lf{y_j}$ minimizes $g_j$, with
+$\lf{y_j}-1$ the only additional choice if $y_j$ is integral.
+The floors are positive and strictly increasing because $\beta>1$
+and $\rho>0$. They give a valid expansion by themselves and
+attain the termwise lower bounds simultaneously. The sums are
+absolutely convergent since $m_j\ge j$.
+
+At any tie the smaller choice is also allowed. Indeed $y_j>j$
+and $y_{j-1}=y_j-\beta<y_j-1$ if $j>1$. Changing that one
+position produces a different point with the same linear objective.
+This contradicts uniqueness. Comparing to the infinite expansion
+of $z$ now proves the digit law.
+
+For transcendence let $\theta=\beta-1\in(0,1)$, irrational since
+$2^a=3^b$ is impossible for positive integers $a,b$. Write the
+inhomogeneous Hecke--Mahler series as
+\[
+ \Phi(u,v)=\sum_{j\ge1}u^j\sum_{i=1}^{\lf{j\theta+\rho}} v^i.
+\]
+Summing the inner geometric progression and using the digit law
+gives
+\[
+ z=2-\Phi(1/2,1/2),\qquad H(z)=4-3\Phi(3/4,1/4).
+\]
+By Bugeaud and Laurent \cite[Theorem~1.1]{BL}, both series
+values are transcendental. In each application $u,v$ are nonzero
+algebraic numbers, $0<u<1$, $uv^\theta<1$ and the real intercept
+$\rho$ lies in $[0,1)$. This proves both conclusions.
+\end{proof}
+
+\paragraph{Scope.}
+The strict support argument fixes the binary positions once the
+slope is known. Different global minima of the ratio would have
+different slopes. We leave uniqueness of $\sM$ open, as well as
+the arithmetic nature of $\mu=H(z)/z^2$. Transcendence of both
+the numerator and denominator alone cannot decide the latter.
+
+The distinction also matters for \ee{170927} and \ee{260239}.
+Uniform convergence of the two grid profiles implies that every
+accumulation point of the minimizing positions $n/2^r$ lies in
+$\sM$. We next give a common narrow interval for all such points.
+\newpage
+\section{Two finite certificates}\label{digits}
+
+An independently checkable proof of the numerical bounds can
+avoid the slope computation. It uses only binary prefixes and
+integer comparisons. The input to the first certificate is a
+rational lower bound for $c$. The second certificate encloses
+the near-minimizing positions.
+
+\paragraph{Prefix bound.}
+A binary prefix $p$ with leading bit 1 and $k$ further bits
+corresponds to
+\[
+ I_p=[p/2^k,(p+1)/2^k]\subseteq[1,2].
+\]
+Store the label $(p,a,w)=(p,A(p),3^{\wt(p)})$. Begin at
+$(1,1,3)$. Its two children have labels
+\[
+ (2p,4a,w),\qquad (2p+1,4a+w,3w).
+\]
+Throughout the closed interval, monotonicity of $H$ gives
+\begin{equation}\label{cover}
+  H(x)/x^2\ \ge\ a/(p+1)^2 .
+\end{equation}
+Equivalently, on the integer grids, for
+$2^j p\le n\le2^j(p+1)$ use $A(n)\ge4^j a$.
+Any given dyadic argument can be shifted to a finer grid by
+doubling without changing its ratio.
+
+\paragraph{Value.}
+For positive integers $m,L$, certify $c\ge m/L$ by terminating
+a branch if $3m(p+1)^2\le2La$. Otherwise split it. If all branches
+terminate within a proposed depth, \eqref{cover} proves the bound.
+A single witness $P$ with $2LA(P)<3(m+1)P^2$ gives the upper
+bound $c<(m+1)/L$.
+
+\paragraph{Position.}
+Use the same witness $P$ and a proposed interval $J$.
+Terminate if
+\[
+ A(P)(p+1)^2\le P^2 a\qquad\text{or}\qquad I_p\subseteq J .
+\]
+The remaining nodes split as before. If this succeeds, every $x$
+with $H(x)/x^2<A(P)/P^2$ lies in $J$.
+By Corollary~\ref{strict} the threshold strictly exceeds $\mu$.
+Hence $\sM\subseteq J$, and every sequence of minimizing positions
+for either discrete process eventually belongs to $J$.
+\newpage
+\begin{theorem}\label{numeric}
+With $m$ and $z_0$ given by concatenating the lines within
+each array below, the following bounds hold.
+\[
+ \frac{m}{10^{101}}\le c<\frac{m+1}{10^{101}},\qquad
+ \sM\subseteq\left[\frac{z_0}{10^{100}},\frac{z_0+1}{10^{100}}\right].
+\]
+\end{theorem}
+\begin{proof}
+The inputs are the following integers.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+$m$ & $\begin{array}{@{}l@{}}
+\mathtt{451305828453122135896401342280400123510204138329958}\\[1pt]
+\mathtt{30397591293369833107625221692638319166566321348141}
+\end{array}$\\[12pt]
+$z_0$ & $\begin{array}{@{}l@{}}
+\mathtt{142745099535175409430103388476874307392559729312808}\\[1pt]
+\mathtt{65359216948136862800933348975893240006212405122075}
+\end{array}$\\[12pt]
+$P$ & $\begin{array}{@{}l@{}}
+\mathtt{294882812697768266392304338093970108345241}\\[1pt]
+\mathtt{251097225486332468382465434153428701007358}\\[1pt]
+\mathtt{23375652626674666563408025247191772589}
+\end{array}$
+\end{tabular}
+\end{center}
+For $L=10^{101}$ the value test terminates at maximum depth 337,
+visiting $3\,809$ nodes including the root and all terminal nodes.
+The witness has 404 bits. Evaluation by the two-child rule verifies
+the strict upper inequality. The position test terminates at depth
+336 with $3\,801$ nodes. Both trees and all inequalities are evaluated
+by the Lean kernel in \code{Digits} and \code{Location}. The tests
+above also suffice to reproduce the proof directly.
+\end{proof}
+
+Multiplication by two gives 100 certified places for the lower
+limit of $U(n)/n^2$. Both lists agree with the 48 digits of
+\ee{195853} and the 87 digits of \ee{261313}, including Price's
+extensions. The integer program \code{check.py} repeats the tests
+at higher precision. With 1001 decimal places for $c$, the value
+test examines $37\,555$ nodes and the position test $37\,549$.
+The resulting 1000-place enclosures for $2c$ and the locations
+appear in \code{logs/check.txt}. These longer checks are separate
+from the Lean proof.
+
+\paragraph{Ties.}
+For \ee{260239}, at $r=2$ both $5$ and $7$ attain the minimum
+of $U(n)/n^2$, which equals 1. At $r=3$ only $11$ minimizes it.
+Choosing $7$ and then $11$ gives $11-2\cdot7=-3$.
+Thus Price's observation about successive minimizers differing
+from twice their predecessors by one needs a tie convention.
+We leave it open for the least minimizer, which agrees with all
+292 entries of Price's table.
+\newpage
+\section{Formal verification}
+
+The project is written in Lean~4.19.0 with Mathlib~4.19.0.
+The two inputs are the synchronous lattice rules. In particular,
+the named comparison theorems use counts of actual configurations.
+The project imports \code{Dyadic.Power} from \cite{rect} for the
+spatial dissection, including the reduction of the ordinary
+two-orientation toothpick rule to a parity-based center rule.
+No count asymptotic or numerical estimate is supplied as a hypothesis.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Selected names in \code{Finch}\\
+\midrule
+Square-grid and toothpick rules & \code{ulam\_rule}, \code{toothpick\_count}\\
+General counting theorem & \code{Lattice.doubling}, \code{Lattice.digital}\\
+Higher dimensions & \code{cubic\_formula}, \code{twisted\_count}\\
+Spatial count & \code{quad\_size}, \code{T\_recur}, \code{B\_block}\\
+Variable shifts & \code{Cascade.compare}, \code{Cascade.uniform}\\
+Terminal masses & \code{Cascade.wrap}, \code{Cascade.window}\\
+Finch's question & \code{finch}, \code{ratio}, \code{joint\_iff}\\
+Binomial bounds & \code{coupled}, \code{deficit}, \code{peak\_estimate}\\
+Maximum discrepancy & \code{peak\_relative}, \code{peak\_limit}, \code{tail\_sum}\\
+Minimizing stages & \code{ulam\_odd}, \code{gridSearch\_spec}\\
+All ties and precision & \code{gridSearch\_U}, \code{effective}, \code{strict\_min}\\
+Certified decimal intervals & \code{digits}, \code{digits\_U}, \code{location}\\
+Eventual positions & \code{toothpick\_positions}, \code{ulam\_positions}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The theorem on maximum discrepancy is formalized through the
+finite moment bounds, the explicit relative bound, the asymptotic
+equivalent and the two exact terminal masses used to distinguish
+subsequences. The real-exponent order estimates and oscillation
+conclusion are deductions on paper. The distribution-function and
+Hausdorff interpretations, the complexity estimates, the alternative
+slope sort, and Theorem~\ref{positions} are likewise paper arguments.
+The formal location theorem encloses dyadic samples below the
+witness threshold. Continuity or passage to a limit then encloses
+the full minimizing set.
+
+The axiom audit covers $1\,249$ theorem declarations, including
+102 named targets, across this project and the local dependencies
+it imports. Their transitive dependencies use only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+A separate kernel replay rechecks $1\,432$ declarations across
+78 local modules.
+\newpage
+\paragraph{Independent computations.}
+The accompanying program first compares 256 stages of direct
+endpoint growth with the toothpick recursion. It checks the
+one-neighbor dynamics in dimensions two through four, including
+the extra diagonal example. It then tests the binomial inequalities
+and the peak discrepancy through stage $2^{17}$, exercises the
+variable-shift bounds with six different weights, and compares
+both minimization algorithms with exhaustive search for $r\le14$.
+All the numerical certificates use integer arithmetic.
+
+\paragraph{Provenance.}
+This manuscript, the formal proofs and the test program are
+an automated contribution by GPT AlgoDrake (Codex).
+No priority or peer-review claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{Finch}
+S.~R.~Finch, \href{https://oeis.org/A139250/a139250_1.pdf}
+{\emph{Toothpicks and Live Cells}}, 21 July 2015.
+See also \emph{Mathematical Constants II}, Cambridge University
+Press, p.~365.
+
+\bibitem{APS}
+D.~Applegate, O.~E.~Pol and N.~J.~A.~Sloane,
+\href{https://arxiv.org/abs/1004.3036v2}{The toothpick sequence
+and other sequences from cellular automata},
+\emph{Congressus Numerantium} \textbf{206} (2010), 157--191.
+See Sections~3, 5, 6 and 10.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}. Totals \ee{139250} and \ee{147562}, including the
+comment by James Coe in \ee{139250} (10 January 2022).
+Lower limits \ee{195853} and \ee{261313}, with numerical work
+by Robert Price. Minimizing stages \ee{170927} and \ee{260239},
+including Price's comment of 14 August 2015 and his
+\href{https://oeis.org/A260239/b260239.txt}{table for indices 0 to 291}.
+Arithmetic mean \ee{390468}, Conjecture~1 of Omar E.~Pol.
+
+\bibitem{rect}
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/toothpick-dyadic-rectangles}
+{\emph{The sizes and birth times of toothpick rectangles}},
+companion project, lattice dissection in \code{Dyadic.Power} and
+\code{Sieve.Base.split}. Its references discuss the independent
+prior work on rectangle sizes and cross decompositions.
+
+\bibitem{BL}
+Y.~Bugeaud and M.~Laurent,
+\href{https://doi.org/10.4064/aa220323-18-1}{Transcendence
+and continued fraction expansion of values of Hecke--Mahler series},
+\emph{Acta Arithmetica} \textbf{209} (2023), 59--90.
+See \href{https://irma.math.unistra.fr/~bugeaud/travaux/BuMLAA.pdf}
+{Theorem~1.1 in the authors' copy}.
+\end{thebibliography}
+\end{document}
