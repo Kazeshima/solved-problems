@@ -24,6 +24,39 @@ The main construction handles every **odd $n\ge13$** by explicit formulas, with 
 
 The trureturing atlas records [parallel classes](https://www.trureturing.org/knowledge/node/80488a47a0c6cd081e7a01656b5fe801b5e613f518b4e5329f380e2ad65650c2/), [powers of nine](https://www.trureturing.org/knowledge/node/dee96dbf14c853135c731185b7106bd7912d35d9a8add6acac0c10e212840a19/), [order 69](https://www.trureturing.org/knowledge/node/8ff134e7233eb7d691c4c87433e6a15e8f9366bf13cba4286db7ca5a26e23fbc/) and [order 73](https://www.trureturing.org/knowledge/node/a873b5c6b94dec88cb3aa61e85434fafa187d72348baa71091e407a4a4f91307/). Its parallel-class approach suggested exploring partitions of the supports. The general construction and its proof are self-contained. A search located the special cases above and no prior unrestricted proof. This does not establish priority.
 
+## Generate a matrix
+
+The [reference constructor](construct.py) needs Python 3.10 or later and only the standard library. Run it from this directory. Terms, rows and columns are numbered from zero. Each term has weight $1/N$.
+
+~~~sh
+python -B -S construct.py 69 0 --exact
+python -B -S construct.py 11 65
+~~~
+
+For $n=1$, every even $n$ and odd $n\ge13$, each nonzero coefficient has the form
+
+$
+\frac{x+\mathrm i y\sqrt d}{4}\exp(2\pi\mathrm i p/q).
+$
+
+The exact output columns are `row col x y d p q`. The two orientations of each off-diagonal entry are both included. A missing position has value zero. To use the matrices directly in Python, iterate over the terms without materializing the full basis.
+
+~~~python
+from construct import entries, exact_entries, size
+
+n = 69
+coefficient = exact_entries(n, 0)[0, 1]
+print(coefficient, coefficient.evaluate())
+
+for term in range(size(n)):
+    matrix = entries(n, term)  # maps (row, column) to a complex number
+    # Use this one matrix, then continue to the next term.
+~~~
+
+The complex output is approximate. In orders 3, 5, 7, 9 and 11 it evaluates equation (12) at the decoded center $Y/Q$. The contraction proof in §§20–21 bounds each real coordinate of the root within $128B/Q=2^{-51}$ of the center before floating-point conversion. These five orders have implicit roots, so the exact output mode is unavailable there.
+
+[Generator tests](tests/test_construct.py) check symmetry, unitarity, row support and the channel on every matrix unit for $1\le n\le27$, plus selected terms through $n=131$. They test the Python interface in floating point. The proof uses the separate Lean development below.
+
 ## Formal scope
 
 The top-level theorem `WernerHolevo.girard_conjecture` proves the matrix identity for all inputs with exactly $N$ symmetric unitaries and proves the matching lower bound. `WernerHolevo.equality_case` proves equal weights, symmetry, pairwise Hilbert–Schmidt orthogonality and exact reconstruction of every symmetric matrix. The sparsity and number-field descriptions are consequences of the explicit formulas in the paper. These two extra properties are outside the Lean theorem statements.
@@ -51,6 +84,7 @@ lake env lean tests/Audit.lean
 lake env lean --run tests/Replay.lean
 python -I -S tests/check_packets.py
 python -I -S tests/check_small.py
+python -B -S -m unittest -v tests.test_construct
 sha256sum -c VERIFIED.sha256
 ~~~
 

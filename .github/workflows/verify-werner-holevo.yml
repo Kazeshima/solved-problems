@@ -36,6 +36,7 @@ jobs:
           diff -u verification/packets.log "$RUNNER_TEMP/packets.log"
           python -I -S tests/check_small.py > "$RUNNER_TEMP/small.log"
           diff -u verification/small.log "$RUNNER_TEMP/small.log"
+          python -B -S -m unittest -v tests.test_construct
       - name: Install elan
         run: |
           curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
