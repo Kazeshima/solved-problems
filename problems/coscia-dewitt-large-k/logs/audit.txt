@@ -1,0 +1,123 @@
+checked ConvexLarge.opposite with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Slots (28 theorem declarations)
+checked ConvexLarge.partner_exists with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Exchange (19 theorem declarations)
+ConvexLarge.Queues (11 theorem declarations)
+checked ConvexLarge.euler with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Euler (8 theorem declarations)
+checked ConvexLarge.Connected.guide with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Guide (12 theorem declarations)
+checked ConvexLarge.routes with [Quot.sound, propext, Classical.choice]
+checked ConvexLarge.Moves.legal with [Quot.sound, propext, Classical.choice]
+ConvexLarge.Routing (20 theorem declarations)
+LocalConvex.Shape (25 theorem declarations)
+checked ConvexLarge.Tour.rebuild with [propext, Quot.sound]
+ConvexLarge.ReadTour (4 theorem declarations)
+ConvexPatterns.Domino (20 theorem declarations)
+ConvexPatterns.Lift (12 theorem declarations)
+ConvexPatterns.Peak (27 theorem declarations)
+ConvexGrowth.Seam (5 theorem declarations)
+ConvexGrowth.Frame (16 theorem declarations)
+checked ConvexLarge.tour_count with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.tour_word with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Words (11 theorem declarations)
+checked ConvexLarge.banded_count with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.banded_step with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Banded (15 theorem declarations)
+checked ConvexLarge.construct with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.reconstruct with [propext, Quot.sound]
+ConvexLarge.Buckets (6 theorem declarations)
+checked ConvexLarge.bins_card with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Bins (10 theorem declarations)
+checked ConvexLarge.sort_injective with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Histogram.lift with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Sort (8 theorem declarations)
+checked ConvexLarge.tables_count with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.table_position with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.table_count with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Cells (7 theorem declarations)
+checked ConvexLarge.row_length with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.row_legal with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.row_restore with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.row_balance with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Rows (12 theorem declarations)
+checked ConvexLarge.Flat.network_balanced with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Flat.network_inj with [propext, Quot.sound, Classical.choice]
+ConvexLarge.FlatNet (7 theorem declarations)
+checked ConvexLarge.Flat.schedule_compatible with [Quot.sound, propext, Classical.choice]
+checked ConvexLarge.Flat.schedule_tours with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Flat.schedule_legal with [Quot.sound, propext, Classical.choice]
+ConvexLarge.FlatRoute (4 theorem declarations)
+checked ConvexLarge.Flat.word_family with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Flat.many_assignments with [propext, Quot.sound, Classical.choice]
+ConvexLarge.FlatWords (7 theorem declarations)
+checked ConvexLarge.log_factorial with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Factorial (3 theorem declarations)
+checked ConvexLarge.Flat.log_tables with [propext, Quot.sound, Classical.choice]
+ConvexLarge.TableLog (1 theorem declarations)
+ConvexLarge.Padding (6 theorem declarations)
+checked ConvexLarge.quotient_good with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.lift_good with [propext, Quot.sound]
+ConvexLarge.Rounding (6 theorem declarations)
+checked ConvexLarge.lift_count with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Lift (1 theorem declarations)
+ConvexPatterns.Boxes (19 theorem declarations)
+ConvexPatterns.Slope (17 theorem declarations)
+ConvexPatterns.Guard (14 theorem declarations)
+ConvexPatterns.Code (12 theorem declarations)
+ConvexPatterns.Decode (26 theorem declarations)
+ConvexPatterns.Central (7 theorem declarations)
+ConvexPatterns.Subexp (3 theorem declarations)
+ConvexPatterns.Limit (8 theorem declarations)
+ConvexPatterns.Ready (15 theorem declarations)
+ConvexPatterns.Lower (4 theorem declarations)
+ConvexPatterns.FloorRate (9 theorem declarations)
+ConvexGrowth.Replicate (13 theorem declarations)
+checked ConvexLarge.Flat.finite_lower with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Flat.lower_rate with [propext, Quot.sound, Classical.choice]
+ConvexLarge.FlatLower (6 theorem declarations)
+ConvexGrowth.Deficit (18 theorem declarations)
+ConvexGrowth.Bars (14 theorem declarations)
+checked ConvexLarge.Encodes.unique with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.Encodes.exists with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Codes (7 theorem declarations)
+checked ConvexLarge.weighted_upper with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.finite_upper with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Upper (2 theorem declarations)
+checked ConvexLarge.upper_rate with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.upper_power with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Ceiling (4 theorem declarations)
+checked ConvexLarge.rate_le_upper with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.log_upper with [propext, Quot.sound, Classical.choice]
+ConvexLarge.LogUpper (9 theorem declarations)
+checked ConvexLarge.radius_budget with [propext, Quot.sound]
+checked ConvexLarge.radius_close with [propext, Quot.sound]
+ConvexLarge.Scales (11 theorem declarations)
+checked ConvexLarge.Flat.log_lift with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.log_scale with [propext, Quot.sound, Classical.choice]
+ConvexLarge.RateLog (3 theorem declarations)
+checked ConvexLarge.Flat.log_lower with [propext, Quot.sound, Classical.choice]
+ConvexLarge.TableBound (7 theorem declarations)
+checked ConvexLarge.capacity_bounds with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.scale_budget with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Capacity (5 theorem declarations)
+checked ConvexLarge.upper_scale with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.lower_scale with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Integer (5 theorem declarations)
+checked ConvexLarge.integer_scale with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Floor (6 theorem declarations)
+checked ConvexLarge.lower_uniform with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.upper_uniform_log with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.upper_uniform with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.lower_uniform_log with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Uniform (10 theorem declarations)
+checked ConvexLarge.eventually_upper with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.eventually_lower with [propext, Quot.sound, Classical.choice]
+ConvexLarge.Limits (3 theorem declarations)
+checked ConvexLarge.growth_constants with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.between_rates with [propext, Quot.sound, Classical.choice]
+checked ConvexLarge.large_k with [Quot.sound, propext, Classical.choice]
+ConvexLarge.Main (4 theorem declarations)
+ConvexLarge (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+572 theorem declarations passed, including 64 principal claims

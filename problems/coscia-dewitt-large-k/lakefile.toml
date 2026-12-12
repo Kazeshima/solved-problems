@@ -1,0 +1,23 @@
+name = "coscia_dewitt_large_k"
+version = "0.1.0"
+defaultTargets = ["ConvexLarge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[require]]
+name = "coscia_dewitt_convex_permutations"
+path = "../coscia-dewitt-convex-permutations"
+
+[[require]]
+name = "coscia_dewitt_patterns"
+path = "../coscia-dewitt-patterns"
+
+[[require]]
+name = "coscia_dewitt_growth_limit"
+path = "../coscia-dewitt-growth-limit"
+
+[[lean_lib]]
+name = "ConvexLarge"

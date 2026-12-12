@@ -1,0 +1,6 @@
+Upper coding on 46232 permutations, 518 finite inequalities
+Bounded-displacement permutations and table fibers: 56 cases, 654679 labeled arrangements
+Slot geometry and paths to the root: 203 graphs
+Euler tours with table recovery: 4469 exhaustive, 162 seeded
+Permutation lifts: 697268 entries including incomplete final bins
+All checks passed.

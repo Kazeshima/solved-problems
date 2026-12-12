@@ -1,0 +1,538 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={The large-k growth rate of locally convex permutations},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\la}{\lambda}
+\newcommand{\La}{\Lambda}
+\newcommand{\slot}{\mathcal S}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\linespread{1.035}
+\setlength{\parskip}{1.7pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{LOCALLY CONVEX PERMUTATIONS}{\textcolor{ink}{\small LARGE-$k$ GROWTH OF LOCALLY CONVEX PERMUTATIONS}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The large-$k$ growth rate\\[2pt]
+  of locally convex permutations}
+\end{center}
+\begin{abstract}
+Let $f_k(n)$ count permutations of $n$ labels with all second
+differences at most $k$. The lower and upper exponential growth
+rates of $f_k(n)$ are both asymptotic to $k$ as $k\to\infty$.
+We prove explicit error estimates without assuming convergence
+in $n$. The key construction reads Euler tours as words with prescribed
+letter frequencies. At each interior letter, a permutation with
+bounded displacement specifies the exit orders for all possible
+incoming steps simultaneously. The resulting word determines these
+orders. The main results have been formalized in Lean~4.
+\end{abstract}
+
+\section{The large-parameter problem}
+Use $[n]=\{0,\ldots,n-1\}$. A word $p$ of length $n$ is
+\emph{$k$-convex} if
+\[
+  p_{i-1}+p_{i+1}\le 2p_i+k \qquad(1\le i<n-1).
+\]
+Write $f_k(n)$ for the number of such permutations of $[n]$. This is
+the convention of Coscia and DeWitt~\cite{CD} up to translation.
+They asked whether $f_k(n)^{1/n}$ converges for each integer $k>2$
+\cite[p.~13, Conjecture~3.13]{CD}. Here we study the dependence
+on $k$ of the two rates
+\[
+ \la_k=\liminf_{n\to\infty} f_k(n)^{1/n},\qquad
+ \La_k=\limsup_{n\to\infty} f_k(n)^{1/n}.
+\]
+\begin{theorem}\label{thm:main}
+For every integer $k\ge4$ with $k\ge768\log k$,
+\[
+  1-46\left(\frac{48\log k}{k}\right)^{1/4}
+   \le \frac{\la_k}{k}
+   \le \frac{\La_k}{k}
+   \le \exp\left(28\sqrt{\frac{\log k}{k}}\right).
+\]
+In particular $\la_k/k$ and $\La_k/k$ both tend to $1$.
+\end{theorem}
+
+Thus the fixed-$k$ growth constants $C_k$, whenever defined for all
+sufficiently large $k$, satisfy $C_k\sim k$. The existence argument
+in the companion paper~\cite{limit} is independent of the proof
+here. All logarithms are natural.
+\newpage
+\section{Coarse words and lifts}\label{sec:bins}
+
+Both estimates come from partitioning the labels into bins of $m$
+consecutive integers. For a permutation $p$ of $[n]$, set
+\[
+ w_i=\lfloor p_i/m\rfloor,\qquad
+ p_i=m w_i+u_i,\qquad 0\le u_i<m.
+\]
+We call $w$ the \emph{coarse word}. A sequence $p$ with these
+quotients is a lift of $w$.
+
+\begin{lemma}\label{lem:bins}
+Write $n=mL+r$ with $0\le r<m$.
+\begin{enumerate}
+\item Every word having $m$ occurrences of each letter in $[L]$ and
+$r$ occurrences of $L$, with no other letters, has precisely
+$(m!)^Lr!$ permutation lifts.
+\item If $p$ is $k$-convex, then $w$ is $J$-convex for
+$J=\lfloor k/m\rfloor+2$.
+\item If $w$ is $J$-convex and $m(J+2)\le k+2$, all its lifts
+are $k$-convex.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Record the elements of each bin in the order they occur in $p$.
+Given the word and these lists, scan the word from the left. At each
+letter remove the first unused entry of the indicated list. The
+frequency condition ensures all lists are exhausted exactly. Thus
+each bin may be ordered independently.
+
+Write $\Delta^2p_i=p_{i-1}+p_{i+1}-2p_i$.
+Since $|\Delta^2 u_i|\le2(m-1)$,
+\[
+ m\Delta^2 w_i-2(m-1)\le\Delta^2p_i
+ \le m\Delta^2 w_i+2(m-1).
+\]
+For the second assertion use $\Delta^2p_i\le k$ and round down.
+For the third use $mJ+2(m-1)\le k$.
+\end{proof}
+
+This reduction suggests the leading constant. For large $J$ we
+will bound the number of coarse words from above on the exponential
+scale by approximately $(eJ)^n$. The bin orders contribute about
+$(m/e)^n$. Their product has the correct size when $mJ\sim k$.
+The lower bound needs many coarse words at almost this upper rate
+\emph{with every frequency prescribed}. We construct such words by
+ordering the edges of a finite directed graph.
+
+\paragraph{Factorial bounds.}
+We repeatedly use, for integers $a\ge1$,
+\begin{equation}\label{eq:fac}
+ a(\log a-1)\le \log(a!)\le a(\log a-1)+1+\log a.
+\end{equation}
+These follow by comparison with $\int_1^a\log x\,dx$. Equivalently,
+induct using $x(\log y-\log x)\le y-x$ for $x,y>0$.
+\newpage
+\section{The upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+For positive integers $k,m$, let $J=\lfloor k/m\rfloor+2$.
+For $n=mL+r\ge2$ and $0\le r<m$,
+\begin{equation}\label{eq:finiteup}
+ f_k(n)\le n^2\binom{(J+3)n}{n}(m!)^L r!.
+\end{equation}
+In particular $\La_k$ is finite, and for $k\ge3$,
+\begin{equation}\label{eq:upper}
+ \log(\La_k/k)\le \frac{5m}{k}+\frac{1+\log m}{m}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first two letters of the coarse word, together with the
+nonnegative integers $d_i=J-\Delta^2 w_i$ for $1\le i<n-1$,
+determine $w$ by forward recursion. Telescoping gives
+\[
+ \sum_i d_i=J(n-2)+w_1-w_0+w_{n-2}-w_{n-1}\le(J+2)n,
+\]
+because all letters are in $[n]$. Pad this list with two leading
+zeros. A list of $n$ nonnegative integers of sum at most $(J+2)n$
+is specified by an $n$-subset of $[(J+3)n]$. Write down as many
+stars as the next entry indicates and then a bar, and record the bar
+positions. The two initial letters allow at most $n^2$ possibilities.
+\Lem{lem:bins} gives~\eqref{eq:finiteup}.
+
+Put $b=J+2$. The term with $n$ factors of $1$ in the expansion of
+$(1+b)^{(b+1)n}$ gives
+\[
+ \binom{(b+1)n}{n}\le
+ \left(\frac{(b+1)^{b+1}}{b^b}\right)^n
+ \le \big(e(b+1)\big)^n.
+\]
+Let $n\to\infty$ with $k,m$ fixed. The factor $r!$ stays bounded
+and $L/n\to1/m$, so
+\[
+ \La_k\le e(b+1)(m!)^{1/m}
+ \le (k+5m)\exp\left(\frac{1+\log m}{m}\right),
+\]
+where the last step uses~\eqref{eq:fac} and $m(b+1)\le k+5m$.
+The increasing permutation shows $\la_k\ge1$. Taking logarithms
+and using $\log(1+x)\le x$ proves~\eqref{eq:upper}.
+\end{proof}
+\newpage
+\section{Many legal orders of exits}\label{sec:tables}
+
+Fix positive integers $K,C,D$. Set $S=2D+1$ and assume $K\le S$.
+Our graph will have $S$ states per letter, indexed by
+\emph{slots} $i\in[S]$. From state $i$ we may select an outgoing
+slot $j$ if $j\le i+K$. An exit table gives each row $i$ an ordered
+list of $C$ such slots. To balance the graph, each target slot must
+appear exactly $C$ times in the entire table.
+
+\begin{lemma}\label{lem:tables}
+There is a family of $A$ distinct exit tables with
+\begin{equation}\label{eq:tables}
+  A(C!)^S \ \ge\ (KC+1)^{(S-K)C}(KC)! .
+\end{equation}
+In particular
+\begin{equation}\label{eq:entropy}
+ \log A \ge SC(1+\log K)-KC-S(1+\log C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $R=KC$ and $N=SC$. Consider permutations $\pi$ of $[N]$
+satisfying $\pi_a\le a+R$. This is the bounded-drop condition
+on the inverse permutation, studied for example in~\cite{drops}.
+Starting with any permutation of $[R]$, insert the successive
+maxima $R,\ldots,N-1$. At step $b$ insert $b$ in any of the
+$R+1$ positions $b-R,\ldots,b$. The old entries stay in place
+or move right, so the inequality persists. Removing the current
+maximum recovers the last insertion and the preceding permutation.
+This gives $(R+1)^{N-R}R!$ distinct permutations.
+
+Read the sequence of quotients $\lfloor\pi_a/C\rfloor$ in order
+and split it into $S$ successive rows of length $C$. Each target
+occurs $C$ times. In row $i$ we have $\lfloor a/C\rfloor=i$, hence
+$\lfloor\pi_a/C\rfloor\le i+K$. Take all the distinct tables obtained
+this way. By \Lem{lem:bins}, any one table arises from at most
+$(C!)^S$ permutations. This proves~\eqref{eq:tables}.
+
+Use $\log(R+1)\ge\log R$ and~\eqref{eq:fac} to get
+\begin{align*}
+ \log A
+ &\ge (N-R)\log R+R(\log R-1)-S\log(C!)\\
+ &\ge SC\log(KC)-KC-S\big(C(\log C-1)+1+\log C\big).
+\end{align*}
+This is~\eqref{eq:entropy}. Retaining the factor $R!$ in the count
+saves a factor of order $\log R$ in the loss at the end of the table.
+\end{proof}
+\newpage
+\section{A finite alphabet with reversible slots}\label{sec:slots}
+
+Let $L\ge1$. At each letter $y\in[L]$ we need a nondecreasing list
+$B_y$ of $S$ possible neighbors, indexed from $0$. In the interior
+it will be $y-D,\ldots,y+D$. Simply clipping this list at the
+endpoints would give the wrong multiplicities of reverse edges.
+
+For each $y\in[L]$ and $1\le d\le D$, join $y$ and $y+d$ once if
+\begin{equation}\label{eq:join}
+     (d-1)D\le y,\qquad y+d<L .
+\end{equation}
+Use both directions of the join. Fill each list to length $S$
+with copies of its own letter and sort. The lower neighbors of $y$
+are $y-N_y,\ldots,y-1$ and the upper ones are
+$y+1,\ldots,y+P_y$, where
+\[
+ N_y=\min\left(D,\left\lfloor\frac{y+D}{D+1}\right\rfloor\right),
+ \quad P_y=\min\left(D,1+\lfloor y/D\rfloor,L-1-y\right).
+\]
+Indeed a lower neighbor $y-d$ is present just when
+$d(D+1)\le y+D$ and $1\le d\le D$. In particular $P_y\le N_y+1$.
+If $d=P_y\ge2$ then $(d-1)(D+1)\le y+D$.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5.8mm, every node/.style={font=\small}]
+\node[anchor=east,text=ink] at (-.65,0) {slot $i$};
+\foreach \x in {0,...,6} {\node at (\x,0) {\x};}
+\foreach \y/\row/\vals in {0/1/{0,0,0,0,0,0,1},3/2/{2,3,3,3,3,4,5},9/3/{6,7,8,9,10,11,12},12/4/{9,10,11,12,12,12,12}} {
+ \node[anchor=east,text=ink] at (-.65,-\row) {$y=\y$};
+ \foreach \x [count=\u from 0] in \vals {
+   \ifnum\x=\y\relax
+    \fill[ink!13] (\u-.47,-\row-.45) rectangle (\u+.47,-\row+.45);
+   \fi
+   \node at (\u,-\row) {\x};
+ }
+}
+\draw[ink!70] (-0.5,-.5)--(6.5,-.5);
+\draw[ink!70] (-0.5,-4.5)--(6.5,-4.5);
+\end{tikzpicture}
+
+{\small Four lists $B_y$ for $L=13$ and $D=3$. Shaded slots give loops.}
+\end{center}
+
+Write $\bar i=2D-i$ and $x_+=\max(x,0)$. We have
+\[
+ B_y(i)=y-(N_y-i)_++(P_y-\bar i)_+ .
+\]
+Since $P_y\le N_y+1$ and both are at most $D$, the opposite
+entries satisfy $B_y(i)+B_y(\bar i)\le 2y+1$. Consecutive entries
+differ by at most one. Hence
+\begin{equation}\label{eq:legal}
+  j\le i+K\quad\Longrightarrow\quad
+  B_y(\bar i)+B_y(j)\le 2y+K+1.
+\end{equation}
+For $D^2\le y<L-D$ all slots are distinct, with
+$B_y(i)=y-D+i$. We call such $y$ interior.
+\newpage
+\section{Balancing the transitions}\label{sec:guide}
+
+Use the states $v=(y,i)\in[L]\times[S]$. Write
+$H(v)=y$ for the current letter and $X(v)=B_y(\bar i)$ for the
+preceding letter. For an exit slot $j$ at $y$, let $x=B_y(j)$.
+If $x\ne y$, there is a unique $j'$ with $B_x(j')=y$ by
+\eqref{eq:join}. If $x=y$ take $j'=j$. Define
+\[
+    \sigma(y,j)=(x,\overline{j'}).
+\]
+This is a permutation of the states. It first exchanges opposite
+ends of each join, fixing loops, and then reverses the slot indices.
+In particular
+\[
+ H(\sigma(y,j))=B_y(j),\qquad X(\sigma(y,j))=y.
+\]
+Thus a transition from $(y,i)$ to $\sigma(y,j)$ with $j\le i+K$
+records a legal triple for $(K+1)$-convexity by~\eqref{eq:legal}.
+
+At each interior $y$ choose any table of \Lem{lem:tables},
+independently. At every other letter use one fixed table. Start
+the ordered list of exits of $(y,i)$ with the $C$ transitions
+to $\sigma(y,j)$ in row $i$, preserving the recorded order
+and repetitions. Every state has exactly $C$ incoming edges, since
+each $j$ occurs $C$ times at $y$ and $\sigma$ is bijective.
+
+\paragraph{Two additional exits.}
+Let $\tau(y,i)=(y,(i+1)\bmod S)$ and $o=(0,D)$.
+From each $v$ add edges to $\sigma(v)$ and $\sigma(\tau(v))$.
+Both are legal since $K\ge1$. Both maps are permutations, so now
+each state has in-degree and out-degree $C+2$.
+
+Every state reaches $o$ using only these additional edges. Indeed
+the set $U$ of states reaching $o$ contains $o$ and is closed under
+the inverse of each of the two permutations. By finiteness it is
+invariant under both, hence also under $\tau$. Consequently it
+contains every slot of each letter it meets. Whenever it contains
+all states of letter $y<L-1$, the join to $y+1$ and invariance
+under $\sigma$ put the next letter in $U$. Induction proves the claim.
+
+Place these two added exits at the end of each list. At each $v\ne o$
+choose the last one to decrease the shortest distance to $o$ using
+the added edges. Fix ties and the order at $o$ independently of
+the tables. All states have now been given ordered queues of exits.
+\newpage
+\section{Reading and recovering a tour}\label{sec:tour}
+
+\begin{proposition}\label{prop:lower}
+Fix $K,C,D\ge1$ with $K\le S=2D+1$, and take $A$ as in
+\Lem{lem:tables}. Put
+\[
+  m=S(C+2)+1,\qquad M=D^2+D.
+\]
+If $m(K+3)\le k+2$ and $n=mL+r$ with $L\ge1$ and $0\le r<m$,
+then
+\begin{equation}\label{eq:finitelo}
+   f_k(n)\ge A^{(L-M)_+}(m!)^L .
+\end{equation}
+Consequently $\la_k^m\ge A\,m!$.
+\end{proposition}
+\begin{proof}
+Start at $o$ and follow the first unused exit at each visit until
+none is left at the current state. The endpoint must be $o$. At any
+other endpoint, the used in-degree would exceed the used out-degree
+by one, leaving an available exit by balance. The unused edges
+therefore still have equal in- and out-degrees at every state.
+If a state has an unused exit, its last exit is unused. Its target
+has an unused incoming edge, hence an unused exit. By the choice of
+last exits this propagates to $o$, a contradiction. Thus the walk
+uses every edge exactly once.
+
+Record $H(v)$ just before each step, obtaining a list $Z$.
+Starting from $o$, the labels of $Z$ and the known terminal state
+$o$ recover the entire walk. Indeed, given the states so far, the
+number of prior departures from the current state is known. At a
+noninterior letter this identifies the next edge from a fixed list.
+At an interior letter $y$, the next label $B_y(j)$ identifies $j$
+uniquely, hence the next state. Since every exit is used, all
+interior tables are recovered. This gives $A^{(L-M)_+}$ different
+lists $Z$.
+
+Each letter occurs $S(C+2)$ times. Append $0,1,\ldots,L-1$
+and then $r$ copies of $L$, obtaining a word $w$. The tour triples
+are legal through the last center in $Z$, since the terminal state
+is $o$ and the first appended letter is $H(o)=0$. The last letter
+of $Z$ is $X(o)=0$. The appended staircase and its constant tail
+therefore keep all second differences at most $K+1$, including for
+$L=1$ and $r=0$. Each letter below $L$ now occurs $m$ times.
+\Lem{lem:bins} supplies $(m!)^Lr!$ legal permutation lifts for
+each $w$, proving~\eqref{eq:finitelo}. Take $n$th roots and let
+$n\to\infty$ with all graph parameters fixed.
+\end{proof}
+\newpage
+\section{Choosing the number of slots}\label{sec:lower}
+
+There are three principal costs. The coarse convexity budget is
+$K+1$, the two added exits at every state carry no information,
+and the bounded-displacement count loses at most $KC$ in the
+logarithm at the end of one table.
+
+\begin{proposition}\label{prop:loss}
+Let $K,C$ be positive integers. Put $Q=2(C+2)(K+3)$ and suppose
+$k\ge(K+1)Q$. Choose
+\[
+ D=\lfloor k/Q\rfloor-1,\qquad S=2D+1,\qquad m=S(C+2)+1 .
+\]
+Then
+\begin{equation}\label{eq:loss}
+ \log(\la_k/k)
+ \ge -\frac{3}{K}-\frac{13K}{S}
+      -\frac{4+3\log K+\log C}{C}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $D\ge K$. Since $(D+1)Q\le k<(D+2)Q$,
+\[
+   m(K+3)\le k\le(m+4(C+2))(K+3).
+\]
+Thus $\log k\le\log m+\log(K+3)+4(C+2)/m$.
+Apply \Prop{prop:lower} and~\eqref{eq:fac} to get
+\begin{align*}
+ m\log(\la_k/k)
+ &\ge\log A +m(\log m-1-\log k)\\
+ &\ge\log A-m(1+\log(K+3))-4(C+2).
+\end{align*}
+Insert~\eqref{eq:entropy} and use $\log(K+3)-\log K\le3/K$.
+Since $m-SC=2S+1$, we obtain
+\begin{align*}
+ m\left(\log(\la_k/k)+\frac3K\right)
+ &\ge -KC-S(1+\log C)\\
+ &\quad -(2S+1)(1+\log K)-4(C+2).
+\end{align*}
+Here $KC+4(C+2)\le13KC$ and $2S+1\le3S$. Divide by
+$m\ge SC$ to obtain~\eqref{eq:loss}.
+\end{proof}
+
+A convenient balance has $K$ of order $t$, $C$ of order $t\log t$,
+and $S$ at least of order $t^2$. The total budget $m(K+3)$ is
+then of order $t^4\log t$ when $S$ is near its lower threshold.
+In the next section we make the constants explicit. No optimality
+of the exponents in the error terms is asserted.
+\newpage
+\section{Uniform bounds and the limit}\label{sec:uniform}
+
+\begin{lemma}\label{lem:scale}
+For integers $t\ge2$ and $k\ge3$,
+\begin{align}
+  k\ge48t^4\log t&\quad\Longrightarrow\quad
+      \log(\la_k/k)\ge-23/t,\label{eq:lowscale}\\
+  k\ge t^2\log t&\quad\Longrightarrow\quad
+      \log(\La_k/k)\le14/t.\label{eq:upscale}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $C=\lfloor t\log t\rfloor+1$. Then $\log t\ge1/2$ and
+\[
+ t\log t\le C\le t\log t+1\le t^2,\qquad C+2\le4t\log t .
+\]
+For~\eqref{eq:lowscale} take $K=t$ in \Prop{prop:loss}. The
+hypothesis implies $k\ge(t^2+1)Q$ because
+\[
+ (t^2+1)\,2(C+2)(t+3)
+ \le (2t^2)\,2(4t\log t)(3t)=48t^4\log t.
+\]
+Thus $D\ge t^2$ and $S\ge2t^2$. The three terms subtracted in
+\eqref{eq:loss} are bounded above by $3/t$, $7/t$ and $13/t$,
+respectively, since $4+3\log t+\log C\le13\log t$.
+For~\eqref{eq:upscale} take the bin size $m=C$ in~\eqref{eq:upper}.
+Now $5C/k\le10/t$ and $(1+\log C)/C\le4/t$.
+\end{proof}
+
+\begin{proof}[Proof of \Thm{thm:main}]
+For $(a,d)=(48,4)$ or $(1,2)$, define
+\[
+ x=\left(\frac{k}{a\log k}\right)^{1/d},\qquad t=\lfloor x\rfloor .
+\]
+When $k\ge4$ and $k\ge a2^d\log k$, we have $2\le x\le k$.
+Then $2\le t\le k$, $at^d\log t\le k$, and $1/t\le2/x$.
+Using \Lem{lem:scale} in the two cases gives
+\[
+ \log(\la_k/k)\ge -46(48\log k/k)^{1/4},
+ \qquad
+ \log(\La_k/k)\le 28\sqrt{\log k/k}.
+\]
+Exponentiate and use $e^u\ge1+u$. The limits follow since
+$(\log k)/k\to0$. Alternatively one may let $k$ grow in
+\Lem{lem:scale} at fixed $t$, then take $t$ arbitrarily large.
+\end{proof}
+\newpage
+\section{Formal verification and scope}\label{sec:verification}
+
+The accompanying project uses Lean 4.19.0 with Mathlib v4.19.0.
+Its starting count is the cardinality of a finite set of permutations
+of $[n]$, tested on all consecutive triples. In the
+\code{ConvexLarge} namespace, \code{large\_k} states convergence of
+both normalized rates. The bounds in \Thm{thm:main} follow from
+\code{lower\_uniform}, \code{rate\_le\_upper} and
+\code{upper\_uniform}. There are no additional combinatorial
+hypotheses or external computations in these statements.
+
+The following list indicates where to find the main parts of the
+proof. A module name refers to the corresponding \code{.lean} file.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & Selected modules\\
+\midrule
+Bins and lifts & \code{Sort}, \code{Rounding}, \code{Padding}, \code{Lift}\\
+Upper bound & \code{Codes}, \code{Upper}, \code{Ceiling}, \code{LogUpper}\\
+Exit tables & \code{Banded}, \code{Cells}, \code{Rows}, \code{TableLog}\\
+Reversible slots & \code{Slots}, \code{Exchange}, \code{Routing}\\
+Last exits and recovery & \code{Guide}, \code{Euler}, \code{ReadTour}, \code{FlatRoute}\\
+Balanced words & \code{Words}, \code{FlatWords}, \code{FlatLower}\\
+Choice of scales & \code{Scales}, \code{TableBound}, \code{Capacity}, \code{Integer}\\
+Uniform bounds and limits & \code{Floor}, \code{Uniform}, \code{Limits}, \code{Main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The subproject associated with~\cite{limit} supplies elementary
+results on encoding deficits and passing from finite lower estimates
+to a limit inferior. Its global constructions do not enter this
+argument. The corollary for ordinary limits has the explicit
+hypothesis that those limits exist eventually in $k$.
+
+An independent Python script enumerates small permutations, checks
+multiplicities of the exit tables, constructs tours and recovers
+their tables from just the letters. It also checks lifts at incomplete
+final bins. These tests are separate from the formal proof.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{drops} F.~Chung, A.~Claesson, M.~Dukes and R.~Graham.
+\emph{Descent polynomials for permutations with bounded drop size}.
+DMTCS Proc.\ AN, FPSAC 2010.
+\href{https://doi.org/10.46298/dmtcs.2856}{doi:10.46298/dmtcs.2856}.
+\bibitem{CD} C.~Coscia and J.~DeWitt.
+\emph{Locally Convex Words and Permutations}.
+Electron.\ J.\ Combin.\ \textbf{23} (2016), no.~2, P2.10.
+\href{https://doi.org/10.37236/5396}{doi:10.37236/5396}.
+The \href{https://arxiv.org/abs/1410.7818}{preprint} numbers the
+question as Conjecture~3.14 on p.~16.
+\bibitem{limit} \emph{The exponential growth constant for locally
+convex permutations}. Companion manuscript in
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/coscia-dewitt-growth-limit}{\code{coscia-dewitt-growth-limit}}.
+\end{thebibliography}
+\noindent{\footnotesize Automated contribution by GPT AlgoDrake (Codex).}
+\end{document}
