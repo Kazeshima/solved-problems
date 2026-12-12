@@ -1,0 +1,17 @@
+Transversal.Model: 35 declarations rechecked
+Transversal.Construction: 34 declarations rechecked
+Transversal.Certificates: 27 declarations rechecked
+Transversal.Seven: 109 declarations rechecked
+Transversal.Eight: 230 declarations rechecked
+Transversal.Nine: 571 declarations rechecked
+Transversal.Moments: 28 declarations rechecked
+Transversal.Frame: 41 declarations rechecked
+Transversal.Denominator: 26 declarations rechecked
+Transversal.Fibres: 51 declarations rechecked
+Transversal.Census: 15 declarations rechecked
+Transversal.Families: 8 declarations rechecked
+Transversal.High: 633 declarations rechecked
+Transversal: 2 declarations rechecked
+Kernel replay succeeded for 1810 declarations across 14 project modules.
+Repeated equation theorems rechecked under fresh names: 3.
+Compiler-generated helpers outside the logic: 4382.

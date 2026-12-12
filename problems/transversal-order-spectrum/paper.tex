@@ -1,0 +1,689 @@
+% Compile after running verification/figure.py in the build directory.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,xcolor}
+\pdfinfo{/Title (Transversal gate orders on seven, eight and nine qubits)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Quantum error detection, logical order spectra and local unitary classes)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\setlength{\parskip}{3.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Transversal gate orders\hfill\color{teal}QUANTUM ERROR CORRECTION}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{17.2}{20.4}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sn}{\mathcal S_n}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inv}{^{-1}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\trc}{Tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\aff}{aff}
+\renewcommand{\arraystretch}{1.1}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Transversal gate orders on seven,\\eight and nine qubits\par}
+\vspace{4pt}
+{\sffamily\color{teal}Exact spectra and local unitary classes at high order\par}
+\vspace{6pt}
+\lead{Abstract.}
+How large an order can a logical gate have when it acts independently on each
+physical qubit of a code correcting one error? We determine all orders at three
+block lengths. On nine qubits the bound from binary Smith factors is 120.
+A count of the words available to logical eigenstates lowers the maximum to
+110, attained by three inequivalent nine-dimensional families. Across the
+three lengths we classify 57 families above explicit cutoffs. The proof
+combines integer enumeration with exact code constructions. Lean verifies
+the constructions and the reduction of the order bound to a matrix census.
+\thinrule
+\sub{The problem}
+Let \(\Sn\) be the set of projective logical orders of individual product
+unitaries \(U_1\otimes\cdots\otimes U_n\) preserving a complex qubit code
+of dimension \(K\ge2\) and distance \(d\ge3\). The order is the least
+positive \(m\) for which the restriction of \(U^m\) is scalar. Local factors
+are arbitrary and may differ. The gate acts on labelled sites, without a
+permutation. Degenerate and nonadditive codes are allowed.
+
+\lead{Theorem 1 (order spectra).}
+All orders are finite. For \([b]=\{1,\ldots,b\}\),
+\[
+\begin{aligned}
+ \mathcal S_7&=[18],\\
+ \mathcal S_8&=[40]\cup\{42\},\\
+ \mathcal S_9&=[98]\cup\{100,101,102,104,105,108,110\}.
+\end{aligned}
+\]
+Every entry is attained already at \(K=2,\ d=3\).
+
+\lead{Theorem 2 (high orders).}
+Set \(L_7=17,\ L_8=37,\ L_9=99\).
+If \(m\ge L_n\), then \(K=2,\ d=3\) and the full projective group induced
+by product unitaries is dihedral of size \(2m\). Up to local unitaries and
+permutations of sites, the code spaces form the disjoint unions of tori
+listed in Table 2. At the maximum orders \(18,42,110\), the respective
+spaces are \(\T,\ \T^7,\ \T^9\sqcup\T^9\sqcup\T^9\), where
+\(\T=\{z\in\C:|z|=1\}\). The equivalence forgets the chosen logical basis
+and the chosen gate.
+
+\sub{Relation to earlier searches}
+Zhang, Wu, Huang and Zeng [1, Table 3 and p.~15] suggested maximality of
+\(\mathrm{BD}_{36}\) at length seven and reported search gaps at length
+eight, including \(\mathrm{BD}_{82}\). Their \(\mathrm{BD}_{2m}\) has
+projective rotation order \(m\). Their constructions and the later bounds
+of He, Zhang, Huang and Zeng [2, Eq.~(81) and Corollary III.11] already
+imply the two smaller maxima for \(K=2\). We extend that classification
+problem to nine qubits and determine the high-order equivalence classes.
+In particular, the seven-qubit signatures reported at orders 17 and 18
+exhaust the possibilities, with a circle of inequivalent codes at each value.
+
+\newpage
+\sect{1}{An affine matrix from a quantum code}
+
+Let \(P\) project orthogonally onto \(\Q\subset(\C^2)^{\otimes n}\).
+We impose the Knill--Laflamme condition~[4]
+\[
+ P E P=\lambda_E P \qquad
+ \text{for every operator \(E\) supported on at most two sites}. \eqtag{1}
+\]
+This is equivalent to distance at least three. In particular \(\lambda_E\)
+may be nonzero. Conjugation by a product unitary preserves (1), so we can
+diagonalize each factor of the given gate. After a scalar normalization it
+acts on a binary word \(x\) by the phase
+\[
+ e(f(x)),\qquad e(t)=\exp(2\pi i t),\qquad
+ f(x)=c_0+\sum_{j=1}^n c_j x_j,\quad c_j\in\R .
+\]
+Choose an orthonormal eigenbasis of the restriction to \(\Q\) and arrange
+that one member \(u\) has eigenvalue 1. Thus \(f\) takes integer values on
+\(A=\supp u\), the set of words with nonzero amplitude in \(u\).
+
+\sub{The same affine relations on every support}
+For any real affine \(g\) and unit vector \(v\in\Q\), the quantity
+\[
+ \sum_x |\langle x\mid v\rangle|^2\,g(x)^2 \eqtag{2}
+\]
+is independent of \(v\). Indeed, \(g^2\) is a combination of \(1,x_i,x_ix_j\),
+each of which is the diagonal of an operator covered by (1).
+The terms of (2) are nonnegative, so \(g\) vanishes on \(A\) if and only
+if it vanishes on \(\supp v\). This is the affine moment argument of
+[2, Lemma III.10]. It applies simultaneously to the entire code, even when
+an eigenvalue is repeated.
+
+\sub{Padding a basis by neighbours}
+Take an origin \(x_0\in A\) and extend \((1,x_0)\) to a basis of the real
+span of \(\{(1,x):x\in A\}\) using rows from this set.
+If necessary, complete the basis of \(\R^{n+1}\) using words differing
+from \(x_0\) in one bit. This is possible since subtracting \((1,x_0)\)
+from the \(n\) neighbouring rows gives the \(n\) signed coordinate vectors.
+Write \(M\) for the resulting square integer matrix, with rows \((1,x_i)\).
+
+Let \(q\) be any positive integer for which \(q M\inv\) is integral.
+Form \(z\in\Z^{n+1}\) with entries \(f(x_i)\) on the original rows and
+zero on padding rows. Put \(t=qM\inv z\). The affine function
+\(qf(x)-(1,x)t\) vanishes on the selected original rows and hence on all
+of \(A\). By (2), we have
+\[
+ q f(x)=(1,x)t\qquad\text{on every logical support}. \eqtag{3}
+\]
+In particular \(U^q\) is scalar on \(\Q\), so \(m\mid q\). This
+argument uses a single \(q\) for the entire code. A pairwise argument alone would
+be insufficient. For instance, four eigenvalues with exponents
+\(0,6,10,15\) modulo 30 have projective order 30, although every
+pairwise ratio has smaller order. Taking
+\(q=|\det M|\) proves finiteness. When the rows contain no pair at
+distance one, no padding was used. Every logical support then has full
+affine dimension, hence at least \(n+1\) words.
+
+\newpage
+\sect{2}{A census of sign matrices}
+
+Put \(N=n+1\). From \(M\) form a sign matrix \(H\) with rows
+\((1,1-2x_{i1},\ldots,1-2x_{in})\). Thus
+\(\Delta=|\det M|=|\det H|/2^n\). Only \(\Delta\ge L_n\) matters for
+high orders. In this range no pair of rows of \(H\) is at distance
+\(0,1,N-1\) or \(N\). At the two endpoints the rows are proportional.
+At the other distances change a sign if necessary and subtract the rows.
+Expansion along their difference and Hadamard's inequality give
+\[
+ |\det H|\le 2(N-1)^{(N-1)/2}<2^{N-1} L_n .
+\]
+The strict inequality follows by squaring at \(n=7,8,9\).
+In particular Section 1 gives full affine dimension at high order.
+
+\sub{Keeping track of the distinguished column}
+For the determinant search we may permute and negate rows or columns of
+\(H\). To recover the binary data choose a column \(h\) as distinguished
+and negate rows to make this column positive. Then negate columns to make
+a chosen origin row positive. Move the column and row to the front.
+The normalized matrix and its lower inverse block have the form
+\[
+ H'=\begin{pmatrix}1&\mathbf 1\tr\\
+       \mathbf 1&J-2C\end{pmatrix},\qquad
+ ((H')\inv)_{\rm lower}=-\tfrac12 C\inv,\qquad |\det C|=\Delta ,
+ \eqtag{4}
+\]
+where \(J\) is all ones and \(C\) is binary. The inverse formula follows
+by the Schur complement. We try every distinguished column. One is the
+image of the original constant column. Renormalizing it restores the
+original rows up to a common sign before the last column flips.
+The net effect on words is a permutation of coordinates and bit flips.
+Any origin row suffices, since changing it flips coordinates and leaves
+the lattice generated by row differences unchanged up to coordinate signs.
+This accounts for the extra column symmetry without treating it as a
+physical qubit permutation.
+
+\sub{A denominator invariant}
+For every leaf of the search compute
+\[
+ B=2\Delta H\inv,\qquad
+ g=\gcd\bigl(\{\Delta\}\cup\{B_{ij}:1\le i,j\le N\}\bigr),\qquad Q=\Delta/g ,
+ \eqtag{5}
+\]
+where the gcd includes all entries. The entries of \(B\) are integers since
+each cofactor of \(H\) is divisible by \(2^{N-2}\), by row subtraction.
+The gcd is invariant under the signed permutations. By (4), \(QC\inv\)
+is integral. The affine matrix normalized at the origin has first row
+\((1,0)\), first column all ones and lower block \(C\). Hence \(Q\)
+also clears its inverse. In detail, flipping bit \(j\) replaces column \(M_j\) by \(M_0-M_j\),
+an integral operation of determinant \(-1\).
+Together with permutations these are unimodular changes, so \(Q\) is a scale for \(M\) in (3). We conclude
+\(m\mid Q\mid\Delta\).
+
+\newpage
+\sect{3}{Exhaustive search and pruning}
+
+The search in \file{verification/upper.rs} uses the following rules.
+Rows are masks of negative entries, with bit 0 least significant.
+All bounds compare integers to \(T=(2^{N-1}L_n)^2\).
+
+\sub{Choosing a prefix}
+When \(N\) is even, row negation preserves weight parity. Column negations
+can interchange the two parity classes. Take a row in a largest class and
+make it positive by column negations. The even class, of size at least
+\(N/2\), forms the prefix, starting with this row. Negate other rows as
+needed to obtain weight at most \(N/2\). In the odd suffix break a tie
+by requiring bit 0 to be set, after the columns are arranged.
+When \(N\) is odd, first make one row positive and orient every remaining
+row to have even weight. The prefix then fills the entire matrix.
+
+Fix the prefix orientations. Among permutations of the remaining prefix
+rows and of the columns, take a lexicographically least list of masks.
+The rows are increasing. At every step the columns of identical previous
+history form consecutive blocks, initially a single block. Within each
+block the next mask must place its ones at the lowest indices, or a
+permutation would lower the list. This splits a block into at most two
+new blocks. Every later prefix mask, minimized in the \emph{old} blocks,
+must be at least the chosen one, since it could have been selected next.
+These are exactly the tests in \file{least} and \file{grow}. For even
+\(N\) we try ending the prefix at every permissible size.
+
+\sub{Exact volume bounds}
+For a partial \(k\)-row matrix \(R\), maintain \(D=\det G\) and
+\(A=\adj G\), where \(G=RR\tr\). For trial sign column \(x\) denoting
+the transpose of the next row, put \(v=Rx,\ w=Av\). The bordered Gram
+matrix has determinant and adjugate
+\[
+ E=ND-v\tr w,\qquad
+ A'=\begin{pmatrix}(EA+ww\tr)/D&-w\\ -w\tr&D\end{pmatrix}.
+\]
+Block elimination gives these identities because
+\(G\inv=A/D\) and the last Schur complement is \(N-v\tr G\inv v=E/D\).
+The squared length of the residual of \(x\) orthogonal to the old rows is \(E/D\). If \(r=N-k\),
+the completed squared volume is at most \(E N^{r-1}\), by Hadamard on
+the remaining projected rows. Reject when this is below \(T\).
+
+For the suffix choose the largest current residual among the rows to
+be used, breaking ties by larger mask. Recursing on the earlier entries
+of the sorted candidate list covers every suffix set in this order.
+All \(r\) remaining rows then have squared residual at most \(E/D\)
+against the current prefix, so reject also if \(E^r<TD^{r-1}\).
+At a leaf we check the exact square root of \(D\), compute
+\(B=2\Delta H\tr A/D\), and check \(HB=2\Delta I\). All divisions
+claimed exact are tested and signed integer overflow checks are enabled.
+
+\newpage
+\sect{4}{Cyclic characters and the obstruction at 120}
+
+\lead{Table 1.} Results of Section 3. Leaf counts include duplicates.
+The last column gives all \(Q\ge L_n\). In every such case \(Q=\Delta\).
+\begin{center}\small
+\begin{tabular}{c r r r l}
+\hline
+\(n\)&\(L_n\)&leaves&distinct \((\Delta,Q)\)&high denominators\\ \hline
+7&17&2,107&6&17, 18\\
+8&37&8,765&12&37, 38, 39, 40, 42\\
+9&99&6,232&26&100, 101, 102, 104, 105, 108, 110, 120\\ \hline
+\end{tabular}
+\end{center}
+For \(m\ge L_n\) we must have \(m=Q=\Delta\), since every proper divisor
+of any listed \(Q\) is below the cutoff. The individual determinant records
+are in \file{data/census.txt}. The Smith tables in [3] supply a check on
+the arithmetic range. We need additional information about the characters.
+
+\sub{Recovering a generator}
+For each distinguished column in (4), the rows of \(C\) generate a
+sublattice \(\Lambda\subset\Z^n\) of index \(m\). The search supplies
+\(a\in(\Z/m)^n\) and checks
+\[
+ Ca=0\pmod m,\qquad \gcd(m,a_1,\ldots,a_n)=1. \eqtag{6}
+\]
+To find one, for each prime power \(p^s\Vert m\) take a column of
+\(mC\inv\) nonzero modulo \(p\), multiply it by \(m/p^s\) and add the
+results. Such columns, read from (4) up to sign, were found in every
+case. The verified identities (6) suffice. Indeed \(x\mapsto a\cdot x\)
+maps onto \(\Z/m\) with kernel \(\Lambda\), by the index. Every phase
+character constant on the selected rows is therefore a power of this
+one, times a scalar. To induce order \(m\), that power must be a unit
+modulo \(m\). After multiplying by a unit, flipping bits and sorting
+coordinates, use the lexicographically least list of residues in
+\([0,m/2]\). These operations only relabel the fibres or their words.
+
+\sub{Why 120 fails}
+For a list \(a\), put \(F_r=\{x:a\cdot x\equiv r\pmod m\}\).
+At \(m=120\) there are five lists. Each is obtained from
+\((3,4,16,18,25,27,42,44,55,56)\) by omitting one entry.
+Only the following fibres have at least ten words.
+\begin{center}\small
+\begin{tabular}{c|ccccc}
+omitted entry&56&55&44&42&27\\ \hline
+residue pair&25,89&25,90&25,101&25,103&25,118\\
+order of the ratio&15&24&30&20&40
+\end{tabular}
+\end{center}
+The sizes follow by counting the \(2^9\) subset sums. By Section 1 every
+eigenstate needs ten words. In each column both possible eigenvalues
+become equal at the indicated power. This excludes 120 for every \(K\)
+and finishes the upper bound in Theorem 1.
+
+\newpage
+
+\sect{5}{Certificates for all 164 orders}
+
+We give exact witnesses using the subset-sum idea of [1]. A certificate
+specifies \(m>1\), words \(x_0,\ldots,x_n\), positive integer weights \(w_i\),
+bits \(p_i\) and a vector \(a\) modulo \(m\). Write \(\bar x=\mathbf1-x\),
+let \(d_{ij}\) be the Hamming distance of \(x_i,x_j\), and assume
+\[
+\begin{aligned}
+ &\sum_i w_i=2m,\qquad \sum_i w_i x_{ij}=m\quad(1\le j\le n),\\
+ &2\le d_{ij}\le n-2\quad(i\ne j),\\
+ &d_{ij}=2\ \Longrightarrow\ p_i=p_j,\qquad
+ d_{ij}=n-2\ \Longrightarrow\ p_i\ne p_j,\\
+ &a\cdot x_i\equiv0\pmod m,\qquad
+ \gcd\left(m,\sum_j a_j\right)=1 .
+\end{aligned} \eqtag{7}
+\]
+With \(b_i=\mathrm i^{p_i}\sqrt{w_i/(2m)}\), define
+\[
+ u=\sum_i b_i\ket{x_i},\qquad v=\sum_i b_i\ket{\bar x_i},\qquad
+ D=\bigotimes_j\diag(1,e(a_j/m)).
+\]
+The two vectors are orthonormal by separation and total weight.
+Their eigenvalues under \(D\) are \(1\) and \(e(\sum_j a_j/m)\).
+All divisors of \(m\) occur by taking powers. The product \(X^{\otimes n}\)
+of Pauli flips interchanges \(u,v\).
+
+\sub{Checking the detection equations}
+For diagonal entries of a two-site operator, the distributions on the
+two selected bits in \(u\) and \(v\) agree. Each marginal is uniform
+by (7), so the masses of \(00,11\) agree, as do those of \(01,10\).
+Within one support, an off-diagonal entry can contribute only at distance
+two. In that case \(E_{x_i,x_j}=E_{\bar x_j,\bar x_i}\), since both changes
+occupy all available sites. The coefficients agree by \(p_i=p_j\).
+Between the supports the only terms have \(d_{ij}=n-2\). Here
+\(E_{x_i,\bar x_j}=E_{x_j,\bar x_i}\) and
+\(\conj{b_i}b_j+\conj{b_j}b_i=0\). This gives
+\(\bra{u}E\ket{v}=0\) and the reverse follows using \(E^*\).
+These checks prove (1).
+
+\sub{Coverage}
+For example, to normalize a surviving angle list of Section 4, flip
+the bits of a word in the first fibre to move it to zero. Negate the
+corresponding angles and rescale by the inverse of the residue difference
+modulo \(m\). The two new residues are 0 and 1.
+
+The three catalogues \file{data/seven.json}, \file{eight.json} and
+\file{nine.json} contain one certificate for each divisibility-maximal
+order of Theorem 1. Their 9, 20 and 51 certificates respectively cover
+18, 41 and 105 positive orders, including the identity. Lean checks
+(7) and coverage. The independent exact Pauli check also finds a
+weight-three failure of detection for each code, proving \(d=3\).
+This completes Theorem 1. \qed
+
+\newpage
+\sect{6}{High-order supports and probabilities}
+
+We now prove Theorem 2. At each \(m\ge L_n\) left by Section 4, test each
+nonempty \(F_r\) for full affine dimension by the rational rank of its
+rows \((1,x)\). Every one of the 266 angle lists in Table 2 has precisely
+two full-dimensional fibres, both of size \(n+1\). Write their residues \(r<s\).
+Only lists with \(\gcd(s-r,m)=1\) can give order \(m\). For each such
+list the two fibres are complementary,
+say \(A=\{x_i\}\) and \(\bar A=\{\bar x_i\}\). All these finite statements
+are checked in \file{verification/extremes.py}.
+
+Each eigenstate on either fibre must use every word. An eigenspace
+of dimension two or more would contain a nonzero vector vanishing on a
+chosen word. Hence each eigenvalue is simple, both occur and \(K=2\).
+
+\sub{A one-dimensional kernel}
+Let \(s(x)=(1,x_j,x_jx_k:j<k)\), including each linear coordinate.
+The two probability vectors satisfy the homogeneous system with columns
+\(s(x_i)\), followed by \(-s(\bar x_i)\), by (1). In every candidate
+the rank is \(2n+1\) out of \(2n+2\) columns. Write \(M_A\) for the matrix
+with rows \((1,x_i)\). Direct exact elimination gives
+\[
+ |\det M_A|=m,\qquad M_A\tr w=(2m,m,\ldots,m)\tr .
+\]
+Then \((w,w)\) is a kernel vector by substitution. Normalization forces
+the probabilities on both supports to be \(w_i/(2m)\). Reject every
+nonpositive weight. All remaining weights are positive integers.
+
+\lead{Table 2.} \(A_0\) counts canonical lists, \(P_0\) counts coprime
+residue differences and \(W_0\) counts positive solutions. Each entry
+\(c\cdot\T^j\) indicates \(c\) disjoint copies. Section 7 explains the
+one further rejection at \(m=17\).
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{c r r r r l}
+\hline
+\(n\)&\(m\)&\(A_0\)&\(P_0\)&\(W_0\)&code spaces up to local equivalence\\ \hline
+7&17&4&4&3&\(2\cdot\T\)\\
+ &18&4&1&1&\(\T\)\\ \hline
+8&37&9&9&3&\(2\cdot\T^4\sqcup\T^5\)\\
+ &38&44&20&14&\(\T^3\sqcup2\cdot\T^4\sqcup7\cdot\T^5\sqcup4\cdot\T^6\)\\
+ &39&6&3&1&\(\T^6\)\\
+ &40&26&6&5&\(\T^5\sqcup4\cdot\T^6\)\\
+ &42&6&1&1&\(\T^7\)\\ \hline
+9&100&36&11&6&\(2\cdot\T^8\sqcup4\cdot\T^9\)\\
+ &101&5&5&2&\(\T^8\sqcup\T^9\)\\
+ &102&68&14&9&\(2\cdot\T^8\sqcup7\cdot\T^9\)\\
+ &104&15&4&2&\(2\cdot\T^9\)\\
+ &105&20&8&7&\(2\cdot\T^8\sqcup5\cdot\T^9\)\\
+ &108&8&2&1&\(\T^9\)\\
+ &110&10&3&3&\(3\cdot\T^9\)\\
+ &120&5&0&0&\(\varnothing\)\\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{7}{The remaining phase equations}
+
+For the positive candidates write \(p_i=w_i/(2m)\) and
+\[
+ u=\sum_i\sqrt{p_i}\alpha_i\ket{x_i},\qquad
+ v=\sum_i\sqrt{p_i}\beta_i\ket{\bar x_i},\qquad
+ \gamma_i=\alpha_i\beta_i,\quad\alpha_i,\beta_i\in\T .
+\]
+Every within-support distance is at least two. Exactly one candidate has
+a pair at distance \(n-1\). This seven-qubit candidate has
+\(m=17,\ a=(1,1,2,4,6,7,8)\) and the exceptional words have masks
+\(7,112\), with bit 0 least significant. These words agree only at bit 3.
+Between the two supports a flip there couples the two orders of this
+pair. Conditioning also on bit 0 of the bra, where the words differ,
+isolates one nonzero term of \(\bra{u}E\ket{v}\), contrary to (1).
+
+\sub{A signed graph on the words}
+For each of the 57 remaining lists, connect indices \(i<j\) as follows.
+\[
+ \begin{array}{c|c|c}
+ d_{ij}&\text{local comparison}&\text{required relation}\\ \hline
+ 2&\conj{\alpha_i}\alpha_j=\conj{\beta_j}\beta_i&
+          \gamma_i=\gamma_j\\
+ n-2&\conj{\alpha_i}\beta_j+\conj{\alpha_j}\beta_i=0&
+          \gamma_i=-\gamma_j
+ \end{array}
+\]
+The two-site change mask occurs only once among unordered pairs of its
+kind, as checked for every list. For the first row choose the local
+matrix unit taking the two bits of \(x_j\) to those of \(x_i\).
+The complementary contribution reverses the order. For the second row
+the local unit taking \(\bar x_j\) to \(x_i\) on their two differing sites
+selects both orders with equal matrix entries. Thus the comparisons are
+necessary. They suffice by the calculation in Section 5 with general unit
+phases. Propagating signs along each component passes every cycle check.
+With \(c\) components this gives \(c\) free circle parameters in \(\gamma\).
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{phase-graph.pdf}
+\end{center}
+\note{\textbf{Figure 1.} The three seven-qubit graphs. Nodes are indexed by
+increasing mask in the lower-residue fibre. Edges constrain the products
+\(\gamma_i\). Each graph has two components, so one relative phase survives
+the quotient of Section 8.}
+
+The distance is exactly three. In every surviving list the first three
+mask bits form a triple \(S\) with
+\(\sum_i w_i(-1)^{\sum_{j\in S}x_{ij}}\ne0\). The corresponding diagonal
+Pauli operator takes opposite expectations on the two states.
+
+\newpage
+\sect{8}{Local equivalence of code spaces}
+
+\lead{The computational axes are intrinsic.}
+Let \(\rho=P/2\). Its single-site reductions are maximally mixed by
+balance and separation. On sites \(j,k\) write
+\[
+ c_{jk}=\sum_i p_i(-1)^{x_{ij}+x_{ik}},\qquad
+ T_{ab}=\trc(\rho\,\sigma_a^{(j)}\sigma_b^{(k)}),\quad a,b\in\{X,Y,Z\}.
+\]
+Unless \(j,k\) are the mask of a distance-two pair in \(A\), the two-site
+state is diagonal and \(T=c_{jk}e_Ze_Z\tr\). In the exceptional case
+the two-site state also has one nonzero coherence \(z\) and its conjugate,
+between two complementary bit pairs. Its modulus is \(\sqrt{p_i p_l}\)
+for the corresponding indices \(i,l\), by the first comparison in
+Section 7. The \(X,Y\) block of \(T\) has two singular values \(2|z|\). For a \(00,11\) coherence with \(z=(\rho_{jk})_{00,11}\) the block is
+\[
+ 2\begin{pmatrix}\Re z&-\Im z\\-\Im z&-\Re z\end{pmatrix}.
+\]
+A bit flip covers the \(01,10\) case.
+Hence every nonzero rank-one correlation identifies the two \(Z\)-axes.
+The exact check finds such a pair incident to each site of every type.
+
+Local conjugations act on the two sides of \(T\) by orthogonal rotations,
+preserving rank. Any equivalence must therefore send each \(Z\) to
+\(\pm Z\) after the site permutation. Each factor either preserves the two eigenspaces of \(Z\)
+or interchanges them, so its matrix has just one nonzero entry per
+row and column. The induced word map \(f\) permutes and flips bits
+and satisfies \(f(\bar x)=\overline{f(x)}\).
+
+\sub{No hidden identifications}
+The two eigenlines are exactly the lines of minimum support in the code,
+since a superposition with both coefficients nonzero uses both supports. A monomial map
+can only preserve or exchange these lines. For fixed \(n,m\) the
+multisets of weights distinguish the lists. Within a list every pair
+of equal weights has distance two, hence equal \(\gamma\). Row permutations
+among those weights have no effect. A product of diagonal phases changes
+\(\gamma_i\) by the same factor for every \(i\), since the words are
+complementary. Explicitly, a phase \(e(c_0+\sum_j c_j x_j)\) changes
+each product by \(e(2c_0+\sum_j c_j)\). The word map pairs each image
+with its complement, so a line exchange just reverses the two factors.
+Basis phases contribute only a common multiplier. Consequently all
+ratios \(\gamma_i/\gamma_j\) survive.
+
+Conversely, one can prescribe all \(\alpha_i\) by local diagonal phases
+and a global phase. Lift the desired phase changes to real angles and
+solve the square linear system with matrix \(M_A\). If the products agree
+up to a common factor, the \(\beta_i\) now agree up to a basis phase.
+Thus the quotient for one list is exactly \(\T^{c-1}\).
+To see the topological statement, set \(\alpha_i=1,\ \beta_i=\gamma_i\)
+continuously after fixing one component phase. The parameter space is
+compact and the Grassmannian modulo the compact equivalence group is
+Hausdorff.
+
+\sub{An independent symmetry check}
+For each site sort the lists of squared singular values of all incident
+correlation matrices. Site permutations must match these lists.
+The script \file{crosscheck.py} enumerates permutations within matching
+classes and tries every possible image of one word, which fixes the bit
+flips. After allowing a global swap, six types have nontrivial symmetries
+of the weighted words. In each, every moved index goes to an index joined
+to it by an equality edge. Thus these symmetries fix all phase ratios.
+
+\newpage
+\sect{9}{Symmetries and a nine-qubit example}
+
+\lead{The full projective group.}
+Select a representative with
+\(\alpha_i=\beta_i=\sqrt{\gamma_i}\), possible by Section 8.
+Now \(X^{\otimes n}\) swaps the lines. A product unitary preserving
+the code is monomial and its word action can only flip a fixed set of
+bits. Each list has a weight of multiplicity one. If the lines are
+preserved, that word must be fixed, so the bit flip is trivial. If
+they are exchanged, composition with \(X^{\otimes n}\) reduces to the
+first case.
+
+A diagonal product preserving the lines is constant on \(A\).
+Modulo scalar its phase vector annihilates the difference lattice of
+\(A\), whose index is \(|\det M_A|=m\) by subtracting an origin row.
+There are at most \(m\) such characters, and the known rotation realizes
+\(m\) distinct projective actions. The swap inverts the rotation,
+giving precisely the dihedral group of size \(2m\). Its full inverse
+image in \(\mathrm{SU}(2)\) is the binary dihedral group
+\(\mathrm{BD}_{2m}\) of [1]. Thus the same code
+cannot occur at two different high orders, since a proper divisor of
+any of them lies below the cutoff. This completes Theorem 2. \qed
+
+\sub{An explicit family at the maximum}
+For \(n=9,\ m=110\), take
+\[
+\begin{aligned}
+ a&=(1,4,10,13,18,24,35,42,54),\\
+ A&=(6,9,236,243,319,346,357,399,404,418),\\
+ w&=(13,34,27,36,16,28,19,5,30,12).
+\end{aligned}
+\]
+Here \(A\) is given by integer masks, with the first angle on the least
+significant bit. The residues are \(14,77\) and \(77-14=63\) is coprime
+to 110. There are no edges. Arbitrary \(\gamma_i\in\T\), with
+\(\gamma_0=1\), give distinct codes by taking \(\alpha_i=1\) and
+\(\beta_i=\gamma_i\). Two other lists at order 110 are in
+\file{data/extremes.json}.
+
+\sub{A numerical invariant}
+The squared signature of [1, Section 2.2] sums the squares of all
+nonidentity Pauli expectations through weight two. Here it equals
+\[
+ (\lambda^*)^2=\sum_{j<k} c_{jk}^2
+       +8\sum_{i<l:\ d_{il}=2} p_i p_l ,
+\]
+by the two singular values in Section 8. At seven qubits the three
+values in Figure 1 recover the isolated values in [1, Table 3].
+At order 42 the value is \(20/9\). At order 110 the three values,
+in catalogue order, are \(1108/605,\ 441/275,\ 1107/605\).
+The 57 squared signatures in \file{data/extremes.json} are pairwise
+distinct. Thus, for these high orders, the signature identifies the
+connected component of the moduli space while remaining constant on it.
+As a cross-check, the verification script also sums the squared Pauli
+expectations directly on a representative of each component.
+
+\newpage
+\sect{10}{Reproducibility and proof status}
+
+\sub{What the kernel verifies}
+The Lean 4.19 development defines words, amplitudes, local operators and
+the two-vector criterion (1) directly. \file{Transversal.achievable}
+constructs every order in Theorem 1. The real square roots, complex roots
+of unity, inner products and all local matrix elements are part of the proof.
+\file{Transversal.High.all\_twists} verifies every high-order representative
+and the family obtained by multiplying both amplitudes by a unit phase
+constant on each graph component. These variations multiply
+\(\gamma_i\) by the square of that phase, covering all relative phases.
+
+The upper-bound development proves the affine moment transfer, existence
+of the padded frame, the common denominator argument and the five
+histogram obstructions including their use under relabelling. The theorem
+\file{Transversal.realized\_iff\_of\_census} is conditional on
+\file{MatrixCensus}. It says the two-vector order criterion is equivalent
+to the claimed spectrum under that explicit arithmetic hypothesis.
+
+\sub{What the computation and written proof verify}
+For every nonsingular \(M\), \file{MatrixCensus} asks for a scale in
+the spectrum or the exceptional modulus-120 description. If
+\(\Delta<L_n\), use \(\Delta\). Otherwise (5) gives the scale unless
+\(Q=120\). In that case the rows have no distance-one pair and (6)
+gives the requisite description. More explicitly, any integral affine
+form zero modulo 120 on the rows restricts, after the fixed bit
+relabeling, to \(d+l(a\cdot x)\) modulo 120 by the cyclic quotient
+argument. The relabeling depends only on the matrix.
+Sections 2--4 and the Rust run prove this finite input externally.
+The arbitrary-\(K\) argument, the exact ranks and the local equivalence
+classification also use the written proof outside Lean.
+
+Run \file{python verification/catalogue.py} and
+\file{python verification/extremes.py} from the problem directory.
+The latter compiles the Rust search and compares its output before
+checking the rational data. It also recomputes the ranks in spin
+coordinates by integer elimination and reconstructs the constraints
+from all two-site matrix units. Run \file{lake build} and
+\file{lake env lean tests/Audit.lean} for the kernel checks and axiom audit.
+
+\sub{References}
+{\small
+[1] C. Zhang, Z. Wu, S. Huang and B. Zeng. \emph{Transversal Gates in
+Nonadditive Quantum Codes}. \refarxiv{2504.20847} (2025).
+
+[2] X. He, C. Zhang, S. Huang and B. Zeng. \emph{Finite Classification
+of Transversal Diagonal Gates Beyond Stabilizer Codes}.
+\refarxiv{2610.29955} (2026).
+
+[3] M. \v Zivkovi\'c. \emph{Classification of small \((0,1)\) matrices}.
+\refarxiv{math/0511636} (2005), Tables A.3 and A.5.
+
+[4] E. Knill and R. Laflamme. \emph{A Theory of Quantum Error-Correcting
+Codes}.\\
+\refarxiv{quant-ph/9604034} (1996).
+}
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+The results await independent peer review.}
+\end{document}

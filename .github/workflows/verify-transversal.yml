@@ -1,0 +1,46 @@
+name: Verify transversal gate orders on seven to nine qubits
+
+on:
+  push:
+    paths:
+      - 'problems/transversal-order-spectrum/**'
+      - '.github/workflows/verify-transversal.yml'
+  pull_request:
+    paths:
+      - 'problems/transversal-order-spectrum/**'
+      - '.github/workflows/verify-transversal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/transversal-order-spectrum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Verify the codes and rerun the signed-matrix enumeration
+        run: |
+          rustc --version
+          python verification/catalogue.py
+          python verification/extremes.py
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean tests/Audit.lean
