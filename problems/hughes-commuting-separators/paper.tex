@@ -1,0 +1,346 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Two powers and exact block exchanges in singleton insertion},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\newcommand{\SL}{\mathrm{SL}_2(\mathbb Z)}
+\newcommand{\enc}[1]{\langle #1\rangle}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{COMMUTING SEPARATORS}{\textcolor{ink}{\small TWO POWERS AND EXACT BLOCK EXCHANGES}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Two powers and exact block exchanges\\[2pt] in singleton insertion}
+\end{center}
+\begin{abstract}
+Let $x,y,T$ be words, with neither $x$ nor $y$ commuting with $T$.
+At most one positive exponent $i$ permits the insertion of $xy$ into
+$L T^i R$ in a single piece to produce $L x T^i y R$, even when the
+contexts can vary with $i$. An integral trace identity proves this
+rigidity. It yields the common-period classification asked for by
+Ma, Zhang and Hughes at degree three under the single assumption
+that the two separating words commute.
+\end{abstract}
+
+\section{An exceptional exponent}
+
+A mask for a shuffle $w$ of the inserted word $u$ and base $v$ labels
+each letter of $w$ by its source, so that the respective subsequences
+spell $u$ and $v$. Its cost is the number of maximal runs of the
+inserted tag. The degree $d_{u,v}(w)$ is the minimum cost over all
+masks, with a floor of one. In particular it equals one precisely when
+$v=A B$ and $w=A u B$ for some cut $A,B$.
+
+\begin{theorem}\label{powers}
+Let $T$ be nonempty. Suppose that for two distinct positive exponents
+$i$, possibly with different contexts $L,R$ over any alphabet, one has
+\[
+           d_{xy,L T^i R}(L x T^i y R)=1.
+\]
+Then $xT=Tx$ or $yT=Ty$.
+\end{theorem}
+
+Each commutation suffices for degree one at every exponent, by
+moving the corresponding end across $T^i$. Otherwise the degree is
+two for every exponent except possibly one, since the displayed
+shuffle always costs at most two.
+
+Every positive integer $k$ can be exceptional. If $xy=T^k$, the
+output at $k$ is $L x (xy)y R$, obtained by inserting $xy$ between
+$Lx$ and $yR$. For example take $T=01$, $x=0$ and $y=1(01)^{k-1}$.
+Neither end commutes with $T$, so every other positive exponent gives
+degree two in \emph{all} contexts.
+
+\newpage
+\section{Removing both contexts by a trace}
+
+Only finitely many letters occur in a given pair of examples.
+Assign each a different positive integer $n$ and encode it by
+\[
+               B_n=\begin{pmatrix}n+1 & n\\1 & 1\end{pmatrix}.
+\]
+Write $\enc w$ for the product of the matrices from left to right,
+with $\enc{\varepsilon}=I$. All products lie in $\SL$. Every
+nonempty product has positive entries and trace greater than two.
+
+The coding is injective. For a first column $(a,c)^\mathsf{t}$ of any
+product, including the empty one, we have $a>0$, $c\ge0$. The first
+column after left multiplication by $B_n$ is
+$(n(a+c)+a,a+c)^\mathsf{t}$. The ratio of its entries lies in
+$(n,n+1]$. Thus we can recognize the first letter, cancel its
+matrix and repeat.
+
+For any one-slot output $w=A u B$ on the base $v=A B$ we have
+\[
+ \tr(\enc w\enc v^{-1})
+   =\tr(\enc A\enc u\enc A^{-1})=\tr(\enc u).
+\]
+Set $X=\enc x$, $Y=\enc y$, $S=\enc T$. For the output and base of
+Theorem~\ref{powers}, the same trace can be evaluated before finding
+the one-slot cut. The right context cancels and the left context acts
+by conjugation. Thus each exponent from the theorem gives
+\begin{equation}\label{trace}
+             \tr(X S^i Y S^{-i})=\tr(XY).
+\end{equation}
+
+\begin{lemma}\label{matrix}
+Let $X,Y$ be integer matrices of size two and $S\in\SL$ have
+$t=\tr S>2$. If \eqref{trace} holds for two different positive
+integers $i$, then $XS=SX$ or $YS=SY$.
+\end{lemma}
+
+Once this lemma is proved, injectivity gives Theorem~\ref{powers}.
+
+\paragraph{Why integrality matters.}
+For an invertible complex diagonal matrix $S$ with eigenvalue
+ratio $r$, the trace on the left of \eqref{trace} is a linear
+combination of $1,r^i,r^{-i}$. It can be constant when $X,Y$
+are upper triangular and neither commutes with $S$. In our setting $S$ has no rational
+eigenline. We give an elementary proof that works entirely over
+the integers, as in the accompanying formalization.
+
+\newpage
+\section{An integral proof of rigidity}
+
+\begin{proof}[Proof of Lemma~\ref{matrix}]
+Let $[X,S]=XS-SX$. For any $2$ by $2$ matrix $B$, set
+\[
+  D(B)=\tr((\adj B)[X,B]Y),\qquad E(B)=\tr([X,B]Y),
+\]
+where $\adj$ denotes the adjugate. For $\det B=1$ the first
+expression is $\tr(X B Y B^{-1})-\tr(XY)$. We use the identity
+\begin{equation}\label{quad}
+ \det[X,S]\det[Y,S]=D(S)^2+E(S)^2-tD(S)E(S).
+\end{equation}
+This polynomial identity can be checked by expanding the four
+entries, replacing the coefficient of $E(S)^2$ by $\det S$ before
+using $\det S=1$. The Lean proof checks the expanded identity
+without a determinant hypothesis.
+
+Write $D=D(S)$ and $E=E(S)$. The characteristic equation gives
+\[
+ S^i=u_iS-v_i I,\quad (u_0,v_0)=(0,-1),\quad
+ (u_{i+1},v_{i+1})=(tu_i-v_i,u_i).
+\]
+Since $t>2$, induction gives $u_i>v_i$ and $u_i\ge0$, with
+$u_i>0$ for $i>0$. The coefficient update has determinant one,
+so $u_i v_{i+j}-v_i u_{i+j}=u_j$.
+The adjugate is linear in size two, hence
+\[
+                         D(S^i)=u_i(u_i D-v_i E).
+\]
+Equation~\eqref{trace} for $i$ and $i+j$ with $i,j>0$ gives two
+homogeneous linear equations of nonzero determinant. Thus
+$D=E=0$. By \eqref{quad} at least one of the two brackets is singular.
+
+Let $K$ be that bracket. The identity $S K=K\adj S$ makes its
+image $S$-invariant. If $K\ne0$, its image over $\mathbb Q$ is a
+rational line. A rational eigenvalue of $S$ must be a rational root
+of $\lambda^2-t\lambda+1$, hence $1$ or $-1$, impossible for $t>2$.
+Thus $K=0$.
+\end{proof}
+
+The formal proof uses a direct integer descent for the last step.
+Take a nonzero column of $K$ and a nonzero coordinate $m$.
+Its value $n$ after applying $S$ satisfies $m^2+n^2=tmn$ by
+the characteristic equation on that line. We may take
+$m\ge n>0$. Equality $m=n$ is impossible. Replacing $m$ by
+$tn-m=n^2/m$ gives a smaller positive solution, a contradiction.
+
+\newpage
+\section{Bad minimum masks of degree three}
+
+Consider the sources and a displayed mask
+\[
+ u=abc,\qquad v=LPQR,\qquad w=LaPbQcR.
+\]
+Assume $d_{u,v}(w)=3$. The inserted runs $a,b,c$ and the
+separators $P,Q$ are nonempty. The contexts $L,R$ may be empty.
+Each separator can exchange places with either neighboring inserted
+run, merging two runs. Write the four successors without their common
+exterior $L,R$ as follows.
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Move & Core of successor & Inserted blocks and separator\\
+\midrule
+$1\mathrm L$ & $PabQc$ & $ab,\ Q,\ c$\\
+$1\mathrm R$ & $abPQc$ & $ab,\ PQ,\ c$\\
+$2\mathrm L$ & $aPQbc$ & $a,\ PQ,\ bc$\\
+$2\mathrm R$ & $aPbcQ$ & $a,\ P,\ bc$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each successor has degree one or two. An exchange is \emph{exact}
+when this degree is two. A minimum mask is \emph{bad} when all four
+successors have degree one. Ma, Zhang and Hughes
+\cite[\S10]{MZH} ask if every such mask admits the following
+factorization. They verify this through combined length thirty.
+
+\begin{theorem}\label{main}
+Assume $PQ=QP$. The minimum mask displayed above is bad if and
+only if, for a primitive word $T$ and positive integers $h,j,k,\ell$,
+\begin{equation}\label{factor}
+       ab=T^h,\qquad bc=T^j,\qquad P=T^k,\qquad Q=T^\ell .
+\end{equation}
+\end{theorem}
+
+A nonempty word is \emph{primitive} if it is not a proper power.
+We recall why the words commuting with $P$ are all powers of a
+single primitive word. Take a shortest nonempty word $T$ commuting
+with $P$. Then $T$ is a prefix of $P$. Any nonempty $X$ commuting
+with $P$ has length at least $|T|$ and is prefix-comparable with $P$,
+so starts with $T$. Cancelling $T$ leaves another word commuting
+with $P$. Iteration proves the assertion, including $P=T^k$.
+Any proper root of $T$ would also commute with $P$.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $P=T^k$, $Q=T^\ell$ from the preceding argument. Assume
+first that the mask is bad. Apply Theorem~\ref{powers} to the first
+two rows of the table with $x=ab$, $y=c$. The two exponents
+are $\ell,k+\ell$, and the left contexts are $LP,L$, respectively.
+Consequently $ab$ or $c$ commutes with $T$. If $c$ commuted
+with $T$, it would commute with $Q$, and exchanging $Q$ and $c$
+would leave $w$ unchanged while merging two runs. This contradicts
+$d_{u,v}(w)=3$. Hence $ab$ commutes with $T$.
+
+The last two rows have $x=a$, $y=bc$, exponents $k+\ell,k$ and
+right contexts $R,QR$. They force $a$ or $bc$ to commute with
+$T$. Commutation of $a$ and $P$ is again impossible, so $bc$
+commutes with $T$. Thus $ab$ and $bc$ commute with $P$ and
+are powers of $T$, giving \eqref{factor}.
+
+Conversely, \eqref{factor} lets $ab$ commute past the separators
+in the first two rows, giving the output $LPQabcR$. Moving $bc$
+to the left in the last two gives $LabcPQR$. All four are one-slot
+outputs.
+\end{proof}
+
+\begin{corollary}\label{repair}
+If a degree-three output admits a minimum mask with commuting
+separators, it admits a minimum mask with an exact exchange.
+The new mask can keep $L,R,a,b,c$ unchanged.
+\end{corollary}
+
+\begin{proof}
+If the given mask is bad, use Theorem~\ref{main}. In the situation
+of \eqref{factor} the degree-three repair theorem of the companion
+note \cite{S} gives $P=P_0 b$ with $P_0$ nonempty. The relabeling
+of \cite[Eq.~(6)]{MZH} replaces $P,Q$ by $P_0,bQ$. It preserves
+both sources and $w$ by interchanging the tags of two adjacent
+copies of $b$. The companion theorem gives the shifted degree
+vector $(2,1,1,2)$, proving the claim.
+\end{proof}
+
+In particular the unbounded classification problem at degree three
+is equivalent to asking whether every bad minimum mask satisfies the
+single equation $PQ=QP$. The forward implication follows directly
+from \eqref{factor}, and the converse is Theorem~\ref{main}.
+
+\newpage
+\section{An example and verification}
+
+For the periodic example with $T=010$ and empty contexts, take
+\[
+  a=01,\quad b=0,\quad c=10,\quad P=Q=010010.
+\]
+The two masks below give the same output. Blue marks inserted letters
+and brown marks base letters. The second row shifts the middle
+inserted zero to the left by one position.
+
+\begin{center}
+\begin{tikzpicture}[x=6.9mm,y=6.9mm]
+  \foreach \j/\h/\c/\k in {
+1/0/0/ink,
+2/0/1/ink,
+3/0/0/warm,
+4/0/1/warm,
+5/0/0/warm,
+6/0/0/warm,
+7/0/1/warm,
+8/0/0/warm,
+9/0/0/ink,
+10/0/0/warm,
+11/0/1/warm,
+12/0/0/warm,
+13/0/0/warm,
+14/0/1/warm,
+15/0/0/warm,
+16/0/1/ink,
+17/0/0/ink,
+1/-1.45/0/ink,
+2/-1.45/1/ink,
+3/-1.45/0/warm,
+4/-1.45/1/warm,
+5/-1.45/0/warm,
+6/-1.45/0/warm,
+7/-1.45/1/warm,
+8/-1.45/0/ink,
+9/-1.45/0/warm,
+10/-1.45/0/warm,
+11/-1.45/1/warm,
+12/-1.45/0/warm,
+13/-1.45/0/warm,
+14/-1.45/1/warm,
+15/-1.45/0/warm,
+16/-1.45/1/ink,
+17/-1.45/0/ink}{
+    \node[fill=\k!10,draw=\k!65,minimum size=5.9mm,rounded corners=1.2pt,
+          text=\k] at (\j,\h) {\bfseries\c};
+  }
+  \node[anchor=east] at (0.25,0) {\small original};
+  \node[anchor=east] at (0.25,-1.45) {\small shifted};
+\end{tikzpicture}
+\end{center}
+
+The degree criterion in \cite{S} gives degree three. The first
+mask has exchange vector $(1,1,1,1)$ and the second has
+$(2,1,1,2)$. This is an instance of the repair of Ma, Zhang and
+Hughes \cite[\S7]{MZH}.
+
+\paragraph{Scope.}
+The general minimum-mask question of \cite[\S10]{MZH} asks for
+an exact exchange from some minimum mask of every output of degree
+greater than one. This would imply Hughes's Singleton No-Gap
+conjecture \cite[Conjecture~2]{H}. The results here concern
+degree three and leave both general questions open.
+
+\paragraph{Checks.}
+The Lean~4.19 formalization includes the integral trace identity,
+the two-power theorem, the classification and the corollary, using
+the formal repair theorem of \cite{S}. The accompanying Python
+check enumerates commuting-separator masks of combined length at
+most ten for two letters and eight for three letters. It also checks
+the periodic family and the exceptional exponent on separate finite
+ranges. An automated assistant prepared this note and its code.
+
+\begin{thebibliography}{9}
+\bibitem{H} C. E. Hughes. \emph{Undecidability of Adjacent Equality for
+Insertion, Shuffle, and Crossover Language Operations}.
+\href{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2} (2026).
+\bibitem{MZH} H. Ma, W. Zhang and C. E. Hughes. \emph{Block-exchange
+descent for insertion: commuting projections and minimum masks}.
+\href{https://arxiv.org/abs/2610.39941v2}{arXiv:2610.39941v2} (2026).
+\bibitem{S} \emph{Minimum insertion degree for a common primitive period}.
+Companion note and Lean proofs in the
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-insertion}{solved-problems repository} (2026).
+\end{thebibliography}
+\end{document}

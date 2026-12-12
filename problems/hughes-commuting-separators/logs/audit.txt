@@ -1,0 +1,49 @@
+Separation.Matrix (28 theorem declarations)
+checked Hughes.Separation.M.coef_minor with [propext, Quot.sound]
+Separation.Continuants (16 theorem declarations)
+checked Hughes.Separation.M.quadratic with [propext, Quot.sound]
+Separation.Quadratic (7 theorem declarations)
+checked Hughes.Separation.integral_zero with [Classical.choice, propext, Quot.sound]
+Separation.Integral (17 theorem declarations)
+checked Hughes.Separation.M.singular with [propext, Quot.sound, Classical.choice]
+Separation.Singular (7 theorem declarations)
+checked Hughes.Separation.M.trace_rigid with [propext, Quot.sound, Classical.choice]
+Separation.Trace (3 theorem declarations)
+Separation.Code (33 theorem declarations)
+Singleton.Blocks (55 theorem declarations)
+Singleton.Period (38 theorem declarations)
+checked Hughes.Separation.encode_inj with [propext, Quot.sound, Classical.choice]
+Separation.Encode (11 theorem declarations)
+checked Hughes.Separation.two_powers with [Classical.choice, propext, Quot.sound]
+checked Hughes.Separation.middle_trace with [propext, Quot.sound]
+Separation.Word (4 theorem declarations)
+checked Hughes.Separation.root_commuting with [Classical.choice, propext, Quot.sound]
+Separation.Roots (20 theorem declarations)
+Singleton.Pattern (83 theorem declarations)
+Singleton.Rotation (20 theorem declarations)
+Singleton.Cyclic (33 theorem declarations)
+Singleton.Bounds (65 theorem declarations)
+Singleton.Exclude (32 theorem declarations)
+Singleton.Family (29 theorem declarations)
+Singleton.Bands (40 theorem declarations)
+Singleton.RightBands (34 theorem declarations)
+Singleton.RightProof (52 theorem declarations)
+Singleton.Witnesses (27 theorem declarations)
+Singleton.Swap (34 theorem declarations)
+Singleton.Repair (7 theorem declarations)
+Singleton.Vectors (13 theorem declarations)
+checked Hughes.Separation.exchange_cases with [Classical.choice, propext, Quot.sound]
+Separation.Mask (4 theorem declarations)
+checked Hughes.Separation.minimum.classify with [propext, Quot.sound, Classical.choice]
+checked Hughes.Separation.commuting_iff with [propext, Quot.sound, Classical.choice]
+Separation.Rigidity (4 theorem declarations)
+checked Hughes.Separation.repair with [propext, Quot.sound, Classical.choice]
+checked Hughes.Separation.commuting_descent with [Classical.choice, propext, Quot.sound]
+Separation.Descent (2 theorem declarations)
+checked Hughes.Separation.other_exponents with [Classical.choice, propext, Quot.sound]
+checked Hughes.Separation.unique_power with [Classical.choice, propext, Quot.sound]
+checked Hughes.Separation.split_power with [propext, Classical.choice, Quot.sound]
+Separation.Sharp (7 theorem declarations)
+Separation (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+725 theorem declarations passed, including 17 principal claims

@@ -1,0 +1,6 @@
+Two-power test over 01 {'triples': 2078, 'attained once': 192} example (3, '010', '101', '01', '', '')
+Two-power test over 012 {'triples': 1326, 'attained once': 48} example (1, '0', '1', '01', '', '')
+Alphabet 01, length <= 10 {'masks': 163984, 'minimum': 43670}
+Alphabet 012, length <= 8 {'masks': 120042, 'minimum': 52380}
+Periodic family {'masks': 972, 'minimum': 108, 'repaired': 108}
+All checks passed.

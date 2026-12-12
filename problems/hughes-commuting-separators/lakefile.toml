@@ -1,0 +1,15 @@
+name = "hughes_commuting_separators"
+version = "0.1.0"
+defaultTargets = ["Separation"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[require]]
+name = "hughes_singleton_insertion"
+path = "../hughes-singleton-insertion"
+
+[[lean_lib]]
+name = "Separation"
