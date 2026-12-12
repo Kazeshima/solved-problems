@@ -1,0 +1,49 @@
+PoweredCatalan.mem_perms {n : ℕ} {w : Word} : w ∈ perms n ↔ List.Perm w (List.range' 1 n) ∧ Avoid w
+PoweredCatalan.mem_inversions {n : ℕ} {w : Word} : w ∈ inversions n ↔ List.length w = n ∧ PoweredCatalan.Inv w
+PoweredCatalan.swap_pivot {a : Word} {M : ℕ} (ha : Alphabet M a) (f : ℕ → Test) :
+  ∑ w ∈ closed a, f (pivot M w) (fan w) (adds w + nonempty a) (ticks w) =
+    ∑ w ∈ paths 0 a, f (stop M w) (width 0 w) (adds w) (ticks w + nonempty a)
+PoweredCatalan.right_flags {M : ℕ} {a : Word} (ha : Alphabet M a) (f : Weigh) :
+  ∑ w ∈ closed a, f (pivot M w) (adds w + nonempty a) (ticks w) (flags (pivot M w) w) =
+    ∑ w ∈ paths 0 a, f (stop M w) (adds w) (ticks w + nonempty a) (flags (stop M w) w)
+PoweredCatalan.Weave.decompose {w : Trace} (hw : Walk 1 w) (j : ℕ) (hj : j < width 1 w) :
+  ∃ t s, Weave t s w ∧ width 0 s = j
+PoweredCatalan.Weave.unique {t s w : Trace} (h : Weave t s w) {u v : Trace} (g : Weave u v w) (ht : width 1 t = 1)
+  (hu : width 1 u = 1) : t = u ∧ s = v
+PoweredCatalan.history_split {M x : ℕ} {a : Word} (ha : Alphabet M (x :: a)) (f : View → ℤ) :
+  ∑ w ∈ closed (x :: a), f (hist M w) =
+    ∑ i ∈ splits a,
+      ∑ t ∈ closed i.1,
+        ∑ s ∈ paths 0 i.2, if high i.2 < stop M t then f (glue x i.2 (hist M t) (openPart M i.2 s)) else 0
+PoweredCatalan.permutation_split {M x : ℕ} {a : Word} (ha : Alphabet M (x :: a)) (f : View → ℤ) :
+  ∑ w ∈ avoiders (x :: a), f (permView M w) =
+    ∑ i ∈ splits a,
+      ∑ l ∈ avoiders i.1,
+        ∑ v ∈ avoiders i.2,
+          if high i.2 < riseTop M l then f (glue x i.2 (permView M l) (bridge i.2 (permView M v))) else 0
+PoweredCatalan.match_all {M : ℕ} {a : Word} (ha : Alphabet M a) : Matches M a
+PoweredCatalan.unroll_image (a : Word) : Finset.image unroll (paths 1 a) = inversions (List.length a + 1)
+PoweredCatalan.unroll_inj (a : Word) : Set.InjOn unroll ↑(paths 1 a)
+PoweredCatalan.unroll_age {s : Trace} (hs : Walk 1 s) : List.getLastD (unroll s) 0 = age s
+PoweredCatalan.unroll_view {n : ℕ} {s : Trace} (hs : Walk 1 s) (ha : labels s = List.range' 2 n) :
+  hist (2 + n) (close 1 s) = invView (unroll s)
+PoweredCatalan.bad_example :
+  [1, 3, 4, 2] ∈ perms 4 ∧
+    rmin [1, 3, 4, 2] = 2 ∧ asc [1, 3, 4, 2] = 2 ∧ 2 ∈ {x ∈ records [1, 3, 4, 2] | x < riseTop 5 [1, 3, 4, 2]}
+PoweredCatalan.incompatible (e : Word) (he : e ∈ inversions 4) (hz : List.count 0 e = 2) (hr : rep e = 2) : 2 ∉ early e
+PoweredCatalan.simultaneous (n : ℕ) (m : Bool) (f : View → ℤ) :
+  ∑ w ∈ perms n, f (observe m (permView (n + 1) w)) = ∑ e ∈ inversions n, f (observe m (invView e))
+PoweredCatalan.conjecture_4_2 (n : ℕ) (z : ℕ × ℕ × ℕ × ℕ) :
+  {w ∈ perms n | (rmin w, lmin w, rmax w, asc w) = z}.card =
+    {e ∈ inversions n | (List.count 0 e, maxCount 0 e, rmin e, rep e) = z}.card
+PoweredCatalan.six_statistics (n : ℕ) (z : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) :
+  {w ∈ perms n | (rmin w, lmin w, rmax w, asc w, List.headD w 0, riseTop (n + 1) w) = z}.card =
+    {e ∈ inversions n | (List.count 0 e, maxCount 0 e, rmin e, rep e, maxEnd 1 0 e, mex e + 1) = z}.card
+PoweredCatalan.marked_statistics (n : ℕ) (z : ℕ × ℕ × ℕ × ℕ × ℕ × Finset ℕ) :
+  {w ∈ perms n |
+        (lmin w, rmax w, asc w, List.headD w 0, riseTop (n + 1) w, {x ∈ records w | x < riseTop (n + 1) w}) = z}.card =
+    {e ∈ inversions n | (maxCount 0 e, rmin e, rep e, maxEnd 1 0 e, mex e + 1, early e) = z}.card
+'PoweredCatalan.conjecture_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoweredCatalan.six_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoweredCatalan.marked_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 711 theorems in PoweredCatalan. Axioms used: [propext, Quot.sound, Classical.choice]

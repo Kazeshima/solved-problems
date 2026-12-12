@@ -1,0 +1,748 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.14}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Six statistics on powered Catalan objects)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/lin-fu-powered-catalan/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\pat}[1]{\text{\upshape\texttt{#1}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\II}{\mathcal I}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rmn}{\operatorname{rmin}}
+\newcommand{\lmn}{\operatorname{lmin}}
+\newcommand{\rmx}{\operatorname{rmax}}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\zero}{\operatorname{zero}}
+\newcommand{\mx}{\operatorname{max}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\leaf}{\mathsf{L}}
+\newcommand{\step}[3]{J(#1,#2,#3)}
+\newcommand{\flags}{\mathcal F}
+\newcommand{\dist}{\overset{\mathrm{d}}{=}}
+\newcommand{\hdr}[1]{\text{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\dg}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Six statistics on powered Catalan objects\par}
+\vspace{7pt}
+{\large Right-to-left maxima in \pat{23-1-4} avoiding permutations\par}
+\vspace{8pt}
+{\small Solved problems project \quad$\cdot$\quad 12 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove Conjecture 4.2 of Lin and Fu, including the joint
+distribution of two further statistics. A second identity retains
+the values of certain right-to-left maxima in place of the number
+of right-to-left minima. These two identities support one another
+in an induction at the minimum letter. The crucial step is to
+delete and reinsert unary operations at prescribed labels.
+The proofs are formalized in Lean, starting with the pattern
+definitions.
+\end{abstract}
+
+\section{The conjecture}
+
+Let $\PP_n$ consist of permutations of $[n]=\{1,\ldots,n\}$
+avoiding \pat{23-1-4}. Thus for an adjacent rise $u,v$ there
+cannot be two later letters $a,b$ in that order with $a<u<v<b$.
+Let $\II_n$ consist of inversion sequences $e_1\cdots e_n$,
+$0\le e_i<i$, avoiding \pat{110}. This forbids $e_i=e_j>e_k$
+for $i<j<k$, with no adjacency requirement.
+
+A right-to-left minimum is strictly smaller than every entry
+to its right, including when values repeat. Define left-to-right
+minima and right-to-left maxima analogously. Write $\rmn,\lmn,\rmx$
+for the three counts and $\asc$ for the number of adjacent rises.
+On inversion sequences put
+\[
+ \zero(e)=\#\{i:e_i=0\},\quad
+ \mx(e)=\#\{i:e_i=i-1\},\quad
+ \rep(e)=n-|\{e_i:1\le i\le n\}|.
+\]
+Equality in distribution means equality of multiplicities for
+every possible tuple.
+
+\begin{theorem}\label{t:main}
+For every $n\ge0$, the following statistics have the same joint
+distribution on $\PP_n$ and $\II_n$, respectively.
+\[
+ (\rmn,\lmn,\rmx,\asc)\quad\dist\quad
+ (\zero,\mx,\rmn,\rep).
+\]
+\end{theorem}
+
+This is \cite[Conj.~4.2]{LF}. Hossain~\cite{H} proved the case of
+two ascents. Beaton and Britt~\cite[Thms.~1.5, 1.6, 2.1]{BB}
+established the powered Catalan enumeration and a joint distribution
+retaining three of these four coordinates. We build on their
+factorization and the growth of Callan trees. The extra coordinate
+requires keeping track of which maxima can be lost when two
+permutations are combined.
+
+\newpage
+
+\section{Two refinements}
+
+For $\pi\in\PP_n$ let $p=\pi_1$ and let $d$ be the smallest
+ascent top, with $d=n+1$ if $\pi$ is decreasing. Put $p=0$
+on the empty permutation. For $e\in\II_n$ let
+\[
+ h=\max\bigl(\{i:e_i=i-1\}\cup\{0\}\bigr),\qquad
+ m=\mex(e)=\min\{j\ge0:j\notin e\}.
+\]
+Thus $d$ is one more than $u$ in~\cite{BB}. Define two sets of
+values
+\begin{align*}
+ D(\pi)&=\{v<d:v\text{ is a right-to-left maximum of }\pi\},\\
+ E(e)&=\{v+1:0\le v<m,\ v\text{ occurs once in }e\\[-2pt]
+     &\hspace{113pt}\text{and is a right-to-left minimum}\}.
+\end{align*}
+
+\begin{theorem}\label{t:both}
+On $\PP_n$ and $\II_n$, respectively, for every $n\ge0$,
+\begin{align}
+ (\rmn,\lmn,\rmx,\asc,p,d)&\dist
+   (\zero,\mx,\rmn,\rep,h,m+1),\label{eq:six}\\
+ (\lmn,\rmx,\asc,p,d,D)&\dist
+   (\mx,\rmn,\rep,h,m+1,E).\label{eq:sets}
+\end{align}
+\end{theorem}
+
+Equation~\eqref{eq:six} implies Theorem~\ref{t:main}. Removing
+the $\rmx,\rmn$ pair from it recovers the five statistics of
+Beaton and Britt. Equation~\eqref{eq:sets} is also needed to
+prove~\eqref{eq:six}.
+
+\caphead{Why two identities?}
+The permutation $\pi=\dg{1342}$ has
+$(\rmn,\asc,D)=(2,2,\{2\})$. Any length-four inversion
+sequence with two zeros and two repeats has just two distinct
+values. Its nonzero value occurs twice, so $2$ cannot belong to
+$E$. For instance $\dg{0011}$ matches $\pi$ in~\eqref{eq:six}
+and $\dg{0001}$ matches it in~\eqref{eq:sets}. No single sequence
+works for both. In particular there is no bijection realizing
+both displays at once.
+
+\caphead{Strategy.}
+We record the complete history of a sequence grown at its left
+end. A closed history will represent an inversion sequence.
+When a permutation splits at its minimum, the left part will
+correspond to a closed history and the right part to an open
+one. Two changes of distribution on the right, proved in
+Sections~\ref{s:pivot}--\ref{s:marks}, let us pass back and forth
+between the two kinds of history.
+
+\newpage
+
+\section{Open and closed histories}
+
+Choose an integer $M>0$ and a set of labels
+$S\subseteq\{1,\ldots,M-1\}$. Use each label once, in
+\emph{decreasing} order. At a given time there is an ordered list
+of units. Its length $k$ is the width. There are two operations.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item A birth $\leaf$ adds a new unit at the far left.
+\item A merge $\step{i}{b}{r}$, with $i,b,r\ge0$ and
+$i+b+1+r=k$, replaces a block of $b+1$ consecutive units
+by one unit, leaving $i$ units on the left and $r$ on the right.
+The new width is $i+1+r$. A unary merge ($b=0$) still records
+the chosen position.
+\end{itemize}
+A history in $\OO(S)$ starts at width zero and may end at any
+width. One in $\CC(S)$ starts and ends at width one. We call
+these open and closed, respectively. If $S\ne\varnothing$ the last
+step of a closed history must be $\step{0}{k-1}{0}$, where $k$
+is its input width. Call it the root. All the preceding choices
+are unrestricted.
+
+These operations encode the growth of increasing ordered trees
+with increasing leaves~\cite{C,BB}. Think of the starting unit
+of a closed history as a leaf larger than every label in $S$.
+A merge places a new parent over a consecutive group of trees.
+The proof below uses only the ordered units.
+
+\caphead{Local statistics.}
+A birth contributes to none of the last three columns.
+For a merge the three tests are
+\[
+\begin{array}{c|c|c|c}
+ &\hdr{Hit}&\hdr{Tick}&\hdr{Flag}\\ \hline
+ \step{i}{b}{r} & r=0 & b>0\ \text{or}\ i=0 & i=b=0 .
+\end{array}
+\]
+A hit reaches the right boundary. A flag is a unary merge at
+the left boundary. Every flag is a tick. For either kind of
+history put
+\[
+\begin{aligned}
+ A&=\#\text{births},& H&=\#\text{hits},& B&=\#\text{ticks},\\
+ d&=\min(\{\text{birth labels}\}\cup\{M\}),&
+ p&=\max(\{\text{hit labels}\}\cup\{0\}).
+\end{aligned}
+\]
+Let $\flags_t$ consist of all flag labels strictly below $t$.
+For a closed history put $D=\flags_d$ and $K$ equal to the
+width just before the root. Take $K=0$ for the empty closed
+history. The root contributes one hit and one tick whenever
+it is present.
+
+\newpage
+
+\section{Reading an inversion sequence}
+
+Take $S=[n]$, $M=n+1$ and $n>0$. Omit the root of a closed
+history and begin with the word $\dg{0}$. Its zero count will equal
+the current width. Each step prepends a zero and increases every old
+positive entry by one. Independently of these positive entries,
+replace the $k$ old zeros, in their original order, by the digits
+of the binary word given by
+\[
+ \leaf\ \longmapsto\ 0^k,\qquad
+ \step{i}{b}{r}\ \longmapsto\ 0^r 1\,0^i 1^b .
+ \tag{3}
+\]
+The right boundary parameter $r$ thus counts zeros
+\emph{before} the first replacement by a one. After prepending,
+the zero counts are $k+1$ and $i+1+r$, as required.
+
+\begin{lemma}\label{l:inv}
+This construction is a bijection from $\CC([n])$ to $\II_n$.
+\end{lemma}
+
+\begin{proof}
+Delete the initial zero of a nonempty inversion sequence, writing
+the remainder as $w$. The parent is obtained by mapping
+$y\mapsto(y-1)_+=\max(0,y-1)$ in $w$. This is reversible once
+the subsequence of $w$ in $\{0,1\}$ is given. The inversion bounds
+on $\dg{0}w$ are equivalent to those on the parent. The initial
+zero cannot participate in a forbidden triple.
+
+A forbidden triple in $w$ whose repeated value is at least two
+projects to a forbidden triple of the parent. Conversely any
+forbidden triple of the parent has positive repeated value, so
+the corresponding positions of $w$ form a forbidden triple too.
+The remaining obstruction in $w$ is $\dg{110}$ in the binary
+subsequence. A binary word avoiding it consists entirely of zeros
+or has a first $1$ followed by a word of the form $0^i1^b$.
+This gives exactly~(3), with unique parameters.
+
+Repeat to reach length one. The omitted root is forced, so the
+history is recovered. At length zero use the two empty objects.
+\end{proof}
+
+This is the left growth of~\cite{B,BB} with every occurrence of
+a child recorded separately. It is important to distinguish
+the $i+1+r$ positions of the surviving unit at a fixed output
+width. In particular only the far-left unary position carries a
+flag.
+
+\newpage
+
+\section{Six numbers and a set}
+
+\begin{lemma}\label{l:stats}
+The bijection of Lemma~\ref{l:inv} satisfies
+\[
+ (K,H,B,A,p,d,D)=(\zero,\mx,\rmn,\rep,h,m+1,E).
+\]
+\end{lemma}
+
+\begin{proof}
+The zero count was checked above. A birth leaves the number of
+distinct values unchanged, while any merge creates one more
+distinct value. Thus $A=\rep$. Each step preserves maximal entries
+$e_j=j-1$ for $j>1$ and preserves the old first entry as a maximal
+entry precisely when it becomes one. There is also a new first
+entry. The count therefore increases precisely at hits. The root
+supplies the initial count of one.
+
+The entry promoted from the first position at label $x\ge2$ will
+be at position $x$ in the final word, since $x-2$ further genuine
+steps follow. These give all maximal positions beyond position
+one. Including the root gives $p=h$. The smallest missing value
+starts at one, resets to one at a birth and increases by one at
+every merge. If the last birth has label $x$, the result is
+$x-1$. With no birth it is $n$. This proves $d=m+1$.
+
+For the right-to-left minima, each old positive minimum becomes
+a minimum one larger. A positive nonminimum keeps a witness to
+its right. There is always exactly one strict minimum of value
+zero. A one contributes a new minimum precisely when the
+\emph{last} old zero was promoted, exactly the tick condition
+in~(3). Thus $B=\rmn$, counting the root for the initial zero.
+
+The new positive minimum is unique as a value of the word if
+the replacement contains a single $1$ in the last position. This
+is the flag condition. Once created, a positive value keeps its
+multiplicity and minimum status at every subsequent step.
+A one created at label $x$ ends with value $x-1$. The root is
+flagged exactly when zero occurs once. Restricting to labels
+below $d$ proves $D=E$.
+\end{proof}
+
+\caphead{A further observation.}
+For $n>0$, the final coordinate $e_n$ remains zero until the first tick in
+chronological order before the root. It then becomes one and
+increases by one at each further step before the root. This
+follows by tracking the original single entry in~(3). In
+particular, $e_n$ is the largest tick label minus one, including
+the root among ticks.
+\newpage
+
+\section{Splitting a permutation}
+
+Return to an arbitrary alphabet $S$ below $M$. Use the actual
+values in $S$, with $d=M$ in the absence of an ascent. Write
+$\PP(S)$ for the avoiding permutations, with data
+\[
+  (K,H,B,A,p,d,D)=(\rmn,\lmn,\rmx,\asc,p,d,D).
+\]
+On the empty permutation all counts and $p$ are zero and
+$D=\varnothing$. On a nonempty one write
+\[
+ \pi=LxR,\qquad x=\min S.
+\]
+Let $U,V$ be the alphabets of $L,R$. Put $v=\max(V\cup\{0\})$
+and $\epsilon=[V\ne\varnothing]$.
+
+\begin{lemma}\label{l:split}
+The permutation $\pi$ avoids \pat{23-1-4} exactly when
+$L\in\PP(U)$, $R\in\PP(V)$ and $v<d_L$.
+\end{lemma}
+
+\begin{proof}
+A rise in $L$ whose top is below some letter of $R$ can
+be followed by $x$ and that letter to form the pattern.
+Conversely, an occurrence crossing the cut would need a rise
+in $L$ and a letter above its top in $R$. The pair ending at
+$x$ is a descent and a rise starting at $x$ cannot have a
+smaller letter later.
+\end{proof}
+
+This is the factorization used in~\cite{BB}. The counts satisfy
+\[
+ K=1+K_R,\quad H=1+H_L,\quad p=\max(x,p_L),\quad A=A_L+A_R+\epsilon,
+\]
+\[
+ B=1+B_L+B_R-\epsilon-|\{i\in D_L:i<v\}|.
+\]
+Indeed $x$ prevents all left letters from being right-to-left
+minima and conversely for right letters and left-to-right minima.
+It is a right-to-left maximum only for empty $R$. Exactly those
+maxima of $L$ below $v$ disappear. Since $v<d_L$, the set $D_L$
+records every one of them.
+
+For $R$ empty, $d=d_L$ and $D=D_L\cup\{x\}$. Otherwise set
+$q_R=\min(p_R,d_R)$. The rise starting at $x$ gives
+$d=q_R$, since $p_R\le v<d_L$. Any surviving left maximum
+is above $v$. Consequently $D=\{i\in D_R:i<q_R\}$.
+
+\newpage
+
+\section{Splitting a closed history}
+
+Retain $S,x,U,V,v,\epsilon$ from the preceding section. The
+combinatorial operation on histories reverses the order of the
+two factors. The factor corresponding to $L$ will be at the
+right boundary.
+
+\begin{lemma}\label{l:weave}
+Closed histories on nonempty $S$ correspond bijectively to
+the following choices.
+\[
+ U\sqcup V=S\setminus\{x\},\qquad
+ T\in\CC(U),\quad W\in\OO(V),\qquad v<d_T .
+\]
+\end{lemma}
+
+\begin{proof}
+Run the histories in decreasing label order, keeping the units
+of $W$ to the left of those of $T$. Initially there is just
+the starting unit of $T$. Every birth in $T$ occurs before any
+operation of $W$, by $v<d_T$. Births therefore always occur
+at the global left boundary. For a merge in $T$ add the
+current width of $W$ to $i$. For a merge in $W$ add the width
+of $T$ to $r$. Finally perform the forced root at $x$.
+
+For the inverse, undo the root at $x$. Designate the rightmost
+remaining unit as $T$ and the other $j$ units as $W$. Maintain a
+cut after $j$ of the current units, with at least one unit to its
+right. Undo one operation at a time.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item A birth belongs to $W$ when $j>0$, reducing $j$ by one
+on undoing it. When $j=0$ it belongs to $T$, and the cut stays
+at zero. The width before a birth was positive.
+\item A merge $\step{i}{b}{r}$ with $j\le i$ belongs to $T$.
+Recover its local left count $i-j$, leaving $j$ unchanged.
+\item For $j>i$ it belongs to $W$. Its local right count was
+$j-i-1$, and the previous cut was after $j+b$ units.
+\end{itemize}
+These rules expand only units of the designated component. The
+initial unit must belong to $T$. A birth of $T$ requires $W$
+empty, which in forward time is possible only before $W$ starts.
+Hence $v<d_T$. The rules uniquely invert the construction.
+\end{proof}
+
+The division by the cut also works for $U=\varnothing$, when $T$
+is the starting unit throughout, and for $V=\varnothing$, when
+all units belong to $T$.
+
+\newpage
+
+\section{The cost of hiding a boundary}
+
+Let $w_W$ be the final width of $W$. In the preceding construction
+the data of the combined closed history satisfy
+\[
+ K=1+w_W,\quad H=1+H_T,\quad p=\max(x,p_T),\quad A=A_T+A_W,
+\]
+\begin{equation}
+ B=1+B_T+B_W-|\{i\in D_T:i<v\}|.\label{eq:cost}\tag{4}
+\end{equation}
+Indeed $W$ always has a unit of $T$ to its right, so it never
+hits globally. The root gives one hit and one tick. The width of
+$W$ is positive after its first birth, at label $v$ when
+$V\ne\varnothing$. Exactly the flagged unary operations of $T$
+below $v$ lose a tick. The inequality $v<d_T$ ensures that
+$D_T$ contains every such flag.
+
+For empty $W$ the root is unary and $d=d_T$, $D=D_T\cup\{x\}$.
+For nonempty $W$ the root is not unary. We have
+$d=d_W\le v<d_T$. No flag of $T$ below $d$ survives, so
+$D=\flags_{d_W}(W)$.
+
+\caphead{What must match on the right.}
+For a closed history $C$ on $V$ put $q_C=\min(p_C,d_C)$
+if $V\ne\varnothing$, and $q_C=M$ otherwise. Suppose the data
+of the permutation factors could be replaced by closed-history
+data. Comparing Section~6 with~\eqref{eq:cost} shows that we
+would need to pass from the upper row to the lower row here.
+\[
+\begin{array}{c|ccccc}
+ &\hdr{threshold}&\hdr{width}&\hdr{births}&\hdr{ticks}&\hdr{marks}\\ \hline
+ C\in\CC(V)&q_C&K_C&A_C+\epsilon&B_C&\flags_{q_C}(C)\\
+ W\in\OO(V)&d_W&w_W&A_W&B_W+\epsilon&\flags_{d_W}(W)
+\end{array}
+\tag{5}
+\]
+The term $\epsilon$ added to the open tick count compensates
+for the subtraction of $\epsilon$ on the permutation side. The
+closed marks in this table are $D_C$ restricted to values below
+$q_C$.
+
+To prove~\eqref{eq:six} one needs the first four columns.
+To prove~\eqref{eq:sets} one needs every column except width.
+The next two lemmas give precisely these changes of distribution.
+
+\newpage
+
+\section{Changing the threshold}\label{s:pivot}
+
+\begin{lemma}\label{l:pivot}
+In (5) the first four columns have the same joint distribution.
+\end{lemma}
+
+\begin{proof}
+The empty case is immediate. Otherwise write the labels in order
+$z_1<\cdots<z_m$, $m\ge1$. On the closed side remove the
+forced root at $z_1$. Now compare histories starting at width
+one on $z_2,\ldots,z_m$ with open histories on $z_1,\ldots,z_m$.
+Count the starting unit as one birth on the former side. The
+width and the birth count are then the columns in (5). The tick
+count on each side is one less than the displayed count.
+
+For a fixed $u\le M$ impose the condition that the threshold be
+at least $u$. On the former side the threshold is
+\[
+           \min\bigl(\max(z_1,p),d\bigr)
+\]
+using the data after removing the root. On the open side it is
+$d$. Induct on $m$, tracking the three counts just described.
+
+\caphead{No label below $u$.}
+There is no restriction. The open history starts with a forced
+birth, after which both histories take $m-1$ unrestricted steps
+from width one. The labels of these steps need not agree. The
+three counts depend only on the operations.
+
+\caphead{Only $z_1$ below $u$.}
+Start with the unrestricted comparison. On the open side exclude
+a birth at $z_1$. The excluded histories are arbitrary open
+histories on $z_2,\ldots,z_m$ with a final birth. On the other
+side exclude histories having no hit after the starting unit.
+The rightmost unit of such a history is untouched. Removing
+it leaves an arbitrary open history on $z_2,\ldots,z_m$.
+Conversely add a reserved rightmost unit and increase each merge's
+$r$ by one. The reserved unit adds one to the final width and
+one to the birth count, exactly as the excluded final birth does.
+Both constructions leave the tick count unchanged.
+
+\caphead{At least two labels below $u$.}
+The last step on each side must be a merge, at $z_2$ on the
+former and $z_1$ on the latter. Neither label can witness a hit
+at or above $u$. Removing this step therefore gives precisely the
+two tests for the smaller alphabet $z_2,\ldots,z_m$, whose new
+root label $z_2$ is also below $u$. From any matched input width
+the same merges with the same tick increments are available.
+This proves the induction. Differences at consecutive cuts now
+give equality at each exact threshold.
+\end{proof}
+
+\newpage
+
+\section{Deleting a specified flag}\label{s:marks}
+
+\begin{lemma}\label{l:marks}
+In (5) all columns except width have the same joint distribution.
+\end{lemma}
+
+\begin{proof}
+Use $t$ for the threshold, $a,b$ for the displayed birth and
+tick counts, and $F$ for the mark set. Induct on $|V|$, the
+case $V=\varnothing$ being immediate. Fix a label $y\in V$ and
+consider only histories in which $y\in F$.
+
+Such a label is never the largest one. On the open side the
+largest label is a birth. On the closed side $t$ is at most the
+largest hit, and membership requires $y<t$. In particular, some
+operation precedes $y$ in chronological order.
+
+Delete the step at $y$. This is a leftmost unary merge, so no
+width changes and no other operation needs adjustment. Neither
+the starting nor the ending condition is disturbed. The threshold
+is unchanged. For open histories only births matter, and for
+closed histories $p\ge t>y$, so deleting a possible hit at $y$
+cannot remove the largest hit. This argument also applies when
+$y$ is the old root. The remaining nonempty history already ends
+at width one, so its last operation is automatically the new root.
+
+Conversely, on the alphabet with $y$ deleted require that some
+label of $V$ exceed $y$ and that $y<t$. At $y$ there is positive
+width $k$ since at least one operation has been performed. Insert
+$\step{0}{0}{k-1}$. It preserves $t$ by the same reasoning.
+The counts and mark set change by
+\[
+                   (a,b,F)\longmapsto (a,b+1,F\cup\{y\}).
+\]
+The remaining alphabet was nonempty, so the corrections by
+$\epsilon$ in (5) stay in force. Thus the induction hypothesis
+matches, on both sides, the full data restricted by $y\in F$.
+
+For fixed $(t,a,b)$, the multiplicity of each nonempty exact
+set $F$ is now determined by using any one of its members
+as $y$. Subtract all such multiplicities from the total for
+$(t,a,b)$, supplied by Lemma~\ref{l:pivot} after summing out
+width. This matches the empty set as well.
+\end{proof}
+
+Keeping width in this lemma would be problematic precisely for
+a flag at the root. Deleting that step can change the width
+\emph{before} the root, even though it preserves all the widths
+at surviving steps.
+
+\newpage
+
+\section{The joint induction}
+
+\begin{proof}[Proof of Theorem~\ref{t:both}]
+For every alphabet $S$ below $M$ we claim equality in distribution
+on $\PP(S)$ and $\CC(S)$ of both lists
+\[
+          (K,H,B,A,p,d),\qquad (H,B,A,p,d,D).
+\]
+This holds on the empty alphabet. For nonempty $S$, fix a split
+$S\setminus\{x\}=U\sqcup V$ at the minimum letter.
+
+On the permutation side, start with all pairs $L,R$ of avoiding
+permutations on $U,V$. For \emph{either} target list, use the
+second induction assertion on $U$ to replace $L$ by $T\in\CC(U)$.
+The test $v<d_L$ is retained and $D_L$ supplies the loss term.
+We never need $K_L$. For the right factor proceed as follows.
+
+\caphead{First target.}
+Use the first induction assertion on $V$. This replaces $R$ by
+$C\in\CC(V)$, retaining $K_R,B_R,A_R,p_R,d_R$. Hence we may
+form the first four entries in the top row of (5). Lemma~\ref{l:pivot}
+replaces them by the corresponding open data of $W\in\OO(V)$.
+
+\caphead{Second target.}
+Use the second induction assertion on $V$. The width is irrelevant.
+We can now restrict $D_C$ to labels below $q_C$, giving the
+mark set in the top row. Use Lemma~\ref{l:marks} to pass to
+the open data, including all these marks.
+
+In either case, after the replacements, the formulas of Section~6
+are exactly those in Section~8. This includes $V=\varnothing$,
+where $d$ and $D$ come from the left and the root. The
+replacements are valid inside the count for a fixed split because
+the only restriction on the two objects depends on the left data
+and the fixed alphabet $V$. Lemma~\ref{l:weave} shows that
+summing over the splits counts each closed history once. This
+proves both assertions simultaneously.
+
+Take $S=[n]$, $M=n+1$ and apply Lemmas~\ref{l:inv} and
+\ref{l:stats} to finish.
+\end{proof}
+
+The proof permits an arbitrary weight depending jointly on the
+retained values. No equality of the two discarded coordinates is
+used. The example in Section~2 shows why such an equality would
+lead to a false strengthening.
+
+\newpage
+
+\section{A worked split}
+
+Let $S=[7]$, $M=8$, and take $\pi=\dg{6372154}$. It splits
+as $L=\dg{6372}$, $x=1$ and $R=\dg{54}$. For $L$ the least
+ascent top is $7$ and the right-to-left maximum values are
+$2,7$. The right alphabet has maximum $5$, so the mark at $2$
+is lost. The least ascent top of the combined permutation is
+$5$. Its three right-to-left maxima have values $7,5,4$,
+of which only $4$ is marked.
+
+Take the following histories for the split. $T$ uses the labels
+$7,6,3,2$ and $W$ the labels $5,4$. The table shows the two
+local operations and how they interleave globally, with the
+root added in the last row. A dash means that the component
+takes no step. A dot in the last column means that there is no
+tick. Labels are in chronological order.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cc|c|c|c}
+\hdr{Label}&T&W&\hdr{Global}&\hdr{New width}&\hdr{Tick}\\ \hline
+7&\leaf&-&\leaf&2&\cdot\\
+6&J(1,0,0)&-&J(1,0,0)&2&\cdot\\
+5&-&\leaf&\leaf&3&\cdot\\
+4&-&J(0,0,0)&J(0,0,2)&3&\text{yes}\\
+3&J(0,1,0)&-&J(1,1,0)&2&\text{yes}\\
+\textcolor{accent}{2}&\textcolor{accent}{J(0,0,0)}&-&
+   \textcolor{accent}{J(1,0,0)}&2&\cdot\\ \hline
+1&-&-&J(0,1,0)&1&\text{yes}
+\end{array}
+\]
+The birth at $5$ leaves a unit to the left of $T$. At $3$ the
+merge of $T$ still ticks because it merges two units. At $2$
+the unary operation of $T$ no longer acts at the left boundary,
+so it loses its tick. This is the loss of the value $2$ above.
+
+Reading the global history by (3), omitting the root, gives
+\[
+ \dg{0}\to\dg{00}\to\dg{010}\to\dg{0020}\to\dg{00031}
+ \to\dg{010142}\to\dg{0120253}.
+\]
+In this example even the two entire lists happen to match, with
+combined data
+\[
+          (K,H,B,A,p,d,D)=(2,4,3,2,6,5,\{4\}).
+\]
+In the inversion sequence the right-to-left minima have values
+$0,2,3$. Of these, only $3$ occurs once, so the set $E$ is indeed $\{4\}$.
+
+\newpage
+
+\section{Formal verification and sources}
+
+The Lean 4.19 project proves Theorems~\ref{t:main}
+and~\ref{t:both} without assumptions about growth rules or
+previous enumerations. The \src{PoweredCatalan.lean}{entry point} gives three theorems.
+Their statements in
+\texttt{conjecture\_4\_2}, \texttt{six\_statistics} and
+\texttt{marked\_statistics} give equality of cardinalities
+at every stated tuple. The intermediate sum identities use
+arbitrary integer-valued test functions.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\hdr{Part of the proof}&\hdr{Selected Lean declaration}\\ \hline
+History encoding&
+ \src{PoweredCatalan/Inversions.lean}{\texttt{unroll\_image}, \texttt{unroll\_view}}\\
+Right factor with width&
+ \src{PoweredCatalan/Pivot.lean}{\texttt{swap\_pivot}}\\
+Right factor with marks&
+ \src{PoweredCatalan/Right.lean}{\texttt{right\_flags}}\\
+Ordered units and the cut&
+ \src{PoweredCatalan/Joint.lean}{\texttt{history\_split}}\\
+Permutation factorization&
+ \src{PoweredCatalan/Permutes.lean}{\texttt{permutation\_split}}\\
+Simultaneous induction&
+ \src{PoweredCatalan/Distribution.lean}{\texttt{match\_all}}\\
+Obstruction at length four&
+ \src{PoweredCatalan/Incompatible.lean}{\texttt{bad\_example}, \texttt{incompatible}}
+\end{tabular}
+\end{center}
+
+The \src{tests/Audit.lean}{axiom audit} checks 711 theorem
+declarations. The \src{tests/Replay.lean}{kernel replay} rechecks
+995 declarations in 35 modules. The independent enumeration
+\src{tests/brute.py}{\texttt{brute.py}} tests 409,114 words per
+side through length nine. The separate \src{tests/histories.py}{history
+test} checks (5) with both projections on sparse alphabets
+through size eight and reads 24,470 nonempty histories.
+
+\begingroup\fontsize{10.5}{12.5}\selectfont\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{B} N.~R. Beaton, M. Bouvel, V. Guerrini and S. Rinaldi.
+\emph{Enumerating five families of pattern-avoiding inversion
+sequences; and introducing the powered Catalan numbers}.
+Theor.\ Comput.\ Sci.\ 777 (2019), 69--92.
+\href{https://arxiv.org/abs/1808.04114}{arXiv:1808.04114}.
+\bibitem{BB} N. Beaton and N. Britt.
+\emph{23-1-4 avoiding permutations and the powered Catalan numbers}.
+\href{https://arxiv.org/abs/2612.16039v1}{arXiv:2612.16039v1} (2026).
+\bibitem{C} D. Callan.
+\emph{A bijection to count (1-23-4)-avoiding permutations}.
+\href{https://arxiv.org/abs/1008.2375}{arXiv:1008.2375} (2010).
+\bibitem{H} C. Hossain.
+\emph{A bijective proof of a special case of an equidistribution conjecture}.
+\href{https://2023.permutationpatterns.com/p/hossain.pdf}{Permutation Patterns 2023, poster}.
+\bibitem{LF} Z. Lin and S. Fu.
+\emph{On \underline{12}0-avoiding inversion and ascent sequences}.
+European J.\ Combin.\ 93 (2021), 103282.
+\href{https://arxiv.org/pdf/2003.11813}{Conjecture~4.2}.
+\end{thebibliography}
+\endgroup
+
+{\small\noindent Automated contribution to
+\href{\base}{\texttt{Kazeshima/solved-problems}}.
+This account awaits independent review.}
+\end{document}
