@@ -1,0 +1,41 @@
+SemiBaxter.Trace.factors (x y z t : ℕ) (w : Word) : Prop
+SemiBaxter.Trace.contains13 (w : Word) : Prop
+SemiBaxter.Trace.contains24 (w : Word) : Prop
+SemiBaxter.Trace.flip (w : Word) : Word
+SemiBaxter.Trace.involution (v : Word) : Trace.flip (Trace.flip v) = v
+SemiBaxter.Trace.flip_perm (v : Word) : List.Perm (Trace.flip v) v
+SemiBaxter.Trace.flip_cross {a b c d : ℕ} (hab : a < b) (hbc : b < c) (hcd : c < d) (v : Word) :
+  Trace.factors a c b d (Trace.flip v) ↔ Trace.factors b d a c v
+SemiBaxter.Trace.cross_flip {a b c d : ℕ} (hab : a < b) (hbc : b < c) (hcd : c < d) (v : Word) :
+  Trace.factors b d a c (Trace.flip v) ↔ Trace.factors a c b d v
+SemiBaxter.Trace.conjecture_6_1_2 (n : ℕ) : (Trace.avoiders13 n).card = (Trace.avoiders24 n).card
+'SemiBaxter.Trace.conjecture_6_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SemiBaxter.occurs (p : Pattern) (w : Word) : Prop
+SemiBaxter.avoiders (p : Pattern) (n : ℕ) : Finset Word
+SemiBaxter.extensions (p : Pattern) (n : ℕ) (w : Word) : Finset Word
+SemiBaxter.recordBits (p : Pattern) (n : ℕ) (w : Word) : Bits
+SemiBaxter.record_weighted (p : Pattern) (n : ℕ) (b : Bits) (g : ℕ → ℤ) :
+  (∑ w ∈ avoiders p n, if recordBits p n w = b then g (sites p n w) else 0) =
+    (Finsupp.linearCombination ℤ fun i => g (i + 1)) (recordSeries n b 0)
+SemiBaxter.joint (p q : Pattern) (n : ℕ) (b : Bits) (k : ℕ) : (refined p n b k).card = (refined q n b k).card
+SemiBaxter.equidistribution (p q : Pattern) (n k : ℕ) :
+  {w ∈ avoiders p n | sites p n w = k}.card = {w ∈ avoiders q n | sites q n w = k}.card
+SemiBaxter.conjecture_6_1_1 (n : ℕ) :
+  (avoiders Pattern.p2143 n).card = (avoiders Pattern.p2413 n).card ∧
+    (avoiders Pattern.p2413 n).card = (avoiders Pattern.p1423 n).card ∧
+      (avoiders Pattern.p1423 n).card = (avoiders Pattern.p3214 n).card
+SemiBaxter.weighted (p : Pattern) (n : ℕ) (g : ℕ → ℤ) :
+  ∑ w ∈ avoiders p n, g (sites p n w) = (Finsupp.linearCombination ℤ fun i => g (i + 1)) ((output n) (C * e))
+SemiBaxter.insert_iff {f : Family} {s : Side} {l r : Word} {z : ℕ} (h : Extreme f z (l ++ r)) :
+  Avoid f s (l ++ z :: r) ↔ Avoid f s (l ++ r) ∧ Legal f s l r
+SemiBaxter.update_correct {f : Family} {z : ℕ} {l r : Word} (hd : List.Nodup (l ++ r)) (h : Extreme f z (l ++ r)) :
+  tape f (l ++ z :: r) = update f (tags f [] l r) (tags f l r [])
+SemiBaxter.grow_mem {f : Family} {s : Side} {w v : Word} (hw : SortedFor f w) :
+  v ∈ grow f s w ↔ List.Perm v w ∧ Avoid f s v
+SemiBaxter.grow_nodup {f : Family} {w : Word} (s : Side) (hw : SortedFor f w) : (grow f s w).Nodup
+SemiBaxter.equation : C = 1 + t * (X * C * (C + K))
+SemiBaxter.equal_walks (n : ℕ) : walk nextA sizeA n (0, 0) = walk nextB mass n []
+'SemiBaxter.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiBaxter.equidistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiBaxter.conjecture_6_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 543 theorems in SemiBaxter. Axioms used: [propext, Quot.sound, Classical.choice]

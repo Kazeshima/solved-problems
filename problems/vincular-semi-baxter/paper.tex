@@ -1,0 +1,691 @@
+\documentclass[11pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.165}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Two generating trees for the semi-Baxter numbers)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/vincular-semi-baxter/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\sg}{\mathsf{g}}
+\newcommand{\rb}{\mathsf{b}}
+\newcommand{\pat}[1]{\text{\upshape\texttt{#1}}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\un}{\mathbf{u}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\runs}{\operatorname{runs}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Two generating trees for the semi-Baxter numbers\par}
+\vspace{7pt}
+{\large A Wilf-equivalence refined by record values and insertion sites\par}
+\vspace{9pt}
+{\small Solved problems project \quad$\cdot$\quad 12 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove the conjecture of Baxter and Shattuck that the vincular patterns
+\pat{14-2-3} and \pat{2-14-3} are Wilf-equivalent.
+The numbers of legal extremal insertions agree in distribution, even
+after fixing an entire set of record values. The proof compares a tree
+whose labels are pairs of integers with a tree whose labels are lists
+of unbounded length. We solve their walk recursions using a common
+series of noncommuting operators. We also give the run involution for
+the equivalence \pat{13-24} $\equiv$ \pat{24-13} of Kasraoui.
+Both proofs are formalized in Lean.
+\end{abstract}
+
+\section{The four patterns}
+
+A vincular pattern prescribes the relative order of selected letters.
+Successive letters with no intervening dash must be adjacent in the
+permutation. A dash permits any gap, including an empty one.
+For instance, an occurrence of \pat{14-2-3} consists of letters
+$u,v,a,b$ in that order, with $u,v$ adjacent and $u<a<b<v$.
+Write $\Av_n(\pi)$ for the permutations of $1,\dots,n$ avoiding $\pi$.
+Patterns are Wilf-equivalent if these numbers agree for every $n$.
+
+\begin{theorem}\label{t:w}
+For every $n\ge0$ the four classes
+\[
+  \Av_n(\pat{2-14-3}),\qquad \Av_n(\pat{2-41-3}),\qquad
+  \Av_n(\pat{14-2-3}),\qquad \Av_n(\pat{3-2-14})
+\]
+have equal cardinality.
+\end{theorem}
+
+This proves Conjecture 22(2) of Baxter and Shattuck~\cite{BS}
+and Conjecture 6.1(1) of Beaton and Britt~\cite{BB}.
+Two equivalences within this list are known.
+The first pair is covered by Kasraoui~\cite[Cor.~1.7(b)]{K} and
+Bouvel et al.~\cite[Cor.~6]{BGRR}. The second follows from
+$\pat{14-2-3}\equiv\pat{41-2-3}$ in~\cite{BS} by reversal.
+The step connecting the two pairs is the equality of walk series
+proved below. We include all four patterns in the argument so that
+the refinement on the next page also follows for all of them.
+
+\caphead{Idea of the proof.}
+Insert the largest letter for the first pair and the smallest for the
+second. The resulting trees differ even near the root. The key is to
+count all continuations of a vertex at once. A particular child at the
+boundary of each permutation then has a continuation series depending
+only on the number of legal sites. This allows the comparison to
+survive a sequence of prescribed record choices.
+
+\newpage
+
+\section{What can be kept fixed}
+
+For an avoider $w$ let $\sg_\pi(w)$ be the number of gaps where a new
+extremal letter can be inserted while still avoiding $\pi$.
+The gaps tested include both ends. The choice of extremum and the definition
+of a binary vector $\rb_\pi(w)$ of length $n$ are given here.
+Each bit records whether the indicated value is a record.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\hline
+Pattern & Insert & Records & Order of values\\ \hline
+\pat{2-14-3}, \pat{2-41-3} & maximum & left-to-right minima & $n,\ldots,1$\\
+\pat{14-2-3} & minimum & right-to-left maxima & $1,\ldots,n$\\
+\pat{3-2-14} & minimum & left-to-right maxima & $1,\ldots,n$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{t:j}
+For every $n\ge0$, $b\in\{0,1\}^n$ and $q\ge0$, the number
+\[
+ \#\{w\in\Av_n(\pi):\rb_\pi(w)=b,\ \sg_\pi(w)=q\}
+\]
+is independent of the choice of $\pi$ in the table.
+\end{theorem}
+
+For example, the following lists are complete for $b=0101$ at $n=4$.
+The record values are $\{3,1\}$ in the first two columns and $\{2,4\}$
+in the last two.
+\[
+\begin{array}{c|cccc}
+q &\pat{2-14-3}&\pat{2-41-3}&\pat{14-2-3}&\pat{3-2-14}\\ \hline
+3&3124&3124&3412&2143\\
+4&3142&3142&3142&2413\\
+5&3412&3412&1342&2431
+\end{array}
+\]
+
+\caphead{Consequences.}
+The common totals for positive sizes are the semi-Baxter numbers of
+\cite{BGRR}. In particular, by Proposition 13 there, they satisfy
+\[
+ (n+4)(n+3)a_n=(11n^2+11n-6)a_{n-1}+(n-3)(n-2)a_{n-2}
+ \quad(n\ge2).
+\]
+Here $a_1=1$. We count the empty word, so $a_0=1$, a convention
+irrelevant to the recurrence because the factor $n-2$ vanishes for
+$n=2$. The first positive-size counts are
+$1,2,6,23,104,530,2958,17734,112657$.
+The recurrence is a consequence of the identification with the known
+class. The argument for Theorems~\ref{t:w} and~\ref{t:j} does not use it.
+
+We next derive two succession rules. In either rule, the length of the
+list of active letters is exactly $\sg_\pi(w)-1$. This will be the
+exponent of a variable $x$ in all walk series.
+
+\newpage
+
+\section{Inserting a maximum}
+
+Call the first pair of patterns family $\A$. For $w=L\,u\,R$, call
+$u$ active if
+\[
+ \text{there are no }a\text{ in }L,\ b\text{ in }R
+                       \text{ such that }u<a<b .
+\]
+For \pat{2-14-3}, insert a new maximum $z$ immediately after any active
+letter or at the very beginning. For \pat{2-41-3}, insert it immediately
+before any active letter or at the very end.
+
+\begin{lemma}
+These insertions from avoiders give exactly the avoiders of the next
+size, each once. Ordering the legal gaps from left to right, the $j$th
+gap, numbered from zero, has exactly $j$ old active letters on its left.
+\end{lemma}
+\begin{proof}
+A new occurrence using $z$ must use it as the $4$. The two remaining
+witnesses exist precisely when the designated neighbour $u$ fails the
+test. The exceptional outer gap lacks that neighbour. Conversely,
+if an old occurrence is split by the insertion, the only way it can
+be lost is for its adjacent pair to be separated. In that case $z$
+can replace the old $4$, adjacent to the same $1$, with the same two
+witnesses. Thus deleting the maximum preserves avoidance.
+It recovers the unique parent and gap. The assertion on $j$ follows
+by listing the active letters in order.
+\end{proof}
+
+All left-to-right maxima are active. They precede all other active
+letters in the active list, since a nonmaximum $u$ with a larger
+predecessor $a$ would be blocked by any subsequent record maximum $b$.
+Let $h$ count these maxima and $k$ the remaining active letters.
+
+After insertion every old inactive letter keeps its witnesses. To the
+left of $z$, precisely the old record maxima survive as active, since
+$z$ can play $b$. On the right, $z$ cannot play $a$, so activity stays
+unchanged there, but no record maximum remains. The new $z$ is itself
+an active maximum. This gives the rule, with root $(0,0)$,
+\begin{equation}\label{a:rule}
+ (h,k)\longrightarrow
+ \begin{cases}
+  (j+1,k+h-j)&0\le j<h,\\
+  (h+1,k-\ell)&j=h+\ell,\quad 0\le\ell\le k .
+ \end{cases}
+\end{equation}
+For instance $162435$ has active list $1,6,2,4,5$ in both classes.
+The fifth legal gap is after the $4$ for \pat{2-14-3} and before the
+$5$ for \pat{2-41-3}. The ordered lists of child labels agree.
+\[
+ (1,5),\ (2,4),\ (3,3),\ (3,2),\ (3,1),\ (3,0).
+\]
+
+\newpage
+
+\section{Inserting a minimum}
+
+For the second family $\B$, reverse the word in the case of
+\pat{3-2-14}, so that the working patterns are \pat{14-2-3} and
+\pat{41-2-3}. A letter $u$ is active when the smaller letters to its
+right form a decreasing sequence. Thus there are no later letters
+$a,b$ in that order with $a<b<u$.
+
+Insert a new minimum $z$ immediately before an active letter or at the
+end for \pat{14-2-3}, and immediately after an active letter or at the
+beginning for \pat{41-2-3}. The preceding lemma applies with this
+test. Indeed $z$ must play the $1$, and the active letter plays the
+$4$. If an old forbidden adjacency is split, replacing its $1$ by $z$
+retains the two witnesses to its right. Again the gaps are indexed by
+the number of active letters to their left.
+
+\caphead{The blocks.}
+In the list of active letters end a block at every right-to-left
+minimum. All such minima are active, including the last letter when
+there is one. In a block ending at $r$, each earlier member $u$ is
+larger than $r$. To see this, the minimum of the suffix starting at
+$u$ must itself be a right-to-left minimum, and the first such minimum
+is the smallest. Moreover, every later letter $v$ after the block
+exceeds $u$, since otherwise $r<v<u$ would contradict activity.
+
+For a gap after $p$ complete blocks and $\ell$ letters in the next,
+the complete blocks retain their activity. A lost active $u$ on
+the left needs a later letter $v<u$ on the right, so that $z,v$
+is an increasing pair. Exactly the $\ell$ members of the unfinished
+block meet this condition, using its terminal minimum for $v$.
+Everything on the right is unchanged. The new minimum ends a single
+block containing the old complete blocks and itself, since their
+terminal minima lose their record status.
+
+In positive block sizes, for $0\le p<m$ and $0\le\ell<a_{p+1}$ we get
+\begin{equation}\label{b:rule}
+ (a_1,\ldots,a_m)\longrightarrow
+ (1+a_1+\cdots+a_p,\ a_{p+1}-\ell,\ a_{p+2},\ldots,a_m).
+\end{equation}
+There is also the single child $(1+\sum_i a_i)$ for $p=m$.
+This covers the empty root. For $214635$ for \pat{14-2-3},
+the active blocks are $21\mid43\mid5$. Their sizes $(2,2,1)$ give
+\[
+ (1,2,2,1),\ (1,1,2,1),\ (3,2,1),\ (3,1,1),\ (5,1),\ (6).
+\]
+
+\newpage
+
+\section{A series with specified columns}
+
+Put $V=\mathbb Z[x]$, with basis $x^k$ for $k\ge0$. Let
+$\un=x^0$ and let $I$ be the identity operator. Work in
+\[
+  \mathcal E=\operatorname{End}_{\mathbb Z}(V)[[t]] .
+\]
+The rightmost operator acts first. The indeterminate $t$ is central.
+All actions on $V[[t]]$ are extended by convolution. Each coefficient
+of a column is a polynomial and every convolution at fixed degree is
+a finite sum.
+
+For either rule let $m(s)$ count the active letters at label $s$.
+The series $F_s$ counting all walks from $s$ by length $d$ and
+terminal weight $x^{m(\mathrm{end})}$ satisfies
+\begin{equation}\label{walk}
+ F_s=x^{m(s)}+t\sum_{s\to s'}F_{s'} .
+\end{equation}
+This system has a unique solution, by induction on $d$, even though
+the set of labels is infinite. We count children with multiplicity.
+Since each avoider has a unique parent, the coefficient of $t^d$ at
+the root records each size-$d$ avoider exactly once. We will verify
+formulas for both systems by substitution. The goal is the same column
+at the two roots.
+
+Write $X$ for multiplication by $x$, $e$ for evaluation at $1$ followed
+by inclusion as a constant, and $Kx^k=\sum_{i=0}^{k-1}x^i$.
+The tail of rule~\eqref{a:rule} involves $I+K$. The corresponding sum
+over shortened blocks in~\eqref{b:rule} will require a second operator
+$R$. Define $C=C(R)$ column by column and impose an equation on $R$.
+\begin{align}
+ C\un&=R\un,\qquad
+ Cx^{k+1}=X Cx^k+(R-I)R^{k+1}\un ,
+                 && k\ge0, \label{def:c}\\
+ R&=I+tXCR .\label{def:r}
+\end{align}
+For any trial $R$, equation~\eqref{def:c} specifies every column.
+If two trials agree modulo $t^j$, then so do their columns, hence
+the right sides of~\eqref{def:r} agree modulo $t^{j+1}$. Iterating
+from zero stabilizes each coefficient and gives a unique fixed point.
+
+Set $L=I-tXC$. Its geometric series gives a two-sided inverse, so
+\begin{equation}\label{rl}
+ R=L^{-1},\qquad R-I=tXCR=tRXC.
+\end{equation}
+Thus $R$ commutes with $XC$. We will also need to control the
+failure of $C$ to commute with $X$ itself.
+\newpage
+
+\section{The common equation}
+
+\begin{lemma}\label{l:ce}
+The operators above satisfy
+\begin{equation}\label{eq:c}
+ C=I+tXC(C+K),\qquad C=I+tRXC(I+K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $f=C\un=R\un$, $Px^k=R^{k+1}\un$ and $D=CX-XC$.
+The column definition gives
+\[
+ P\un=f,\quad PX=RP,\quad
+ D=(R-I)P=P(X-I)=tXCPX,\quad DX=RD .
+\]
+The key identity is
+\begin{equation}\label{dc}
+ DC=(C-I)P.
+\end{equation}
+Let $Q$ be its left side minus its right side. Expanding $QX-RQ$
+and substituting $CX=XC+D$ gives
+\[
+ QX-RQ=D^2+(RC-CR)P .
+\]
+Now $RC-CR=R(CL-LC)R=-tRDCR$.
+Also $D^2=tDXCRP=tRDCRP$, so the two terms cancel.
+
+It suffices to check $Q\un=0$, since $Qx^k=R^kQ\un$.
+Use $f=\un+tXCf$, $LD=tXCP$ and $LDX=D$ to obtain
+\[
+ LDf=tXCf+tDCf.
+\]
+On the other hand $(C-I)f=tCXCf$. Hence
+\[
+ L(C-I)f=tCXCf-tXC(C-I)f=tDCf+tXCf.
+\]
+Invertibility of $L$ proves~\eqref{dc}.
+
+Finally $(X-I)K=I-e$ and $KX-XK=e$ on monomials. Consequently
+$DK=P-Ce$ and
+\[
+ [C(C+K),X]=D(C+K)+C(D+e)=CP+CD=CPX ,
+\]
+where $[A,B]=AB-BA$. Therefore $C-I-tXC(C+K)$ commutes with
+$X$, since $D=tXCPX$. It kills $\un$ by $K\un=0$ and
+$f=\un+tXCf$, so kills every monomial. This is the first identity
+in~\eqref{eq:c}. Rewrite it as $LC=I+tXCK$, multiply on the left
+by $R$ and use~\eqref{rl} to get the second.
+\end{proof}
+
+All these identities take place in the same formal series ring.
+In particular, the cancellation of $D^2$ above keeps the products in
+their indicated order.
+
+\newpage
+
+\section{Solving the pair rule}
+
+For $h\ge0$ put $U_h=(RX)^h$ and $Y_h=U_h C$. We claim that the
+walk series for family $\A$ is
+\begin{equation}\label{ans:a}
+ F^\A_{h,k}=Y_h x^k .
+\end{equation}
+By~\eqref{rl}, $U_{h+1}=U_hX+tY_{h+1}X$. Iterating this identity and
+then applying the second formula of~\eqref{eq:c} yields
+\[
+ U_h=X^h+t\sum_{j=0}^{h-1}Y_{j+1}X^{h-j},
+ \qquad
+ Y_h=U_h+tY_{h+1}(I+K).
+\]
+Evaluation at $x^k$ gives exactly
+\[
+ Y_hx^k=x^{h+k}
+ +t\left(\sum_{j=0}^{h-1}Y_{j+1}x^{k+h-j}
+            +\sum_{i=0}^kY_{h+1}x^i\right).
+\]
+This is~\eqref{walk} for the children in~\eqref{a:rule}.
+In particular the walk series at the root is $C\un$.
+
+\section{Operators for the blocks}
+
+For the rest of the proof encode a block of size $k+1$ by $k$.
+Define operators $S_i$ and $B_k$ by
+\[
+ S_0=0,\qquad S_{i+1}=XS_i+R^{i+1}X,\qquad
+ B_k=X^{k+1}+tS_{k+1}CX .
+\]
+The two identities relating the columns of $C$ and the possible tails
+of one block are
+\begin{equation}\label{bl}
+ \sum_{i=0}^k B_i=S_{k+1},
+ \qquad Cx^k=x^k+tS_{k+1}C\un .
+\end{equation}
+To verify them, write $S_{k+1}=\sum_{i=0}^k X^{k-i}R^{i+1}X$.
+Since $tR^{i+1}XC=(R-I)R^i$, subtracting $tS_{k+1}CX$ from this
+sum gives $\sum_{i=0}^k X^{k-i}R^i X=X^{k+1}+S_k$.
+Thus $B_k=S_{k+1}-S_k$, proving the first identity.
+
+The second holds for $k=0$ by~\eqref{rl}. In the induction step use
+\[
+ Cx^{k+1}=XCx^k+tR^{k+2}XC\un ,
+\]
+which follows from~\eqref{def:c} and the same power identity. The
+recursion for $S_{k+2}$ now gives the desired column.
+
+\newpage
+
+\section{Solving the list rule}
+
+Write $k::s$ for adjoining a block of size $k+1$ to the front of a
+list $s$, and $|s|$ for the sum of its positive block sizes. Define
+\begin{align*}
+ Z_{\emp}&=RX, & Z_{k::s}&=Z_sB_k,\\
+ W_{\emp}&=Z_{\emp} C, &
+ W_{k::s}&=Z_sS_{k+1}C+W_sX^{k+1}.
+\end{align*}
+Then
+\begin{equation}\label{zw}
+ Z_s=X^{|s|+1}+tW_s X .
+\end{equation}
+The empty case is~\eqref{rl} multiplied on the right by $X$. For the
+induction step, expand $Z_sB_k=Z_sX^{k+1}+tZ_sS_{k+1}CX$ and apply the
+induction hypothesis to the first summand.
+
+We claim that the walk series for family $\B$ is
+\begin{equation}\label{ans:b}
+ F^\B_{\emp}=C\un,\qquad F^\B_{k::s}=Z_s Cx^k .
+\end{equation}
+To interpret $W_sx^d$, start the choice of a gap in~\eqref{b:rule}
+with $d$ letters already taken from complete blocks. The prospective
+new first block then has size $d+1$. Sum the proposed series over the
+possible children. For $s=\emp$ this gives $Z_{\emp}Cx^d$. For
+$k::s$ there are two possibilities.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Keep a tail of size $i+1$, $0\le i\le k$, of the first block.
+The sum for the children $d::i::s$ is
+$\sum_{i=0}^k Z_s B_i Cx^d=Z_sS_{k+1}Cx^d$.
+\item Take this entire block and continue on $s$, giving
+$W_s x^{d+k+1}$ by induction.
+\end{itemize}
+Thus $W_sx^d$ gives the stated sum. In particular $W_s\un$ is the
+sum over all actual children of $s$.
+
+For a nonempty label,~\eqref{bl} and~\eqref{zw} give
+\begin{align*}
+ Z_s Cx^k&=Z_s x^k+tZ_s S_{k+1} C\un\\
+          &=x^{|s|+k+1}+t W_{k::s}\un .
+\end{align*}
+At the empty label $C\un=\un+tRXC\un=\un+tW_{\emp}\un$.
+This proves~\eqref{walk} throughout. Both roots therefore give
+$C\un$. Extracting $[t^n x^{q-1}]$ gives the same number of
+permutations with $q$ legal sites, proving Theorem~\ref{t:w}
+upon summation.
+
+\newpage
+
+\section{Fixing an entire set of records}
+
+Read the record vectors on page 2 in the indicated order, working
+with the reversed word for \pat{3-2-14}. In family $\A$ a newly
+inserted maximum is a left-to-right minimum precisely at the first
+gap. In family $\B$ a newly inserted minimum is a right-to-left maximum
+precisely at the last gap. In each family the record status of every
+old value is unchanged by the insertion. Consequently each step
+prepends a bit. The bit is $1$ for exactly one child, called here
+the boundary child.
+
+\begin{lemma}
+From any parent with $m$ active letters the boundary child has walk
+series $RXC x^m$, in either family.
+\end{lemma}
+\begin{proof}
+The first gap in~\eqref{a:rule} gives $(1,m)$, including at the empty
+root. In~\eqref{b:rule} the last gap gives one block of size $m+1$,
+encoded by $m::\emp$. Now use~\eqref{ans:a} and~\eqref{ans:b}.
+\end{proof}
+
+Define a linear map $J_d:V\to V$ by $J_d(x^m)=[t^d]RXC x^m$.
+In any one of the four trees, let $H(b,d)$ sum $[t^d]F_s$ over
+vertices at level $|b|$ with record vector $b$, each with its own
+label $s$. Thus the subsequent $d$ steps are unconstrained.
+We have
+\begin{align}
+ H(\emp,d)&=[t^d]C\un,\label{hb}\\
+ H(1b,d)&=J_d H(b,0),\label{hb1}\\
+ H(0b,d)&=H(b,d+1)-J_d H(b,0).\label{hb0}
+\end{align}
+Indeed $H(b,0)$ weights each parent with $m$ active letters by $x^m$.
+The lemma accounts for all the boundary children. Summing over
+\emph{all} children is equivalent to taking one extra unrestricted
+step from the parent, which gives the last line by subtraction.
+
+Induction on $|b|$, simultaneously for all $d$, shows independence
+from the chosen pattern. For $q>0$ the cardinality in
+Theorem~\ref{t:j} is $[x^{q-1}]H(b,0)$. For $q=0$ it vanishes
+because a boundary gap always exists. This completes the proof.
+
+\caphead{Why retain $d$?}
+A vertex with two active letters need not have the same continuation
+as every other such vertex. For example, in family $\A$, $12$ has label
+$(2,0)$ and $21$ has label $(1,1)$. Their children have respective
+active counts $(3,3,3)$ and $(3,3,2)$. Remembering only the active
+count of a vertex loses information already at the next step.
+Equations~\eqref{hb}--\eqref{hb0} avoid this loss by keeping all
+continuations, with the boundary formula requiring only the parent weights at $d=0$.
+
+\newpage
+
+\section{The other two patterns}
+
+Conjecture 6.1(2) of~\cite{BB} asks for
+$\pat{13-24}\equiv\pat{24-13}$. Kasraoui already states the strong
+equivalence in~\cite[Cor.~1.7(c)]{K}, also for words in Corollary
+1.6(iii). We give a self-contained version of the run argument,
+making explicit which letters are used. A run here is a maximal
+strictly increasing consecutive block.
+
+\begin{theorem}\label{t:runs}
+There is a content-preserving involution $\phi$ on words over a
+totally ordered alphabet such that for every $a<b<c<d$,
+\[
+ \phi(w)=L\,ac\,M\,bd\,N\text{ for some }L,M,N
+ \ \Longleftrightarrow\
+ w=L'\,bd\,M'\,ac\,N'\text{ for some }L',M',N'.
+\]
+Here $ac$ and $bd$ denote adjacent letters. In particular $\phi$
+restricts to a bijection of the two avoidance classes at every size.
+\end{theorem}
+
+\caphead{Normalizing the run list.}
+For two nonempty increasing blocks write $A\prec B$ if every letter
+of $A$ is less than every letter of $B$. This is an asymmetric,
+transitive relation. Call a list normal when it has no adjacent pair
+$A,B$ with $A\prec B$. Exactly the normal lists are lists of maximal
+runs of their concatenations. Indeed a boundary is a strict rise
+precisely when the last letter of the first block is less than the
+first letter of the second.
+
+Allow the replacement $AB\to BA$ for adjacent $A\prec B$.
+Each move decreases by one the number of pairs of indices $i<j$
+with $A_i\prec A_j$. Thus rewriting terminates. Disjoint moves commute.
+Overlapping moves involve $A\prec B\prec C$, so $A\prec C$ as well.
+Both choices lead to the same order.
+\[
+ BAC\ \longrightarrow\ BCA\ \longrightarrow\ CBA
+ \ \longleftarrow\ CAB\ \longleftarrow\ ACB .
+\]
+By induction on the number of ordered pairs this gives a unique
+normal form $N(s)$ of every list $s$. Indeed after two different first
+moves the two resulting lists have a common descendant, and the
+induction hypothesis identifies their final forms.
+
+Equivalently, one can normalize the tail first, then move the first
+block rightward past the initial string of larger blocks. This is
+the insertion algorithm in the formalization.
+
+\newpage
+
+\subsection*{Reverse, normalize, concatenate}
+
+Let $\rev$ reverse the order of blocks without altering a block.
+Define $\phi(w)$ by concatenating
+\[
+           N\bigl(\rev(\runs(w))\bigr).
+\]
+For instance, take $w=5\,1\,3\,2\,4\,6$. The map acts as follows.
+\[
+ \underbrace{5}_{A}\mid\underbrace{13}_{B}\mid\underbrace{246}_{C}
+ \ \xrightarrow{\ \rev\ }\ 246\mid13\mid5
+ \ \xrightarrow{\ N\ }\ 246\mid5\mid13 .
+\]
+Here the rises $13$ and $24$ change order. Merely concatenating
+the reversed runs would have created a spurious rise $35$.
+
+Each normalization step exchanges comparable blocks, so reversing
+such a step gives the same exchange in the opposite direction.
+Both orders have the same normal form. It follows that
+\[
+ N\bigl(\rev(N(s))\bigr)=N(\rev(s)).
+\]
+The output list is already normal, so it is recovered as the run list
+of the output word. The displayed equality now shows $\phi^2(w)=w$,
+since the original run list was normal. No letter is added or removed.
+
+\caphead{What happens to occurrences.}
+A rise is a consecutive pair $u,v$ with $u<v$. Every rise belongs to
+a single run. Two rises $u,v$ and $y,z$ in that order within one
+run satisfy $v\le y$, with equality only if they share an endpoint.
+Thus rises $a,c$ and $b,d$ with $a<b<c<d$ cannot occur in the same
+run in either order. The runs containing them are incomparable under
+$\prec$, because the intervals $[a,c]$ and $[b,d]$ overlap in their
+interiors.
+
+Reversal switches the order of these two runs. No step of normalization
+can exchange them. All the internal rises are retained and no new rise
+is made at a boundary. This proves Theorem~\ref{t:runs}. The reasoning
+also works with repeated letters. If individual copies of runs are
+tracked, each pair of witnessing rises has a corresponding pair in
+the opposite order.
+
+\caphead{Scope.}
+The run proof is separate from the operator argument. It explains
+the second assertion of~\cite[Conj.~6.1]{BB} through the older
+equivalence in~\cite{K}. The first assertion requires comparing the
+two different insertion rules. No result about the statistics on
+\pat{23-1-4} avoiders is used.
+
+\newpage
+
+\section{Verification}
+
+The \href{\base/tree/main/problems/vincular-semi-baxter}{electronic
+supplement} contains Lean 4.19 proofs, source files for this article
+and independent finite checks. The formal theorems use permutations
+of $[1,\ldots,n]$ and words of natural numbers. Order-preserving
+relabelling suffices for arbitrary finite alphabets.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \src{SemiBaxter/Raw.lean}{\texttt{Raw}} specifies the four
+vincular predicates by adjacent pairs and position-ordered witnesses.
+\src{SemiBaxter/Extensions.lean}{\texttt{Extensions}} counts distinct
+avoiding insertions of $n+1$ or $0$.
+\item \src{SemiBaxter/Equation.lean}{\texttt{Equation}} proves
+Lemma~\ref{l:ce}. The two solutions in
+\src{SemiBaxter/PairWalk.lean}{\texttt{PairWalk}} and
+\src{SemiBaxter/StackWalk.lean}{\texttt{StackWalk}} give the same
+series for the empty state.
+\src{SemiBaxter/Wilf.lean}{\texttt{Wilf}} and
+\src{SemiBaxter/Joint.lean}{\texttt{Joint}} conclude
+Theorems~\ref{t:w} and~\ref{t:j} for the original predicates.
+\item \src{SemiBaxter/Kasraoui.lean}{\texttt{Kasraoui}} proves both
+directions of the fixed-letter interchange in Theorem~\ref{t:runs}
+and the equality of the two cardinalities. The formal argument uses
+commuting insertion operators to normalize runs.
+\end{itemize}
+
+The scripts \src{tests/brute.py}{\texttt{brute.py}} and
+\src{tests/trace.py}{\texttt{trace.py}} inspect all 409,114 permutations
+of sizes 0 through 9. They check the joint law through parent size 8,
+all 536,060 parent-child edges across the four trees, and the involution.
+The latter is also tested on 488,281 words over five letters.
+\src{tests/walks.py}{\texttt{walks.py}} compares the two recursions
+through size 17. These computations are independent of the proofs.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BS}
+A. M. Baxter and M. Shattuck,
+\emph{Some Wilf-equivalences for vincular patterns},
+J. Combin. 6 (2015), 19--45.
+\href{https://doi.org/10.4310/JOC.2015.v6.n1.a2}{doi:10.4310/JOC.2015.v6.n1.a2}.
+\bibitem{BB}
+N. Beaton and N. Britt,
+\emph{23-1-4 avoiding permutations and the powered Catalan numbers},
+\href{https://arxiv.org/abs/2612.16039v1}{arXiv:2612.16039v1} (2026),
+Sections 1.2 and 6.2.
+\bibitem{BGRR}
+M. Bouvel, V. Guerrini, A. Rechnitzer and S. Rinaldi,
+\emph{Semi-Baxter and Strong-Baxter: Two Relatives of the Baxter
+Sequence}, SIAM J. Discrete Math. 32 (2018), 2795--2819.
+\href{https://arxiv.org/abs/1702.04529}{arXiv:1702.04529}.
+\bibitem{K}
+A. Kasraoui, \emph{New Wilf-equivalence results for dashed patterns},
+\href{https://arxiv.org/abs/1201.4317}{arXiv:1201.4317} (2012),
+Corollaries 1.6 and 1.7.
+\end{thebibliography}
+
+\noindent\small
+Prepared with OpenAI Codex for the Solved problems collection.
+No claim of priority or independent peer review is intended.
+\end{document}

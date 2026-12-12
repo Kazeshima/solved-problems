@@ -1,0 +1,12 @@
+n=0: 1 avoiders per class, 1 distinct two-block count pairs
+n=1: 1 avoiders per class, 1 distinct two-block count pairs
+n=2: 2 avoiders per class, 1 distinct two-block count pairs
+n=3: 6 avoiders per class, 1 distinct two-block count pairs
+n=4: 23 avoiders per class, 3 distinct two-block count pairs
+n=5: 104 avoiders per class, 4 distinct two-block count pairs
+n=6: 530 avoiders per class, 10 distinct two-block count pairs
+n=7: 2958 avoiders per class, 15 distinct two-block count pairs
+n=8: 17734 avoiders per class, 30 distinct two-block count pairs
+n=9: 112657 avoiders per class, 43 distinct two-block count pairs
+Tested 409114 permutations, 536060 edges across four trees.
+All joint record/gap distributions and ordered transitions through parent size 8 agree.
