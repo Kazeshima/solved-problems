@@ -1,0 +1,59 @@
+Toothpick.Ordinary (32 theorem declarations)
+checked Toothpick.ordinary_eq with [propext, Classical.choice, Quot.sound]
+Toothpick.Straight (29 theorem declarations)
+checked Toothpick.q_reflect with [propext, Classical.choice, Quot.sound]
+Toothpick.Arcs (25 theorem declarations)
+checked Toothpick.corner_path with [Classical.choice, propext, Quot.sound]
+checked Toothpick.speed with [propext, Classical.choice, Quot.sound]
+checked Toothpick.diag with [propext, Classical.choice, Quot.sound]
+Toothpick.Front (39 theorem declarations)
+checked Toothpick.gate_passage with [propext, Classical.choice, Quot.sound]
+checked Toothpick.column_passage with [propext, Classical.choice, Quot.sound]
+Toothpick.Gate (19 theorem declarations)
+Toothpick.Sheet (29 theorem declarations)
+Toothpick.Steps (19 theorem declarations)
+checked Toothpick.johnston_eq with [Quot.sound, propext, Classical.choice]
+checked Toothpick.q_formula with [propext, Quot.sound, Classical.choice]
+checked Toothpick.folding with [propext, Classical.choice, Quot.sound]
+Toothpick.Folding (23 theorem declarations)
+checked Toothpick.heart_swap with [propext, Classical.choice, Quot.sound]
+checked Toothpick.seam_no_heart with [propext, Classical.choice, Quot.sound]
+Toothpick.Shapes (43 theorem declarations)
+Toothpick.Tips (17 theorem declarations)
+Toothpick.Lobes (47 theorem declarations)
+checked Toothpick.down_input with [propext, Quot.sound, Classical.choice]
+checked Toothpick.no_wall_right with [propext, Classical.choice, Quot.sound]
+checked Toothpick.left_inputs with [propext, Classical.choice, Quot.sound]
+Toothpick.Corrections (18 theorem declarations)
+checked Toothpick.right_iff with [propext, Classical.choice, Quot.sound]
+checked Toothpick.up_iff with [propext, Classical.choice, Quot.sound]
+checked Toothpick.left_iff with [propext, Classical.choice, Quot.sound]
+checked Toothpick.down_iff with [propext, Classical.choice, Quot.sound]
+checked Toothpick.local_iff with [propext, Classical.choice, Quot.sound]
+Toothpick.Correspondence (10 theorem declarations)
+checked Toothpick.toFrame_spec with [propext, Classical.choice, Quot.sound]
+checked Toothpick.toHeart_spec with [propext, Quot.sound, Classical.choice]
+Toothpick.Bijection (24 theorem declarations)
+Toothpick.Edges (54 theorem declarations)
+checked Toothpick.rectangle_iff with [propext, Quot.sound, Classical.choice]
+Toothpick.Rectangles (22 theorem declarations)
+checked Toothpick.faces_eq with [Quot.sound, propext, Classical.choice]
+Toothpick.Faces (11 theorem declarations)
+Toothpick.Cells (29 theorem declarations)
+Toothpick.Stencil (65 theorem declarations)
+checked Toothpick.cell_count with [Quot.sound, propext, Classical.choice]
+checked Toothpick.site_iff with [propext, Quot.sound, Classical.choice]
+checked Toothpick.anchor_iff with [propext, Quot.sound, Classical.choice]
+Toothpick.StenCount (3 theorem declarations)
+checked Toothpick.pol with [Quot.sound, propext, Classical.choice]
+checked Toothpick.cells_finite with [propext, Quot.sound, Classical.choice]
+checked Toothpick.rectangles_finite with [propext, Quot.sound, Classical.choice]
+checked Toothpick.faces_finite with [Quot.sound, propext, Classical.choice]
+checked Toothpick.backward_spec with [propext, Quot.sound, Classical.choice]
+checked Toothpick.pol_shift with [Quot.sound, propext, Classical.choice]
+checked Toothpick.forward_spec with [propext, Classical.choice, Quot.sound]
+checked Toothpick.pol_johnston with [Quot.sound, propext, Classical.choice]
+Toothpick.Main (31 theorem declarations)
+Toothpick (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+589 theorem declarations passed, including 35 principal claims

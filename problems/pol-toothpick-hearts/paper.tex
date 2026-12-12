@@ -1,0 +1,547 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{A63F29}
+\definecolor{gridgray}{HTML}{B5C4C8}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Hearts and rectangles in two toothpick automata},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\No}{\mathsf{N}}
+\newcommand{\So}{\mathsf{S}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\R}{\mathsf{R}}
+\newcommand{\heartpath}{(1,0) arc(0:90:1) arc(270:180:1) arc(180:0:1)
+arc(180:0:1) arc(0:-90:1) arc(90:180:1)}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\ee}[1]{\href{https://oeis.org/A#1}{A#1}}
+\linespread{1.105}
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{HEARTS AND RECTANGLES}{\textcolor{ink}{\small HEARTS AND RECTANGLES IN TWO TOOTHPICK AUTOMATA}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Hearts and rectangles\\[2pt]
+  in two toothpick automata}
+\end{center}
+\begin{abstract}
+We prove Omar E.~Pol's 2012 conjecture that the hearts in the
+Q-toothpick automaton count the rectangular faces of area two
+in the ordinary toothpick automaton two stages earlier.
+The proof reconstructs the entire arc pattern by folding the
+straight-stick pattern along a diagonal. A single time-dependent
+correction on the fold suffices. We give explicit inverse maps
+on the shapes and a Lean~4 verification.
+\end{abstract}
+
+\section{Pol's conjecture}
+
+Start each process with an empty lattice at stage zero and a single
+object at stage one. Both grow synchronously from exposed endpoints.
+One uses straight sticks of length two, the other unit-radius quarter
+circles. Write $R(n)$ for the number of rectangular faces of area two
+in the straight pattern at stage $n$, and $H(m)$ for the number of
+hearts in the arc pattern at stage $m$.
+
+\begin{theorem}\label{main}
+For every $n\ge0$, there is a bijection giving $H(n+2)=R(n)$.
+\end{theorem}
+
+\noindent
+Pol proposed this for $n\ge1$ in the OEIS entries \ee{188346}
+and \ee{211008}, and in a comment on Johnston's account of
+Q-toothpicks~\cite{J}. The two counts refer to shapes present
+at a given stage. A separating edge through a rectangle disqualifies
+it. This agrees with the area-two column of \ee{211008}, with omitted
+entries in the first two rows read as zero. We extend $R(0)=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.09cm,y=1.09cm]
+\foreach \i in {-1,...,3} \draw[gridgray,thin] (\i,0)--(\i,3);
+\foreach \j in {0,...,3} \draw[gridgray,thin] (-1,\j)--(3,\j);
+\draw[ink,very thick,fill=ink!7]
+\heartpath;
+\fill[warm] (1,0) circle(2.2pt);
+\node at (1,-0.6) {\small A heart};
+\draw[-{Stealth},ink] (4.25,1.5)--(5.75,1.5);
+\begin{scope}[shift={(8,1)},scale=1.35]
+\fill[ink!7] (-1,0) rectangle (1,1);
+\draw[gridgray,thick] (-2,1)--(2,1) (-1,-1)--(-1,1) (1,-1)--(1,1);
+\draw[ink,very thick] (-1,0) rectangle (1,1);
+\foreach \p in {(-1,0),(1,0),(-1,1),(1,1)} \fill[ink] \p circle(1.4pt);
+\fill[warm] (0,0) circle(1.75pt);
+\end{scope}
+\node at (8,-0.6) {\small An area-two face};
+\end{tikzpicture}
+\end{center}
+\noindent
+The two orange points mark a heart tip and the center of the
+stick forming one long side of the corresponding face.
+\newpage
+\section{Straight sticks and diagonal arrival times}
+
+At stage one put a vertical stick of length two centered at $(0,0)$. At every
+endpoint touched by exactly one stick, place a new perpendicular
+stick centered there~\cite{APS}. All sticks remain in place.
+By induction a center $(x,y)$ is vertical if $x+y$ is even and
+horizontal otherwise. A new endpoint lies one unit away and has
+opposite parity. Thus at an unoccupied even site, the only possible
+endpoints come from the left and right, and at an unoccupied odd
+site they come from below and above.
+
+Let $T_n(x,y)$ be the truth value of occupation at stage $n$.
+Use $\xor$ for exclusive or, and $P_{-},P_{+}$ for the two
+predecessor values at stage $n$ in the order just specified. Then
+\begin{equation}\label{update}
+  T_{n+1}(x,y)=T_n(x,y)\lor [(x,y)=(0,0)]\lor (P_{-}\xor P_{+}).
+\end{equation}
+This holds also for $n=0$, since the seed term starts the process.
+Reflecting either coordinate preserves~\eqref{update} and the
+initial state. Hence the pattern has both reflection symmetries
+as well as central inversion. In particular $T_n(-1,0)$ is always false, as
+the two vertical predecessors agree at every stage.
+
+\begin{lemma}\label{arrival}
+Occupation at $(x,y)$ implies
+\[
+\begin{array}{c|cc}
+ & x\text{ bound} & y\text{ bound}\\ \hline
+ x+y\text{ even} & 2|x|+1\le n & 2|y|+1\le n\\
+ x+y\text{ odd}  & 2|x|+2\le n & 2|y|\le n .
+\end{array}
+\]
+The following tests are exact.
+\begin{align*}
+ T_n(i,i) &\iff 2|i|+1\le n,\\
+ T_n(i-1,i) &\iff 2i\le n && (i>0),\\
+ T_n(i+1,i) &\iff -2i\le n && (i<0).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The bounds follow by induction in~\eqref{update}. The step to an
+even site changes the first coordinate by one and the step to an
+odd site changes the second by one. The bounds hold at the seed.
+
+For $i>0$, pass from $(i-1,i-1)$ through $(i-1,i)$ to $(i,i)$.
+Starting at time $2i-1$, these steps take one stage each. Indeed
+$(i-1,i+1)$ is still absent at $2i-1$, and $(i+1,i)$ is still
+absent at $2i$, by the bounds. Induction from the origin gives
+attainment. Central inversion supplies negative indices.
+\end{proof}
+\newpage
+\section{Quarter-circles in blocks}
+
+The Q-toothpick process~\cite{J} begins with the arc centered at
+$(0,0)$ between $(1,0)$ and $(0,1)$. Each endpoint touched by
+exactly one arc emits the two smooth continuations of radius one.
+Take the union of all additions with the previous pattern, so a
+coincident proposal produces just one arc.
+
+Every center has even coordinates. For example, at an endpoint
+$(a,b)$ of odd-even parity, the arc has a vertical tangent. Its
+two possible continuation centers are $(a\pm1,b)$ and the new arcs
+extend on the other side of the horizontal line through the endpoint.
+The other parity is symmetric. Induction now shows that each unit
+cell can contain only the quarter-circle centered at its even-even
+corner.
+
+Partition the cells into blocks of side two. Block $(u,v)$ has
+lower left corner $(2u,2v)$. Its four possible arcs connect adjacent
+side midpoints. Denote the block at time $m$ by $Q_m(u,v)$, written
+in the order southwest, southeast, northwest, northeast.
+
+\begin{center}
+\begin{tikzpicture}[x=1.29cm,y=1.29cm]
+\foreach \i in {0,...,4} \draw[gridgray] (\i,0)--(\i,2);
+\foreach \j in {0,...,2} \draw[gridgray] (0,\j)--(4,\j);
+\draw[ink,very thick] (1,0) arc(180:90:1);
+\draw[warm,very thick] (2,1) arc(90:0:1) (2,1) arc(-90:0:1);
+\fill[ink] (2,1) circle(2pt);
+\draw[-{Stealth},ink] (1.55,1)--(2.45,1);
+\node at (1,-.38) {\small one incident arc};
+\node at (3.4,-.38) {\small new pair};
+\begin{scope}[shift={(7,0)}]
+\foreach \i in {0,...,2} \draw[gridgray] (\i,0)--(\i,2) (0,\i)--(2,\i);
+\draw[ink,very thick] (1,0) arc(0:90:1) arc(-90:0:1);
+\draw[warm,very thick] (1,0) arc(180:90:1) arc(-90:-180:1);
+\node at (1,-.38) {\small four possible arcs};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In the left drawing, the incoming arc and both continuations
+have a horizontal tangent at the shared midpoint. The right drawing
+shows how a block's two columns partition its four possible arcs.
+
+Say a side \emph{signals} when exactly one of its two arcs is present.
+At the common midpoint of two blocks, a signal toward an empty
+opposite side adds both arcs on that side. This is precisely the
+exposed-endpoint rule, since the four incident cells exhaust all
+arcs through the midpoint.
+
+Johnston's program~\cite{C} checks for exactly one arc on the
+incoming side when filling a vacant cell. It does not separately
+test the second target cell for vacancy. The next theorem will
+apply to both updates. Write $\tau$ for reflection of a block in
+its southwest--northeast diagonal, interchanging the middle two
+bits. Both processes satisfy $Q_m(v,u)=\tau Q_m(u,v)$ by symmetry.
+\newpage
+\section{Reconstructing the arc pattern}
+
+For truth values $a,b$ write
+\[
+  \C(a,b)=(a,b,a,b),\qquad \R(a,b)=(a,a,b,b).
+\]
+Thus $\C$ fills columns and $\R$ fills rows. Fix ordinary time $n$.
+Put $t(x,y)=T_n(x,y)$ and define
+\begin{align*}
+ G_n(i)&=[i=0]\lor[\,2|i+1|+2\le n\,],\\
+ B_n(x,y)&=
+   \begin{cases}
+     t(x+1,y)&x<y,\\
+     G_n(y)&x=y.
+   \end{cases}
+\end{align*}
+For $x\le y$ set
+\begin{equation}\label{sheet}
+ M_n(x,y)=
+ \begin{cases}
+  \C(t(x-1,y), B_n(x,y)) & x+y\text{ even},\\
+  \R(t(x,y-1),t(x,y+1)) & x+y\text{ odd}.
+ \end{cases}
+\end{equation}
+The diagonal of the arc array has a separate form, given by
+\[
+ D_n(i)=([i=0],p,p,p),\qquad p=T_n(i+1,i+1).
+\]
+
+\begin{theorem}\label{fold}
+For the geometric rule and the version that ignores the second
+target cell,
+\[
+ Q_{n+2}(u,v)=
+ \begin{cases}
+ M_n(u+1,v) & u<v,\\
+ D_n(u) & u=v,\\
+ \tau M_n(v+1,u)& u>v.
+ \end{cases}
+\]
+\end{theorem}
+
+The correction $G_n$ occurs at $x=y$ in the shifted coordinates,
+one block off the actual diagonal. To see its role, let $s_n(x,y)$
+be the exclusive or of the two arguments of $\C$ or $\R$ in
+\eqref{sheet}. A column block signals north and south exactly when
+$s_n$ holds, and never east or west. A row block signals east
+and west under the same test and never north or south.
+
+\begin{lemma}\label{pulse}
+For every $x\le y$ we have
+\begin{equation}\label{pass}
+ T_{n+1}(x,y)=T_n(x,y)\lor s_n(x,y).
+\end{equation}
+Also, $G_{n+1}(i)$ holds exactly when $G_n(i)$ holds or the west
+side of $D_n(i)$ signals.
+\end{lemma}
+\newpage
+\begin{proof}[Proof of Lemma~\ref{pulse}]
+Off the boundary, \eqref{pass} follows from~\eqref{update}.
+At $x=y=i$, it suffices to check times $n\le2|i|$, since
+$T_n(i,i)$ is true thereafter by Lemma~\ref{arrival}. We need
+$s_n(i,i)$ to hold just at the last of these times.
+\begin{itemize}
+\item For $i>0$ the left input first holds at $2i$ and $G_n(i)$
+is false throughout this range.
+\item For $i<0$ the left input would require $2-2(i-1)\le n$
+by the odd-site bound. It is absent throughout the range, while
+$G_n(i)$ starts at $-2i$.
+\item At $i=0,n=0$ only the special input $G_0(0)$ holds.
+\end{itemize}
+The west signal of $D_n(i)$ equals $[i=0]\xor T_n(i+1,i+1)$.
+For $i\ne0$ this starts at $2|i+1|+1$, one step before $G_n(i)$.
+For $i=0$ the latter is permanently true. This proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fold}]
+At arc time two, the original arc is joined by a right column
+in $(-1,0)$ and an upper row in $(0,-1)$. These are exactly the
+displayed formulas at $n=0$. Assume the formulas at $n$.
+
+At $x<y$ the four neighbors in the shifted half-plane all have
+opposite parity. A column block can receive only from its two
+horizontal neighbors. The left input becomes
+$T_n(x-1,y)\lor s_n(x-1,y)$, which is $T_{n+1}(x-1,y)$ by Lemma~\ref{pulse}.
+The right input updates in the same way. A row block receives
+from its two vertical neighbors, again giving~\eqref{sheet} one
+step later. Every pair targeted by a signal is empty or full before this update,
+so testing the other target cell makes no difference.
+
+At $x=y=i$ the block $M_n(i,i)$ has a row block on the left,
+$D_n(i)$ on the right, $D_n(i-1)$ below and a row block above.
+Neither vertical neighbor can signal toward it. Its left column
+updates normally and its right column updates by the second
+assertion of Lemma~\ref{pulse}.
+
+Finally $D_n(i)$ has $M_n(i,i)$ on the left and its reflection below.
+Neither sends toward it. The upper neighbor $M_n(i+1,i+1)$ and its
+reflection on the right send simultaneously if and only if
+$s_n(i+1,i+1)$ holds. This fills the three equal bits together,
+updating them by~\eqref{pass}. Both target pairs were homogeneous.
+The southwest bit stays fixed. Reflection completes the induction.
+\end{proof}
+\newpage
+\section{Reading the two shapes}
+
+Use the directions $\W,\E,\No,\So$ for west, east, north and south.
+A heart has a tip block and a direction from its tip toward its
+lobes. We use Johnston's eight-arc test~\cite{C}. For direction
+$\No$, relative to the southwest cell of the tip block, the two
+cells $(0,1),(1,1)$ are empty and the following cells contain arcs.
+\[
+ \begin{array}{c|c}
+  \text{row}& \text{occupied columns}\\ \hline
+  2&-1,0,1,2\\
+  1&-1,2\\
+  0&0,1
+ \end{array}
+\]
+Rotate about the center of the tip block for the other directions.
+Each orientation corresponds to one parity of the program's anchor
+cell, as indicated below. The four offsets are distinct, so each matching
+anchor gives one directed tip block.
+\[
+\begin{array}{c|cccc}
+ d &\No &\W &\So &\E\\ \hline
+ \text{anchor offset}&(0,0)&(1,0)&(1,1)&(0,1)\\
+ \text{tip bits}&1100&0101&0011&1010
+\end{array}
+\]
+
+In the straight pattern an area-two rectangular face spans a $1\times2$ or a
+$2\times1$ rectangle. All six boundary edges must occur and the
+internal edge must be absent. Each vertical unit edge belongs to
+just one possible stick, centered at its even endpoint. A horizontal
+edge likewise uses its odd endpoint. Of the two long sides exactly
+one has a midpoint of the right parity to center a stick.
+
+Write $A=(x,y)$ for this center and $d$ for the direction toward
+the opposite long side. Use directions as unit vectors and let
+$\ell$ be either unit vector along the long side. Denote by $F_n(A,d)$
+the predicate that $x+y$ is even for $d=\W,\E$ and odd for
+$d=\No,\So$, with the following occupancies.
+\begin{equation}\label{frame}
+ \underbrace{t(A),\quad t(A\pm\ell),\quad t(A+d\pm\ell)}_{\text{all five present}},
+ \qquad
+ \underbrace{\neg t(A+d)}_{\text{interior edge absent}} .
+\end{equation}
+The two sticks at $A\pm\ell$ supply the short sides. The last two
+occupied centers supply the two halves of the opposite long side.
+Thus the frame test is equivalent to the seven unit-edge tests,
+and its directed center labels the face uniquely.
+\newpage
+\section{Local correspondence at the fold}
+
+\begin{proposition}\label{local}
+For $x\le y$, a heart at block $(x-1,y)$ in direction $d$ at arc
+time $n+2$ occurs exactly when
+\[
+  F_n((x,y),d)\quad\text{and}\quad (x<y\ \text{or}\ d=\W).
+\]
+\end{proposition}
+\begin{proof}
+The tip bits in Section~5 and formula~\eqref{sheet} force precisely
+the parity required for $F_n$. An eastward tip at $x=y=i$ cannot
+be part of a heart. Its lobe needs the southwest cell of $D_n(i)$,
+forcing $i=0$, whereas the tip needs $t(-1,0)$ in this case.
+
+For the other cases, we give the full substitution. Write $t_{ab}$
+for $t(x+a,y+b)$, using $+$ and $-$ for offsets $1$ and $-1$.
+Write $B_{ab}$ similarly for $B_n$. In each row the tip requires
+the second column to be true and the third false. The six remaining
+arcs require all five values in the last column, with the first
+value read twice.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|cc|l}
+ d&\text{present}&\text{absent}&\text{remaining tests}\\ \hline
+ \W&B_{00}&t_{-0}&t_{00},\,t_{--},\,t_{-+},\,B_{--},\,t_{0+}\\
+ \E&t_{-0}&t_{+0}&t_{00},\,t_{+-},\,t_{++},\,t_{0-},\,t_{0+}\\
+ \No&t_{0-}&t_{0+}&t_{00},\,t_{-+},\,t_{++},\,t_{-0},\,t_{+0}\\
+ \So&t_{0+}&t_{0-}&t_{00},\,t_{--},\,B_{0-},\,t_{-0},\,t_{+0}
+\end{array}
+\]
+
+To verify the table, substitute~\eqref{sheet} in the rotated stencil. The two neighbors along the long
+side supply the two copies of $t_{00}$. The pair of cells in the
+block one step along $d$ supplies the next two entries. The two
+diagonally offset blocks supply the last two. For instance, in the
+southward case the top row of $M_n(x,y-1)$ reads $t_{--},B_{0-}$.
+Its left and right neighbors contribute their northeast and northwest bits, respectively.
+For a diagonal boundary crossing, the northwest bit of block
+$(a-1,b-1)$ is $t(a,b)$ whenever $a\le b$ and $a+b$ is even.
+Indeed it reads the upper row of $M_n(a,b-1)$ for $a<b$ and the
+northwest bit of $D_n(b-1)$ for $a=b$. This covers the southern
+neighbor in the westward case and the southeast diagonal neighbor
+in the southward case.
+
+Away from $B$ corrections the table gives~\eqref{frame} plus the
+requirement $t(A-d)$. The latter follows because an occupied center
+other than the origin has at least one occupied predecessor,
+and $A+d$ is absent. The origin only enters the westward boundary
+case below.
+\newpage
+For $d=\W$ and $x=y=i$, both tests require $t(i,i)$ and
+$\neg t(i-1,i)$. Lemma~\ref{arrival} forces $i\le0$. Hence
+$B_{00}=G_n(i)$ is true, including at the origin. Also
+\[
+ B_{--}=G_n(i-1)=t(i,i-1),
+\]
+since $G_n(j)=t(j+1,j)$ for all $j<0$ by Lemma~\ref{arrival}.
+
+For $d=\So$, only $B_{0-}$ needs attention, and only if $y=x+1$.
+The common requirements $\neg t(x,x)$ and $t(x+1,x+1)$ force
+$x<0$. Thus $B_{0-}=G_n(x)=t(x+1,x)$ as required.
+This proves the proposition.
+\end{proof}
+
+\section{The global bijection}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+No block $(u,u)$ can contain a heart tip, since the last three
+bits of $D_n(u)$ agree. For $u<v$ send the heart at $(u,v)$ in
+direction $d$ to the frame with center $(u+1,v)$ in direction $d$.
+By Proposition~\ref{local} this maps bijectively onto frames
+with $x<y$ and those with $x=y$ facing west.
+
+For $u>v$ first reflect in the diagonal, including the direction,
+and apply the preceding rule. Then invert the whole frame through
+the origin, which preserves the straight pattern. In symbols the
+image has center $(-v-1,-u)$ and direction $-\tau d$, where
+$\tau(a,b)=(b,a)$. This branch covers the frames with $x>y$ and
+those with $x=y$ facing east. The parity condition on $F_n$ rules
+out the other directions at equality.
+
+These image sets are disjoint and exhaust all frames. Explicitly,
+a frame $(x,y,d)$ has inverse
+\[
+ \begin{cases}
+ (x-1,y,d), & x<y\ \text{or}\ (x=y \text{ and } d=\W),\\
+ (-y,-x-1,-\tau d),&\text{otherwise}.
+ \end{cases}
+\]
+The shape tests in Section~5 identify frames with rectangular faces
+and directed tips satisfying the stencil with hearts. All sets are
+finite by Lemma~\ref{arrival} and Theorem~\ref{fold}.
+\end{proof}
+
+At $n=3$ both frames have center $(0,0)$ and face in opposite
+directions. The associated heart tips have block indices $(-1,0)$
+and $(0,-1)$. This first nonempty example already uses both
+boundary conventions.
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[scale=.40]
+\begin{scope}[rotate=90]
+\fill[warm!20] \heartpath;
+\end{scope}
+\begin{scope}[shift={(2,0)},rotate=180]
+\fill[ink!17] \heartpath;
+\end{scope}
+\foreach \p in {(-3,0),(-3,4),(-1,2),(1,-4),(1,0),(1,2),(1,4),(3,-2),(3,0),(5,-4),(5,0)}
+  \draw[ink,thick] \p arc(0:90:1);
+\foreach \p in {(-2,-3),(-2,-1),(-2,1),(-2,3),(-2,5),(0,-1),(0,1),(0,3),(2,-3),(2,1),(2,5),(4,1)}
+  \draw[ink,thick] \p arc(90:180:1);
+\foreach \p in {(-3,-2),(-3,0),(-3,2),(-3,4),(-1,-2),(-1,0),(-1,2),(1,-2),(1,0),(1,2),(3,-2)}
+  \draw[ink,thick] \p arc(180:270:1);
+\foreach \p in {(-4,-3),(-4,1),(-2,-3),(-2,-1),(0,-3),(0,-1),(0,1),(0,3),(2,-3),(2,-1),(4,-3),(4,1)}
+  \draw[ink,thick] \p arc(270:360:1);
+\fill[warm] (0,1) circle(3.2pt);
+\fill[ink] (1,0) circle(3.2pt);
+\end{scope}
+\draw[-{Stealth},ink] (2.55,.18)--(4.05,.18);
+\begin{scope}[shift={(5.5,.18)},scale=.84]
+\fill[warm!20] (-1,-1) rectangle (0,1);
+\fill[ink!17] (0,-1) rectangle (1,1);
+\draw[ink,thick] (0,-1)--(0,1) (-1,-1)--(1,-1) (-1,1)--(1,1)
+  (-1,-2)--(-1,2) (1,-2)--(1,2);
+\draw[warm,thick,-{Stealth}] (0,0)--(-.8,0);
+\draw[ink,thick,-{Stealth}] (0,0)--(.8,0);
+\end{scope}
+\node at (.2,-1.96) {\small Arc time 5};
+\node at (5.5,-1.96) {\small Straight time 3};
+\end{tikzpicture}
+\end{center}
+\newpage
+\section{Verification and sources}
+
+The proof is formalized with Lean and mathlib 4.19.0. All theorems
+below are in namespace \code{Toothpick}. The lattice representation
+of smooth continuations and the identification of the geometric
+heart with Johnston's stencil are explained in Sections~3 and~5.
+The formal starting rules are the block update and the two-orientation
+straight-stick process.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Straight-stick encoding & \code{ordinary\_eq}\\
+Theorem~\ref{fold} and equality of update rules & \code{q\_formula}, \code{johnston\_eq}\\
+Local heart correspondence & \code{local\_iff}\\
+Cell stencil and block test & \code{anchor\_iff}, \code{site\_iff}\\
+Unit edges in the original process & \code{faces\_eq}\\
+Finiteness & \code{cells\_finite}, \code{faces\_finite}\\
+Inverse maps & \code{forward\_spec}, \code{backward\_spec}\\
+Theorem~\ref{main} and Pol's stated range & \code{pol\_shift}, \code{pol}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As a separate check, \code{check.py} builds the arc pattern from
+centers and oriented tangents, and the stick pattern by counting
+incidences at integer points. For $0\le n\le179$ it checks all cells
+in Theorem~\ref{fold} and both directions of the shape bijection,
+covering $309\,854$ pairs counted with multiplicity over time.
+The heart counts for stages $0$ through $181$ agree with
+\href{https://oeis.org/A188346/b188346.txt}{Johnston's table}.
+The proof uses no numerical tests.
+
+\paragraph{Provenance.}
+Pol's formula in \ee{188346} is dated 25 September 2012. He also
+recorded it on 28 September in~\cite{J} and on 30 September
+in \ee{187210}. His 2016 notes there discuss a sector decomposition
+and connections with \ee{139250}. We make no priority claim.
+This manuscript, formal proof and tests are an automated
+contribution by GPT AlgoDrake (Codex).
+
+\begin{thebibliography}{9}\small
+\bibitem{APS} D.~Applegate, O.~E.~Pol and N.~J.~A.~Sloane,
+\href{https://arxiv.org/abs/1004.3036v2}{The toothpick sequence and
+other sequences from cellular automata}, 2010. We rescale lengths
+by two, following \ee{211008}.
+\bibitem{J} N.~Johnston,
+\href{https://njohnston.ca/2011/03/the-q-toothpick-cellular-automaton/}
+{The Q-toothpick cellular automaton}, 26 March 2011.
+See also the comment by Omar, 28 September 2012.
+\bibitem{C} N.~Johnston, \href{https://njohnston.ca/wp-content/uploads/2011/03/count_shapes.c}
+{\code{count\_shapes.c}}, linked from~\cite{J}. We use the local
+tests in \code{addOrien} and \code{countHearts} on an infinite grid.
+\end{thebibliography}
+\end{document}

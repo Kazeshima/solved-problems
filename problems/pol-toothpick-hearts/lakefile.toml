@@ -1,0 +1,11 @@
+name = "pol_toothpick_hearts"
+version = "0.1.0"
+defaultTargets = ["Toothpick"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Toothpick"

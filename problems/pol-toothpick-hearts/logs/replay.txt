@@ -1,0 +1,25 @@
+Toothpick.Ordinary: 37 declarations rechecked
+Toothpick.Straight: 48 declarations rechecked
+Toothpick.Arcs: 53 declarations rechecked
+Toothpick.Front: 40 declarations rechecked
+Toothpick.Gate: 21 declarations rechecked
+Toothpick.Sheet: 39 declarations rechecked
+Toothpick.Steps: 19 declarations rechecked
+Toothpick.Folding: 23 declarations rechecked
+Toothpick.Shapes: 68 declarations rechecked
+Toothpick.Tips: 17 declarations rechecked
+Toothpick.Lobes: 47 declarations rechecked
+Toothpick.Corrections: 18 declarations rechecked
+Toothpick.Correspondence: 10 declarations rechecked
+Toothpick.Bijection: 31 declarations rechecked
+Toothpick.Edges: 59 declarations rechecked
+Toothpick.Rectangles: 31 declarations rechecked
+Toothpick.Faces: 17 declarations rechecked
+Toothpick.Cells: 40 declarations rechecked
+Toothpick.Stencil: 66 declarations rechecked
+Toothpick.StenCount: 3 declarations rechecked
+Toothpick.Main: 37 declarations rechecked
+Toothpick: 0 declarations rechecked
+Kernel replay succeeded for 724 declarations across 22 project modules.
+Repeated equation theorems rechecked under fresh names: 2.
+Compiler-generated helpers outside the logic: 112.

@@ -1,0 +1,15 @@
+n=  0   sticks=    0   arcs=     5   pairs=   0
+n=  1   sticks=    1   arcs=    12   pairs=   0
+n=  2   sticks=    3   arcs=    24   pairs=   0
+n=  3   sticks=    7   arcs=    46   pairs=   2
+n=  4   sticks=   11   arcs=    66   pairs=   4
+n=  8   sticks=   43   arcs=   222   pairs=  12
+n= 16   sticks=  171   arcs=   790   pairs=  52
+n= 32   sticks=  683   arcs=  2950   pairs= 212
+n= 64   sticks= 2731   arcs= 11366   pairs= 852
+n=128   sticks=10923   arcs= 44582   pairs=3412
+n=179   sticks=14799   arcs= 60442   pairs=4588
+A188346 at 0..181 agrees with Johnston's table.
+SHA-256 of value string: a32fb87fd037605af7bfb6bb4efed2e453acf589b2a5d2796a456b21ca6203da
+All 180 full patterns and both inverse maps verified.
+Totals with multiplicity: {'arcs': 4128599, 'sticks': 1004243, 'pairs': 309854}

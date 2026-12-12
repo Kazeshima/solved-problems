@@ -1,0 +1,46 @@
+name: Verify the toothpick heart bijection
+
+on:
+  push:
+    paths:
+      - 'problems/pol-toothpick-hearts/**'
+      - '.github/workflows/verify-toothpick-hearts.yml'
+  pull_request:
+    paths:
+      - 'problems/pol-toothpick-hearts/**'
+      - '.github/workflows/verify-toothpick-hearts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/pol-toothpick-hearts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed file hashes
+        run: sha256sum -c VERIFIED.sha256
+      - name: Check both lattice evolutions and the explicit bijection
+        run: |
+          python -B check.py
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build the proofs
+        run: lake build
+      - name: Check statements and transitive axiom dependencies
+        run: lake env lean Audit.lean
+      - name: Replay project declarations in the Lean kernel
+        run: lake env lean --run Replay.lean
