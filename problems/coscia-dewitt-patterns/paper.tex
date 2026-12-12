@@ -1,0 +1,453 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Patterns and growth bounds for locally convex permutations},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\std}{\operatorname{st}}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{LOCALLY CONVEX PERMUTATIONS}{\textcolor{ink}{\small PATTERNS AND GROWTH BOUNDS}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Patterns and growth bounds for\\[2pt] locally convex permutations}
+\end{center}
+\begin{abstract}
+For each $k\ge3$, every classical permutation pattern of length $r$
+occurs in some $k$-convex permutation of length $O(r^3)$. Yet the
+number of $k$-convex permutations grows at most exponentially. A
+code for the first differences gives an upper exponential rate of
+$(k+1)^{k+1}/k^k$. For consecutive patterns we determine all shortest
+obstructions and prove that the full basis of the consecutive-pattern
+closure is infinite for every positive $k$. The proofs are formalized
+in Lean.
+\end{abstract}
+
+\section{Two questions about local convexity}
+
+Write $[n]=\{0,\ldots,n-1\}$. A permutation $\pi$ of $[n]$ is
+\emph{$k$-convex} if
+\begin{equation}\label{eq:k}
+ \pi_{j-1}+\pi_{j+1}\le 2\pi_j+k\qquad (1\le j\le n-2).
+\end{equation}
+Let $f_k(n)$ count these permutations. We take $k$ to be a positive
+integer throughout. Coscia and DeWitt~[1, p.~13, Conjecture~3.13]
+ask whether $f_k(n)^{1/n}$ converges to a finite constant for each
+$k>2$. For $h=\lfloor(k+1)/2\rfloor$ we prove
+\begin{equation}\label{eq:rates}
+ (h!)^{1/(h+1)}
+ \le \liminf_n f_k(n)^{1/n}
+ \le \limsup_n f_k(n)^{1/n}
+ \le \frac{(k+1)^{k+1}}{k^k}.
+\end{equation}
+This bounds both rates strictly between one and infinity for $k>2$.
+Their equality remains open here.
+
+For a list of distinct numbers its \emph{standardization} replaces
+each entry by its rank starting from zero. A \emph{classical} pattern is
+the standardization of any subsequence. A \emph{consecutive} pattern
+uses a contiguous block. The preprint~[2, p.~16] suggests obtaining an
+exponential upper bound through classical avoidance. Section~3 rules
+out every fixed forbidden classical pattern for $k\ge3$.
+
+Immediately before their growth conjecture, the authors also ask
+for a minimum cardinality of a set $A_k$ of necessarily avoided
+consecutive patterns. Section~4 explains the ambiguity and gives
+separate answers for the shortest obstructions and for an exact
+description of all realizable consecutive patterns.
+\newpage
+\section{Exponential growth bounds}
+
+\begin{theorem}\label{thm:code}
+Suppose $n=2m+c+1$ and $n\le (m+1)b$, with $m,c,b$ nonnegative
+integers. Put $D=b+km$ and $R=(k+1)c+2D$. Then
+\begin{equation}\label{eq:code}
+ f_k(n)\le n^{2m+1}\binom{R}{c}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $d_i=\pi_{i+1}-\pi_i$ for $0\le i<n-1$. Condition~\eqref{eq:k}
+says $d_{i+1}\le d_i+k$, so
+\begin{equation}\label{eq:slopes}
+ d_j\le d_i+k(j-i)\qquad(0\le i\le j<n-1).
+\end{equation}
+We will use $|d_i|\le D$ throughout the middle range
+$m\le i<m+c$. Indeed, each of the $m+1$ differences ending at $d_i$
+is at least $d_i-km$. Their sum is $\pi_{i+1}-\pi_{i-m}<n$, so
+$d_i\le b+km$. Each of the $m+1$ differences starting at $d_i$ is
+at most $d_i+km$. Their sum is $\pi_{i+m+1}-\pi_i>-n$, giving the
+lower bound. Both windows exist since $n=2m+c+1$.
+
+Record the first $m+1$ entries and the last $m$ entries of $\pi$.
+For the remaining information form the $c$ integers
+\begin{equation}\label{eq:symbols}
+ z_j=D+(k+1)j-d_{m+j}\qquad(0\le j<c).
+\end{equation}
+The bound on the middle differences gives $0\le z_j<R$.
+By~\eqref{eq:slopes}, $z_{j+1}-z_j\ge1$. Thus an unordered $c$-subset of
+$[R]$ suffices to recover the sequence in~\eqref{eq:symbols}. Starting
+at the recorded entry $\pi_m$ and adding back the decoded differences
+recovers every entry through $\pi_{m+c}$. The suffix is already known.
+Multiplying the two bounds for the number of records gives
+\eqref{eq:code}.
+\end{proof}
+
+\paragraph{Example.}
+Take $k=3$, $n=12$, $m=3$ and $b=4$, so $D=13$ and $R=46$. The
+middle differences and their code for one $3$-convex permutation are
+\[
+\begin{array}{c|rrrr|rrrrr|rrr}
+ i&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+ \pi_i&1&0&2&3&4&5&7&6&8&10&9&11\\
+ d_{i-1}&&&&&1&1&2&-1&2&&&\\
+ z_{i-4}&&&&&12&16&19&26&27&&&
+\end{array}
+\]
+The two consecutive symbols $26,27$ encode a jump of $3$ in the
+first difference. This is the most that \eqref{eq:k} permits.
+\newpage
+\begin{theorem}\label{thm:rates}
+For $n\ge9$ and $h=\lfloor(k+1)/2\rfloor$,
+\begin{equation}\label{eq:finite}
+ (h!)^{\lfloor n/(h+1)\rfloor}
+ \le f_k(n)\le
+ n^{2\lfloor\sqrt n\rfloor+1}
+ \left(\frac{(k+1)^{k+1}}{k^k}\right)^n .
+\end{equation}
+The lower bound holds for every $n$. In particular \eqref{eq:rates}
+holds.
+\end{theorem}
+
+\begin{proof}
+For the upper bound take $m=\lfloor\sqrt n\rfloor$,
+$b=m+1$ and $c=n-2m-1$. Then $c\ge0$ and $n<(m+1)^2$. In
+Theorem~\ref{thm:code} these choices give
+\[
+ R=(k+1)(n-2m-1)+2((k+1)m+1)=(k+1)n+1-k.
+\]
+Write $s=(k+1)n$. Since $R\le s$ and $s-c\ge kn$, the binomial
+theorem gives
+\[
+ \binom Rc k^{kn}
+ \le \binom sc k^{s-c}
+ \le (1+k)^s.
+\]
+Together with \eqref{eq:code} this proves the upper bound in
+\eqref{eq:finite}. The extra factor has $n$th root tending to one
+because $(2\sqrt n+1)\log(n)/n\to0$.
+
+For the lower bound divide the labels into successive intervals of
+size $h+1$, possibly followed by one shorter interval. Write the
+intervals in increasing order. In each full interval permute the first
+$h$ labels arbitrarily and place the largest label last. Leave the
+short final interval increasing.
+
+For any triple centered among the first $h$ positions of a full
+interval, subtract the minimum of that interval from all three entries. The left entry is at most $h-1$, even
+when it belongs to the preceding interval. The right entry is at most
+$h$ and the middle entry is nonnegative. Thus the second difference
+is at most $2h-1\le k$. At the final position, the middle entry is
+$h$, the left entry at most $h-1$ and the right entry at most $2h$.
+The second difference is at most $h-1$. The last short interval
+continues from the previous maximum by unit steps.
+
+Each full interval therefore contributes $h!$ independent choices.
+Taking $n$th roots yields \eqref{eq:rates}, since
+$\lfloor n/(h+1)\rfloor/n\to1/(h+1)$.
+\end{proof}
+
+For $k=3$ this gives $2^{1/3}$ and $256/27$ as bounds for the lower
+and upper rates. For increasing $k$, both bounds in~\eqref{eq:rates}
+are of order $k$ by Stirling's formula.
+\newpage
+\section{Every classical pattern occurs}
+
+\begin{theorem}\label{thm:universal}
+For $k\ge3$, every permutation $p$ of $[r]$ occurs as a classical
+pattern in a $k$-convex permutation of length
+\[
+ N=256r^3+576r^2+336r+16.
+\]
+\end{theorem}
+
+We construct one valley for each rank $t\in[r]$, then concatenate the
+valleys in the order prescribed by $p$. Their minima will realize the
+pattern. To make the seams legal, each valley has its two outermost
+labels in the same high interval, with the adjacent steps at least
+as large as the width of that interval.
+
+Put
+\[
+ H=16(r+1),\quad W=(H+4)H,\quad T=rW,\quad N=T+H.
+\]
+For $e\in\{0,1\}$ let $C_{t,e}=16t+8+8e$ and
+$L_{t,e}=(r-t)(H+4)-e$. Write $v_t=tW+3$. The two increasing arms,
+indexed by $0\le i\le L_{t,e}$, are
+\begin{equation}\label{eq:arm}
+ u_{t,e}(i)=
+ \begin{cases}
+  v_t+i(i+e), & 0\le i\le H,\\
+  tW+(i+e)H+C_{t,e}, & H<i\le L_{t,e}.
+ \end{cases}
+\end{equation}
+Both begin at $v_t$, and both end at $T+C_{t,e}$. Traverse arm $0$
+backwards to index $1$, then arm $1$ forwards starting at $0$. Call
+the result $V_t$. A neighborhood of the valley minimum looks as
+follows, after subtracting $v_t$.
+\begin{center}
+\begin{tikzpicture}[x=0.92cm,y=0.185cm]
+\draw[gray!36] (-4.65,0) -- (4.65,0);
+\draw[very thick,ink] (-4,16) -- (-3,9) -- (-2,4) -- (-1,1) -- (0,0);
+\draw[very thick,warm] (0,0) -- (1,2) -- (2,6) -- (3,12) -- (4,20);
+\foreach \x/\y in {-4/16,-3/9,-2/4,-1/1}
+  \fill[ink] (\x,\y) circle (2pt) node[above right,inner sep=2pt] {\small $\y$};
+\foreach \x/\y in {1/2,2/6,3/12,4/20}
+  \fill[warm] (\x,\y) circle (2pt) node[above left,inner sep=2pt] {\small $\y$};
+\fill (0,0) circle (2.1pt) node[below] {\small $0$};
+\node[ink] at (-5.35,12.5) {\small arm $0$};
+\node[warm] at (5.35,12.5) {\small arm $1$};
+\end{tikzpicture}
+\end{center}
+Let $V=V_{p_0}V_{p_1}\cdots V_{p_{r-1}}$. The required permutation is
+$FV$, where $F$ lists in increasing order every label of $[N]$ absent
+from $V$. If $r=0$, take $V$ empty. We verify the construction next.
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+We first check distinctness. For fixed $t$, the quadratic parts of
+the two arms interlace strictly away from their common bottom, since
+$i^2<i(i+1)<(i+1)^2$ for $i>0$. They lie in
+$[tW,(t+1)W)$, so different valleys have disjoint quadratic parts.
+The shared bottom is used once.
+
+The linear parts have distinct residues $C_{t,e}$ modulo $H$, all
+multiples of eight in the interval $[8,H-16]$. None of the quadratic
+labels is divisible by eight. Indeed, their residues modulo eight are
+among $\{3,4,7\}$ on arm $0$ and odd on arm $1$. These observations
+also show that \emph{no label congruent to two modulo four is used
+by either arm}. Every label in $V$ is below $N$, as follows from
+the terminal values and the increase along each arm. Thus $FV$ is
+a permutation of $[N]$.
+
+Inside an arm, all successive differences in the quadratic part
+increase by two, and those in the linear part equal $H$. Across the
+transition the consecutive differences are
+\[
+  2H-1+e,\quad H+C_{t,e}-3,\quad H.
+\]
+These decrease. The last two labels exist in the linear part because
+$L_{t,e}\ge H+3$. The second difference is unchanged by reversal,
+so the descending arm is also legal. At the bottom the neighbors
+are $v_t+1$ and $v_t+2$, giving second difference exactly three.
+The joining step between any two valleys has magnitude less than $H$,
+with preceding step $H$ and following step $-H$. Both new second
+differences are negative.
+
+The increasing filler $F$ contains all labels congruent to two modulo
+four, so every gap is at most four. The gaps are positive integers,
+hence successive gaps increase by at most three. The last label of
+$F$ is $N-1$, since all arm labels are at most $T+H-16$. When $V$
+is nonempty, the step into its first valley lies strictly between
+$-H$ and $0$ and is followed by $-H$. Thus $FV$ is $3$-convex.
+
+Finally the selected entries $v_{p_0},\ldots,v_{p_{r-1}}$ are in the
+required order, since $t\mapsto v_t$ is strictly increasing.
+Expanding $N=r(H+4)H+H$ gives the stated polynomial.
+\end{proof}
+
+The classical closure for $k\ge3$ is therefore the set of all finite
+permutations. The preprint's proposed route via exclusion of a
+classical pattern~[2, p.~16] cannot establish an exponential bound.
+The direct argument of Section~2 avoids this difficulty.
+
+\paragraph{One host for all patterns of a fixed length.}
+Take the permutation of $[r^2]$ formed by listing
+$i,i+r,\ldots,i+(r-1)r$ for $i=0,\ldots,r-1$, in that order.
+Selecting $i+r p_i$ in block $i$ realizes any given permutation $p$
+of $[r]$. Applying Theorem~\ref{thm:universal} to this one
+permutation gives a $3$-convex host of length $O(r^6)$ containing
+every classical pattern of length $r$. This simple consequence makes
+no optimality claim about the host length.
+\newpage
+\section{Minimal forbidden consecutive patterns}
+
+Let $\F_k$ consist of all permutations occurring consecutively in
+some $k$-convex permutation, allowing any host length. A pattern
+outside $\F_k$ is \emph{forbidden}. The stated condition on $A_k$
+in~[1, p.~13] is only that every $k$-convex permutation avoid each
+member. Taken literally, $A_k=\varnothing$ works. If it must be
+nonempty, one forbidden pattern suffices. Neither convention yields
+the reported $|A_1|=|A_2|=2$. We treat two more specific questions.
+
+\begin{theorem}\label{thm:short}
+The shortest forbidden length is $\ell=h+2$, with
+$h=\lfloor(k+1)/2\rfloor$. The forbidden permutations at this length
+are exactly those containing a consecutive triple $(x,0,y)$ with
+$x+y>k$. Their number is
+\[
+  \begin{cases}
+  4h!,& k\text{ odd and }k\ge3,\\
+  2h!,& \text{otherwise}.
+  \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+A triple of distinct ranks from $[s]$ has second difference at most
+$2s-3$, so every permutation of length less than $\ell$ is $k$-convex.
+At length $\ell$, a triple with positive middle rank has second
+difference at most $2\ell-5=2h-1\le k$. A violation therefore forces
+the stated triple. Conversely, in any occurrence, the relabeling $g$
+of ranks is strictly increasing with integer values.
+Thus $g(x)+g(y)-2g(0)\ge x+y$, making the triple impossible in a
+$k$-convex permutation.
+
+The unordered pair must be $\{h+1,h\}$, with the additional possibility
+$\{h+1,h-1\}$ for odd $k\ge3$. There are two orientations per pair.
+Contract the specified ordered triple to one item. The resulting
+$h$ distinct items can be permuted in $h!$ ways, and the unique zero
+prevents double counting.
+\end{proof}
+
+For $k=1,2$ these are exactly $(1,0,2)$ and $(2,0,1)$, corresponding
+to $213$ and $312$ in one-based notation. Some further values are
+\[
+\begin{array}{c|rrrrrrrr}
+ k &3&4&5&6&7&8&9&10\\\hline
+ \ell &4&4&5&5&6&6&7&7\\
+ \text{number} &8&4&24&12&96&48&480&240
+\end{array}
+\]
+
+For the second question define $\B_k$ to consist of the forbidden
+patterns all of whose proper consecutive patterns belong to $\F_k$.
+Then $\F_k$ consists exactly of the permutations avoiding $\B_k$.
+Indeed, consecutive containment is transitive, and any forbidden
+permutation has a shortest forbidden block after standardization.
+Every exact description of $\F_k$ by consecutive avoidance must
+contain all of $\B_k$, since no shorter forbidden pattern can exclude
+a member of $\B_k$.
+\newpage
+\begin{theorem}\label{thm:infinite}
+For every $k\ge1$, the basis $\B_k$ is countably infinite. The set
+of $k$-convex permutations itself admits no exact description by
+consecutive avoidance, even with an infinite forbidden set.
+\end{theorem}
+
+\begin{proof}
+Fix $m\ge0$. For $a=c+d$ let $T(c,d)$ be the following list, with
+the final descending interval empty if $d=0$.
+\[
+ \underbrace{a,a+2,\ldots,a+2m+2}_{m+2},\
+ \underbrace{a+2m+3,a+2m+1,\ldots,a+1}_{m+2},\
+ a-1,\ldots,c.
+\]
+It uses the interval $[c,c+d+2m+4)$ exactly once. Within $T$, the
+steps are $2$, then $1$ at the peak, then $-2$, and possibly $-1$.
+Thus every second difference is at most one. A final entry strictly
+below $c$ may be appended, since the last entry is at least $c$ and
+the last step is at least $-2$. We use juxtaposition for concatenation.
+
+\smallskip\noindent
+\emph{Case $k\ge3$.} Take $P=(1,0)T(2,k-2)$. Its first triple
+$(1,0,k)$ makes $P$ forbidden by the rank-gap argument in
+Theorem~\ref{thm:short}. Delete the initial $1$ or the final $2$.
+The respective standardizations are
+\[
+  (0)T(1,k-2),\qquad (1,0)T(2,k-3).
+\]
+Both are $k$-convex. Their tails start at $k-1$ with step two,
+and the only new valley in the second list has second difference $k$.
+
+\smallskip\noindent
+\emph{Case $k=1,2$.} Take $Q=(1,2)T(3,k+1)(0)$. No internal local
+minimum can occur in a $k$-convex permutation, as distinct larger
+neighbors force second difference at least three. In a hypothetical
+occurrence of $Q$ with relabeling $g$, the initial rise and final fall
+force every preceding entry below $g(1)$ and every following entry
+below $g(0)$. Therefore $g(2)=g(1)+1$, since an intermediate integer
+would have no place. Now $g(k+4)-g(2)\ge k+2$, making the initial
+triple illegal.
+
+Deleting the first label of $Q$ gives $(1)T(2,k+1)(0)$ after
+standardization, which is $k$-convex. Deleting the last label gives
+the same pattern as the prefix of length $|Q|-1$ of
+$A=(0,2)T(3,k+1)(1)$. The first triple of $A$ has second difference
+$k$ and the remaining triples are legal.
+
+In both cases the two end-deletions account for every proper
+consecutive pattern by transitivity. As $m$ varies the lengths are
+unbounded, and the set of all finite permutations is countable.
+
+For the last assertion take the same $A$ for \emph{any} positive $k$.
+It remains $k$-convex, while the standardization of its prefix omitting
+the final $1$ starts $(0,1,k+3)$, of second difference $k+1$.
+Every class defined by consecutive avoidance is closed under taking
+consecutive patterns, proving the assertion.
+\end{proof}
+
+\newpage
+\section{Verification and scope}
+
+The Lean 4.19 project uses Mathlib v4.19.0 and the definitions in
+\code{LocalConvex.Shape} from the companion project on generating
+functions. The principal results here are in \code{ConvexPatterns}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Theorem in Lean & Mathematical content\\\midrule
+\code{count\_bound}, \code{central\_bound} & \eqref{eq:code} and the finite upper bound\\
+\code{lower\_bound} & The finite lower bound in \eqref{eq:finite}\\
+\code{liminf\_bound}, \code{limsup\_bound} & Outer inequalities of \eqref{eq:rates}\\
+\code{universal}, \code{size\_formula} & Theorem~\ref{thm:universal}\\
+\code{shortest\_length}, \code{shortest\_card} & Theorem~\ref{thm:short}\\
+\code{basis\_iff}, \code{basis\_subset} & Exactness and necessity of $\B_k$\\
+\code{steep\_minimal}, \code{returnLow\_minimal} & The two families of obstructions\\
+\code{basis\_infinite}, \code{exact\_infinite} & Infinitude for every $k\ge1$\\
+\code{no\_consecutive\_description} & Failure of consecutive closure\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script \code{check.py} independently enumerates every permutation
+through length nine. It checks the code and its inverse, the shortest
+obstructions and the finite counting bounds. Further tests verify
+$2{,}500$ pairs of end-deletions and $178$ classical hosts. These are
+illustrative checks. None enters the proofs. The optional single-host
+observation on p.~5 follows directly from Theorem~\ref{thm:universal}
+and transitivity. The existence of the
+growth limit for $k>2$ remains a separate question.
+
+\medskip\noindent
+\textbf{References}
+
+\smallskip\noindent
+[1] C.~Coscia and J.~DeWitt, \emph{Locally Convex Words and
+Permutations}, Electron.\ J.\ Combin.\ \textbf{23} (2016), no.~2,
+P2.10. \href{https://doi.org/10.37236/5396}{doi:10.37236/5396}.
+See p.~13, immediately before and after Conjecture~3.13.
+
+\smallskip\noindent
+[2] C.~Coscia and J.~DeWitt, \emph{Locally Convex Words and
+Permutations}, \href{https://arxiv.org/abs/1410.7818}{arXiv:1410.7818}
+(2014), p.~16, Conjecture~3.14 and the surrounding paragraphs.
+
+\smallskip\noindent
+{\footnotesize Automated contribution by GPT AlgoDrake (Codex).
+Proof sources, axiom checks and independent tests accompany this note.}
+\end{document}

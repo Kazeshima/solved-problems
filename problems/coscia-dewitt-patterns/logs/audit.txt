@@ -1,0 +1,71 @@
+ConvexPatterns.Tracks (26 theorem declarations)
+ConvexPatterns.Labels (16 theorem declarations)
+LocalConvex.Shape (25 theorem declarations)
+ConvexPatterns.Domino (20 theorem declarations)
+ConvexPatterns.Arms (22 theorem declarations)
+ConvexPatterns.Blocks (12 theorem declarations)
+ConvexPatterns.Filler (17 theorem declarations)
+checked ConvexPatterns.universal with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.size_formula with [propext]
+checked ConvexPatterns.host_perm with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.host_order with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.host_good with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.no_classical_obstruction with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Universal (13 theorem declarations)
+checked ConvexPatterns.forced with [propext, Quot.sound]
+checked ConvexPatterns.shortest_iff with [Quot.sound, propext, Classical.choice]
+ConvexPatterns.Short (20 theorem declarations)
+ConvexPatterns.Collapse (12 theorem declarations)
+ConvexPatterns.TripleCount (7 theorem declarations)
+checked ConvexPatterns.shortest_card with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.shortest_length with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Shortest (20 theorem declarations)
+ConvexPatterns.Low (5 theorem declarations)
+checked ConvexPatterns.gap with [Classical.choice, propext, Quot.sound]
+ConvexPatterns.Interval (8 theorem declarations)
+ConvexPatterns.Peak (27 theorem declarations)
+ConvexPatterns.Minimal (11 theorem declarations)
+ConvexPatterns.Endpoint (12 theorem declarations)
+checked ConvexPatterns.returnLow_minimal with [propext, Classical.choice, Quot.sound]
+ConvexPatterns.Small (21 theorem declarations)
+checked ConvexPatterns.basis_iff with [propext, Classical.choice, Quot.sound]
+checked ConvexPatterns.basis_subset with [propext, Classical.choice, Quot.sound]
+ConvexPatterns.Basis (14 theorem declarations)
+checked ConvexPatterns.no_consecutive_description with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.rising_bad with [Quot.sound, propext, Classical.choice]
+checked ConvexPatterns.rising_occurs with [propext, Quot.sound]
+ConvexPatterns.NotClosed (12 theorem declarations)
+checked ConvexPatterns.steep_minimal with [propext, Classical.choice, Quot.sound]
+ConvexPatterns.Large (14 theorem declarations)
+checked ConvexPatterns.basis_unbounded with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.exact_infinite with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.basis_infinite with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Infinite (6 theorem declarations)
+ConvexPatterns.Boxes (19 theorem declarations)
+checked ConvexPatterns.slope_guard with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Slope (17 theorem declarations)
+checked ConvexPatterns.lower_slope with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.upper_slope with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Guard (14 theorem declarations)
+checked ConvexPatterns.symbol_strict with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Code (12 theorem declarations)
+checked ConvexPatterns.count_bound with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.encode_inj with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Decode (26 theorem declarations)
+checked ConvexPatterns.central_bound with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Central (7 theorem declarations)
+checked ConvexPatterns.subexponential with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Subexp (3 theorem declarations)
+checked ConvexPatterns.eventual_count with [propext, Quot.sound, Classical.choice]
+checked ConvexPatterns.limsup_bound with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Limit (8 theorem declarations)
+ConvexPatterns.Lift (12 theorem declarations)
+checked ConvexPatterns.ready_mul with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Ready (15 theorem declarations)
+checked ConvexPatterns.lower_bound with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.Lower (4 theorem declarations)
+checked ConvexPatterns.liminf_bound with [propext, Quot.sound, Classical.choice]
+ConvexPatterns.FloorRate (9 theorem declarations)
+ConvexPatterns (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+486 theorem declarations passed, including 34 principal claims

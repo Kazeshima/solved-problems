@@ -1,0 +1,5 @@
+Exhaustive enumeration through length 9 checked 409114 permutations.
+Reconstructed 409113 nonempty permutations from middle-slope codes.
+Shortest forbidden counts and both growth inequalities passed for k = 1,...,14.
+Checked 2500 pairs of obstruction end-deletions and nonclosure witnesses.
+Checked 178 classical hosts with 14092752 entries in all.
