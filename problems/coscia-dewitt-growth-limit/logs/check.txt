@@ -1,0 +1,10 @@
+Checked 5826 small paths, 670 path-cycle pairs and seven targeted transitions.
+Checked 304 excursion replacements and all corresponding cut widths.
+Checked 60 connector systems with prescribed unavailable positions.
+Checked 5 sparse mergers and 497 combinations of port types.
+Checked 63 framed stacks totaling 1849676 labels.
+k=3, W=3, 19 states, 128 steps: 820410196875268129077572590913105
+k=3, W=5, 80 states, 128 steps: 15104630826482702312314927327813012367
+k=3, W=7, 375 states, 128 steps: 29502753220956228595627612018288543563045
+k=3, W=8, 725 states, 128 steps: 861585627175229691152180148566819494468480
+Regenerated all 375 Lean witness rows, including 641 transitions.

@@ -1,0 +1,155 @@
+LocalConvex.Shape (25 theorem declarations)
+ConvexPatterns.Domino (20 theorem declarations)
+ConvexPatterns.Boxes (19 theorem declarations)
+ConvexPatterns.Slope (17 theorem declarations)
+ConvexPatterns.Guard (14 theorem declarations)
+ConvexPatterns.Code (12 theorem declarations)
+ConvexPatterns.Decode (26 theorem declarations)
+ConvexPatterns.Central (7 theorem declarations)
+ConvexPatterns.Subexp (3 theorem declarations)
+ConvexPatterns.Limit (8 theorem declarations)
+ConvexPatterns.Lift (12 theorem declarations)
+ConvexPatterns.Ready (15 theorem declarations)
+ConvexPatterns.Lower (4 theorem declarations)
+ConvexPatterns.FloorRate (9 theorem declarations)
+checked ConvexGrowth.Repeatable.eventual with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.one_lt_rate with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Repeatable.bound with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Replicate (13 theorem declarations)
+checked ConvexGrowth.FiniteCode.bound with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Capacity (9 theorem declarations)
+checked ConvexGrowth.finiteCode_of_recovery with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.repeatable_of_recovery with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Addresses (5 theorem declarations)
+checked ConvexGrowth.arm_bend with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.arm_last with [propext, Quot.sound]
+checked ConvexGrowth.arm_bottom with [propext]
+ConvexGrowth.Arm (27 theorem declarations)
+checked ConvexGrowth.filler_free with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Residues (15 theorem declarations)
+ConvexGrowth.Spread (19 theorem declarations)
+checked ConvexGrowth.valley_shift with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Avoid (13 theorem declarations)
+ConvexPatterns.Peak (27 theorem declarations)
+ConvexGrowth.Seam (5 theorem declarations)
+checked ConvexGrowth.restore_deficits with [propext, Quot.sound]
+checked ConvexGrowth.cycle_sum with [propext, Quot.sound]
+checked ConvexGrowth.path_sum with [propext, Quot.sound]
+ConvexGrowth.Deficit (18 theorem declarations)
+checked ConvexGrowth.loss_codes with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.excursion_codes with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Bars (14 theorem declarations)
+checked ConvexGrowth.Window.advance_tracks with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.bounded with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Window (50 theorem declarations)
+checked ConvexGrowth.frame_mul with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Frame (16 theorem declarations)
+checked ConvexGrowth.Window.write_inj with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.closed_perm with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.framed_walk with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Steps (33 theorem declarations)
+checked ConvexGrowth.code_implies_growth with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Convergence (6 theorem declarations)
+checked ConvexGrowth.code_implies_supremum with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Supremum (1 theorem declarations)
+checked ConvexGrowth.frame_copies with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.frame_bound with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.FrameCopies (9 theorem declarations)
+checked ConvexGrowth.framed_growth with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.framed_supremum with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.FrameLimit (2 theorem declarations)
+checked ConvexGrowth.overlap_mul with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Overlap (5 theorem declarations)
+checked ConvexGrowth.scaled_growth with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.scaled_bound with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.scaled_supremum with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Scaled (12 theorem declarations)
+checked ConvexGrowth.Window.return_le with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.outer_limit with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.return_eq with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.return_mul with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.walkRate_mono with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.inner_limit with [Quot.sound, propext, Classical.choice]
+ConvexGrowth.WindowCount (29 theorem declarations)
+checked ConvexGrowth.Window.ways_succ with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.ways_le with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Restricted (8 theorem declarations)
+checked ConvexGrowth.Window.certificate_growth with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.certificate_count with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.Iterates.ways_bound with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.k3_certificate with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.Certificate.walk_bound with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Certificate (7 theorem declarations)
+checked ConvexGrowth.three_windows with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Multiplicity (8 theorem declarations)
+checked ConvexGrowth.marked_gaps with [propext, Quot.sound]
+checked ConvexGrowth.marked_windows with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Markers (8 theorem declarations)
+checked ConvexGrowth.total_loss with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Charge (7 theorem declarations)
+ConvexGrowth.Walk (29 theorem declarations)
+checked ConvexGrowth.marker_width with [Quot.sound, propext, Classical.choice]
+ConvexGrowth.Width (13 theorem declarations)
+ConvexGrowth.Excursions (15 theorem declarations)
+checked ConvexGrowth.dense_losses with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.dense_cost with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Dense (7 theorem declarations)
+checked ConvexGrowth.sparse_bytes with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Entropy (12 theorem declarations)
+checked ConvexGrowth.rotate with [propext, Quot.sound]
+checked ConvexGrowth.absorb_cycle with [propext, Quot.sound]
+checked ConvexGrowth.close_prefix with [propext, Quot.sound]
+ConvexGrowth.Rotate (6 theorem declarations)
+checked ConvexGrowth.far_reduce with [Quot.sound, propext, Classical.choice]
+checked ConvexGrowth.few_short with [propext, Quot.sound]
+ConvexGrowth.Far (15 theorem declarations)
+checked ConvexGrowth.record_budget with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Budget (3 theorem declarations)
+checked ConvexGrowth.codes_of_maps with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.maps_imply_growth with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Maps (3 theorem declarations)
+checked ConvexGrowth.wire_unique with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.wire_last with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.wire_cover with [propext, Quot.sound]
+checked ConvexGrowth.filler_bend with [Classical.choice, propext, Quot.sound]
+ConvexGrowth.Wires (30 theorem declarations)
+checked ConvexGrowth.joint_growth with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.finish_stack with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.ready_framed with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Finish (12 theorem declarations)
+checked ConvexGrowth.valley_collision with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Interlace (18 theorem declarations)
+checked ConvexGrowth.long_injection with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Long (11 theorem declarations)
+checked ConvexGrowth.marker_adjustment with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.sparse_patch with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Patches (7 theorem declarations)
+checked ConvexGrowth.port_count with [propext, Classical.choice, Quot.sound]
+ConvexGrowth.Ports (19 theorem declarations)
+checked ConvexGrowth.empty_band with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Scale (7 theorem declarations)
+checked ConvexGrowth.Window.table_count with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.goodEdge_spec with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.table_path with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.table_growth with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.table_powers with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Table (55 theorem declarations)
+checked ConvexGrowth.Window.witness_lower with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.Window.witness_ok with [propext, Quot.sound]
+checked ConvexGrowth.Window.above_two with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Small (4 theorem declarations)
+checked ConvexGrowth.final_top with [propext, Quot.sound]
+checked ConvexGrowth.cycle_splice with [propext, Quot.sound]
+checked ConvexGrowth.path_splice with [propext, Quot.sound]
+ConvexGrowth.Stack (13 theorem declarations)
+ConvexGrowth.LineChoice (14 theorem declarations)
+checked ConvexGrowth.through_end with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.fresh_interval with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.Through (19 theorem declarations)
+checked ConvexGrowth.absorb_width with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.rotate_width with [propext, Quot.sound, Classical.choice]
+checked ConvexGrowth.create_width with [propext, Quot.sound, Classical.choice]
+ConvexGrowth.WidthMoves (21 theorem declarations)
+ConvexGrowth (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+890 theorem declarations passed, including 90 principal claims

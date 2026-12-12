@@ -1,0 +1,1448 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={The exponential growth constant for locally convex permutations},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\smallo}{o_M}
+\newcommand{\Om}{O_M}
+\newcommand{\LL}{\mathrm{LL}}
+\newcommand{\LH}{\mathrm{LH}}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\linespread{1.035}
+\setlength{\parskip}{1.7pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{LOCALLY CONVEX PERMUTATIONS}{\textcolor{ink}{\small GROWTH CONSTANT FOR LOCALLY CONVEX PERMUTATIONS}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The exponential growth constant\\[2pt]
+  for locally convex permutations}
+\end{center}
+\begin{abstract}
+Let $f_k(n)$ count permutations of $n$ labels whose second differences
+are at most $k$. We prove existence of a finite exponential growth
+constant for every fixed integer $k\ge3$, as conjectured by Coscia
+and DeWitt. The main step converts each permutation into a bounded
+number of paths or cycles that can be repeated independently.
+Missing labels can be filled simultaneously across many copies.
+We move the path endpoints towards larger labels and record cuts
+crossed by few edges. These cuts later control the total number of
+labels lost in joining components. The growth constant is the
+supremum of the root counts of finite families of such blocks. It is also a limit
+of spectral radii of explicit finite transfer matrices.
+\end{abstract}
+
+\section{Introduction}
+
+We use $[n]=\{0,\ldots,n-1\}$. A permutation $\pi$ of $[n]$ is
+\emph{$k$-convex} if
+\begin{equation}\label{eq:k}
+ \pi_{i-1}+\pi_{i+1}\le 2\pi_i+k\qquad (1\le i<n-1).
+\end{equation}
+Let $f_k(n)$ be the number of such permutations. Translating every
+label by one gives the equivalent convention of Coscia and
+DeWitt~\cite{CD}. They studied the cases $k=0,1,2$ and asked about
+existence of the growth rate for larger $k$
+\cite[p.~13, Conjecture~3.13]{CD}.
+
+\begin{theorem}\label{thm:growth}
+For every integer $k\ge3$ the limit
+\[
+  C_k=\lim_{n\to\infty} f_k(n)^{1/n}
+\]
+exists, with $1<C_k<\infty$.
+\end{theorem}
+
+A difficulty appears already at the boundary between two translated
+permutations. The second difference at a low endpoint can grow with
+the size of the block. The same issue arises on cutting at a fixed
+\emph{value}. The high labels then form several path fragments.
+The first internal step of such a fragment can be arbitrarily large,
+requiring an even lower predecessor. One must control both the
+number of fragments and their possible attachments.
+
+Throughout the proof $k$ is fixed. Section~\ref{sec:records} gives
+the counting argument. \Sec{sec:frames} shows that fixing the first
+and last two labels preserves the growth constant, and gives a
+transfer matrix approximation.
+\newpage
+\subsection{Plan of proof}
+
+Write $\lambda=\liminf_n f_k(n)^{1/n}$. It will suffice to bound the
+limsup by $\lambda$. We include elementary estimates to place both
+rates strictly between one and infinity.
+
+For $n\ge2$ write $d_i=\pi_{i+1}-\pi_i$. The nonnegative integers
+$k+d_i-d_{i+1}$ have sum at most $(k+2)n$, by telescoping.
+The first two entries and these integers recover $\pi$. Consequently
+\[
+  f_k(n)\le n^2\binom{(k+2)n+n-2}{n-2}\le n^2\,2^{(k+3)n}.
+\]
+For a lower bound divide the increasing list into successive triples,
+possibly followed by one or two labels. In each triple one can
+independently interchange the first two labels. All first differences
+are between $-1$ and $2$, hence $f_k(n)\ge2^{\lfloor n/3\rfloor}$.
+
+Here is the strategy. A path or cycle is allowed to omit some
+ranks of its label interval. We first specify conditions under
+which \emph{any} family of such objects, with the same omitted ranks,
+can be repeated on adjacent intervals. Some extra space is needed
+below the first copy. Its size may depend on the block length but
+is independent of the number of copies. Every family of period $m$
+then has at most $\lambda^m$ members.
+
+The rest of the proof converts the original path to objects with
+this property. Two operations do most of the work.
+
+\begin{enumerate}
+\item Move a free endpoint upwards, often by reversing a prefix.
+Some steps leave a separate cycle. Each such cycle is associated
+with a cut of small width. Two cuts suffice to divide the original
+interval into at most three intervals whose endpoints can be treated
+independently.
+\item Within each interval absorb the cycles into one distinguished
+component, in decreasing order of their maxima. At a cut of large
+width, replace a short excursion. At a cut of small width, rebuild
+the graph in a bounded interval at the cut. The cuts recorded during
+the first operation let us bound the \emph{sum} of the excursion
+lengths we have to discard.
+\end{enumerate}
+
+For a large fixed integer $M$ the construction will require
+$\delta_M n+o_M(n)$ bits of auxiliary information, where
+$\delta_M\to0$ as $M\to\infty$. The total period is at most
+$n+o_M(n)$. This gives the desired bound by first taking $n$ and
+then $M$ to infinity. We work with integer labels, so lengths of
+intervals and gaps between ranks are measured in the same units.
+\newpage
+\section{Path operations and connecting paths}\label{sec:setup}
+
+All labels in a graph are distinct integers. We regard a list as
+an undirected path, and a circular list of at least three labels as
+an undirected simple cycle. A disjoint union of such components is
+\emph{valid} if every vertex $x$ of degree two with neighbors $u,v$
+satisfies
+\begin{equation}\label{eq:local}
+                         u+v\le 2x+k.
+\end{equation}
+This convention makes reversal immaterial. We allow singleton paths.
+When splitting an interval we may use labels in a fresh interval below
+it. A later translation restores nonnegative labels.
+
+\paragraph{Free ends.}
+An end at $x$ with its other neighbor $u$ accepts a new neighbor $v$
+if $v\le 2x+k-u$. In particular, replacing a former neighbor by any
+smaller one is always allowed. If two incidences are exposed at the
+same vertex, we check the two replacements together. It suffices to
+lower the two neighbors separately.
+
+We call an exposed incidence a \emph{port}. For example, cutting
+all edges between $x<t$ and $y\ge t$ in a cycle meeting both sides
+gives paths, each with two ports. A singleton also has two ports.
+All the lower ports accept any new neighbors at most $t$. If we have
+only lower ports, we can concatenate the fragments in any orientations,
+and close the resulting list into a cycle provided its length is at
+least three.
+
+\paragraph{Cuts.}
+The \emph{width} $w(t)$ is the number of edges $\{x,y\}$ with
+$x<t\le y$ or $y<t\le x$. It is additive over components. Replacing
+an edge by one whose interval of endpoints is contained in the
+original interval cannot increase any width. We will also use a
+related observation. If some pieces of a graph consist entirely of
+labels at least $t$, delete those pieces and reconnect the exposed
+lower ports directly in pairs. Then no width increases. Indeed, an
+edge newly crossing $s<t$ can be charged to the old edge from its
+endpoint below $s$ into the deleted set. These are different old
+edges, and no new edge crosses $s\ge t$.
+
+\paragraph{Upper attachments.}
+We often need to join two upper ports to one another using unused
+lower labels. The following explicit paths also permit one or two
+connections passing from a lower port to an upper one. A feature
+needed later is the ability to avoid a bounded number of fixed
+positions. We give the construction in detail.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.61cm,every node/.style={font=\small}]
+\draw[dashed,gray] (0,0) -- (10,0) node[right] {$q$};
+\draw[dashed,gray] (0,3.8) -- (10,3.8) node[right] {$h$};
+\draw[ink,very thick] (0.6,3.3) -- (1.2,2) -- (1.8,1.1) -- (2.4,.8)
+ -- (3,1.4) -- (3.6,2.1) -- (4.2,3.25);
+\draw[ink,very thick] (5.5,0) -- (6,.4) -- (6.6,1.25)
+ -- (7.2,2.3) -- (7.8,3.3);
+\draw[very thick,warm] (7.15,.12) -- (7.7,.7) -- (8.25,1.45)
+ -- (8.8,2.4) -- (9.35,3.25);
+\foreach \x/\y in {.6/3.3,4.2/3.25,5.5/0,7.8/3.3,7.15/.12,9.35/3.25}
+  \fill (\x,\y) circle(1.7pt);
+\node at (2.4,-.78) {valley};
+\node at (7.3,-.78) {two increasing paths};
+\end{tikzpicture}
+
+{\small The vertical coordinate represents the label, schematically.}
+\end{center}
+\newpage
+\begin{lemma}[Connecting paths]\label{lem:ramps}
+Fix integers $h$, $B\ge2$ and $K\ge1$. There is an integer
+$L=L(B,K)$, increasing in both arguments, with the following
+property. Given at most $B$ forbidden positions in $[h-L,h)$,
+one can select an integer $q\in[h-L,h)$ supporting all the systems
+below. The paths in any one system are disjoint, use only allowed
+positions of $[q,h)$, and are internally $3$-convex.
+
+\begin{itemize}
+\item We may request up to $B$ valleys, each with two upper ends.
+\item Independently, we may request zero, one or two increasing
+paths with one upper end each. Their lower ends, in order, are
+$q,q+1$. The first steps are $3,4$ respectively.
+\end{itemize}
+
+At each upper end $z$ the adjacent vertex is $z-D$, for a common
+$D>0$, and
+\begin{equation}\label{eq:end}
+                     h+K-D\le z\le h-K-1.
+\end{equation}
+In particular the path accepts any next label in $[h,h+K]$. At a lower
+end any preceding label below $q$ is accepted. If there are no
+forbidden positions, one can take $L=O_B(K^2)$.
+\end{lemma}
+
+\begin{proof}
+Take $D=1600(B+K+1)^6$, or $D=1600(B+K+1)$ when there are no
+forbidden positions. Set $L=100(B+10)D^2$. Both choices of $D$ are
+multiples of sixteen. Select a subinterval $[q,q+3D^2)$ avoiding
+all forbidden positions in the bottom half of the interval of
+length $L$. There are more than $B$ disjoint candidates. This
+choice precedes the request for the numbers of paths.
+
+Suppose $r\le B$ valleys are required. Put $W=(D+4)D$, $T=rW$ and
+$A=h-T-D/2+s$, where $s\in[0,D/4]$ will be chosen shortly. The two
+arms of valley $i\in[r]$, with $e=0,1$, are
+\begin{equation}\label{eq:arm}
+ u_{i,e}(j)=
+ \begin{cases}
+  A+iW+3+j(j+e),&0\le j\le D,\\
+  A+iW+(j+e)D+C_{i,e},&D<j\le (r-i)(D+4)-e,
+ \end{cases}
+\end{equation}
+where $C_{i,e}=16i+8+8e$. Take arm zero backwards down to
+index one, then arm one forwards from index zero. Their common
+bottom is used once.
+\newpage
+The quadratic parts of different valleys lie in disjoint intervals
+$[A+iW,A+(i+1)W)$. The two parts in one interval strictly
+interlace away from the bottom. Their labels relative to $A$ are
+never zero modulo eight or two modulo four, by the residues of
+$j^2+3$ and $j(j+1)+3$. The linear parts have distinct residues
+$C_{i,e}$ modulo $D$ relative to $A$, all divisible by eight and
+between $8$ and $D-16$. This proves disjointness. All valley labels
+are above $q+3D^2-1$.
+
+The quadratic steps increase by two. At the change of formula
+the consecutive steps are
+\[
+             2D-1+e,\quad D+C_{i,e}-3,\quad D.
+\]
+They decrease. At the bottom the two neighbors lie one and two
+units above it. This proves internal validity. Both upper ends
+$A+T+C_{i,e}$ satisfy \eqref{eq:end} since $C_{i,e}\le16B$.
+
+For each forbidden position there are at most
+$2B(\sqrt D+2)$ bad choices of $s$. Indeed, in an interval of
+length $D/4$, each quadratic arm contributes at most $\sqrt D+1$
+points, by the difference of two squares, and each linear part at
+most one. In the case with forbidden positions,
+$2B^2(\sqrt D+2)<D/4$. Thus we can choose $s$ avoiding all of them.
+
+For the additional increasing paths use $e=0$ first, then $e=1$.
+Start at index $j=1$ with
+\[
+ b_e(j)=
+ \begin{cases}
+   q-1+j(j+e), & 1\le j\le D,\\
+   q-4+(j+e)D+C_e, & j>D.
+ \end{cases}
+\]
+Choose $8\le C_e\le D-16$ so that the linear residue is $A+2$
+modulo four, avoids the forbidden positions modulo $D$, and differs
+modulo $D$ from that of the other increasing path. Require also that
+its last point below $h$ lie in \eqref{eq:end}, then stop at that
+point. Among the $D/4$ residues of the prescribed congruence class
+we exclude at most $24+B+1+2K$, which leaves a choice.
+
+These first quadratic parts interlace within the reserved interval
+at $q$. The linear parts start above both quadratic parts, avoid the
+valleys by their residues modulo four, and have at least two entries
+before reaching their terminal positions. The same three-step check
+as in \eqref{eq:arm} applies. At $q$ or $q+1$ an incoming step from
+below $q$ is at least one or two respectively, followed by three
+or four. This completes the proof.
+\end{proof}
+\newpage
+\section{Repeated blocks and unused labels}\label{sec:stack}
+
+Here are the two types of output used in the proof. A block has
+an integer period $m$ and a fixed set of occupied labels in $[m]$.
+
+\begin{description}
+\item[Path.] A valid path starts at zero with first step three and
+ends with $m-2,m-1$ in this order.
+\item[Cycle.] A valid cycle has minimum zero and maximum $m-2$,
+and contains the edge $\{m-3,m-2\}$. In particular $m-1$ is unused.
+At zero we distinguish one incident edge $\{0,j\}$ with $j$ fixed
+throughout the family.
+\end{description}
+We count paths with the indicated orientation and cycles by their
+undirected edges. A cycle has $1\le j\le k-1$ by \eqref{eq:local}.
+
+\begin{lemma}[Repetition]\label{lem:stack}
+Every family of blocks of one type, period and occupied set
+as above has size at most $\lambda^m$.
+\end{lemma}
+\begin{proof}
+Take any positive even number $b$ of blocks chosen independently
+from the family. Translate consecutive blocks by multiples of $m$.
+In the path case simply concatenate them, since the joining step is
+one. In the cycle case join successive cycles by cutting the top
+edge of the lower one and the distinguished bottom edge of the
+upper one. In coordinates relative to the lower block join
+\[
+            m-3\ \text{to}\ m,\qquad
+            m-2\ \text{to}\ m+j.
+\]
+At the upper block both incident labels have been lowered. At
+$m-3$ the other neighbor is at most $m-4$, so the increase in
+step is at most two. At $m-2$ the other neighbor is at most
+$m-4$ and $j\le k-1$. These bounds still hold if a bottom edge and a
+top edge share a vertex in an intermediate block. The two edges
+are different. We get one cycle and open its last top edge, giving
+a path on all occupied labels. Both exposed ends accept any
+neighbor in $[bm]$.
+
+It remains to use \emph{all} missing labels. For each unused
+$t\in[m]$, split $t,t+m,\ldots,t+(b-1)m$ into the two arithmetic
+progressions of step $2m$ corresponding to the two parities of the
+copy index. In the cycle case leave one such list unsplit, of step
+$m$. This gives an even number of progressions in the path case
+and an odd number in the cycle case.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.78cm,every node/.style={font=\small}]
+\draw[thick,ink] (2,1.75) .. controls (-.5,1.75) and (-.5,0) .. (2,0);
+\draw[thick,ink] (6,1.75) .. controls (8.5,1.75) and (8.5,0) .. (6,0);
+\draw[dashed] (2,1.75) -- (2,0) (6,1.75) -- (6,0);
+\draw[very thick,warm] (2,1.75) -- (6,1.75) (2,0) -- (6,0);
+\fill (2,1.75) circle(1.75pt) node[above] {$m-2$};
+\fill (2,0) circle(1.75pt) node[below] {$m-3$};
+\fill (6,1.75) circle(1.75pt) node[above] {$m+j$};
+\fill (6,0) circle(1.75pt) node[below] {$m$};
+\end{tikzpicture}
+
+{\small The two dashed edges are replaced by the two horizontal links.}
+\end{center}
+\newpage
+We start these progressions using a fixed extra interval \emph{below}
+the copies. In the cycle case include one spare arm, giving an even
+total number $2r$ of arms in either case. Choose a multiple of
+sixteen $D$ so large that
+\[
+ C_{i,e}=8(m+1)+16i+8+8e\le D-16\qquad (i<r,\ e=0,1).
+\]
+Build the valleys in \eqref{eq:arm} with $A=0$, these residues, and
+$T=r(D+4)D$. The previous disjointness and internal validity checks
+apply unchanged. Shift the main blocks and their unused progressions
+up by $P=T+D+2m$. From an arm terminal $T+C_{i,e}$ the step
+into the first point $P+\delta$ of an assigned progression,
+$0\le\delta<2m$, is
+\[
+                  D+2m+\delta-C_{i,e}\ \in[2m,D].
+\]
+The following step, when present, is at most $2m$. Thus each
+extended arm is valid. Its last point accepts every label in the
+translated copy interval. Indeed the last step is at least the
+stride, and the point lies in the last interval of that length.
+This also covers a progression of one point.
+
+Begin the output with all unused labels of $[P]$ in increasing
+order. They include every label congruent to two modulo four, so
+the successive gaps lie between one and four. The list ends with
+$P-1$. In path mode traverse the concatenated main path next, then
+the paired arms, each time going down one extended arm to its valley
+and up its mate. At the end of the main path a downward step is
+permitted from its maximum. The upper ends of the extended arms
+accept one another.
+
+In cycle mode go first from $P-1$ to the end of the spare arm.
+The drop is positive and at most $D$, followed by a step $-D$.
+Descend to the valley, ascend the paired extended arm, then traverse
+the other pairs in turn. Finally enter the path obtained by opening
+the last top edge. This completes a valid permutation of $[P+bm]$.
+In both cases any extra initial padding is possible by translation
+and prepending the missing initial interval in increasing order.
+The filler starts at zero and one.
+
+The ordered tuple of blocks is recoverable by restricting the
+output to the fixed occupied sets in the copies and restoring the
+specified seams. For family size $F$ we have $f_k(N)\ge F^b$ for
+all $N\ge P+bm$. Choosing the largest possible even $b$ gives
+$b/N\to1/m$ and proves the lemma.
+\end{proof}
+\newpage
+\section{Moving the free endpoints}\label{sec:sweep}
+
+Fix an integer $M\ge\max(100,k)$, and put $J=\lceil n^{1/20}\rceil$.
+We take $n$ sufficiently large with $M$ fixed. The notation $\Om$
+and $\smallo$ permits dependence on $M$ and on the fixed $k$.
+All statements about intervals of bounded length permit a bound
+chosen as any function of $M$ before taking $n$ large. Only finitely
+many such bounds are needed for fixed $M$, and we take $n$ large
+enough for all of them simultaneously.
+
+\begin{proposition}[Endpoint reduction]\label{prop:sweep}
+One can convert any valid permutation of $[n]$ to graphs in at
+most three integer intervals of total length at most
+$n+\Om(J^4+1)$. Each graph consists of disjoint valid cycles and
+possibly one valid path. The path, if present, begins at the
+minimum of the interval with first step three and ends with the
+two greatest labels in increasing order.
+
+The following properties hold in each interval.
+\begin{enumerate}
+\item There are $\Om(n/J+1)$ cycles. All but at most ten have an
+associated integer cut $t$, called a marker, with
+$\min C<t\le\max C$ for that cycle $C$. Its width in the entire
+graph is at most $20M$. The markers, with multiplicity, come from
+at most four lists with successive differences at least $J$.
+\item The number of omitted labels is $O(n/M)+\smallo(n)$, with
+an absolute implied constant in the first term. Outside a bottom
+interval of length $\Om(J^4+1)$, any interval of fixed length $d$
+has at most $10d/M+30M$ omitted labels.
+\item Given these graphs with their label intervals, the original
+permutation can be recovered with
+$O(n\log M/M)+\smallo(n)$ further bits, again with an absolute
+implied constant in the first term.
+\end{enumerate}
+\end{proposition}
+
+The marker condition is important. A bound on the number of cycles
+alone would not control the cost of combining them. A cycle created
+by the algorithm carries a record of a cut that it crossed when
+created, and the operations that follow will keep the width there
+small.
+
+\paragraph{Convention on orientation.}
+For each step write the active path starting from the endpoint
+being processed. Call its label $e$ and the label of its neighbor
+$d$. A movement of this endpoint leaves the opposite endpoint fixed
+and increases $e$. We keep a name for each of the two ends even if
+the displayed orientation is reversed.
+\newpage
+\subsection{Steps and cuts}
+
+If only a singleton remains, discard it. If $d>e+M$, erase $e$,
+advancing the end to $d$. Otherwise set
+\[
+                               t=e-M .
+\]
+Then $e$ accepts any label below $t$. If there is a consecutive
+pair $v,u$ on the displayed path with $v\ge e+M$ and $u<t$,
+replace $v$--$u$ by $e$--$u$. This reverses the initial portion
+through $v$ and advances the free end to $v$. The neighbor at $u$
+is lowered. We can make the same move using an edge with these
+endpoints on any separate cycle, opening the cycle at that edge
+and attaching its $u$ end to $e$. These are the preferred moves.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.82cm,every node/.style={font=\small}]
+\foreach \x/\a in {0/e,3/v,4/u,7/f}
+  \fill (\x,1.3) circle (1.7pt) node[above] {$\a$};
+\draw[ink,very thick] (0,1.3) -- (3,1.3);
+\draw[very thick,warm] (3,1.3) -- (4,1.3);
+\draw[ink,very thick] (4,1.3) -- (7,1.3);
+\foreach \x/\a in {0/v,3/e,4/u,7/f}
+  \fill (\x,0) circle (1.7pt) node[below] {$\a$};
+\draw[ink,very thick] (0,0) -- (3,0);
+\draw[very thick,warm] (3,0) -- (4,0);
+\draw[ink,very thick] (4,0) -- (7,0);
+\draw[-{Stealth},ink] (1,1.48) -- (2,1.48);
+\draw[-{Stealth},ink] (2,.18) -- (1,.18);
+\node[left] at (-.5,1.3) {before};
+\node[left] at (-.5,0) {after};
+\end{tikzpicture}
+\end{center}
+
+Suppose there is no preferred move. Each downward crossing of $t$
+on the path uses an upper label in $[t,e+M)$. There are at most
+$2M$ such crossings, and at most one more upward crossing. For
+cycles also, every crossing uses an upper label in this interval.
+Counting the upper labels of downward crossings over the path and
+arbitrarily oriented cycles together gives
+\begin{equation}\label{eq:marker}
+                            w(t)\le 4M+1.
+\end{equation}
+
+If an upward crossing $u,v$ on the path has $v\ge e+J$, replace
+$u$--$v$ by $u$--$e$. This time the prefix through $u$ closes into
+a cycle and the suffix starting at $v$ becomes the active path.
+The prefix has at least three vertices. A prefix $(e,u)$ would
+require $e+v\le2u+k$, impossible since $u<t$.
+Associate the marker $t$ to the new cycle.
+
+In these operations every replacement edge lies in the interval of
+the old edge. Erasure of a free end only deletes an edge. Thus no
+width increases. The creation of a cycle advances the end by at
+least $J$, a stronger bound than for a preferred move.
+\newpage
+\subsection{An upper neighbor far beyond the cut}\label{sec:far}
+
+At a cut where none of the preceding steps applies, every crossing
+$u<t\le v$ has $v<e+J$. There is still a possible problem. The
+neighbor of $v$ other than $u$ could force its new predecessor
+far below the cut. Suppose such a neighbor $w$ satisfies
+$w\ge e+2J$. The three labels occur as $u,v,w$ or its reversal
+on the path or a cycle. In particular $v\ne e$.
+
+\paragraph{If $v>e$.}
+Cut $u$--$v$ and attach $e$ to $u$. This is precisely one of the
+three kinds of rewiring just described, according to the component
+and orientation. It exposes $v$ with sole neighbor $w$. Erase $v$
+and the advance is at least $2J$. Any cycle created carries the
+marker $t$ of \eqref{eq:marker}. The same argument as before rules
+out a two-vertex prefix, since $v>e$.
+
+\paragraph{If $v<e$.}
+We will use $v$ as the lower end of the edge to be cut. Write $a$
+for the moving endpoint, initially $e$. While $a<e+J$ and $a$
+does not accept $v$, erase $a$. Indeed, if its neighbor is $b$,
+\[
+                 b>2a-v+k>a.
+\]
+Only the first $M$ or fewer erasures can have size of advance less
+than $M$, since $v<e$ and the endpoint increases at each step.
+The labels $u,v$ cannot be erased, being below $e$, and reaching
+$w$ already gives the required advance. If a singleton is reached
+while the three labels lie on a separate cycle, it accepts any one
+attachment. The operation below then opens that cycle, with the
+singleton as the opposite end. Thus unless we have reached
+$e+J$ or higher, the edge $v$--$w$ is still present. Cut it and
+attach $a$ to $v$. The new neighbor of $v$ is smaller than $w$.
+In the case that a cycle is created, it contains $a,u,v$ and
+crosses the original marker $t$. The new free end is $w$.
+
+Again no width increases. In either case the entire operation
+advances the chosen end by at least $J$.
+
+\paragraph{When no step applies.}
+We then have a cut with \eqref{eq:marker}, $d\le e+M$ and, for
+every crossing $u<t\le v$,
+\begin{equation}\label{eq:terminal}
+                  v<e+J,\qquad w<e+2J
+\end{equation}
+whenever the other neighbor $w$ of $v$ exists. At such a cut
+we will separate the two sides completely.
+\newpage
+\subsection{Separating intervals}\label{sec:split}
+
+Begin by always processing the smaller free endpoint, with the
+choice made anew after each operation. Each end advances strictly
+when chosen, and all labels are bounded above. Hence we eventually
+lose the active path or reach a cut satisfying
+\eqref{eq:terminal}. In the former case the remaining cycles already
+form one interval of the required kind.
+
+In the latter case cut every crossing edge at $t=e-M$. The two
+endpoints are on the upper side. All paths in the lower part have
+two ports that accept any label below $t$. Join them into a single
+cycle. If their total length is less than three discard them.
+Cycles entirely below the cut remain as they were. This finishes
+the first interval, which is empty if $t\le0$.
+
+\paragraph{A new lower interval for connections.}
+All the upper ports of cut edges and the free end $e$ are now
+available for attachment. Their labels lie in $[t,t+3J]$ and any
+retained neighbor is at most $t+3J$. It follows that attaching any
+label below $t-3J$ is valid at each such port. A singleton with two
+such ports also satisfies the inequality after attachment. Keep the
+other original free end $f$ unattached. These conventions apply
+also if $f$ is a singleton with one port to fill.
+
+Leave the cycles entirely on the upper side untouched. Order the
+upper path fragments with the one containing $f$ last, oriented to
+end at $f$. Join successive fragments by valleys from
+\Lem{lem:ramps} with $h=t$, $K=3J$ and $B=10M+10$. Use one increasing
+path from the same lemma, starting at $q$, to reach the first
+fragment's available port. This works even if there is only one
+fragment. There are fewer than $B$ connections by
+\eqref{eq:marker}. The new labels are in a fresh interval below $t$
+of length $\Om(J^2)$, with no forbidden positions.
+
+These new labels are local to the upper interval. They do not occupy
+space in the lower interval just finished. Equivalently, one can
+translate the whole upper structure upwards by the length of the
+fresh interval. Until the intervals are used separately we keep
+the old coordinates to simplify the comparisons.
+
+The new active path begins at $q$ with next label $q+3$ and ends
+at $f\ge e$. From now on we process only the free end opposite $q$,
+using precisely the same rules as before.
+\newpage
+\subsection{The remaining endpoint}
+
+Denote the first cut by $t_0$. The endpoint now being processed
+is always at least $t_0$, whereas $q+3<t_0$. Its movements cannot
+disturb the beginning $q,q+3$ of the path. In fact, the edge
+between these two labels cannot be one of the removed edges.
+Every edge cut by a movement has an upper label at least the
+current moving endpoint, or, in \Sec{sec:far}, the fixed larger
+label $w$. An erasure also cannot reach $q+3$.
+
+Use the same movement rules until there is again a cut as in
+\eqref{eq:terminal}. Write $a$ for the current endpoint and
+$t_1=a-M$ for this cut. The estimate \eqref{eq:marker} is
+independent of which side of $t_1$ contains the opposite endpoint.
+
+\paragraph{If $a\le t_0+10J$.}
+The other neighbor at $a$ is at most $a+M$. We can close the active
+path by an additional valley below $q$, since the two free ends
+and their present neighbors are all in
+$[q,q+\Om(J^2)]$. Apply \Lem{lem:ramps} with $h=q$ and $K$ equal
+to a positive upper bound for these offsets. The extra space is
+$\Om(J^4)$. This gives a second interval consisting of cycles.
+
+\paragraph{If $a>t_0+10J$.}
+Cut all crossing edges at $t_1$. The upper ports and $a$ itself
+satisfy the same attachment bounds as at the first split. Connect
+all upper fragments into a cycle by valleys in a fresh interval of
+length $\Om(J^2)$ below $t_1$. Use one valley if the only fragment
+is a singleton. The other upper cycles need no change.
+
+In the lower part, begin with the fragment starting at $q$ and
+concatenate all the other path fragments, joining exposed ports
+directly. The path originally went from $q$ to $a$, so it met the
+cut. The last unused port accepts the label $t_1$. Append
+$t_1,t_1+1$, which is valid because the new final step is one.
+This is the path in the middle interval, and cycles fully in this
+interval are untouched. It starts at the least label $q$ and ends
+in the required manner. As before we treat the coordinates of
+different intervals independently.
+
+We have now obtained at most three intervals. All additional
+lengths together are $\Om(J^4+1)$. Unused labels of any of the
+fresh intervals may simply remain unoccupied.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.73cm,every node/.style={font=\small}]
+\draw[gray] (0,0) -- (10,0);
+\foreach \x/\lab in {0/0,3/t_0,7/t_1,10/n}
+ {\draw[gray] (\x,.1) -- (\x,-.1) node[below] {$\lab$};}
+\draw[thick,ink] (0,3.8) -- (3,3.8) node[midway,above] {cycles};
+\draw[very thick,warm] (2,2.4) -- (3,2.4);
+\draw[thick,ink] (3,2.4) -- (7,2.4) node[midway,above] {one path and cycles};
+\draw[very thick,warm] (7,2.4) -- (7.4,2.4);
+\draw[very thick,warm] (6,1) -- (7,1);
+\draw[thick,ink] (7,1) -- (10,1) node[midway,above] {cycles};
+\draw[dashed,gray] (3,3.8) -- (3,0) (7,2.4) -- (7,0);
+\node[left] at (2,2.4) {$q$};
+\end{tikzpicture}
+
+{\small In the three-interval case the short thick portions are added
+locally.}
+\end{center}
+\newpage
+\subsection{Bounds and recovery}
+
+\begin{proof}[Completion of the proof of \Prop{prop:sweep}]
+Each cycle created by a movement costs an advance of at least $J$.
+Within each stage the total advance is at most $2n$, even when the
+first endpoint choices alternate. Thus there are $O(n/J+1)$ such
+creations and also at most this many openings of separate cycles.
+The markers for one moving end in one stage are spaced by at least
+$J$. Each is a cut satisfying \eqref{eq:marker} at the time of its
+creation.
+
+A marked cycle survives with its marker only if the entire cycle
+is untouched. All cycles met by a split are absorbed into the new
+connected pieces. The splits and the extra closure at $q$ make
+at most a constant number of unmarked cycles. In particular every
+surviving marker lies between labels of its own interval.
+
+For a surviving marker below a split, capping lower ports cannot
+increase its width, by the observation of \Sec{sec:setup}. Appending
+two extra labels may add a crossing. Above a split the new valleys
+are below the split, and edges from previously cut upper ports
+contribute no more to that width than before. Each newly attached
+free end adds at most one crossing. These changes, together with
+\eqref{eq:marker} and monotonicity during movements, leave width
+at most $20M$ at each surviving marker.
+
+Outside the fresh intervals the ordinary erasures of size of advance
+at least $M$ omit labels spaced by at least $M$ along each moving
+end. The exceptions in \Sec{sec:far} omit at most $M+1$ additional
+labels per use, within $M$ of the initial endpoint or in the range
+$[e,e+J)$ for the single erased $v$. The starting values $e$ of
+these uses are spaced by at least $J$ along one end. These facts
+and the bounded number of singleton or short discards give the
+two stated bounds on omitted labels. In detail, in a window of fixed
+length $d$ the ordinary erasures contribute at most $d/M+1$ per end
+per stage. For the exceptions, take $J>d+M$. At most two starting
+values per end per stage can then contribute, since all their
+omissions lie in $[e,e+J)$.
+
+For recovery record exceptional operations, openings and cycle
+creations explicitly by labels and edge changes, using
+$\Om((n/J+1)\log n)$ bits, with ordinary erasures in a long
+advance still coded separately. The splits and additional
+connections cost $\Om((J^4+1)\log n)$ bits even if fully listed.
+The two monotone sequences of ordinary endpoint movements in the
+first stage and the one in the second take $O(n\log M/M)$ bits
+by subset coding, as detailed in \Sec{sec:records}. The inverse
+of a proper reversal finds the old first label $e$ in the new
+path, then reverses the part through $e$. This recovers the old
+edge as well. A bounded number of bits per movement gives the
+type and the chronological merge of the lists.
+\end{proof}
+\newpage
+\section{Joining the components}\label{sec:merge}
+
+We now work within one interval from \Prop{prop:sweep}. Our aim is
+a graph of just one component. All labels not used by it will be
+omitted ranks of its block. We must control the information lost
+in passing from the given graph to this component.
+
+Set $B_0=M^4$ and $G=1000B_0+20k$.
+If the interval has a path, extend it by $G$ consecutive labels
+immediately above its maximum. This gives the \emph{main component}
+$R$. Temporarily add a distinguished edge between its two ends to
+regard it as a cycle. This edge counts towards widths only. We impose
+no inequality involving it, never remove it and will recover the path
+by deleting it. We call it the virtual edge.
+
+For an interval consisting only of cycles, introduce instead a new
+cycle $R$ on $G$ consecutive labels immediately above the largest
+occupied label. Write its even offsets in increasing order and then
+the odd offsets in decreasing order. It satisfies \eqref{eq:local}
+because the steps at the peak turn from $2$ through $1$ to $-2$,
+and the two neighbors at the minimum have offsets one and two.
+If the interval is empty it can be ignored.
+
+In both cases $R$ contains the two greatest labels as neighbors.
+We preserve that edge and, in path mode, also the bottom edge.
+Each old marker still has width at most $21M$, since the new
+interval is above all old markers and a virtual edge contributes
+at most one.
+
+\paragraph{Counting maxima.}
+For each of the other cycles keep track of its maximum. We call
+these cycles the remaining cycles. If $[a,b]$ is any fixed bounded
+window, the number of such maxima in it is at most $40M$ for large
+$n$. Indeed, consider the latest marker $t\le a$. Each cycle with
+a marker at or below $a$ and maximum in the window crosses $t$.
+If there is no such $t$, there are no such cycles. The remaining
+markers in the window number at most four by spacing, and at most
+ten cycles have no marker.
+
+This argument also bounds the number of maxima between consecutive
+distinct marker positions, including the first and last gaps, by
+$40M$. At a marker position itself there can be only one maximum.
+We use the original marker set and the initial list of maxima for
+this counting throughout the construction.
+\newpage
+\subsection{Groups of nearby maxima}\label{sec:groups}
+
+We process the remaining maxima in decreasing order. Near the cut
+for one group, all other unprocessed cycles will be well below the
+interval where we work. The group widths may depend very rapidly
+on $M$. Here are precise choices ensuring all are bounded for fixed
+$M$.
+
+For a proposed group of width $W$ let $K_0=W+100B_0+2k$ and
+$B=B_0+2$. Form a finite list
+\begin{equation}\label{eq:hierarchy}
+ K_{i+1}=100 L(B,K_i)+100K_i+10k
+                  \qquad(0\le i\le B_0),
+\end{equation}
+using the general choice in \Lem{lem:ramps}. Write
+$L_*(W)=L(B,K_{B_0})$. Starting with the greatest as yet ungrouped
+maximum, add the next lower maximum whenever its gap from the
+current lowest one is at most
+\[
+                   2L_*(W)+1000B_0+20k.
+\]
+Recompute $W$ after an addition. Stop the group at a larger gap.
+
+There are at most $40M$ members in a group. Otherwise the first
+$40M+1$ members would lie in an interval of a length depending
+only on $M$, obtained by iterating the displayed bound $40M$ times
+from width zero. This contradicts the preceding count for large $n$.
+Consequently we may fix an integer $S=S(M)$ so large that for
+every group, with smallest and largest maxima $h,H$, the interval
+\begin{equation}\label{eq:patch}
+       [h-L_*(H-h),\,H+100B_0+2k]
+\end{equation}
+has length at most $S$. The intervals \eqref{eq:patch} are disjoint.
+
+To avoid the bottom fresh intervals we discard entire bottom groups
+whose smallest maximum is within $3S+10$ of the upper end of the union
+of all fresh bottom intervals in the current graph, or lower.
+When there is no such interval,
+use the bottom label as reference. Only $\Om(J^4+1)$ labels are
+discarded, since the largest such maximum is still within $\Om(1)$
+of the reference or below it. This keeps \eqref{eq:patch} away from
+a protected bottom edge. It does not weaken the separation of the
+groups to be processed.
+
+All changes to occupied positions for a group will lie at or above
+the lower end of \eqref{eq:patch}. Discarding bottom groups therefore
+cannot interfere with the construction.
+\newpage
+\subsection{Many crossings at the current maximum}\label{sec:dense}
+
+Consider a group with extrema $h,H$ as in \Sec{sec:groups}. All
+cycles with higher maxima have already been merged into $R$ or
+discarded. We show how to merge this group without changing the
+adjacency of the two top labels in $R$.
+
+Suppose first that the number of edges of $R$ crossing $h$ exceeds
+$B_0$. An \emph{excursion} is a maximal contiguous portion of $R$
+on labels at least $h$. In the circular order there are half as
+many excursions as crossing edges. Each excursion has low neighbors
+at both ends. Exclude the excursion containing the greatest label
+of $R$. This protects the highest two labels, which are adjacent.
+It also protects the virtual edge, if present, since that edge
+runs directly from the maximum to the minimum.
+
+Delete a shortest remaining excursion. From the cycles of the
+current group remove all labels at least $h$. This removes at most
+$H-h+1$ additional labels. It cuts every such cycle at least once.
+Insert all the low pieces, concatenated in any order and orientation,
+in place of the deleted excursion. When no such pieces remain,
+simply join the two neighbors of the excursion directly.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.75cm,every node/.style={font=\small}]
+\draw[gray,dashed] (-.4,1)--(11.9,1);
+\node[left] at (-.4,1) {$h$};
+\draw[ink,very thick] (0,-.8)--(1,0) (4,.2)--(5,-.5);
+\draw[warm,very thick] (1,0)--(1.7,1.8)--(2.6,2.4)--(3.1,1.5)--(4,.2);
+\draw[-{Stealth},thick] (5.35,.2)--(6.2,.2);
+\draw[ink,very thick] (6.6,-.8)--(7.6,0) (10.6,.2)--(11.6,-.5);
+\draw[warm,very thick] (7.6,0)--(8.3,.5)--(9.2,-.4)--(9.7,.3)--(10.6,.2);
+\foreach \x/\y in {1/0,4/.2,7.6/0,10.6/.2}
+  \fill (\x,\y) circle(1.7pt);
+\node at (2.5,-1.3) {one upper excursion};
+\node at (9.1,-1.3) {the retained lower pieces};
+\end{tikzpicture}
+\end{center}
+
+Every new adjacency at a retained vertex replaces a neighbor at
+least $h$ by one below $h$. This applies to both ends of a singleton
+piece. Hence the updated $R$ is valid and no width increases. It
+remains a single cycle and has at least three vertices, since there
+were more than $B_0$ crossings. In the case of a virtual edge the
+bottom edge is safe, as its two labels are below $h$.
+
+The excursion can have unbounded length. The sum of the lengths
+deleted by this step will be estimated in \Sec{sec:cost}. We first
+describe the step used at a cut of smaller width.
+\newpage
+\subsection{Few crossings and a strip below the cut}\label{sec:sparse}
+
+Suppose now that at most $B_0$ edges of $R$ cross $h$. For each
+crossing edge $u<h\le v$ consider its length $v-u$. Some consecutive
+pair $K_i,K_{i+1}$ from \eqref{eq:hierarchy} has no such length
+strictly between its members. Set $K=K_i$ and $L=L(B,K)$. Call
+lengths at most $K$ short, and those at least $K_{i+1}$ long.
+The virtual edge, if present, is long, because the bottom is more
+than $L$ below $h$ and the top is above $H$. Here one can use
+$L>K$ and the absence of intermediate lengths.
+
+We will rebuild part of the graph within $[h-L,h)$. If a long
+edge has its lower label $u$ in this interval, the other neighbor
+$w$ of $u$ satisfies
+\[
+           w\le 2u+k-v=u+k-(v-u)<h-L.
+\]
+Thus $u$ is on a two-edge path from below the interval to above it.
+Reserve each such $u$ as a forbidden position for \Lem{lem:ramps}.
+There are at most $B_0$ of them. Leave these paths and every long
+edge intact. In particular no virtual inequality is used here.
+
+Choose $q$ by the lemma. Temporarily remove all other vertices of
+$R$ in $[q,h)$, cutting every short crossing there. Remove all
+labels at least $q$ from the cycles of this group. If none of those
+cycles has any label below $q$, just discard them and keep the old
+$R$ instead. This special case costs only $\Om(1)$ labels.
+
+Otherwise at least one path fragment from the group remains, with
+two lower ports. On $R$, each original short crossing supplies an
+upper port, with upper label at most $h+K$ and old neighbor at least
+$h-K$. Every exposed lower port, in any component, is at a label
+less than $q$ and formerly led to a label at least $q$. A lower label
+of a short crossing lies inside the removed strip, since we chose
+$q$ in its bottom half and $L/2>K$. It cannot be one of the
+reserved positions, both of whose edges have been accounted for.
+
+There remains a small point if there are no short crossings.
+In this case we need an edge of $R$ in the upper part at which
+to open the component.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.66cm,every node/.style={font=\small}]
+\fill[ink!7] (0,0) rectangle (9,3);
+\draw[gray] (0,0) -- (9,0) node[right] {$q$};
+\draw[gray] (0,3) -- (9,3) node[right] {$h$};
+\draw[dashed,gray] (0,1.1) -- (9,1.1) node[right] {$t$};
+\draw[thick,ink] (.6,-.65) -- (2.2,1.8);
+\draw[very thick,warm] (2.2,1.8) -- (4.3,3.8);
+\draw[very thick,warm] (5.4,-.55) -- (8.3,3.9);
+\fill (.6,-.65) circle(1.7pt) node[left] {$w$};
+\fill (2.2,1.8) circle(1.7pt) node[left] {$u$};
+\fill (4.3,3.8) circle(1.7pt) node[left] {$v$};
+\fill (5.4,-.55) circle(1.7pt) node[left] {$u'$};
+\fill (8.3,3.9) circle(1.7pt) node[left] {$v'$};
+\end{tikzpicture}
+
+{\small Two long edges. The left one charges $w$--$u$ at the cut $t$.}
+\end{center}
+\newpage
+\subsection{Completing the connections}\label{sec:match}
+
+In the interval of $100B_0$ ranks immediately above $H$ there are
+more than $2B_0$ labels of $R$. Indeed, these positions belong to
+the initial interval or to its consecutive top extension. Earlier
+groups did not remove any of them by the separation of
+\eqref{eq:patch}. The omission bound in \Prop{prop:sweep} applies
+and no unprocessed cycle has a label above $H$. Indeed, even the
+bound $10(100B_0)/M+30M$ on missing labels is less than $98B_0$.
+Pick one of these labels not incident to a crossing of $h$. Both
+neighbors are at least $h$. At least one is at most $H+100B_0+k$,
+by \eqref{eq:local}. The chosen label is below the protected
+top pair. Thus in the absence of short crossings we can cut one
+ordinary edge with both labels in $[h,h+K]$. This supplies two
+upper ports, which accept any new neighbors below $h$.
+
+Every retained fragment now has two ports. A fragment containing
+a long edge can have its ports on opposite sides. Record their
+types as $\LL,\HH,\LH$ according as they are both below $q$, both at
+least $h$, or one of each. We have at least one $\LL$ fragment from
+the group and at least one upper port. The total number of upper
+ports is at most $B$. Each of them accepts a new neighbor at most
+$h-K-1$, even if two ports belong to the same vertex.
+
+We order these fragments in a single circular list. Consecutive
+lower ports can be linked directly. Consecutive upper ports are
+linked by one valley apiece. At most two links need go from a
+lower port to an upper one.
+
+\begin{itemize}
+\item Begin with all $\LL$ fragments. If there are mixed fragments,
+orient them alternately $\LH$ and $\mathrm{HL}$, starting with
+$\LH$. Insert all $\HH$ fragments immediately after the first
+mixed fragment. The closing link needs one increasing connection
+if the number of mixed fragments is odd, and none otherwise.
+\item With no mixed fragments, follow the $\LL$ fragments by all
+the $\HH$ fragments. This uses two increasing connections.
+\end{itemize}
+
+Use the paths of \Lem{lem:ramps} in the appropriate directions.
+The single increasing connection, if required, starts at $q$.
+With two such connections one starts at $q+1$ and needs a lower
+port whose old neighbor was strictly greater than $q$.
+\newpage
+That port is available on an $\LL$ fragment from the group.
+Indeed, in a cycle with labels both below $q$ and at least $h$,
+take a maximal run of labels at least $q$ containing the maximum.
+At least one end of this run is greater than $q$. Otherwise both
+ends equal $q$, forcing the run to consist of the single label $q$.
+Place the corresponding fragment at the appropriate end of the
+$\LL$ list. The other end can use $q$. This argument also applies
+if the two lower ports are on the same fragment.
+
+Every replacement at a port is thus justified by its former
+neighbor, and \Lem{lem:ramps} checks all new vertices. The result
+is one valid main component. The number of labels removed or used
+and the number of changed edges are all $\Om(1)$ in this case.
+The protected top edge is never cut, because above the strip we
+cut at most one internal edge, near $H$. The protected bottom edge
+is far below the strip. A virtual edge remains in its fragment.
+
+\subsection{Persistence of narrow cuts}\label{sec:markers}
+
+The rebuilt strip might itself have many crossings. The following
+observation allows us to move any old marker by at most $S$.
+
+\begin{lemma}\label{lem:marker}
+At any stage of the merging process, for each original surviving
+marker $t$ there is $t'$ with $|t'-t|\le S$ and $w(t')\le 22M$.
+\end{lemma}
+\begin{proof}
+The operation of \Sec{sec:dense} never increases any width.
+Consider a strip operation. No width below $q$ increases, since
+each lower port with a new neighbor led formerly to a label at
+least $q$. At cuts at least $h$, replacing a short crossing cannot
+increase width, since its upper port acquires a lower neighbor.
+The extra cut of an upper edge in the absence of short crossings
+can add at most two crossings, confined to \eqref{eq:patch}.
+
+For $q\le t<h$, every old long edge $u<h\le v$ accounts for a
+distinct old crossing of $t$. If $u<t$ it is the edge itself.
+Otherwise it is the edge from $u$ to the lower neighbor
+$w<h-L$. After the operation, at $q$ there is one crossing per
+long edge and at most two more from increasing connections.
+Unprocessed cycles lie wholly below $q$. Consequently
+\[
+                        w_{\rm new}(q)\le w_{\rm old}(t)+2 .
+\]
+Use $t'=q$ for such a marker. Since the intervals
+\eqref{eq:patch} are disjoint, each marker and its replacement
+can incur the increase of two only once.
+\end{proof}
+\newpage
+\subsection{Total length of deleted excursions}\label{sec:cost}
+
+\begin{lemma}\label{lem:loss}
+Across the intervals the total length of excursions deleted in
+\Sec{sec:dense} is $O(Mn/B_0)+\smallo(n)$, with an absolute
+implied constant in the first term.
+\end{lemma}
+\begin{proof}
+Work within one interval. For a group with smallest maximum $h$
+using the operation of \Sec{sec:dense}, let $t$ be the first
+original marker at or above $h+2S$, if there is one. Otherwise
+use the integer just beyond the top of the interval, including its
+extension. In this last case set $t'=t$. Otherwise use the adjusted
+cut of \Lem{lem:marker}. In either case $t'>h$.
+
+Every excursion reaching $t'$ has a crossing of $t'$.
+Thus at most $22M$ excursions reach it. After also excluding the
+one containing the maximum, there are still at least $B_0/3$
+excursions entirely contained in $[h,t')$, as $B_0=M^4$ and
+$M\ge100$. Their lengths sum to at most $t'-h$. The chosen
+excursion is therefore of length at most
+\begin{equation}\label{eq:cost}
+                     \frac{3(t+S-h)}{B_0}.
+\end{equation}
+
+For clarity we bound the multiplicity of the intervals
+$[h,t+S)$ in this sum. Fix an integer $y$ in such an interval.
+If there is a last original marker $p\le y-S$, it is strictly
+before $t$. It must satisfy $p<h+2S$ since otherwise the rule
+selecting $t$ would have stopped there or earlier.
+All eligible $h$ therefore satisfy
+\[
+                        p-2S<h\le y .
+\]
+There are only $O(M)$ possible $h$ in $(p-2S,p]$ and in $(y-S,y]$
+by the bounded-window count. Between $p$ and $y-S$ there is no
+further marker, so the gap count gives $O(M)$ more. If no such $p$
+exists, use the initial marker gap and the window $(y-S,y]$.
+The constants in all these counts are absolute.
+
+Summing \eqref{eq:cost} over the groups now costs at most an
+absolute constant times $M/B_0$ times the extended interval length
+plus $\Om(1)$. More explicitly, pad by $S+1$ above each extended
+interval and denote the padded length by $N$. The multiplicity
+bound is $120M$, so the deleted length in that interval is at most
+$360MN/B_0$. The padded lengths sum to at most $n+\smallo(n)$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.72cm,every node/.style={font=\small}]
+\draw[gray] (0,0) -- (10,0);
+\foreach \x/\a in {1/p-2S,3/p,7/y-S,8/y}
+  \draw (\x,.1) -- (\x,-.15) node[below] {$\a$};
+\draw[very thick,warm] (1,0) -- (3,0) (7,0) -- (8,0);
+\draw[very thick,ink] (3,0) -- (7,0);
+\node[above] at (5,.2) {no further marker};
+\node[above] at (2,.2) {window};
+\node[above] at (7.8,.2) {window};
+\end{tikzpicture}
+
+{\small Three ranges covering the possible minima $h$ for a fixed $y$.}
+\end{center}
+\newpage
+\section{Recording the construction}\label{sec:records}
+
+We give details of the information estimates. All logarithms
+measuring bits are to base two. A subset of at most $\alpha n$
+positions in a set of size $O(n)$ costs
+\begin{equation}\label{eq:subset}
+ O\bigl(\alpha\log(2/\alpha)\,n\bigr)+O(\log n)
+\end{equation}
+bits for $0<\alpha\le1/2$. This follows by recording the size and
+using $\binom{N}{r}\le(eN/r)^r$. The same bound applies to a list
+of at most $\alpha n$ nonnegative integers of sum $O(n)$ by the
+stars and bars count. Explicitly, a list $z_1,\ldots,z_d$ maps to
+positions $i+\sum_{j=1}^i z_j$ for $1\le i\le d$, which are strictly
+increasing and determine the list. In the applications $k$ is fixed, and the
+constants multiplying $n$ in these statements can be taken
+independent of $M$ for sufficiently large $n$.
+
+For the estimates below one can use a single positional set for all subset records, including
+the lists of deficits. Use disjoint ranges for different fields.
+Represent the stream of step types by one position per symbol
+in disjoint groups of bounded size. Record lengths in the auxiliary
+bits. There are then $O_k(n)$ available positions with
+$O_k(n/M)+\smallo(n)$ selected and $\smallo(n)$ auxiliary bits.
+Pad to a common number of selections in an extra range by adding
+its first positions.
+
+\paragraph{The moving ends.}
+An ordinary step is either an erasure advancing at least $M$ or a
+reversal advancing at least $M$ on the same path. We record the old
+endpoint labels for each moving end in each stage. They form an
+increasing list, hence a subset, with total size $O(n/M)$.
+This includes the large erasures during the operation of
+\Sec{sec:far}. Store also a stream over a fixed finite alphabet
+giving the order, side and type of the steps, together with the
+locations of exceptional operations. The stream has
+$O(n/M)+\Om(n/J+1)$ symbols. The at most $M$ short erasures of an
+exceptional operation are part of its explicit record.
+
+Every exceptional change of edges, apart from the ordinary
+erasures just mentioned, is recorded by its labels and the
+incident edges, at cost $\Om((n/J+1)\log n)$. The costs of the
+splits and fresh intervals are $\Om((J^4+1)\log n)$. Recording
+the moving ends and the orientation of the active path at the stage
+boundaries also fits these bounds. To undo an ordinary step we know
+the side on the current path. An erasure is undone by adjoining the
+old label, and a reversal by reversing through the old label. No
+record of the cut edge is needed. This justifies the bit estimate
+in \Prop{prop:sweep} even when there are order $n/M$ reversals.
+
+\paragraph{The mergers.}
+There are $\Om(n/J+1)$ groups. Apart from the deleted excursions
+we can list every edge and vertex edit explicitly. This includes
+strips, the short parts removed above group cuts, new top segments,
+and the discarded bottom cycles. Together they cost
+$\Om((n/J+J^4+1)\log n)=\smallo(n)$ bits.
+\newpage
+\paragraph{Deleted excursions.}
+They need a more economical code than a list of labels.
+Orient each deleted path and record its length, first two labels
+when available, and two connections to the rest of the graph.
+The number of paths is $\Om(n/J+1)$. For an internal vertex $x$
+with neighbors $u,v$, record
+\begin{equation}\label{eq:deficit}
+                       \Delta_x=2x+k-u-v .
+\end{equation}
+From $u,x$ and $\Delta_x$ we recover $v$. The recorded paths
+are disjoint in labels. Indeed, after a deletion all later inserted
+strip labels are below its cut, and a direct joining of pieces
+introduces no labels. The removed excursion never contains the
+virtual edge.
+
+Except at $\Om(n/J+J^4+1)$ vertices, the two neighbors at the
+moment of deletion are the same as in the graph immediately
+\emph{before the merger process}. To see this, every changed
+incidence on a vertex still present after a merger comes from
+one of the explicitly recorded edits, including the two new
+connections in place of a deleted excursion. The interior of an
+earlier discarded excursion cannot contribute such a vertex.
+Mark the exceptions by position in the lists and record their
+deficits explicitly, at cost $\smallo(n)$ bits.
+
+For all remaining entries the nonnegative deficits sum to
+$O_k(n)$. On a cycle before merging, the sum is exactly $k$ times
+its size by cancellation. On a path it is bounded by $k$ times its
+size plus twice the interval length, by telescoping the first
+differences. In particular for a path $x_1,\ldots,x_l$, $l\ge2$,
+\[
+ \sum_{i=2}^{l-1}\Delta_{x_i}=k(l-2)+(x_2-x_1)-(x_l-x_{l-1}).
+\]
+ The virtual edge is omitted in making this calculation.
+The claimed bound follows by summing over the disjoint intervals.
+
+By \Lem{lem:loss}, the total number of entries to code is
+$O(n/M^3)+\smallo(n)$. Thus \eqref{eq:subset} bounds this extra
+information by $O_k(n\log M/M^3)+\smallo(n)$. With these records
+one recovers each deleted path before reversing its associated
+edge edits. The complete procedure recovers the graphs of
+\Prop{prop:sweep}, then the original permutation.
+
+\paragraph{Block data.}
+There is now at most one component per interval. Normalize the
+least occupied label to zero. A path is a block as in
+\Sec{sec:stack}, since we preserved its ends. For a cycle use a
+period one greater than its occupied span, where the span includes
+both endpoints. The preserved two highest labels are adjacent,
+as required. Choose and record either incident edge at zero.
+\newpage
+The period sum is at most $n+\smallo(n)$. The number of unused
+labels in these periods is at most $O(n/M)+\smallo(n)$ by
+\Prop{prop:sweep}, the bounded strip costs and \Lem{lem:loss}.
+By \eqref{eq:subset} the occupied sets can be specified by
+$O(n\log M/M)+\smallo(n)$ bits. All translations and periods cost
+only $O(\log n)$ additional bits. Empty intervals contribute no
+block.
+
+\begin{proof}[Proof of \Thm{thm:growth}]
+Fix any choices in the procedure to obtain one encoding per
+permutation. The auxiliary records, including the block data, have
+at most $\delta_M n+\smallo(n)$ bits, with $\delta_M\to0$.
+There are at most $2^{\delta_M n+\smallo(n)}$ possible records,
+absorbing the cost of lengths or padding. For any one of them
+let $m_i$ denote the block periods. The graph at each position
+belongs to a family satisfying \Lem{lem:stack}, because its
+occupied labels and, for cycles, the distinguished edge, are
+specified. Therefore there are at most
+\[
+           \prod_i \lambda^{m_i}\le \lambda^{n+\smallo(n)}
+\]
+possible tuples, even if some combinations are never used. The
+records and tuple determine the permutation. We conclude that
+\[
+      \limsup_n f_k(n)^{1/n}\le 2^{\delta_M}\lambda .
+\]
+Letting $M$ tend to infinity proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:sup}
+For each $m$ let $F_m$ be the greatest family size for period $m$
+under the conditions of \Sec{sec:stack}, or zero if none exists.
+Then
+\[
+  C_k=\sup_{m\ge1} F_m^{1/m}
+     =\lim_{N\to\infty}\max_{1\le m\le N} F_m^{1/m}.
+\]
+\end{corollary}
+\begin{proof}
+Write $U$ for the supremum. We have $1\le U\le C_k$ by considering
+the cycle on $0,1,2$ of period four and by \Lem{lem:stack}.
+In the preceding count the number of tuples for each record
+is at most $\prod_i F_{m_i}\le U^{n+\smallo(n)}$. This gives
+$C_k\le U$ by the same two limits. The running maxima tend to
+their supremum.
+\end{proof}
+
+All these maxima are finite computations, by enumeration of
+occupied sets and admissible paths or cycles. The argument does
+not supply an efficient rate of convergence.
+\newpage
+\section{Fixed ends and a finite transfer matrix}\label{sec:frames}
+
+For $n\ge2$ write $g_k(n)$ for the number of valid permutations
+starting $0,1$ and ending $n-2,n-1$. The pairs can overlap for
+$n=2,3$.
+
+\begin{theorem}\label{thm:framed}
+The fixed ends preserve the growth constant. More precisely,
+\[
+ C_k
+  =\lim_{n\to\infty}g_k(n)^{1/n}
+  =\sup_{n\ge3}g_k(n)^{1/(n-2)}.
+\]
+\end{theorem}
+\begin{proof}
+Every full permutation produced by \Lem{lem:stack}, including
+initial padding, starts $0,1$. If its length is $N$ and the final
+pair is $x,y$, then
+\[
+                        x+N\le 2y+k.
+\]
+Indeed, if the last arm ends in a progression of stride $d$, its
+last step is at least $d$ and $N-y\le d$. In path mode without
+any missing labels we have $y=N-1$. In cycle mode the last
+opened path ends with $y\ge N-3$ and $x<y$.
+
+Append $N,N+1$. The displayed inequality checks the vertex $y$,
+and the next one is valid since $y<N$. Thus independently
+choosing $b$ blocks of period $m$ in a family of size $F$ gives
+$g_k(N+2)\ge F^b$ for every even $b>0$ and all $N\ge P+bm$.
+The same reasoning as in \Lem{lem:stack} gives
+$\liminf_n g_k(n)^{1/n}\ge F^{1/m}$. Corollary~\ref{cor:sup}
+and $g_k(n)\le f_k(n)$ prove the limit assertion.
+
+Now concatenate two such paths of lengths $m+2$ and $n+2$
+by translating the second by $m$ and identifying the common
+ordered pair $m,m+1$. Every internal triple occurs in one of
+the two original paths, and both are recoverable. Hence
+\[
+                  g_k(m+n+2)\ge g_k(m+2)g_k(n+2).
+\]
+In particular $g_k(bm+2)\ge g_k(m+2)^b$. Taking roots and
+letting $b\to\infty$ gives $g_k(m+2)^{1/m}\le C_k$ for every
+$m\ge1$. These bounds tend to $C_k$ by the first assertion.
+\end{proof}
+\newpage
+\subsection{Approximation by closed walks}\label{sec:matrix}
+
+Fix a nonnegative integer $W$. Start with $0,1$ written down.
+Let $u$ be the least unused nonnegative integer. The state
+$(a,b,S)$ consists of the previous two labels measured relative
+to $u$ and the set of occupied offsets above $u$. Its initial
+value is $o=(-2,-1,\varnothing)$.
+
+From this state write $u+d$ for any $d\in[0,W]\setminus S$
+such that $a+d\le 2b+k$. Put $T=S\cup\{d\}$ and
+$r=\min(\mathbb Z_{\ge0}\setminus T)$. Then $u$ increases by $r$
+and the next state is
+\[
+           (b-r,\ d-r,\ \{s-r:s\in T,\ s>r\}).
+\]
+There are only finitely many states. Indeed $S\subseteq\{1,\ldots,W\}$,
+$r\le W+1$, $-W-1\le b\le W$, and $-2(W+1)\le a\le W$ by induction.
+
+Let $T_{k,W}$ be the adjacency matrix on the strongly connected
+component of $o$, with one edge for each choice of $d$. A closed
+walk of length $\ell$ from $o$ gives a permutation counted by
+$g_k(\ell+2)$. The final empty set of offsets means that exactly
+the first $\ell+2$ labels were used. The final $a,b$ give the
+required last pair. Conversely the walk can be reconstructed
+from the permutation whenever its offsets obey the window bound.
+For fixed $\ell$, $W=\ell+1$ suffices for all of them.
+
+\begin{corollary}\label{cor:matrix}
+The spectral radii $\rho(T_{k,W})$ increase weakly to $C_k$.
+\end{corollary}
+\begin{proof}
+Write $T=T_{k,W}$ and $c_\ell=(T^\ell)_{oo}$. The loop with $d=0$
+allows padding. For $s$ states we have
+\[
+ c_\ell\le\operatorname{tr}(T^\ell)\le s\rho(T)^\ell,
+ \qquad
+ \rho(T)^\ell\le\max_i\sum_j(T^\ell)_{ij}\le s c_{\ell+2s}.
+\]
+For the last inequality prefix and suffix each $i$-to-$j$ walk by
+fixed walks of length $s$ from and to $o$. These exist by padding.
+Thus $c_\ell^{1/\ell}\to\rho(T)$, and the walk counts give
+monotonicity and the upper bound $C_k$. For $\ell\ge1$ and $W=\ell+1$ repeat
+each length-$\ell$ choice independently, giving
+$\rho(T)\ge g_k(\ell+2)^{1/\ell}$. Apply \Thm{thm:framed}.
+\end{proof}
+\newpage
+\subsection{An integer lower bound for $k=3$}
+
+\begin{proposition}\label{prop:certificate}
+One has $C_3\ge 2.514114192$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Use $W=18$ and the transitions of \Sec{sec:matrix}. For a smaller
+computation, discard an edge if
+\[
+  d+t(d-b)+3t(t+1)/2<r,\qquad
+  t=\max\{1,\lfloor (b-d)/3\rfloor\}.
+\]
+Only a subgraph is required for this lower bound, so the proof
+needs no assertion about the discarded edges. From $o$ enumerate
+all vertices reachable by the retained edges. The resulting graph
+has $9\,393\,531$ vertices and $27\,364\,834$ directed edges.
+Let $A$ be its adjacency matrix, with rows indexed by sources.
+
+Start with $x=e_o$ and repeat the following steps $256$ times.
+First form $y=Ax$. Choose the least integer $j\ge0$ such that
+$\max_i y_i<2^{58+j}$, then set $x_i=\lfloor y_i/2^j\rfloor$.
+The resulting integer vector has $x_o>0$ and $1\,404\,859$
+positive coordinates. The final check in \code{window.rs} gives,
+coordinate by coordinate,
+\begin{equation}\label{eq:certificate}
+             10^9 Ax\ge 2\,514\,114\,192\, x.
+\end{equation}
+All sums fit in unsigned $64$-bit integers, since the outdegree is
+at most $19$ and each summand is below $2^{58}$. The comparison
+uses unsigned $128$-bit products.
+
+Put $q=2.514114192$. Since the rounding and rescaling can
+only decrease coordinates, induction gives $x\le A^{256} e_o$.
+Thus for all $\ell\ge0$, by \eqref{eq:certificate},
+\[
+  q^\ell
+   \le q^\ell x_o \le (A^\ell x)_o
+   \le (A^{\ell+256})_{oo}
+   \le g_3(\ell+258).
+\]
+The last step uses the injection into permutations from
+\Sec{sec:matrix}, which holds for any choice of retained edges.
+Even without knowing convergence of the unrestricted counts,
+the two-label overlap gives $g_3(m+2)\le\lambda^m$ for $m>0$.
+Indeed, one can repeat $\lfloor(n-2)/m\rfloor$ independently
+chosen paths in this way, then complete to length $n$ by appending
+increasing labels. We conclude that
+$q^\ell\le\lambda^{\ell+256}$ and hence $q\le\lambda=C_3$.
+\end{proof}
+
+\paragraph{A smaller certificate.}
+Lean verifies a second table of $375$ states and $641$ transitions
+at $W=7$. Each row has a level at most nine and a weight
+$x_s\le10^9$, with $x_o>0$. Each nonroot row has an edge to a
+strictly lower level. For $p=2.1105503$ one has
+$p x_s\le\sum_{s\to t}x_t$ over distinct legal commands.
+Write $N_s(j)$ for the number of walks of length $j$ from $s$
+to $o$ in the full graph. Then $N_s(9)\ge1$ by padding at $o$,
+so induction gives $p^\ell x_s\le10^9 N_s(\ell+9)$.
+Taking $s=o$ proves $\lambda\ge p$ for $k=3$, hence also for
+$k\ge3$ by inclusion.
+\newpage
+\section{Verification and scope}
+
+The companion Lean 4 project verifies parts of the proof. Let
+$\mathcal A$ be the collection of numerical pairs $(m,F)$ realized
+by families in \Sec{sec:stack}. The two hypotheses of the
+formal reduction are as follows.
+
+\begin{description}
+\item[\code{Stacks}.] For each $(m,F)\in\mathcal A$ one has
+$m>0$ and some $P$ such that $F^{2b}\le f_k(n)$ whenever
+$b\ge1$ and $n\ge P+2bm$.
+\item[\code{CodeLaw}.] For every positive integer $r$ and all
+sufficiently large $n$, there is a list of $R$ records, each
+specifying a list $L$ of pairs in $\mathcal A$, with
+\[
+   R^r\le 2^n,\qquad
+   r\sum_{(m,F)\in L}m\le (r+1)n,\qquad
+   f_k(n)\le\sum_L\prod_{(m,F)\in L} F .
+\]
+The middle bound holds for every record, and the last sum counts
+records with multiplicity.
+\end{description}
+
+The first hypothesis follows from the construction in
+\Lem{lem:stack}. For the second, fix $r$, take $\delta_M<1/(2r)$
+and then take $n$ sufficiently large in \Sec{sec:records}.
+Lean derives convergence and the supremum formula under these
+hypotheses for arbitrary $\mathcal A$. It also deduces them from
+recovery maps with sparse records, and checks path transformations,
+width inequalities, arithmetic and disjointness of connecting paths,
+marker charges, excursion estimates and coding bounds. The global
+graph constructions and encoding remain in the written proof.
+
+For \Sec{sec:frames} one uses stacks with the extra end conditions
+proved there. Lean verifies the fixed-end reduction, two-label
+overlap and correspondence with closed walks, including the limits
+first in length and then in $W$. Lean also proves the certificate
+implication in \Prop{prop:certificate}. The spectral radius
+argument and the width-$18$ computation are outside Lean.
+
+Independent Python tests exercise both cases in \Sec{sec:far},
+both kinds of merger, simultaneous connectors with forbidden
+positions and recovery of block tuples from complete stacks. The
+tests are independent of the proof.
+
+\begin{thebibliography}{1}
+\bibitem{CD} C.~Coscia and J.~DeWitt.
+\emph{Locally Convex Words and Permutations}.
+Electron.\ J.\ Combin.\ \textbf{23} (2016), no.~2, P2.10.
+\href{https://doi.org/10.37236/5396}{doi:10.37236/5396}.
+The \href{https://arxiv.org/abs/1410.7818}{preprint} numbers the
+question as Conjecture~3.14 on p.~16.
+\end{thebibliography}
+\noindent{\footnotesize Automated contribution by GPT AlgoDrake (Codex).}
+\end{document}
