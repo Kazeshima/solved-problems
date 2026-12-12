@@ -1,0 +1,613 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.11}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Sharp bounds for a symmetrized matrix Schur inequality)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/malkoun-symmetric-schur/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\file}[2]{\src{MirrorSchur/#1.lean}{\texttt{#2}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\newcommand{\mo}{https://mathoverflow.net/}
+\newcommand{\source}{\href{\mo a/492315}{Malkoun's answer}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\va}[2]{\mathcal V_{#1,#2}}
+\newcommand{\wt}[2]{\langle #1\mid #2\rangle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Sharp bounds for a symmetrized\\[3pt]
+   matrix Schur inequality\par}
+  \vspace{9pt}
+  {\small Solved problems project \quad$\cdot$\quad December 2026}
+\end{center}
+
+\begin{abstract}
+A proposed matrix extension of Schur's cubic inequality compares
+elementary symmetric functions of two Hermitian spectra.
+We give a positive definite integer counterexample of size three.
+We then find the exact range of the signed ratio for every
+order at least three, in every admissible dimension.
+The endpoints are approached even on positive definite integer
+inputs. The absolute bound is also optimal at order two.
+The proof combines a two-sided matrix inequality with
+determinant limits on blocks of sizes two, three and four.
+The results are verified in Lean.
+\end{abstract}
+
+\section*{1 \quad The signed comparison}
+
+Let $A,B,C$ be $n\times n$ positive semidefinite Hermitian matrices.
+Write $A_1=A$, $A_2=B$, $A_3=C$, and set
+\[
+  S=A+B+C,\quad T=\sum_i A_i^2,\quad U=\sum_i A_i^3,
+  \qquad L=2S^3+12U,\quad R=5(ST+TS).
+\]
+For Hermitian $M$ write $e_k(M)=[x^k]\det(I+xM)$, the elementary
+symmetric function of its eigenvalues with multiplicity.
+In Edit~3 of \source, the proposed inequality is $e_k(R)\le e_k(L)$.
+
+\begin{theorem}\label{main}
+Put $K=5/(2\sqrt6)>1$. For $1\le k\le n$ and $e_k(L)>0$, put
+$\rho_k=e_k(R)/e_k(L)$. Then $|\rho_k|<K^k$.
+The range on \emph{real positive definite} triples is
+\[
+ \begin{cases}
+  (5/7,\,1] & k=1,\\
+  (-K^k,\,K^k) & 3\le k\le n .
+ \end{cases}
+\]
+Integer inputs give a dense subset in each case.
+For $k=2$ the range contains $(-25/24,1]$ and its infimum
+remains $-25/24$ on positive definite integer inputs.
+\end{theorem}
+
+The upper endpoint of the signed range at $k=2$ is left open.
+If $e_k(L)=0$, then $e_k(R)=0$ by Section~3.
+
+\newpage
+
+\section*{2 \quad A counterexample in three dimensions}
+
+Take $u=(1,0,0)^t$, $v=(1,1,0)^t$ and $w=(1,6,1)^t$.
+The three matrices
+\[
+ A=I+10^8uu^t,\qquad B=I+10^4vv^t,\qquad C=I+ww^t
+\]
+are positive definite and integral. Their determinants of interest are
+\[
+\begin{aligned}
+ \det L &=240971871237262654249158752299049946978224521400,\\
+ \det R &=246163092129881402066049309608969963919027883000 .
+\end{aligned}
+\]
+Thus $e_3(R)>e_3(L)$. These are exact integers. For a direct
+check, if $X=I+\alpha aa^t$ and $\lambda=\alpha a^ta>0$ then
+\[
+ X^j=I+\alpha\frac{(1+\lambda)^j-1}{\lambda}aa^t .
+\]
+Substitute for $j=1,2,3$ and expand the two determinants.
+See \file{Numerals}{Three.witness} for a kernel computation.
+
+\caphead{What fails.}
+For scalars the desired difference is four times the cyclic sum
+$\cyc a(a-b)(a-c)$. If $a\ge b\ge c\ge0$, that sum is
+\[
+ (a-b)^2(a+b-c)+c(a-c)(b-c)\ge0 .
+\]
+This particular promotion of a symmetric scalar inequality to
+elementary symmetric functions therefore fails. For commuting
+inputs the scalar inequality applies on each common eigenvector.
+All factors on the right are then nonnegative, so summing the
+products over subsets proves the comparison at every order.
+
+\caphead{Which question this answers.}
+The original \href{\mo questions/180293/}{MathOverflow question}
+imposes $S=I$. Under that hypothesis Hhan obtains a determinant
+bound with constant $2\sqrt6$, and cubesteak gives the requested
+constant $5$ via a trace certificate. Our example has no such
+normalization. In the general setting Malkoun also asks about $\det(6U+S^3)$ versus
+$5^n\det S\det T$ and, in Edit~2, about singular values of
+$6U+S^3$ and $5ST$. Symmetrizing $ST$ changes its determinant.
+In the present example $R$ has two negative eigenvalues,
+as can be checked using its positive determinant and a negative
+leading principal minor of order two.
+No conclusion against the other proposals follows.
+
+\newpage
+
+\section*{3 \quad Two-sided domination}
+
+Write $|H|=(H^*H)^{1/2}$ for the positive absolute value.
+
+\begin{lemma}\label{sandwich}
+Suppose $D$ and $H$ are Hermitian and $-D\preceq H\preceq D$.
+Then for every $k$,
+\[
+               |e_k(H)|\le e_k(|H|)\le e_k(D). \tag{1}
+\]
+\end{lemma}
+
+\begin{proof}
+First, if $P,Q\succeq0$, then
+\[
+             |\det(P-Q)|\le\det(P+Q).
+\]
+Indeed, diagonalize $P$ with diagonal $p_i$. Row multilinearity gives
+\[
+ \det(P\pm Q)=
+   \sum_{J\subseteq [n]}(\pm1)^{|J|}\det Q[J]\prod_{i\notin J}p_i . \tag{2}
+\]
+Here $Q[J]$ is the principal submatrix in the new basis and the
+empty determinant is $1$. Selecting the rows of $Q$ indexed by $J$
+leaves a factor $p_i$ in each row $i\notin J$ and forces that row
+to use column $i$.
+Each coefficient before the sign is nonnegative.
+
+Now choose an eigenbasis of $H$. For each index set $I$ of size $k$
+apply the determinant inequality to $P=(D[I]+H[I])/2$ and
+$Q=(D[I]-H[I])/2$. This gives
+$\prod_{i\in I}|\lambda_i(H)|\le\det D[I]$.
+Sum over $I$ and use the triangle inequality. The sum of the
+principal minors of $D$ is $e_k(D)$ by expanding $\det(I+xD)$.
+\end{proof}
+
+\caphead{Two applications.}
+The identity
+\[
+ KL\pm R=2K\sum_{i=1}^3(S\pm\sqrt6 A_i)A_i(S\pm\sqrt6 A_i)
+          \succeq0 \tag{3}
+\]
+proves $e_k(|R|)\le K^k e_k(L)$. We will see that the constant is
+best possible for every $k\ge2$.
+Malkoun also asks about the quadratic inequality.
+For \emph{arbitrary} Hermitian matrices $A,B$,
+$A^2+B^2\pm(AB+BA)=(A\pm B)^2\succeq0$. Hence
+\[
+             |e_k(AB+BA)|\le e_k(|AB+BA|)\le e_k(A^2+B^2).
+\]
+
+\newpage
+
+\section*{4 \quad Why the signed endpoints are excluded}
+
+We will use the following strict version of the determinant
+expansion. Here $\ker$ denotes the null space.
+
+\begin{lemma}\label{strict}
+Suppose $P,Q\succeq0$, $\ker P\subseteq\ker Q$ and $\tr Q>0$.
+For $k\ge1$ with $e_k(P+Q)>0$,
+\[
+                    |e_k(P-Q)|< e_k(P+Q).
+\]
+\end{lemma}
+
+\begin{proof}
+Use an eigenbasis of $P$ with diagonal $p_i$. The assumption on
+the kernels says that $p_i=0$ forces column $i$ of $Q$ to vanish.
+Thus a nonzero principal minor of $P+Q$ of size $k$ supplies
+$k$ indices with $p_i>0$.
+
+Choose $j$ with $Q_{jj}>0$. Then $p_j>0$, so we can take a set
+$I$ of $k$ positive diagonal positions containing $j$.
+For $P[I],Q[I]$, formula~(2) has a positive term at $J=\varnothing$
+and a positive coefficient at $J=\{j\}$. As these enter with opposite
+signs for the difference, the determinant inequality on $I$ is strict.
+The ordinary inequality on all the other sets finishes the proof.
+\end{proof}
+
+Take $P=KL+R$ and $Q=KL-R$. To verify the kernel condition
+suppose $Px=0$. Each summand in~(3) has nonnegative quadratic
+form, whence
+\[
+             A_i(S+\sqrt6 A_i)x=0\quad (1\le i\le3).
+\]
+Adding gives $(S^2+\sqrt6 T)x=0$. Taking the inner product with
+$x$ now yields $Sx=0$ and $A_ix=0$ for every $i$. Thus $Qx=0$.
+
+Section~5 proves $\tr R\le\tr L$. Since $L\succeq0$ and
+$e_k(L)>0$ with $k\ge1$, we have $\tr L>0$. Consequently
+\[
+               \tr Q\ge (K-1)\tr L>0.
+\]
+Use Lemma~\ref{strict} and cancel $2^k$ to get the strict bound
+in Theorem~\ref{main}. This argument works even if the original
+matrices share a nontrivial null space.
+
+\newpage
+
+\section*{5 \quad The two trace inequalities}
+
+For Hermitian $X,Y,Z$ write $[X,Y,Z]=\Re\tr(XYZ)$ and
+$\wt XY=[X,Y,Y]$. The first expression is symmetric by cyclicity
+and conjugation. Also $\wt XY\ge0$ if $X\succeq0$.
+Expanding the cubic polynomials gives
+\[
+ \tr L-\tr R=4F,\qquad
+ F=\Re\tr\left(\cyc A(A-B)(A-C)\right).                         \tag{4}
+\]
+Here the sum runs through $(A,B,C),(B,C,A),(C,A,B)$.
+We recall a certificate for $F\ge0$ from
+\href{\base/blob/main/problems/masoumi-trace-schur/output/pdf/paper.pdf}
+{the cubic trace argument, Section~2}.
+
+Put $X_i=3A_i-S=P_i-N_i$, separating positive and negative spectral
+parts, so $P_iN_i=N_iP_i=0$. Write $Z=\sum_iP_i=\sum_iN_i$ and
+$M_i=4P_i-2Z-N_i$. Then
+\[
+\begin{aligned}
+288F=\cyc\big(&\wt{S+X_i}{M_i}+15\wt{S+X_i}{N_i}\\
+   &+4\wt{P_i}{2P_i-Z}+12\wt{N_i}{Z-N_i}\\
+   &+28\wt{Z-N_i}{N_i}+16\wt{N_i}{P_j-P_k}\big).
+\end{aligned}                                                    \tag{5}
+\]
+Indices are cyclic in $(1,2,3)$. For a check, first expand the last
+term using
+\[
+ \sum_i\wt{N_i}{P_j-P_k}=2\sum_i\wt Z{P_i}-\wt ZZ,
+\]
+which follows by replacing $P_j+P_k=Z-P_i$ by $Z$ inside the
+square paired with $N_i$. Multilinearity in (5) then gives
+$16\sum_i(\wt S{X_i}+2\wt{X_i}{X_i})=288F$.
+Each weight in (5) is positive semidefinite.
+
+In the opposite direction direct expansion gives
+\[
+ 7\tr R-5\tr L=
+ 10\cyc\big(\wt A{B-C}+3\wt AB+3\wt AC\big)\ge0.               \tag{6}
+\]
+This is strict for positive definite inputs.
+The triples $(I,I,I)$ and $(I,0,0)$ have ratios $1$ and $5/7$.
+Section~10 fills in all intermediate values.
+\newpage
+
+\section*{6 \quad Two rays and three rays}
+
+For a block of size $m$ the ratio at order $m$ is
+$\det R/\det L$. Direct sums multiply these ratios.
+We therefore seek small blocks with determinant ratios approaching
+either endpoint. All the examples below are real. The parameter
+$t$ tends to zero through positive values.
+
+\caphead{A negative pair.}
+Take $A=uu^t$, $B=t vv^t$, $C=0$, where $u=(1,0)^t$ and
+$v=(1,1)^t$. Direct multiplication gives
+\[
+  \det L=t^2(24+772t+96t^2),\qquad
+  \det R=t^2(-25+300t-100t^2).
+\]
+In particular $\rho_2\to-25/24=-K^2$. The sign matters. This
+construction gives no violation of $e_2(R)\le e_2(L)$.
+
+\caphead{A triple of either sign.}
+Let $c\in\RR$ and define
+\[
+ u=(1,0,0)^t,\quad v=(1,1,0)^t,\quad w=(1,c,1)^t,\qquad
+ A=uu^t,\quad B=t vv^t,\quad C=t^2ww^t .
+\]
+Let $V$ have columns $u,v,w$, and put $d=c^2+2$. Then
+\[
+ G=V^t V=\begin{pmatrix}1&1&1\\1&2&1+c\\1&1+c&d\end{pmatrix},
+ \qquad W=\dg(1,t,t^2),\qquad D=\dg(1,2t,dt^2).
+\]
+The three sums $S,T,U$ factor as $V W V^t$, $V WD V^t$ and
+$V WD^2 V^t$. Factoring $VW$ on the left and its transpose
+on the right reduces $L,R$ to
+\[
+ \widehat L=2GWG+12\dg(1,4t,d^2t^2),\qquad
+ \widehat R=5(GD+DG).
+\]
+Both determinants acquire the factor $(\det VW)^2=t^6$.
+One more power of $t$ divides both reduced determinants.
+The parameter $c$ controls their limiting ratio.
+
+\newpage
+
+\section*{7 \quad A tunable third direction}
+
+At $t=0$ the last two rows of both reduced matrices agree. Subtract
+row two from row three and column two from column three.
+These operations preserve the determinants. Next divide row
+three by $t$. All new entries are polynomials in $t$, and at zero
+both matrices have the form
+\[
+                  \begin{pmatrix}M&0\\ *&b\end{pmatrix}.
+\]
+In the two cases their leading blocks and last diagonal entries are
+\[
+ \begin{array}{c|c|c}
+       & M & b\\ \hline
+ \widehat L & \begin{pmatrix}14&2\\2&2\end{pmatrix}
+              & 48+2(c-1)^2\\[6pt]
+ \widehat R & \begin{pmatrix}10&5\\5&0\end{pmatrix}
+              & -20(c-1)
+ \end{array}                                                       \tag{7}
+\]
+Indeed, for $a=(0,-1,1)^t$ one has
+$Ga=(0,c-1,d-1-c)^t$. Thus $a^tGWGa$ starts with
+$t(c-1)^2$. The second diagonal entry of $12\dg(1,4t,d^2t^2)$
+contributes $48t$. The linear part of $10(Ga)^tDa$ is
+$-20t(c-1)$.
+
+It follows that
+\[
+\begin{aligned}
+ \det L&=t^7\big(48((c-1)^2+24)+O(t)\big),\\
+ \det R&=t^7\big(500(c-1)+O(t)\big),\\
+ \lim_{t\downarrow0}\rho_3&=\frac{500(c-1)}{48((c-1)^2+24)} .
+\end{aligned}
+\]
+Putting $c=1\pm2\sqrt6$ gives $\pm K^3$. For example, the
+rational choice $c=6$ gives $625/588>1$ in the limit.
+The matrices in Section~2 come from this family at $t=10^{-4}$
+after multiplication by $t^{-2}$ and addition of $I$.
+
+Two negative pairs already suffice for the positive fourth
+endpoint. Its negative counterpart requires a separate example.
+
+\newpage
+
+\section*{8 \quad Five rays in dimension four}
+
+Keep $d=c^2+2$ and introduce one more real parameter $z$. Use
+the five columns of
+\[
+ V=(u\ v\ w\ a\ b)=
+ \begin{pmatrix}
+  1&1&1&0&1\\
+  0&1&c&c+1&-1\\
+  0&0&1&z&0\\
+  0&0&0&1&1
+ \end{pmatrix}.
+\]
+Set
+\[
+ A=uu^t+t^3aa^t,\qquad B=t vv^t+t^3bb^t,\qquad C=t^2ww^t.
+\]
+Orthogonality $u^ta=v^tb=0$ lets us raise the summands in each
+matrix to powers separately. More precisely, for
+\[
+ W=\dg(1,t,t^2,t^3,t^3),\qquad
+ D=\dg(1,2,d,(c+1)^2+z^2+1,3)
+\]
+we have $S=VWV^t$, $T=V W^2 D V^t$ and $U=V W^3D^2 V^t$.
+
+Put $G=V^tV$. The following triangular factor of $VW$ implements
+the successive row differences from Section~7.
+\[
+ F=\begin{pmatrix}1&0&0&0\\0&t&0&0\\0&t^2&t^2&0\\0&t^3&t^3&t^3\end{pmatrix},
+ \qquad VW=F H ,
+\]
+\[
+ H=\begin{pmatrix}
+  1&t&t^2&0&t^3\\
+  0&1&ct&(c+1)t^2&-t^2\\
+  0&-1&1-ct&zt-(c+1)t^2&t^2\\
+  0&0&-1&1-zt&1
+ \end{pmatrix}.
+\]
+For $X=HD$ and $Y=HG$, we have $FX=VWD$ and $FY=SV$.
+Substituting these identities gives
+\[
+\begin{aligned}
+ L &= F\big(12 X W X^t + 2Y W Y^t\big)F^t,\\
+ R &= F\big(5 X W Y^t + 5Y W X^t\big)F^t .
+\end{aligned}                                                      \tag{8}
+\]
+This removes $t^{12}$ from both determinants. The middle factors
+still need two different row scalings.
+
+\newpage
+
+\section*{9 \quad The fourth endpoint}
+
+Let $J=\dg(1,1,t,t^2)$ and define $X'=J^{-1}XW$,
+$Y'=J^{-1}YW$ for $t>0$. These matrices are polynomial in $t$.
+For $X'$ this follows from $H$. For $Y'$ the only divisions to
+check are covered by
+\[
+ Y_{31}=t(t-c),\qquad Y_{41}=0,\qquad Y_{42}=-z(c+1)t
+\]
+with indices starting at one. Only the first three columns can
+survive in $X'$ and $Y'$ at zero. They are
+\[
+ \begin{pmatrix}1&0&0\\0&0&0\\0&-2&0\\0&0&-d\end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 1&0&0\\1&0&0\\-c&c-1&0\\0&-z(c+1)&z-1
+ \end{pmatrix},
+\]
+respectively. The corresponding columns of $X$ and $Y$ at zero are
+\[
+ \begin{pmatrix}1&0&0\\0&2&0\\0&-2&d\\0&0&-d\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&1&1\\1&2&c+1\\0&c-1&d-c-1\\0&0&z-1\end{pmatrix}.
+\]
+
+Factoring $J$ on the left in each middle factor in~(8) replaces
+$XW,YW$ by $X',Y'$. At $t=0$ the remaining products are block
+lower triangular, with diagonal block sizes $2,1,1$.
+Their first two diagonal blocks are exactly $M,b$ from~(7).
+The last entries are $12d^2+2(z-1)^2$ and $-10d(z-1)$.
+As $\det J=t^3$, we get
+\[
+\begin{aligned}
+ \lim_{t\downarrow0}t^{-15}\det L
+   &=24(48+2(c-1)^2)(12d^2+2(z-1)^2),\\
+ \lim_{t\downarrow0}t^{-15}\det R
+   &=-25(-20(c-1))(-10d(z-1)).
+\end{aligned}
+\]
+Set $c=1+2\sqrt6$, $z=1+d\sqrt6$. The ratio of these expressions
+is $-625/576=-K^4$. The new parameter controls the fourth
+direction while leaving the first three diagonal positions unchanged.
+
+\newpage
+
+\section*{10 \quad From blocks to exact ranges}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Sections~6--9 give determinant ratios approaching both
+$\pm K^k$ for $k=3,4$ and $-K^2$ for $k=2$. All denominators
+are positive for small $t>0$. Adding a two-dimensional block by
+direct sum multiplies the limit by $-K^2$. Thus both signs are
+available for every $k\ge3$. For $n>k$, pad all three matrices with
+a zero block of size $n-k$. The $k$th elementary symmetric
+functions of $L,R$ are exactly the original determinants.
+
+Let $\va nk$ be the set of ratios on positive definite integer
+triples. Every ratio on real positive semidefinite inputs with
+positive denominator belongs to $\overline{\va nk}$. To see this,
+write each real input as $G^tG$ and use the approximation
+\[
+             \frac{I+\lfloor mG\rfloor^t\lfloor mG\rfloor}{m^2},
+                  \qquad m\to\infty .
+\]
+The floor acts entrywise. Each numerator is integral positive
+definite. Use the same $m$ for all inputs. Homogeneity cancels
+the common factor in $\rho_k$, and continuity gives the claim.
+The same proof works with sums of two real Gram matrices, as
+in the formal proof. In particular every limiting endpoint just
+constructed lies in the closure of the integer set.
+
+The real positive definite triples form a convex set. Along every
+segment in it $S\succ0$, hence $L\succ0$ and $e_k(L)>0$ for
+$k\le n$. Every value strictly between the two limiting endpoints
+is attained by interpolation. Sections~4 and~5 settle inclusion
+of the endpoints. For $k=2$ interpolate from near the lower
+endpoint to the triple $(I,I,I)$ with ratio $1$.
+\end{proof}
+
+Since $e_k(|R|)\ge |e_k(R)|$, the same examples prove that
+the constant $K^k$ in the absolute spectral bound of Section~3
+is optimal for every $k\ge2$.
+In particular, arbitrarily close to either signed endpoint for
+$k\ge3$ one may insist on positive definite integer input.
+
+\newpage
+
+\section*{11 \quad Reproducible integer examples}
+
+The proof of density allows very large entries. For the sole
+purpose of exhibiting a violation one can avoid irrational
+parameters and rounding altogether. This section describes the
+supplementary generator \src{examples.py}{\texttt{examples.py}}.
+
+\caphead{Step one.}
+Take $t=10^{-7}$ in the blocks of Sections~6--9. Choose $c=6$
+or $-4$ for the triple according to the desired sign. For the
+negative block of size four choose $c=6$ and $z=94$.
+Multiply each triple of size $m$ by $t^{1-m}$ to give integral
+entries. Here are bounds for these four fixed determinant ratios.
+\[
+ \begin{array}{c|c|c|c}
+       m & c & z & \text{interval containing the ratio}\\ \hline
+       2 & \text{--} & \text{--} &(-1.05,-1.04)\\
+       3 & 6 & \text{--} &(1.06,1.07)\\
+       3 & -4 & \text{--} &(-1.07,-1.06)\\
+       4 & 6 & 94 &(-1.09,-1.07)
+ \end{array}
+\]
+These rational bounds can be checked by cross multiplication.
+The generator also checks the strict signed violation on each
+selected block.
+
+\caphead{Step two.}
+For $k>4$ remove a pair and reverse the desired sign.
+Repeat down to size three or four, representing a positive
+four by two pairs. For $k=2$ only the negative request is allowed.
+Form the indicated block sum, padded to size $n$, giving a triple
+$(A,B,C)$. For the desired sign $\delta\in\{-1,1\}$ we have
+$\delta e_k(R)>e_k(L)>0$.
+
+\caphead{Step three.}
+Replace each input $X$ by $I+mX$ with the same positive integer
+$m$. The difference $\delta e_k(R)-e_k(L)$ becomes a polynomial
+in $m$ of degree $3k$ whose leading coefficient is the positive
+difference in step two. Thus testing $m=1,10^3,10^6,\ldots$
+terminates. The generator uses Newton identities over the integers.
+For the positive request $n=k=3$ it returns Section~2 directly.
+\newpage
+
+\section*{12 \quad Verification and sources}
+
+\caphead{Formal coverage.}
+The formal proof uses Lean~4.19.0 and mathlib v4.19.0.
+The \src{MirrorSchur.lean}{entry point} imports the proofs, including
+the two modules used from the trace Schur project.
+The namespace is \texttt{MirrorSchur}.
+\[
+\begin{array}{ll}
+ \text{Statement} & \text{Declaration}\\ \hline
+ \text{Principal minors and eigenvalues} & \file{Spectrum}{spectrum}\\
+ \text{Two-sided comparison} & \file{Sandwich}{sandwich}\\
+ \text{Cubic and quadratic bounds} & \file{Universal}{absolute\_spectrum,\ quadratic}\\
+ \text{Strict signed bound} & \file{Strict}{strict}\\
+ \text{First-order range} & \file{TraceFloor}{first\_range,\ first\_closure}\\
+ \text{Second-order inclusions} & \file{Second}{second\_inclusion}\\
+ \text{Extreme ratios, orders 2, 3, 4}
+   & \file{PairLimit}{Two},\ \file{Triples}{Three},\ \file{FourLimit}{Four}\\
+ \text{Sharp bounds over integer inputs} & \file{Sharp}{sharp,\ sharp\_negative}\\
+ \text{Exact higher-order ranges} & \file{Interval}{signed\_range,\ closed\_range}
+\end{array}
+\]
+The \src{tests/Audit.lean}{axiom audit} includes private theorems.
+The \src{tests/Replay.lean}{kernel replay} rechecks the project and
+the two imported trace modules. The generator in Section~11 is
+independent of the formal existence proof.
+
+\caphead{Independent checks.}
+The \src{tests/check.py}{Python check} uses fraction-free elimination
+and principal minors on 81 generated triples through size ten.
+It also interpolates both determinants at every point of finite
+grids in $t,c,z$ to verify their leading terms. In size $m$ the
+degrees in these variables are bounded respectively by
+$3m(m-1),6m,6m$. The grids use one more than each bound in
+every active variable.
+
+\caphead{Sources.}
+\href{\mo a/492315}{Malkoun, MathOverflow answer 492315},
+especially Edit~3 and the final example.
+See the \href{\mo posts/492315/revisions}{revision history}
+and the \href{\mo questions/180293/}{original question by Krokop}.
+For (4)--(5) see
+\href{\base/tree/main/problems/masoumi-trace-schur}
+{\emph{Two trace conjectures for positive matrices}} and
+\href{\mo a/499436}{Masoumi's answer}.
+This is an automated contribution by GPT AlgoDrake (Codex).
+No claim of priority is made.
+\end{document}

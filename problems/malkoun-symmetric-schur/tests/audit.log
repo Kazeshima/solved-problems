@@ -1,0 +1,77 @@
+MirrorSchur.spectrum.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Mat ι} (h : Matrix.IsHermitian M) (k : ℕ) :
+  e M k = esymm h.eigenvalues k
+MirrorSchur.coeff_spectrum.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Mat ι} (h : Matrix.IsHermitian M)
+  (k : ℕ) : (series M).coeff k = ↑(esymm h.eigenvalues k)
+MirrorSchur.det_abs_sub.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {P Q : Mat ι} (hp : Matrix.PosSemidef P)
+  (hq : Matrix.PosSemidef Q) : ‖Matrix.det (P - Q)‖ ≤ (Matrix.det (P + Q)).re
+MirrorSchur.sandwich.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D H : Mat ι} (hh : Matrix.IsHermitian H)
+  (hp : Matrix.PosSemidef (D + H)) (hm : Matrix.PosSemidef (D - H)) (k : ℕ) :
+  esymm (fun i => |hh.eigenvalues i|) k ≤ e D k
+MirrorSchur.absolute_spectrum.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B D : Mat ι} (a : Matrix.PosSemidef A)
+  (b : Matrix.PosSemidef B) (d : Matrix.PosSemidef D) (k : ℕ) :
+  esymm (fun i => |⋯.eigenvalues i|) k ≤ K ^ k * e (L A B D) k
+MirrorSchur.cubic.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B D : Mat ι} (a : Matrix.PosSemidef A)
+  (b : Matrix.PosSemidef B) (d : Matrix.PosSemidef D) (k : ℕ) : |e (R A B D) k| ≤ K ^ k * e (L A B D) k
+MirrorSchur.quadratic.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Mat ι} (a : Matrix.IsHermitian A)
+  (b : Matrix.IsHermitian B) (k : ℕ) : esymm (fun i => |⋯.eigenvalues i|) k ≤ e (A ^ 2 + B ^ 2) k
+MirrorSchur.quadratic_signed.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B : Mat ι} (a : Matrix.IsHermitian A)
+  (b : Matrix.IsHermitian B) (k : ℕ) : |e (A * B + B * A) k| ≤ e (A ^ 2 + B ^ 2) k
+MirrorSchur.trace_difference.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B D : Mat ι} (a : Matrix.IsHermitian A)
+  (b : Matrix.IsHermitian B) (d : Matrix.IsHermitian D) :
+  e (L A B D) 1 - e (R A B D) 1 = 4 * TraceSchur.tr (TraceSchur.schur 1 A B D)
+MirrorSchur.order_one.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B D : Mat ι} (a : Matrix.PosSemidef A)
+  (b : Matrix.PosSemidef B) (d : Matrix.PosSemidef D) : e (R A B D) 1 ≤ e (L A B D) 1
+MirrorSchur.lower_trace {n : ℕ} {A B D : Mat (Fin n)} (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B)
+  (d : Matrix.PosSemidef D) : 5 / 7 * e (L A B D) 1 ≤ e (R A B D) 1
+MirrorSchur.lower_trace_strict {n : ℕ} {A B D : Mat (Fin n)} (hn : 1 ≤ n) (a : Matrix.PosDef A) (b : Matrix.PosDef B)
+  (d : Matrix.PosDef D) : 5 / 7 * e (L A B D) 1 < e (R A B D) 1
+MirrorSchur.first_range {n : ℕ} (h : 1 ≤ n) : realValues n 1 = Set.Ioc (5 / 7) 1
+MirrorSchur.first_closure {n : ℕ} (h : 1 ≤ n) : closure (values n 1) = Set.Icc (5 / 7) 1
+MirrorSchur.second_inclusion {n : ℕ} (h : 2 ≤ n) :
+  Set.Ioc (-(25 / 24)) 1 ⊆ realValues n 2 ∧ realValues n 2 ⊆ Set.Ioo (-(25 / 24)) (25 / 24)
+MirrorSchur.signed_range {m n : ℕ} (hm : 3 ≤ m) (hn : m ≤ n) : realValues n m = Set.Ioo (-K ^ m) (K ^ m)
+MirrorSchur.closed_range {m n : ℕ} (hm : 3 ≤ m) (hn : m ≤ n) : closure (values n m) = Set.Icc (-K ^ m) (K ^ m)
+MirrorSchur.strict.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B D : Mat ι} (a : Matrix.PosSemidef A)
+  (b : Matrix.PosSemidef B) (d : Matrix.PosSemidef D) {k : ℕ} (hk : 0 < k) (h : 0 < e (L A B D) k) :
+  |e (R A B D) k| < K ^ k * e (L A B D) k
+MirrorSchur.Three.witness :
+  Matrix.PosDef Three.a₀ ∧
+    Matrix.PosDef Three.b₀ ∧
+      Matrix.PosDef Three.d₀ ∧ e (L Three.a₀ Three.b₀ Three.d₀) 3 < e (R Three.a₀ Three.b₀ Three.d₀) 3
+MirrorSchur.Three.limits (c : ℝ) : approaches 3 (500 * (c - 1) / (48 * ((c - 1) ^ 2 + 24)))
+MirrorSchur.Four.limits (c z : ℝ) :
+  approaches 4
+    (-25 * (-20 * (c - 1)) * (-10 * (c ^ 2 + 2) * (z - 1)) /
+      (24 * (48 + 2 * (c - 1) ^ 2) * (12 * (c ^ 2 + 2) ^ 2 + 2 * (z - 1) ^ 2)))
+MirrorSchur.Four.negative : approaches 4 (-K ^ 4)
+MirrorSchur.Two.negative : approaches 2 (-K ^ 2)
+MirrorSchur.both {n : ℕ} (h : n = 3 ∨ 5 ≤ n) : approaches n (K ^ n) ∧ approaches n (-K ^ n)
+MirrorSchur.reach {n : ℕ} (h : 3 ≤ n) : approaches n (K ^ n)
+MirrorSchur.approximation {n : ℕ} {A : Mat (Fin n)} (a : Matrix.PosSemidef A) (r : isReal A) :
+  ∃ B, (∀ (k : ℕ), Matrix.PosDef (B k) ∧ integral (B k)) ∧ Filter.Tendsto (scaled B) Filter.atTop (nhds A)
+MirrorSchur.real_mem_closure {n : ℕ} {a b d : Mat (Fin n)} (ha : Matrix.PosSemidef a) (hb : Matrix.PosSemidef b)
+  (hd : Matrix.PosSemidef d) (ra : isReal a) (rb : isReal b) (rd : isReal d) {k : ℕ} (h : 0 < e (L a b d) k) :
+  e (R a b d) k / e (L a b d) k ∈ closure (values n k)
+MirrorSchur.sharp {m n : ℕ} (hm : 3 ≤ m) (hn : m ≤ n) : IsLUB (values n m) (K ^ m)
+MirrorSchur.sharp_negative {m n : ℕ} (hm : 2 ≤ m) (hn : m ≤ n) : IsGLB (values n m) (-K ^ m)
+MirrorSchur.sharp_abs {m n : ℕ} (hm : 2 ≤ m) (hn : m ≤ n) : IsLUB (abs '' values n m) (K ^ m)
+MirrorSchur.counterexample {m n : ℕ} (hm : 3 ≤ m) (hn : m ≤ n) :
+  ∃ A B D,
+    Matrix.PosDef A ∧
+      Matrix.PosDef B ∧ Matrix.PosDef D ∧ integral A ∧ integral B ∧ integral D ∧ e (L A B D) m < e (R A B D) m
+'MirrorSchur.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.first_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.second_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.signed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.closed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.absolute_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.sharp_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.sharp_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MirrorSchur.Three.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 384 theorems in MirrorSchur and the imported TraceSchur modules. Axioms used: [propext,
+ Quot.sound,
+ Classical.choice]
