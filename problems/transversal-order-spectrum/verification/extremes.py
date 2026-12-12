@@ -1,4 +1,4 @@
-"""Replay the determinant search and certify the extremal fibres in exact arithmetic."""
+"""Replay both determinant searches and certify the extremal fibres in exact arithmetic."""
 
 import argparse
 import itertools
@@ -30,11 +30,11 @@ TARGET = {
 }
 
 
-def replay():
+def replay(source):
     with tempfile.TemporaryDirectory() as work:
         exe = Path(work) / ("upper.exe" if os.name == "nt" else "upper")
         subprocess.run(["rustc", "--edition", "2021", "-O", "-C", "overflow-checks=yes",
-                        ROOT / "verification" / "upper.rs", "-o", exe], cwd=work, check=True)
+                        ROOT / "verification" / source, "-o", exe], cwd=work, check=True)
         return subprocess.check_output([exe], cwd=work, text=True)
 
 
@@ -57,10 +57,10 @@ def parse(text):
             require(n**n < (cutoff * 2**(n-1))**2, line)
             require(set(range(1, cutoff)) <= SPECTRA[n], line)
             blocks[n] = {}
-        elif match := re.fullmatch(r"  (even prefixes|suffix nodes) (\[.*\])", line):
+        elif match := re.fullmatch(r"  (even prefixes|suffix nodes|projection nodes) (\[.*\])", line):
             counts = json.loads(match[2])
             require(len(counts) == n+1, line)
-            if match[1] == "suffix nodes":
+            if match[1] in ("suffix nodes", "projection nodes"):
                 blocks[n]["total"] = counts[-1]
         elif match := re.fullmatch(r"  delta=(\d+) denominator=(\d+) leaves=(\d+)", line):
             delta, q, count = map(int, match.groups())
@@ -88,7 +88,7 @@ def parse(text):
         print(f"n={n}  determinant pairs={len(block)}  leaves={total}  "
               f"largest denominator={max(q for _, q in block)}")
     require({k: len(v) for k, v in angles.items()} == N_ANGLES, "angle tally")
-    return angles
+    return angles, {n: set(block) for n, block in blocks.items()}
 
 
 def elimination(rows):
@@ -347,14 +347,21 @@ def family_table(survivors, source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cached", action="store_true", help="skip the Rust replay, using data/census.txt")
+    parser.add_argument("--cached", action="store_true", help="skip both Rust searches, using data/census.txt")
     parser.add_argument("--write", action="store_true", help="write the classification table and Lean representatives")
     args = parser.parse_args()
     saved = (ROOT / "data" / "census.txt").read_text(encoding="utf-8")
     if not args.cached:
-        require(replay().splitlines() == saved.splitlines(), "Rust output differs from data/census.txt")
-        print("Exact Rust enumeration matches the recorded census.")
-    candidates = parse(saved)
+        require(replay("upper.rs").splitlines() == saved.splitlines(),
+                "Rust output differs from data/census.txt")
+        print("Signed-matrix enumeration matches the recorded census.")
+    candidates, pairs = parse(saved)
+    if not args.cached:
+        print("Cross-check with the affine column fixed throughout:")
+        other, direct = parse(replay("projection.rs"))
+        require(pairs == direct, "determinant and denominator pairs differ")
+        require(candidates == other, "canonical character lists differ")
+        print("Both searches recover the same determinant pairs and characters.")
     results = [analyse(n, m, a) for (n, m), group in candidates.items() for a in group]
     check_lean_classes(results)
     survivors = [r for r in results if "dimension" in r]

@@ -1,11 +1,17 @@
-checked Transversal.achievable with [propext, Quot.sound, Classical.choice]
-checked Transversal.High.all_twists with [propext, Quot.sound, Classical.choice]
-checked Transversal.same_affine_relations with [propext, Quot.sound, Classical.choice]
-checked Transversal.Full.card with [propext, Quot.sound, Classical.choice]
-checked Transversal.Fibres.smaller_power with [propext, Quot.sound, Classical.choice]
-checked Transversal.Frame.full with [propext, Quot.sound, Classical.choice]
-checked Transversal.Realized.reduction with [propext, Quot.sound, Classical.choice]
-checked Transversal.phase_reduction with [propext, Quot.sound, Classical.choice]
-checked Transversal.Frame.residue_model with [propext, Quot.sound, Classical.choice]
-checked Transversal.Exceptional.impossible with [propext, Quot.sound, Classical.choice]
-checked Transversal.realized_iff_of_census with [propext, Quot.sound, Classical.choice]
+Transversal.achievable (n m : ℕ) (h : Transversal.Spectrum n m) : Transversal.Realized n m
+Transversal.High.all_twists (t : ℕ × Transversal.Certificate) : t ∈ Transversal.High.types → t.2.Family t.1
+Transversal.DiagonalBasis.finite_order {n : ℕ} (B : Transversal.DiagonalBasis n) (hn : 0 < n) :
+  ∃ m, Transversal.JointOrder B.ζ m
+Transversal.Exceptional.no_eigenbasis {n : ℕ} {X : Transversal.Coord n → Transversal.Word n}
+  (hex : Transversal.Exceptional X) {k : ℕ} {u : Transversal.State n} {v : Fin k → Transversal.State n}
+  (hX : Transversal.Frame u X) (hu : Transversal.innerC u u = 1) (h : ∀ (i : Fin k), Transversal.Code u (v i)) {η : ℂ}
+  {z : Fin n → ℂ} {ζ : Fin k → ℂ} (he : ‖η‖ = 1) (hz : ∀ (i : Fin n), ‖z i‖ = 1)
+  (hr : ∀ (q : ℕ), (∀ (i : Fin k), ζ i ^ q = 1) → 120 ∣ q)
+  (eu : ∀ x ∈ Transversal.supp u, η * Transversal.prodPhase z x = 1)
+  (ev : ∀ (i : Fin k), ∀ x ∈ Transversal.supp (v i), η * Transversal.prodPhase z x = ζ i) : False
+Transversal.realized_iff_of_census {n : ℕ} (hn : 0 < n) (table : Transversal.MatrixCensus n) (m : ℕ) :
+  Transversal.Realized n m ↔ Transversal.Spectrum n m
+Transversal.eigenbasis_iff_of_census {n : ℕ} (hn : 0 < n) (table : Transversal.MatrixCensus n) (m : ℕ) :
+  Transversal.Eigenbasis n m ↔ Transversal.Spectrum n m
+Audited 1595 theorem entries across 14 Transversal modules.
+Axioms used: [Quot.sound, propext, Classical.choice]

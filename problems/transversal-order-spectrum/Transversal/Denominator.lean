@@ -152,16 +152,17 @@ def intEval (b : Coord n → ℤ) (x : Word n) : ℤ :=
   ∑ j, b j * bit j x
 
 /-- At full rank, a positive scale gives a character of the binary matrix
-modulo that scale. Its exponents reproduce both physical eigenspaces. -/
-theorem Frame.residue_model {u v : State n} {X : Coord n → Word n} (h : Frame u X)
-    (hn : 0 < n) (hv : Code u v) (far : ∀ i j, (changed (X i) (X j)).card ≠ 1)
+modulo that scale. Its exponents reproduce the reference support and
+those of all companion logical eigenvectors. -/
+theorem Frame.residue_model {u : State n} {X : Coord n → Word n} (h : Frame u X)
+    (hn : 0 < n) (far : ∀ i j, (changed (X i) (X j)).card ≠ 1)
     {q : ℕ} (hp : 0 < q) (hq : Scale X q)
     {η : ℂ} {z : Fin n → ℂ} (he : ‖η‖ = 1) (hz : ∀ i, ‖z i‖ = 1)
     (eig : ∀ x ∈ supp u, η * prodPhase z x = 1) :
     ∃ (ω : ℂ) (t : Coord n → ℤ), ω ≠ 0 ∧ ω^q = 1 ∧
       (∀ i, (q:ℤ) ∣ intEval t (X i)) ∧
       (∀ x ∈ supp u, η * prodPhase z x = ω ^ intEval t x) ∧
-      (∀ x ∈ supp v, η * prodPhase z x = ω ^ intEval t x) := by
+      (∀ v, Code u v → ∀ x ∈ supp v, η * prodPhase z x = ω ^ intEval t x) := by
   let c := coeff η z
   have hc : ∀ x ∈ supp u, ∃ k : ℤ, affine c x = k := by
     intro x hx
@@ -182,7 +183,7 @@ theorem Frame.residue_model {u v : State n} {X : Coord n → Word n} (h : Frame 
     change affine c x = _
     field_simp
   refine ⟨ω,t,Complex.exp_ne_zero _,home,?_,fun x hx => agree x (hu x hx),
-    fun x hx => agree x (hw v hv x hx)⟩
+    fun v hv x hx => agree x (hw v hv x hx)⟩
   intro i
   have hm : X i ∈ supp u := by
     by_contra hneg

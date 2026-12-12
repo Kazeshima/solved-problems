@@ -22,4 +22,10 @@ theorem realized_iff_of_census {n : ℕ} (hn : 0 < n) (table : MatrixCensus n) (
     Realized n m ↔ Spectrum n m :=
   ⟨necessary_of_census hn table, achievable n m⟩
 
+/-- Pairwise detection on a logical eigenbasis of arbitrary size gives
+the same spectrum, with the same external arithmetic hypothesis. -/
+theorem eigenbasis_iff_of_census {n : ℕ} (hn : 0 < n) (table : MatrixCensus n) (m : ℕ) :
+    Eigenbasis n m ↔ Spectrum n m :=
+  ⟨fun hm => hm.necessary hn table, fun h => (achievable n m h).eigenbasis⟩
+
 end Transversal

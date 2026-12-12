@@ -401,38 +401,40 @@ This completes Theorem 1. \qed
 \newpage
 \sect{6}{High-order supports and probabilities}
 
-We now prove Theorem 2. At each \(m\ge L_n\) left by Section 4, test each
-nonempty \(F_r\) for full affine dimension by the rational rank of its
-rows \((1,x)\). Every one of the 266 angle lists in Table 2 has precisely
-two full-dimensional fibres, both of size \(n+1\). Write their residues \(r<s\).
-Only lists with \(\gcd(s-r,m)=1\) can give order \(m\). For each such
-list the two fibres are complementary,
-say \(A=\{x_i\}\) and \(\bar A=\{\bar x_i\}\). All these finite statements
-are checked in \file{verification/extremes.py}.
+We now prove Theorem 2. For \(m\ge L_n\), Section~4 reduces the gate to
+one of the angle lists in Table~2. For each of the 266 lists, \file{verification/extremes.py}
+checks affine dimension by the rational rank of the rows \((1,x)\) of
+each fibre. Exactly two fibres have full dimension, each of size \(n+1\).
+By Section~1 every logical eigenvector must use all words of one such fibre. Its
+eigenspace is one-dimensional, since otherwise a nonzero combination
+could vanish on a chosen word. Thus both fibres occur and \(K=2\).
 
-Each eigenstate on either fibre must use every word. An eigenspace
-of dimension two or more would contain a nonzero vector vanishing on a
-chosen word. Hence each eigenvalue is simple, both occur and \(K=2\).
+Write the residues \(r<s\). To give order \(m\) we need \(\gcd(s-r,m)=1\).
+In every such case the fibres are complementary simplices
+\(A=\{x_i\}\), \(\bar A=\{\bar x_i\}\), with \(|\det M_A|=m\) for the
+matrix \(M_A\) of rows \((1,x_i)\), as checked exactly.
 
-\sub{A one-dimensional kernel}
-Let \(s(x)=(1,x_j,x_jx_k:j<k)\), including each linear coordinate.
-The two probability vectors satisfy the homogeneous system with columns
-\(s(x_i)\), followed by \(-s(\bar x_i)\), by (1). In every candidate
-the rank is \(2n+1\) out of \(2n+2\) columns. Write \(M_A\) for the matrix
-with rows \((1,x_i)\). Direct exact elimination gives
+\sub{The probabilities are forced}
+Write \(p_i,q_i\) for the probabilities at \(x_i,\bar x_i\) in the two
+states and \(y_i=\mathbf1-2x_i\) as a column. By (1),
 \[
- |\det M_A|=m,\qquad M_A\tr w=(2m,m,\ldots,m)\tr .
+ \sum_i (p_i-q_i)y_i y_i\tr=0,\qquad \sum_i (p_i+q_i)y_i=0.
 \]
-Then \((w,w)\) is a kernel vector by substitution. Normalization forces
-the probabilities on both supports to be \(w_i/(2m)\). Reject every
-nonpositive weight. All remaining weights are positive integers.
+Full affine dimension gives a basis of \(n\) vectors among the \(y_i\).
+Send this basis to the coordinate vectors. Their outer products become
+independent diagonal matrices. The remaining vector is parallel to none,
+since no two words in \(A\) are equal or complementary. Its outer product
+has a nonzero off-diagonal entry. Thus all \(n+1\) matrices are independent.
 
-\lead{Table 2.} \(A_0\) counts canonical lists, \(P_0\) counts coprime
-residue differences and \(W_0\) counts positive solutions. Each entry
-\(c\cdot\T^j\) indicates \(c\) disjoint copies. Section 7 explains the
-one further rejection at \(m=17\).
+Consequently \(p=q\) and \(w=2mp\) satisfies \(M_A\tr w=(2m,m,\ldots,m)\tr\).
+Since \(|\det M_A|=m\), Cramer's rule gives a unique integral solution.
+Reject every nonpositive weight.
+
+\lead{Table 2.} \(A_0,P_0,W_0\) count lists, lists with coprime difference
+and positive solutions. A coefficient counts disjoint copies. Section~7
+explains one further rejection at \(m=17\).
 \begin{center}
-\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.11}
+\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.04}
 \begin{tabular}{c r r r r l}
 \hline
 \(n\)&\(m\)&\(A_0\)&\(P_0\)&\(W_0\)&code spaces up to local equivalence\\ \hline
@@ -640,10 +642,11 @@ constant on each graph component. These variations multiply
 
 The upper-bound development proves the affine moment transfer, existence
 of the padded frame, the common denominator argument and the five
-histogram obstructions including their use under relabelling. The theorem
-\file{Transversal.realized\_iff\_of\_census} is conditional on
-\file{MatrixCensus}. It says the two-vector order criterion is equivalent
-to the claimed spectrum under that explicit arithmetic hypothesis.
+histogram obstructions under relabelling. \file{DiagonalBasis} takes
+any number of orthonormal logical eigenvectors with pairwise detection
+in local diagonal coordinates. Lean proves finiteness of their joint order
+unconditionally. The theorem \file{eigenbasis\_iff\_of\_census} proves the
+claimed spectrum in this model assuming \file{MatrixCensus}.
 
 \sub{What the computation and written proof verify}
 For every nonsingular \(M\), \file{MatrixCensus} asks for a scale in
@@ -655,14 +658,16 @@ form zero modulo 120 on the rows restricts, after the fixed bit
 relabeling, to \(d+l(a\cdot x)\) modulo 120 by the cyclic quotient
 argument. The relabeling depends only on the matrix.
 Sections 2--4 and the Rust run prove this finite input externally.
-The arbitrary-\(K\) argument, the exact ranks and the local equivalence
-classification also use the written proof outside Lean.
+The change to local diagonal coordinates, the exact ranks, the
+distance-three equality and the classification also use the written proof.
 
 Run \file{python verification/catalogue.py} and
 \file{python verification/extremes.py} from the problem directory.
-The latter compiles the Rust search and compares its output before
-checking the rational data. It also recomputes the ranks in spin
-coordinates by integer elimination and reconstructs the constraints
+The latter compares two Rust searches. The second keeps the affine column
+fixed and selects rows by orthogonal projection, as described in
+\file{verification/projection.md}. Its 65,754 leaves recover all 44
+determinant-denominator pairs and 266 characters. The script also
+recomputes the ranks in spin coordinates and reconstructs the constraints
 from all two-site matrix units. Run \file{lake build} and
 \file{lake env lean tests/Audit.lean} for the kernel checks and axiom audit.
 

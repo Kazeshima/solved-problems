@@ -32,7 +32,7 @@ At the remaining high orders each admissible support pair consists of complement
 
 ## Reproduce the checks
 
-Use Python 3.10 or later, [Rust 1.84](https://doc.rust-lang.org/std/primitive.i128.html#method.isqrt) or later, and the pinned Lean and mathlib 4.19.0. The mathematical checks in Python use only the standard library. The Rust source uses no external crates. Run these commands from this directory.
+Use Python 3.10 or later, [Rust 1.84](https://doc.rust-lang.org/std/primitive.i128.html#method.isqrt) or later, and the pinned Lean and mathlib 4.19.0. The mathematical checks in Python use only the standard library. The Rust programs use no external crates. Run these commands from this directory.
 
 ```sh
 python verification/catalogue.py
@@ -44,11 +44,13 @@ lake env lean tests/Audit.lean
 
 The [axiom audit](tests/audit.log) and [optional kernel replay](tests/replay.log) have saved transcripts. To check the files in an LF checkout, run `sha256sum -c VERIFIED.sha256`.
 
-The second command compiles [upper.rs](verification/upper.rs) with overflow checks enabled, reruns the exhaustive search and compares [the recorded census](data/census.txt). For every leaf and every choice of distinguished column it checks the integer inverse identity $MY=QI$ directly. It then uses exact rational elimination to recheck all 266 canonical angle lists and every record of [extremes.json](data/extremes.json). The 2,107, 8,765 and 6,232 leaves are search counts that can include equivalent matrices. For a faster data-only check use `--cached` to skip the Rust replay.
+The second command compiles [upper.rs](verification/upper.rs) with overflow checks enabled, reruns the exhaustive search and compares [the recorded census](data/census.txt). For every leaf and every choice of distinguished column it checks the integer inverse identity $MY=QI$ directly. It then uses exact rational elimination to recheck all 266 canonical angle lists and every record of [extremes.json](data/extremes.json). The 2,107, 8,765 and 6,232 leaves are search counts that can include equivalent matrices. For a faster data-only check use `--cached` to skip both Rust searches.
+
+The same command runs [a second enumeration](verification/projection.md) using [projection.rs](verification/projection.rs). It fixes the affine column, chooses rows by orthogonal projection and computes the inverse by fraction-free Gauss–Jordan elimination. Its 65,754 leaves yield the same 44 determinant-denominator pairs and 266 canonical characters as the first search.
 
 [The independent Pauli checker](verification/catalogue.py) works in the rational span of squarefree radicals and their imaginary multiples. It tests every Pauli of weight at most two and exhibits failure of detection at weight three. Both scripts compare Lean literals with the verified input records. The options `catalogue.py --write-lean` and `extremes.py --write` regenerate the corresponding files.
 
-[A separate cross-check](verification/crosscheck.py), included in the second command, uses spin coordinates and integer row elimination. It confirms that each of the 266 angle lists has exactly two full-dimensional fibres of size $n+1$. It reconstructs the phase constraints directly from the two-site matrix units. For the local symmetry check it computes the singular values of the two-qubit correlation matrices under left and right rotations, then enumerates all compatible weighted word symmetries. Six types have nontrivial symmetries, all fixing the phase ratios.
+[A separate cross-check](verification/crosscheck.py), included in the second command, uses spin coordinates and integer row elimination. It confirms that each of the 266 angle lists has exactly two full-dimensional fibres of size $n+1$. It reconstructs the phase constraints directly from the two-site matrix units. For the local symmetry check it computes the singular values of the two-qubit correlation matrices under left and right rotations, then enumerates all compatible weighted word symmetries. After factoring out the global swap, these weighted word symmetry groups have size 1 on 51 types, size 2 on four types and size 4 on two types. All fix the phase ratios. Since the words in one support are affinely independent, their images determine the entire word map. For each type the search attains the upper bound $\prod_w c_w!$ from the multiplicities $c_w$ of the weights.
 
 ## Formal scope
 
@@ -56,12 +58,14 @@ The second command compiles [upper.rs](verification/upper.rs) with overflow chec
 | --- | --- |
 | Every listed order is attained by an exact two-dimensional detecting code | [`Transversal.achievable`](Transversal.lean) is unconditional. [The construction](Transversal/Construction.lean) proves the complex amplitudes, normalization, error detection and primitive logical phase. The kernel checks all certificate conditions and divisor coverage. |
 | Every high-order representative admits arbitrary componentwise twists | [`High.all_twists`](Transversal/High.lean) and [the family proof](Transversal/Families.lean) verify the 57 representatives and all unit phases constant along graph edges. |
-| Affine moment transfer, padding and the denominator reduction | [Moments](Transversal/Moments.lean), [Frame](Transversal/Frame.lean) and [Denominator](Transversal/Denominator.lean) give unconditional theorems for the two-vector model. The same denominator applies to every orthogonal companion satisfying the detection equations. |
-| Rejection of the five order-120 classes | [Fibres](Transversal/Fibres.lean) proves the counts by kernel reduction. [`Exceptional.impossible`](Transversal/Census.lean) includes arbitrary relabellings and unknown powers of the generator. |
-| Upper bound in the two-vector model | [`realized_iff_of_census`](Transversal.lean) takes the explicit arithmetic predicate [`MatrixCensus`](Transversal/Census.lean) as a hypothesis. The signed-matrix enumeration and Sections 2–4 of the paper establish this predicate **outside Lean**. |
-| Arbitrary code dimension, complete classification, equivalence and exact distance | The written proof and [exact finite calculations](verification/extremes.py) establish these claims. The Lean model imposes detection through weight two, so the distance-three equality uses the separate weight-three check. |
+| Affine moment transfer, padding and the denominator reduction | [Moments](Transversal/Moments.lean), [Frame](Transversal/Frame.lean) and [Denominator](Transversal/Denominator.lean) give unconditional theorems on supports and a common denominator for all companions. [`DiagonalBasis.finite_order`](Transversal/Census.lean) proves unconditional finiteness for an arbitrary number of logical eigenvectors. |
+| Rejection of the five order-120 classes | [Fibres](Transversal/Fibres.lean) proves the counts by kernel reduction. [`Exceptional.no_eigenbasis`](Transversal/Census.lean) treats every eigenvalue at once, with arbitrary relabellings and unknown powers of the generator. |
+| Upper bound for all code dimensions in local diagonal coordinates | [`eigenbasis_iff_of_census`](Transversal.lean) takes the explicit arithmetic predicate [`MatrixCensus`](Transversal/Census.lean) as a hypothesis. The signed-matrix enumeration and Sections 2–4 of the paper establish this predicate **outside Lean**. |
+| Local diagonalization, complete classification, equivalence and exact distance | The written proof and [exact finite calculations](verification/extremes.py) establish these claims. The Lean model imposes detection through weight two, so the distance-three equality uses the separate weight-three check. |
 
-The axiom test admits only `propext`, `Classical.choice` and `Quot.sound` for the named theorems. No extra axiom stands for the arithmetic census. An optional second kernel pass over the serialized project declarations is available with `lake env lean --run tests/Replay.lean`.
+The model [`DiagonalBasis`](Transversal/Census.lean) starts after local diagonalization. It contains one reference vector and any positive number of companions, with pairwise Knill–Laflamme tests. `JointOrder` specifies the least positive power fixing all the eigenvalues after normalizing the reference to one. The arithmetic assumption is exactly the same for the arbitrary-size basis and the two-vector corollary [`realized_iff_of_census`](Transversal.lean).
+
+The axiom test admits only `propext`, `Classical.choice` and `Quot.sound` across all theorem declarations of the project, including private lemmas. The audit traverses 1,595 theorem entries in 14 modules. No extra axiom stands for the arithmetic census. An optional second kernel pass over the serialized project declarations is available with `lake env lean --run tests/Replay.lean`. It checks duplicate equation proofs under fresh names and reports the compiler-generated executable helpers excluded from the logic.
 
 ## Reading the data
 

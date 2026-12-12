@@ -7,7 +7,7 @@ The census is the common input. The output is compared with the catalogue.
 import itertools
 import json
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
 
@@ -138,7 +138,11 @@ def automorphisms(xs, weights, same, labels):
                 check(flips == 0, "undetected product translation", xs)
             for i, k in enumerate(indices):
                 check(i == k or tuple(sorted((i, k))) in same, "phase quotient", xs, indices)
-    check(found > 0, "missing identity")
+    # The columns of the augmented word matrix form a basis, so an affine
+    # cube map is determined by the images of these rows. There are at most
+    # product_w (multiplicity of w)! such weight-preserving permutations.
+    maximum = math.prod(math.factorial(k) for k in Counter(weights).values())
+    check(found == maximum, "weighted row count", found, maximum)
     return found
 
 
@@ -146,7 +150,7 @@ def run():
     catalogue = json.loads((DATA / "extremes.json").read_text(encoding="utf-8"))
     by_angle = {(r["modulus"], tuple(r["angles"])): r for r in catalogue}
     profiles = set()
-    nontrivial = 0
+    symmetries = Counter()
     rejected = 0
     seen = 0
     for line in (DATA / "census.txt").read_text(encoding="utf-8").splitlines():
@@ -190,12 +194,15 @@ def run():
         invariant = tuple(sorted(labels))
         check(invariant not in profiles, "colliding singular-value profiles")
         profiles.add(invariant)
-        nontrivial += automorphisms(xs, w, same, labels) > 1
+        symmetries[automorphisms(xs, w, same, labels)] += 1
     check(not by_angle and seen == len(catalogue) and len(profiles) == 57 and rejected == 1,
           "coverage")
     print(f"Spin-rank cross-check: {seen} angle lists, exactly two full simplices in every case.")
-    print(f"Matrix units: {len(profiles)} distinct correlation profiles, {nontrivial} types "
-          "with nontrivial weighted symmetries, all fixing the phase ratios.")
+    check(symmetries == {1: 51, 2: 4, 4: 2}, "symmetry counts", symmetries)
+    print(f"Matrix units: {len(profiles)} distinct correlation profiles, "
+          "all weighted symmetries fix the phase ratios.")
+    print("After a global swap is factored out, group size to number of types:",
+          dict(sorted(symmetries.items())))
 
 
 if __name__ == "__main__":
