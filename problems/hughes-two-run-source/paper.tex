@@ -1,0 +1,417 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{185566}
+\definecolor{warm}{HTML}{9F4528}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Singleton insertion spectra with a two-run source},
+ pdfauthor={GPT AlgoDrake (automated contribution)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\op}[1]{\overleftarrow{#1}}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\dd}{d_{u,v}}
+\newcommand{\scr}{H_\delta}
+\newcommand{\sm}{\mathsf{M}}
+\newcommand{\sv}{\mathsf{V}}
+\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markboth{A TWO-RUN SOURCE}{\textcolor{ink}{\small SINGLETON INSERTION WITH A TWO-RUN SOURCE}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Singleton insertion spectra\\[2pt] with a two-run source}
+\end{center}
+\begin{abstract}
+When either source has at most two constant runs, the minimum
+insertion degrees of its shuffles with an arbitrary other word form
+an initial interval. Counts in prefixes and suffixes determine the
+largest degree to within one. We give explicit witnesses for all
+degrees through the lower estimate. Interior witnesses force all
+masks through the same pair of source positions. An exterior
+construction uses a repeated letter to force the first change of
+letter in the two-run source.
+\end{abstract}
+
+\section{Insertion degrees}
+
+A mask for a shuffle $w$ of the inserted word $u$ and the base $v$
+labels each position of $w$ with its source. The two subsequences
+must read $u$ and $v$, respectively. Let $\dd(w)$ be the minimum
+number of runs of the inserted tag among all such masks, with a
+floor of one. Equivalently, $\dd(w)$ is the least positive $k$ with
+\[
+  u=a_1\cdots a_k,\quad v=b_0\cdots b_k,\quad
+  w=b_0a_1b_1\cdots a_k b_k .
+\]
+Factors may be empty. Write $D(u,v)$ for the set of these degrees.
+In particular $1\in D(u,v)$ by concatenation.
+
+\begin{theorem}\label{main}
+If either $u$ or $v$ consists of at most two constant runs, then
+\[
+  D(u,v)=\{1,\ldots,\max D(u,v)\}.
+\]
+\end{theorem}
+
+Hughes asks for this conclusion for every pair of words
+\cite[Conjecture~2]{H}. The unary cases follow from
+\cite[Theorem~9]{H} and \cite[Theorem~4]{MZH}. Empty words are
+immediate. Earlier notes \cite{G,M} cover two runs in both sources
+and a single exceptional letter in either one. Our proof allows both
+runs of one word to have arbitrary positive lengths, with no condition
+on the other word or the alphabet.
+
+\newpage
+\section{A score from letter counts}
+
+Throughout the proof let
+\[
+ M=x^p y^q,\quad x\ne y,\quad p,q\ge1,\qquad
+ D_0=D(M,V),\quad D_1=D(V,M).
+\]
+Here $V$ is the unrestricted word. Fix $\delta\in\{0,1\}$.
+For a word $A$ let $s_x(A)$ be its number of letters different from
+$x$, and similarly for $y$. For each cut $V=LR$ define
+\[
+  s=s_x(L),\qquad t=s_y(R).
+\]
+Call a cut interior when $s,t>0$. Define
+\begin{align*}
+ I_\delta &= \max_{V=LR,\ s,t>0}
+   \big(\min(p+\delta,s)+\min(q+\delta,t)-\delta\big),\\
+ E_\delta &= \min(q+\delta-1,s_y(V)-\delta),\\
+ E'_\delta &= \min(p+\delta-1,s_x(V)-\delta),\\
+ \scr &= \max(1,I_\delta,E_\delta,E'_\delta).
+\end{align*}
+Use zero for an empty interior maximum and truncate subtractions
+at zero. After counting $s_y(V)$, a pass through $V$ suffices for
+all the terms. Moving a letter across the cut updates each running
+count in constant time.
+
+\begin{theorem}\label{bound}
+For each orientation,
+\[
+   \{1,\ldots,\scr\}\ \subseteq\ D_\delta\
+        \subseteq\ \{1,\ldots,\scr+1\}.
+\]
+Both possible maxima occur at arbitrarily large scores.
+\end{theorem}
+
+The interval assertion follows immediately. We prove the upper
+bound by cutting a mask at the change of letter in $M$. For the
+lower bound fix a target $k\ge2$. The interior construction realizes
+every $k\le I_\delta$. We then handle $I_\delta<k\le E_\delta$.
+Reversing both words and interchanging $x,y$ and $p,q$ handles
+$E'_\delta$. Reversal of masks preserves all run counts.
+
+\newpage
+\section{Enlarging constant gaps}
+
+An $x$-expansion of $L$ adds copies of $x$ to the gaps in
+\[
+               L=x^{a_0}z_1x^{a_1}\cdots z_s x^{a_s},
+               \qquad z_i\ne x .
+\]
+The letters $z_1,\ldots,z_s$ fix the correspondence of gaps in
+every mask of this expansion. Its \emph{charge} $d$ counts the
+enlarged gaps among $a_0,\ldots,a_{s-1}$. The final gap $a_s$ is
+free. Call the expansion \emph{tight} if this final gap is unchanged.
+We use the gap counts of \cite{M}.
+
+\begin{lemma}\label{pin}
+Let $V=LR$. Suppose $S$ is a tight $x$-expansion of $L$ by $p$
+copies and $\op T$ is a tight $y$-expansion of $\op R$ by $q$
+copies, where arrows indicate reversal. Every mask of $ST$ for
+$M,V$ reads exactly $x^p$ and $L$ by the end of $S$.
+\end{lemma}
+
+\begin{proof}
+If a mask had read fewer than $p$ letters of $M$, it would have
+used only copies of $x$ from that word. All non-$x$ letters in
+$S$ would therefore come from $V$, in order. Through the last
+of them, the native gaps in $L$ are fixed. Their enlargements
+already require all $p$ copies by tightness. This is impossible.
+The reverse argument at the other end requires at least $q$
+letters of $M$ in $T$. The two requirements exhaust $M$, so both
+hold with equality. Lengths fix the cut in $V$ as well.
+\end{proof}
+
+\paragraph{Counting runs of the native word.}
+For a fixed $x$-expansion with $s>0$, the minimum number of runs
+from $L$ is one plus the number of enlarged \emph{internal} gaps
+among $a_1,\ldots,a_{s-1}$. Each such gap separates two consecutive
+$z_i$'s. Conversely, put added copies together in each gap, with
+initial additions first and final additions last. This attains the
+bound. If $s=0$, a single native run suffices, with zero needed
+when $L$ is empty.
+
+\newpage
+\section{Interior witnesses and upper bounds}
+
+\begin{proposition}\label{inner}
+Every $2\le k\le I_\delta$ belongs to $D_\delta$.
+\end{proposition}
+
+\begin{proof}
+Choose an interior cut $V=LR$ contributing at least $k$. Read
+the right side from the right, using $y$ in place of $x$.
+
+For $\delta=0$, choose positive $d,e$ with sum $k$ and
+\[
+             d\le\min(p,s),\qquad e\le\min(q,t).
+\]
+Make tight expansions of charges $d,e$, putting all surplus copies
+in one of the enlarged gaps on each side. Each such gap supplies
+a run of $M$ separated from later charges on that side by its
+following native letter. The innermost charges are separated across
+the cut as well. Grouping additions in each gap attains $d+e$,
+and Lemma~\ref{pin} makes the lower bound valid for every mask.
+
+For $\delta=1$, choose nonnegative $d,e$ with $d+e+1=k$ and
+\[
+             d\le\min(p,s-1),\qquad e\le\min(q,t-1).
+\]
+These choices in both orientations exist by the defining inequality
+for the cut. On the left enlarge $d$ internal gaps and no others,
+putting all $p$ copies there. If $d=0$ put the copies in the first
+gap instead. Do the same on the right with $e,q$. Tightness again
+fixes the cut. The native run counts are at least $d+1,e+1$ and
+at most one run can be shared across the cut. This sharing is
+attainable because the innermost letters on both sides can carry
+native tags. The resulting degree is $k$.
+\end{proof}
+
+\paragraph{Upper bound at an interior cut.}
+Split a mask anywhere between the last $x$ and first $y$ from
+$M$. The corresponding $V=LR$ gives two expansions. Suppose the
+cut is interior. For $\delta=0$ the two charges together with at
+most one run at the cut suffice, since additions in both final gaps
+can be put next to each other. For $\delta=1$ the native counts
+are at most $\min(p+1,s)$ and $\min(q+1,t)$. In both cases the
+degree is at most $I_\delta+1$.
+
+\newpage
+\section{Exterior upper bounds}
+
+Suppose there is an output of degree $n>k\ge2$ in orientation
+$\delta$. We show $k\le\scr$. If a cut of the preceding section is
+interior this has been proved. Otherwise, by reversal if necessary,
+take $s_x(L)=0$.
+
+Then $L$ consists only of $x$'s, so in the output we may put
+the $p$ copies from $M$ first. We thus have the form
+\[
+                          x^p S,
+\]
+where $S$ is a $y$-expansion of all of $V$ by $q$ copies.
+
+\paragraph{When $V$ is inserted.}
+Here the initial $x^p$ belongs to the base. By the native
+count of Section~3,
+\[
+                 n\le\min(q+1,\max(1,s_y(V))).
+\]
+Since $n>k\ge2$, this gives $k\le E_1$.
+
+\paragraph{When $M$ is inserted.}
+Group the added $y$'s in each gap of $V$. If the first gap
+contains additions, they can be placed immediately after $x^p$,
+in the same inserted run. Thus $n\le s_y(V)+1$. If $q\ge k+1$
+we have $k\le E_0$.
+
+Suppose then $q\le k$. Use a mask of $S$ and write $V=AB$ where
+$A$ has been read just before its first added $y$. If $s_x(A)=0$,
+we can put this whole $A$ before $x^p$. The first added $y$ now
+joins the $x^p$ and each of the remaining $q-1$ letters costs at
+most one more. This contradicts $n>k$.
+
+Hence $s_x(A)>0$. After $x^p A$ the remaining output is a
+$y$-expansion of $B$ by $q$ copies. It costs at most
+$\min(q,s_y(B)+1)$ runs of added letters. Consequently
+\[
+        n\le1+\min(q,s_y(B)+1),\quad
+        q\ge k,\quad s_y(B)\ge k-1 .
+\]
+The cut $A,B$ is interior and contributes at least $1+(k-1)=k$.
+This proves the upper bound in Theorem~\ref{bound}.
+
+\newpage
+\section{Forcing the exterior degree}
+
+It remains to realize a target $I_\delta<k\le E_\delta$, $k\ge2$.
+Thus
+\begin{equation}\label{charge}
+     q\ge k+1-\delta,\qquad s_y(V)\ge k+\delta .
+\end{equation}
+
+\begin{lemma}\label{start}
+Suppose $V=x^\delta B$ with $B$ beginning in a non-$y$ letter.
+Let $S$ be a tight $y$-expansion of $B$ by $q$ letters with
+charge $k-\delta$, starting with $y$. If every mask of
+\[
+                        W=x^{p+\delta}S
+\]
+takes the first $y$ from $M$, then $W$ has degree $k$ in
+orientation $\delta$.
+\end{lemma}
+
+\begin{proof}
+The first $y$ fixes the part of $V$ consumed before it at
+$x^\delta$, by lengths. For $\delta=0$, the $k$ enlarged gaps
+force $k$ groups of added $y$'s. The preceding $x^p$ joins the
+first group. For $\delta=1$, the initial native $x$ contributes
+a run separated from the rest by the first $y$. The charge
+$k-1$ of $S$ includes its first gap, so there are $k-2$ enlarged
+internal gaps, forcing $k-1$ more native runs. Both counts are
+attained by grouping the additions as in Section~3.
+\end{proof}
+
+\paragraph{Aligned words.}
+If $V=x^c y^b$ for $c,b\ge0$, then $c\ge k+\delta$. The alternating
+witness of \cite{G} realizes $k$ in either orientation since
+$k\le\min(c,q)$. The two outputs, respectively, are
+\[
+  x^{c-k} x^p y^{q-k}(yx)^k y^b,\qquad
+  x^p (yx)^k x^{c-k}y^b y^{q-k}.
+\]
+In each alternating part $M$ supplies $y$ and $V$ supplies $x$.
+This uses $k$ inserted runs by joining the preceding $x^p y^{q-k}$
+to the first $y$ in the first case, or the following $x^{c-k}y^b$
+to the last $x$ in the second. Each $yx$ in the middle must switch sources.
+For the $k$ consecutive pairs the $y$'s all have the same source,
+since that source can no longer supply an $x$.
+This forces at least $k$ runs of each source.
+
+\newpage
+\section{The doubled letter}
+
+Assume $V$ is outside the aligned case. Its initial run of $x$'s
+has positive length. Otherwise the cut after the first letter
+has $s=1$, $t\ge k+\delta-1$ by \eqref{charge} and contributes
+at least $k$, contradicting $I_\delta<k$. We can therefore write
+\[
+       V=x^{a+\delta} y^b z Z,\qquad z\ne y ,
+\]
+where the two runs are maximal, $a,b\ge0$, and $z\ne x$ if $b=0$.
+
+\paragraph{The easy cases.}
+If $b=0$ or $p<a$, then $B=x^a y^b z Z$ starts with a non-$y$
+letter. Enlarge the first $k-\delta$ gaps before non-$y$ letters
+in $B$, using all $q$ copies of $y$. This is possible by
+\eqref{charge}. In $W=x^{p+\delta}S$, the first $y$ must come
+from $M$. Indeed a native first $y$ requires that the first
+non-$x$ in $V$ be $y$, and that its $a+\delta$ initial $x$'s
+already be consumed. Lemma~\ref{start} gives the target.
+
+\paragraph{The remaining case.}
+Suppose $b>0$ and $p\ge a$. Put $t=s_y(zZ)$ and $u=k-t$.
+Then
+\[
+                         1\le b\le u\le a .
+\]
+The last inequality follows from \eqref{charge}. If $b>u$,
+the cut just after $y^b$ has $s=b$. Its two contributions sum
+to at least $k+\delta$ before subtracting $\delta$, since
+$p\ge a\ge k-t$, $b\ge k-t+1$ and $q+\delta\ge k+1$.
+
+Make a tight $y$-expansion $S$ of $B$ by adding one $y$ before
+each of its first $u$ copies of $x$ and before the first $t-\delta$
+non-$y$ letters of $zZ$. This uses $k-\delta$ copies. Put all
+remaining copies with the $b$th addition, which now has length
+at least two. The output begins
+\[
+                  W=x^{p+\delta}(yx)^{b-1}yy\cdots.
+\]
+If its first $y$ were native, exactly $a$ copies of the initial
+$x$-run of $M$ would still remain at that point. All $b$ initial
+$y$'s of $V$ would be forced, with the $b-1$ intervening $x$'s
+from $M$. At the next $y$, the two available letters would be $x$
+and $z\ne y$. This contradiction proves the claim by
+Lemma~\ref{start} and completes both interval inclusions.
+
+\newpage
+\section{Examples, sharpness and verification}
+
+For $V=000110$, take $M=00011111$ with $\delta=0$, then
+$M=00111$ with $\delta=1$. The constructions of Section~7 give
+the two masks below. Blue marks $M$ and brown marks $V$.
+\begin{center}
+\begin{tikzpicture}[x=7.1mm,y=7.1mm]
+  \foreach \j/\h/\c/\k in {
+1/0/0/ink,
+2/0/0/ink,
+3/0/0/ink,
+4/0/1/ink,
+5/0/0/warm,
+6/0/1/ink,
+7/0/1/ink,
+8/0/0/warm,
+9/0/1/ink,
+10/0/0/warm,
+11/0/1/warm,
+12/0/1/warm,
+13/0/1/ink,
+14/0/0/warm,
+1/-1.4/0/ink,
+2/-1.4/0/ink,
+3/-1.4/0/warm,
+4/-1.4/1/ink,
+5/-1.4/0/warm,
+6/-1.4/1/ink,
+7/-1.4/1/ink,
+8/-1.4/0/warm,
+9/-1.4/1/warm,
+10/-1.4/1/warm,
+11/-1.4/0/warm}{
+    \node[fill=\k!10,draw=\k!65,minimum size=6.1mm,rounded corners=1.2pt,
+          text=\k] at (\j,\h) {\bfseries\c};
+  }
+  \node[anchor=east] at (0.25,0) {\small $k=4$};
+  \node[anchor=east] at (0.25,-1.4) {\small $k=3$};
+\end{tikzpicture}
+\end{center}
+The two scores are $4$ and $3$. Enumeration gives maxima $5$ and
+$3$, respectively.
+
+\paragraph{Sharpness in each orientation.}
+For a third letter $z$ take $V=z^n$ with $n\ge2$.
+Writing $m=p+q$, direct substitution gives
+\[
+  \scr=\min(m+\delta,n-\delta),\qquad
+  \max D_\delta=\min(m+\delta,n+1-\delta).
+\]
+For the score, cut after $\min(n-1,p+\delta)$ letters. For the
+maximum, the tags are determined by the letters. Separate as many
+inserted runs as possible with single base letters, up to either
+the number of inserted letters or one more than the base length.
+The two alternatives in Theorem~\ref{bound} follow by taking
+$n=m$ or $n=m+2$ and letting $m$ grow.
+
+\paragraph{Verification.}
+The Lean~4.19 proof includes both theorems and the sharpness
+formulas. A separate Python program checks the examples, the
+two inclusions and the cut and first-letter constraints. An
+automated assistant prepared this note and its code. The general
+interval and minimum-mask descent questions remain open.
+
+\begin{thebibliography}{9}\small
+\bibitem{H} C. E. Hughes. \emph{Undecidability of Adjacent Equality for
+Insertion, Shuffle, and Crossover Language Operations}.
+\href{https://arxiv.org/abs/2608.27755v2}{arXiv:2608.27755v2} (2026).
+\bibitem{MZH} H. Ma, W. Zhang and C. E. Hughes. \emph{Block-exchange
+descent for insertion: commuting projections and minimum masks}.
+\href{https://arxiv.org/abs/2610.39941v2}{arXiv:2610.39941v2} (2026).
+\bibitem{G} \emph{The first possible gap in singleton insertion spectra}.
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-no-gap}{Companion paper and Lean proofs} (2026).
+\bibitem{M} \emph{Singleton insertion spectra with one exceptional letter}.
+\href{https://github.com/Kazeshima/solved-problems/tree/main/problems/hughes-singleton-marker}{Companion paper and Lean proofs} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,95 @@
+Singleton.Blocks (55 theorem declarations)
+NoGap.Words (17 theorem declarations)
+NoGap.Weave (19 theorem declarations)
+NoGap.Shape (18 theorem declarations)
+NoGap.Probe (9 theorem declarations)
+NoGap.Unary (6 theorem declarations)
+NoGap.Terminal (19 theorem declarations)
+NoGap.Classification (17 theorem declarations)
+NoGap.Mask (31 theorem declarations)
+NoGap.Cost (8 theorem declarations)
+NoGap.Slides (3 theorem declarations)
+NoGap.Apart (13 theorem declarations)
+NoGap.Buffer (3 theorem declarations)
+NoGap.Rigid (8 theorem declarations)
+NoGap.Transfer (6 theorem declarations)
+NoGap.Interval (14 theorem declarations)
+NoGap.Drops (18 theorem declarations)
+NoGap.Upper (9 theorem declarations)
+NoGap.Expansion (26 theorem declarations)
+NoGap.ExpansionBound (9 theorem declarations)
+NoGap.Tails (4 theorem declarations)
+NoGap.Marker (10 theorem declarations)
+NoGap.DualUpper (20 theorem declarations)
+NoGap.DualBound (13 theorem declarations)
+NoGap.DualWitness (4 theorem declarations)
+Marker.Charge (11 theorem declarations)
+Marker.Anchor (9 theorem declarations)
+Marker.Frame (11 theorem declarations)
+Marker.Ends (10 theorem declarations)
+Marker.Side (15 theorem declarations)
+Marker.Join (3 theorem declarations)
+Marker.Masked (6 theorem declarations)
+Marker.Certificate (6 theorem declarations)
+Marker.BaseMask (5 theorem declarations)
+Marker.Free (11 theorem declarations)
+checked Hughes.Gap.Transition.Tight.cap with [propext, Classical.choice, Quot.sound]
+Transition.Tight (9 theorem declarations)
+checked Hughes.Gap.Transition.pin with [propext, Quot.sound, Classical.choice]
+Transition.Pin (16 theorem declarations)
+checked Hughes.Gap.Transition.Tight.make with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.Transition.guarded with [propext, Quot.sound, Classical.choice]
+Transition.Choose (17 theorem declarations)
+checked Hughes.Gap.Transition.guarded_exact with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.Transition.interior with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.Transition.tight_exact with [propext, Quot.sound, Classical.choice]
+Transition.Interior (23 theorem declarations)
+Marker.Witness (3 theorem declarations)
+Marker.BaseCertificate (12 theorem declarations)
+Marker.Obstruction (28 theorem declarations)
+Marker.Select (21 theorem declarations)
+Marker.Place (15 theorem declarations)
+Marker.Maximum (12 theorem declarations)
+Marker.Interval (27 theorem declarations)
+Marker.BaseMaximum (13 theorem declarations)
+Marker.BaseWindow (15 theorem declarations)
+Marker.Edge (14 theorem declarations)
+Marker.Shift (5 theorem declarations)
+Marker.Exterior (21 theorem declarations)
+checked Hughes.Gap.Transition.transition_slots with [propext, Quot.sound]
+checked Hughes.Gap.Transition.inside with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.Transition.first_merged with [propext, Classical.choice, Quot.sound]
+Transition.Bound (26 theorem declarations)
+checked Hughes.Gap.Transition.room_of_degree with [Quot.sound, propext, Classical.choice]
+Transition.Room (9 theorem declarations)
+NoGap.Lower (7 theorem declarations)
+NoGap.Capacity (11 theorem declarations)
+NoGap.Aligned (16 theorem declarations)
+checked Hughes.Gap.Transition.clash with [propext, Quot.sound]
+checked Hughes.Gap.Transition.locked with [propext, Classical.choice, Quot.sound]
+Transition.Lock (10 theorem declarations)
+checked Hughes.Gap.Transition.edge_degree with [Classical.choice, propext, Quot.sound]
+Transition.Pay (13 theorem declarations)
+checked Hughes.Gap.Transition.Tight.double with [Classical.choice, propext, Quot.sound]
+Transition.Double (24 theorem declarations)
+checked Hughes.Gap.Transition.doubled_edge with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.Transition.simple_edge with [propext, Quot.sound, Classical.choice]
+Transition.Edge (17 theorem declarations)
+checked Hughes.Gap.Transition.edge with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.Transition.attainable with [propext, Classical.choice, Quot.sound]
+Transition.Edges (17 theorem declarations)
+checked Hughes.Gap.Transition.highest with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.Transition.le_score with [propext, Quot.sound, Classical.choice]
+checked Hughes.Gap.Transition.envelope with [propext, Classical.choice, Quot.sound]
+Transition.Score (29 theorem declarations)
+checked Hughes.Gap.inserted_two_run with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.either_two_run with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.base_two_run with [Classical.choice, propext, Quot.sound]
+checked Hughes.Gap.Transition.no_gap with [Classical.choice, propext, Quot.sound]
+Transition.Main (9 theorem declarations)
+checked Hughes.Gap.Transition.third_maximum with [propext, Classical.choice, Quot.sound]
+checked Hughes.Gap.Transition.third_score with [propext, Quot.sound, Classical.choice]
+Transition.Sharp (23 theorem declarations)
+Transition (0 theorem declarations)
+All transitive axioms: [propext, Quot.sound, Classical.choice]
+908 theorem declarations passed, including 28 principal claims

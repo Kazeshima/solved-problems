@@ -1,0 +1,10 @@
+name = "hughes_two_run_source"
+version = "0.1.0"
+defaultTargets = ["Transition"]
+
+[[require]]
+name = "hughes_singleton_marker"
+path = "../hughes-singleton-marker"
+
+[[lean_lib]]
+name = "Transition"

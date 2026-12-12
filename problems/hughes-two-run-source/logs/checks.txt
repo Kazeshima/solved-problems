@@ -1,0 +1,5 @@
+Example 3 5 000110 0 00010110101110 4 5
+Example 2 3 000110 1 00010110110 3 3
+Alphabet 01 {'pairs': 9223, 'masks': 11155871, 'outputs': 1301061, 'H': 11794, 'H+1': 6652, 'pinned': 198099, 'aligned': 985, 'double': 443, 'simple': 456}
+Alphabet 012 {'pairs': 8857, 'masks': 4260151, 'outputs': 1383983, 'H': 5297, 'H+1': 12417, 'pinned': 109784, 'aligned': 385, 'simple': 1339, 'double': 242}
+All checks passed.
