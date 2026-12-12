@@ -1,0 +1,872 @@
+\documentclass[11pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.105}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (Rooted Ising responses on graph covers)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/ising-cover-responses/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fC}{\mathcal C}
+\newcommand{\fA}{\mathcal A}
+\newcommand{\fB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\nn}{\succeq 0}
+\newcommand{\LT}{\mathrm{LT}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\del}{\partial}
+\newcommand{\ph}{\varphi}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Rooted Ising responses on graph covers\par}
+\vspace{7pt}
+{\large High fields, pinned phases and the order of the zeros\par}
+\vspace{9pt}
+{\small Solved problems project \quad$\cdot$\quad 12 December 2026}
+\end{center}
+\begin{abstract}
+We study four questions of Watanabe on the ferromagnetic Ising model.
+Every coefficient of the high-field partition quotient is nonnegative
+for an arbitrary double cover. For the rooted magnetization we prove
+coefficientwise comparison if, after deleting the specified base vertex,
+no two vertex-disjoint negative cycles remain. The same condition gives
+all repeated-mark cumulant inequalities and the precise equality case
+in the pinned-phase comparison. We give results for cyclic covers of
+arbitrary order and an exact formula for the first coefficient affected
+by any finite cover. The main formal-series inequalities for double
+covers are verified in Lean.
+\end{abstract}
+
+\section{Four comparisons}
+
+Let $G=(V,E)$ be a finite connected loopless multigraph with edge couplings
+$0<J_e<\infty$. A cover $\pi:H\to G$ has a perfect matching of fibres over
+each labelled edge, with the original coupling on each matched pair.
+Denote by $m$ its number of sheets. At a root $x\in V(H)$ write $a=\pi(x)$.
+For a graph $X$ and complex vertex fields put
+\[
+ Z_X(h)=\sum_{\sigma\in\{\pm1\}^{V(X)}}
+  \exp\left(\sum_{uv=e}J_e\sigma_u\sigma_v+\sum_v h_v\sigma_v\right).
+\]
+In a uniform field $h$ set $s=\tanh h$ and $w=1-s^2=\sech^2 h$. Define
+\[
+ P_X(w)=\frac{Z_X(h\mathbf1)}{\exp(\sum_{e\in E(X)}J_e)(2\cosh h)^{|V(X)|}},
+ \qquad
+ g_{X,x}(w)=\frac{\langle \sigma_x\rangle_{X,h\mathbf1}}{s}
+            =\sum_{k\ge0}q_k(X,x)w^k .
+\]
+The expectations use the weights in $Z_X$. Spin flip makes $P_X$ and
+$P_Xg_{X,x}$ polynomials in $w$, both equal to $1$ at $w=0$.
+We write $f\succeq g$ if every Taylor coefficient of $f-g$ at zero is
+nonnegative, also for several variables.
+Watanabe's Conjecture 12.11 and its weaker form $\LT'$ in \cite{W} ask for
+\[
+ (\LT)\quad g_{H,x}\succeq g_{G,a},
+ \qquad\qquad (\LT')\quad \frac{P_G^m}{P_H}-1\nn .
+\]
+We also consider his Conjectures 12.5 and 12.1 on zero-field cumulants
+and a pinned spin, and Problem 12.14 on the full sequence of zeros.
+These are related to the high-field question because $q_k(X,x)$
+is the $k$th moment of $\cos^2(\theta/2)$ under the rooted measure
+on the activity zeros $e^{\ii\theta}$ \cite[Lemma 12.9]{W}.
+
+\newpage
+
+\caphead{Signings.}
+For two sheets label each fibre $+,-$. Write $\eps_e=1$ for a parallel
+matching and $\eps_e=-1$ for a crossed one. A cycle is negative when the
+product of its signs is $-1$. Parallel edges may form a two-edge cycle.
+A graph is balanced if it has no negative cycle. Relabelling along a
+spanning forest shows this is equivalent to triviality of the cover
+on that graph. Use the conditions
+\begin{align*}
+ \mathrm{I}  &\quad\text{no two negative cycles in $G$ are vertex-disjoint},\\
+ \mathrm{I}_a&\quad\text{no two negative cycles in $G-a$ are vertex-disjoint}.
+\end{align*}
+For example, $\mathrm I_a$ holds at every vertex of any simple base on at
+most six vertices. A pair of triangles joined by a bridge illustrates the difference.
+\begin{center}
+\begin{minipage}{.37\textwidth}
+\setlength{\unitlength}{1pt}
+\begin{picture}(165,61)
+\color{ink}\linethickness{.8pt}
+\put(8,8){\line(1,2){20}}\put(48,8){\line(-1,2){20}}
+\put(112,8){\line(1,2){20}}\put(152,8){\line(-1,2){20}}
+\put(48,8){\line(1,0){64}}
+{\color{accent}\linethickness{1.4pt}
+\put(8,8){\line(1,0){40}}\put(112,8){\line(1,0){40}}
+\put(28,16){\makebox(0,0){$-$}}\put(132,16){\makebox(0,0){$-$}}}
+\put(8,8){\circle*{5}}\put(48,8){\circle*{5}}\put(28,48){\circle*{5}}
+\put(112,8){\circle*{5}}\put(152,8){\circle*{5}}\put(132,48){\circle*{5}}
+\put(40,50){\makebox(0,0){$a$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}{.6\textwidth}
+\small Both triangles are negative, so $\mathrm I$ fails.
+Deleting $a$ leaves only the right triangle, so $\mathrm I_a$ holds.
+The two edges marked $-$ are crossed.
+\end{minipage}
+\end{center}
+
+\begin{theorem}\label{t:main}
+For double covers the following assertions hold.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every signing satisfies $\LT'$. The assertion persists through
+any tower of double covers.
+\item Under $\mathrm I_a$, both lifts of $a$ satisfy $\LT$ and the
+rooted cumulant inequality with arbitrary repetitions, as in
+\cite[Remark 12.7]{W}. If $H$ is connected, their phases at the first
+base zero are at least $\pi$, with equality exactly when $G-a$ is balanced.
+\item Under $\mathrm I$, $1-P_H/P_G^2\nn$. If $H$ is connected, precisely
+$2j-1$ positive zeros of $H$ precede the $j$th positive zero of $G$,
+which is never a zero of $H$.
+\end{enumerate}
+\end{theorem}
+
+Here and below the zeros are those of $Z_X(\ii t\mathbf1)$ on the
+positive real $t$-axis, in increasing order with multiplicity.
+Sections 2--6 prove Theorem~\ref{t:main}. Section 7 treats an $m$-cycle
+on one edge and trivial matchings on the others, including the exact
+zero counts. Section 8 treats covers trivial off one vertex and a
+class with noncommuting permutations. Section 9 gives the first
+discrepancy at any root of any cover.
+
+\caphead{Relation to earlier work.}
+Watanabe proves strict comparison of the first zeros for all connected
+double covers \cite[Theorem 4.7]{W}. Our starting point is his
+two-sheet identity \cite[Theorem 4.2]{W}. We derive a finite expansion
+indexed by edge sets, prove the high-field monotonicity needed for its
+deletion ratios, and regroup its terms at a specified root. The
+zero-field input is the monotonicity theorem of Camia, Jiang and Newman,
+with the corrected proof in \cite{CJN}. The unrestricted questions for
+general covers are left open.
+
+\newpage
+
+\section{A coefficient inequality for one graph}
+
+A vertex of spin $\sigma$ has normalized weight $(1+\sigma s)/2$.
+An edge has weight $1$ on equal spins and $b_e=e^{-2J_e}$ on unequal
+spins. For $F\subseteq E$ keep all vertices and just the edges of $F$.
+Write $W_F(\sigma)$ for the resulting product of weights, $P_F$ for
+its sum and $g_{F,x}$ for the normalized magnetization. An isolated
+vertex contributes a factor $1$ to $P_F$ and has $g_{F,x}=1$.
+
+\begin{theorem}\label{t:single}
+For any $F\subseteq B$ and $0\le b_e\le1$,
+\[
+ g_{B,x}\succeq g_{F,x}\succeq 1,\qquad P_F/P_B\nn.
+\]
+In particular each $q_k(X,x)$ is nondecreasing in every coupling.
+\end{theorem}
+
+\begin{proof}
+The argument uses two independent spin configurations, as in the
+replica method of \cite{CJN}. It works directly with finite edge
+increments. The operator $\mathcal E=2w\del_w$ gives
+\[
+ \mathcal E P_F=P_F\sum_x(1-g_{F,x}),\qquad
+ \mathcal E(P_F/P_B)=(P_F/P_B)\sum_x(g_{B,x}-g_{F,x}).
+ \tag{1}
+\]
+Indeed $\mathcal E(1+\sigma s)=(1+\sigma s)(1-\sigma/s)$.
+If the rooted differences are nonnegative through degree $k$, the
+ratios are too. Compare coefficients in (1) recursively, using constant
+terms $1$ for each ratio and $0$ for the sum on the right.
+
+For two copies $\sigma,\tau$ define
+$d_u=(\sigma_u-\tau_u)/2$ and $p_u=(\sigma_u+\tau_u)/2$.
+For a list $L$, allowing repetitions, put
+\[
+ T_F(L;v)=\sum_{\sigma,\tau}W_F(\sigma)W_F(\tau)\,p_v\prod_{u\in L}d_u .
+\]
+Add one edge $e=uv$ of parameter $b$ to $F$, obtaining $B$.
+Subtract the two magnetizations over a common denominator and average
+the expression with the one interchanging the copies. This gives
+\[
+ g_{B,x}-g_{F,x}
+  =(1-b)\frac{T_F((x,u);v)+T_F((x,v);u)}{s P_F P_B}.
+ \tag{2}
+\]
+In fact the edge factor is $(1+b+(1-b)\sigma_u\sigma_v)/2$,
+and its difference between copies is $(1-b)(d_u p_v+p_u d_v)$.
+More explicitly, if $K_e$ is the edge factor, the numerator over
+$sP_F P_B$ is the sum with weight $W_F(\sigma)W_F(\tau)$ of
+$d_x(K_e(\sigma)-K_e(\tau))$. This gives exactly the two terms in (2).
+
+We prove the theorem simultaneously for all edge sets, one degree at
+a time. Degree zero holds by the all-plus configuration. Suppose the
+assertion through degree $k$ is known. In particular (1) is available
+through this degree.
+
+\newpage
+
+We claim that whenever $L\ne\varnothing$ and $C\subseteq F\cap B$,
+\[
+ \frac{T_C(L;v)}{sP_F P_B}
+ \quad\text{is nonnegative through degree }k+1.
+ \tag{3}
+\]
+If a listed vertex touches an edge of $C$, remove that edge, say $ij$.
+On the support of the marks at least one of $d_i,d_j$ is nonzero.
+The product of its two edge weights is then
+\[
+ b_{ij}+\alpha_{ij}d_i^2d_j^2+\beta_{ij}d_i d_j,\qquad
+ \alpha_e=\frac{(1-b_e)^2}{2},\qquad \beta_e=\frac{1-b_e^2}{2}. \tag{4}
+\]
+If both sites disagree the product is $1$ or $b_{ij}^2$ according to
+the sign of $d_i d_j$. Otherwise it is $b_{ij}$. Thus the removal
+produces a nonnegative linear combination of the same expressions on
+a smaller edge set, with possibly longer lists.
+
+When every listed vertex is isolated, the term vanishes if $v$ is
+listed or any site has odd multiplicity. In the remaining case let
+$r\ge1$ count distinct listed vertices. At each one the two
+disagreement assignments together contribute $w/2$. Calling the
+remaining edge set $C'$ gives the expression
+\[
+ (w/2)^r\,\frac{P_{C'}}{P_F}\frac{P_{C'}}{P_B}\,g_{C',v}.
+\]
+The factor $w^r$ reduces (3) to the induction hypothesis. Formula (2)
+now proves the next comparison for one edge. Telescoping and starting
+at the empty graph prove the rooted bounds. Equation (1) completes
+the induction. Finally a decrease from $b$ to $b'\le b$ amounts to
+adding a parallel edge with parameter $b'/b$ if $b>0$. No change is
+needed for $b=0$.
+\end{proof}
+
+\section{An expansion for two sheets}
+Write the spins over $v$ as $\sigma_v,\tau_v$ and reuse $d_v,p_v$.
+For an edge $e=uv$ split its pair of weights as
+\[
+ B_e + U_e^{\eps_e},\qquad U_e^\delta
+ =\alpha_e d_u^2d_v^2+\delta\beta_e d_ud_v . \tag{5}
+\]
+Equation (4) shows $B_e=b_e$ whenever either endpoint disagrees.
+If neither disagrees, $U_e^\delta=0$ and both signings have the
+same pair of weights. Thus $B_e$ is independent of the signing.
+An equivalent way to check (5)
+is to list the pair weights when both sites disagree.
+\[
+\begin{array}{c|cc}
+     & d_ud_v=+1 & d_ud_v=-1\\ \hline
+ \eps_e=+1 & 1 & b_e^2\\
+ \eps_e=-1 & b_e^2 & 1
+\end{array}
+\]
+The term $\alpha_e$ is unchanged and only the term $\beta_e d_ud_v$
+changes sign. This is the reason for keeping both types of marks.
+
+\newpage
+
+\caphead{Active edge sets.}
+Fix an edge set $F$. For $D\subseteq F$ let $V_D$ be its endpoint set,
+and put $J_D=\{e\in F:e\text{ misses }V_D\}$ and
+$\del_F D=F\setminus(D\cup J_D)$. The components of $D$ are the
+nonempty connected edge sets in its component decomposition.
+Define for each such component $C$
+\[
+ l(C)=
+   2\!\!\sum_{\substack{B\subseteq C,\ \deg_B(v)\ {\rm even}\ \forall v\\
+                       \prod_{e\in B}\eps_e=-1}}
+          \prod_{e\in B}\beta_e\prod_{e\in C\setminus B}\alpha_e .
+\]
+When all couplings are positive and finite, $l(C)>0$ exactly when
+$C$ contains a negative cycle. Indeed an even edge set decomposes into
+cycles. Define the nonnegative monomial
+\[
+ c_F(D)=(w/2)^{|V_D|}\prod_{e\in\del_F D} b_e
+                              \prod_{C\ {\rm component\ of}\ D} l(C).
+ \tag{6}
+\]
+Write $P^*_F,g^*_{F,x}$ for the lifted graph over $F$ with the given
+signs. Recall that $x$ is above $a$. Let $r_F(D)=c_F(D)P^*_{J_D}/P^*_F$,
+so $r_F(\varnothing)=1$. Set
+$h_F(D)=\ind_{a\notin V_D}g^*_{J_D,x}$.
+
+\begin{lemma}\label{l:decomp}
+The following are exact identities.
+\begin{align}
+  P_F^2 &= \sum_{D\subseteq F} c_F(D) P^*_{J_D}, \tag{7}\\
+  P_F^2 g_{F,a} &= \sum_{D\subseteq F} c_F(D) P^*_{J_D} h_F(D).
+  \tag{8}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Expand the all-positive edge product by choosing the active part
+$U_e^+$ or the background $B_e$. On each active component $C$ write
+$\prod_C U_e^+$ as $\prod_C U_e^{\eps_e}$ plus the difference.
+The difference for an active component $C$ is explicitly
+\[
+  \sum_{B\subseteq C}
+  \left(1-\prod_{e\in B}\eps_e\right)
+  \prod_{uv=e\in B}\!\beta_e d_ud_v
+  \prod_{uv=e\in C\setminus B}\!\alpha_e d_u^2d_v^2 .
+\]
+Select the difference on a collection of components with union $D$.
+The remaining active edges can be any subset of $J_D$.
+Summing those choices restores the signed edge factors on $J_D$.
+The edges of $\del_F D$ must be background and give $b_e$, since
+every vertex of $V_D$ must disagree for a nonzero difference.
+
+In the difference on $C$, choose the $\beta$ term of (5) on $B$ and
+the $\alpha$ term elsewhere. Its coefficient contains the factor
+$1-\prod_{e\in B}\eps_e$. Summing the isolated spin pairs over
+$V_D$ kills odd powers of $d_v$ and gives $w/2$ for every positive
+even power. This proves (7). Insert $p_a/s$ throughout for (8).
+It vanishes on a marked site. Otherwise the deck involution identifies
+its expectation with $g^*_{J_D,x}$.
+\end{proof}
+
+\newpage
+
+\section{Nonnegative coefficients and the root}
+
+Theorem~\ref{t:single} on the lift gives $r_F(D)\nn$.
+By (7), $P_F^2/P_F^*-1=\sum_{D\ne\varnothing} r_F(D)\nn$,
+proving $\LT'$ on all double covers. For two successive covers
+$Y\to X\to G$ of orders $n,m$, use
+\[
+ \frac{P_G^{mn}}{P_Y}
+       =\left(\frac{P_G^m}{P_X}\right)^n\frac{P_X^n}{P_Y}.
+\]
+Subtracting (8) from (7) multiplied by $g_{F,a}$ yields
+\[
+ g^*_{F,x}-g_{F,a}
+    =\sum_{\varnothing\ne D\subseteq F}
+             r_F(D)\bigl(g_{F,a}-h_F(D)\bigr). \tag{9}
+\]
+Under $\mathrm I$, if $c_F(D)\ne0$ for nonempty $D$, the restriction
+to $J_D$ is balanced. Thus $h_F(D)$ is zero or $g_{J_D,a}$.
+In particular each summand in (9) is nonnegative coefficientwise.
+Multiplying (9) and the quotient formula by $Q=P_F^*/P_F^2$
+also gives
+\[
+ 1-Q\nn,\qquad Q(g^*_{F,x}-g_{F,a})\nn. \tag{10}
+\]
+Indeed $Qr_F(D)=c_F(D)(P_{J_D}/P_F)^2$ for each contributing term.
+We will use both bounds in Section 7.
+
+\caphead{Why the root may be deleted.}
+We now assume only $\mathrm I_a$. From (8) on any restriction $J$
+and nonnegativity of its terms,
+\[
+ g^*_{J,x}\preceq
+ g_{J,a}\sum_{T\subseteq J}r_J(T).
+\]
+Apply this to $J_D$ in the subtracted part of (9).
+Since $D,T$ are separated, $r_F(D)r_{J_D}(T)=r_F(D\cup T)$.
+The deletion ratios telescope. The two boundary edge sets in (6)
+partition the boundary of the union, even if an edge of $F$ joins
+a site of $D$ to one of $T$. Such an edge was already counted at $D$.
+The resulting subtracted sum is
+\[
+ \sum_{\substack{\varnothing\ne D\subseteq F\\ a\notin V_D}}
+ \sum_{T\subseteq J_D} r_F(D\cup T)g_{J_D,a}.
+\]
+Given $L=D\cup T$, a choice of $D$ is precisely a nonempty union of
+components avoiding $a$, and $T=L\setminus D$ is forced. Thus
+\[
+ g^*_{F,x}-g_{F,a}\succeq
+ \sum_{\varnothing\ne L\subseteq F}r_F(L)
+ \left[g_{F,a}-\sum_{\substack{\varnothing\ne D\text{ union of components of }L\\
+                                   a\notin V_D}} g_{J_D,a}\right]. \tag{11}
+\]
+For $r_F(L)\ne0$ each component contains a negative cycle. At most
+one component can avoid $a$, by $\mathrm I_a$. Thus the inner sum
+has at most one term and Theorem~\ref{t:single} applies again.
+This proves $\LT$ under the local hypothesis.
+\newpage
+
+\section{Zero field and repeated marks}
+
+Use the original partition function $Z$ and put
+\[
+ M_{X,v}(y)=-\del_{y_v}\log Z_X(\ii y)=-\ii\langle \sigma_v\rangle_{X,\ii y}.
+\]
+For a cover, fields $y$ on the base are pulled back to every sheet.
+The assertion $M_{H,x}(\pi^* y)\succeq M_{G,a}(y)$ is equivalent to
+\begin{multline}
+ (-1)^{k-1}\kappa_H\left(\sigma_x,S_{b_2},\ldots,S_{b_{2k}}\right)
+ \ \ge\
+ (-1)^{k-1}\kappa_G\left(\sigma_a,\sigma_{b_2},\ldots,\sigma_{b_{2k}}\right),
+ \tag{12}\\[-4pt]
+ S_b=\sum_{\pi(v)=b}\sigma_v,\qquad k\ge1 .
+\end{multline}
+Here $\kappa$ is the joint cumulant at zero field. Indeed these are
+exactly the derivatives indexed by the list of $2k-1$ further marks.
+Even orders vanish. Multilinearity at distinct marks gives the sum
+of absolute cumulants in \cite[Conjecture 12.5]{W}.
+For instance the coefficient of $y_b^2y_c$ for $b\ne c$ on the cover is
+$-\kappa_H(\sigma_x,S_b,S_b,S_c)/2$. The same factorial appears on
+both sides of the comparison.
+
+For any induced subgraph $Y$ of $X$, Camia, Jiang and Newman's
+Theorem 1 \cite{CJN} gives, coefficient by coefficient,
+\[
+ M_{X,v}\succeq M_{Y,v}\nn,\qquad Z_Y(\ii y)/Z_X(\ii y)\nn .
+ \tag{13}
+\]
+Interpret a deleted root's response as zero. For the ratio, every
+nonconstant coefficient of $\log Z_Y-\log Z_X$ is nonnegative by
+the same derivative inequalities. Exponentiate, retaining the positive
+constant. The proof applies also to edge deletion and to pulled-back
+variables. In particular no simple-root or convergence hypothesis is
+needed for (13).
+
+\caphead{Using the same expansion.}
+In (7)--(11) replace $P$ by the unnormalized $Z(\ii y)$ and $g$ by
+$M(y)$. On a marked pair the fields cancel. An unmarked site is
+retained, and both marked spins are removed from the residual graph.
+Accordingly $J_D$ now denotes the induced graph off $V_D$. Replace
+$c_F(D)$ by the field-independent number
+\[
+  2^{|V_D|}\prod_{C}l(C)\!
+      \prod_{e\in\del_F D} b_e
+      \exp\left(2\sum_{e\in F\setminus J_D}J_e\right). \tag{14}
+\]
+This follows directly by undoing the normalization in (5).
+These factors still multiply for successive disjoint choices.
+Inequalities (13) therefore justify every comparison in (11)
+and prove (12) under $\mathrm I_a$. The two bounds (10) likewise
+hold in this convention under $\mathrm I$.
+
+\newpage
+
+\section{A pinned spin and all zero levels}
+
+Write $F_X(t)=Z_X(\ii t\mathbf1)$. For a nonempty set $B$ of vertices,
+let $A_{X,B}(t)$ be the partial sum with the spins on $B$ fixed to $+1$.
+For a connected graph with positive couplings it never vanishes on the
+real axis. Write $\Psi_{X,B}$ for its continuous argument starting at
+zero and $\psi_{X,v}$ for a single pin. These functions are strictly
+increasing. By \cite[Lemma 2.27]{W},
+\[
+ F_X(t)=2|A_{X,\{v\}}(t)|\cos\psi_{X,v}(t),\qquad
+ I_{X,v}(t)=2\,\operatorname{Im} A_{X,\{v\}}(t)
+          =2|A_{X,\{v\}}(t)|\sin\psi_{X,v}(t).
+\]
+In particular the positive zeros $t_{X,j}$ of $F_X$ are simple and
+$\psi_{X,v}(t_{X,j})=(j-1/2)\pi$. Put $t_G=t_{G,1}$.
+The product $F_XM_{X,v}$ on the diagonal extends across the zeros
+as $I_{X,v}$. This also defines $I$ for disconnected subgraphs.
+
+\caphead{The local condition.}
+Use (8) in the unnormalized convention at $t=t_G$.
+For every contributing nonempty $D$ avoiding $a$, the graph
+$J_D-a$ is balanced by $\mathrm I_a$. Applying (8) once more on $J_D$
+leaves only the empty term, since every nonempty contribution would
+need a negative cycle avoiding $a$. Hence
+\[
+ I_{H,x}(t_G)=-
+ \sum_{\substack{\varnothing\ne D\subseteq E\\a\notin V_D}}
+ c_E(D)\,F_{J_D}(t_G) I_{J_D,a}(t_G), \tag{15}
+\]
+with (14) for the costs. Each residual component has first zero
+strictly after $t_G$ by \cite[Lemma 2.20 and Theorem 2.10]{W}. Indeed one can delete an edge incident to $V_D$ first, then all remaining
+incident edges. Thus both functions on the right of (15) are strictly
+positive. If $G-a$ contains a negative cycle, using its edges for
+$D$ gives a strictly negative left side, so $\psi_{H,x}(t_G)>\pi$.
+If $G-a$ is balanced, (8) gives $I_{H,x}=F_G I_{G,a}$ for every
+$t$. Its first positive zero is $t_G$, giving equality.
+
+\caphead{The global condition.}
+Under $\mathrm I$, (7) expresses $F_G^2-F_H$ as a sum of squares
+$F_{J_D}^2$ with nonnegative coefficients (14). If $H$ is connected,
+a negative cycle extended to a connected spanning edge set gives a
+strictly positive constant summand. In particular for every real $t$,
+\[
+ F_G(t)^2-F_H(t)=\sum_{D\ne\varnothing}c_E(D) F_{J_D}(t)^2>0,
+\]
+where the empty graph has partition function $1$. Consequently $F_H$
+is negative at every zero of $F_G$.
+
+\newpage
+
+To count these zeros, increase all couplings continuously by the same
+amount $L\ge0$. Both graphs remain connected, their zeros stay simple,
+and no zero of the cover meets a zero of the base. Thus the number of
+positive cover zeros below $t_{G,j}$ is constant. Indeed locally the
+implicit function theorem continues all zeros in a compact interval,
+and the function stays bounded away from zero on the remaining compact
+set. No zero can cross $0$ either.
+
+On a connected $X$, divide $F_X$ by $\exp(\sum_e(J_e+L))$.
+Only the two constant configurations survive as $L\to\infty$.
+The resulting functions and their first derivatives converge uniformly
+on compact real intervals to $2\cos(|V(X)|t)$ and its derivative.
+The limiting zeros are simple, so each fixed positive zero converges
+to the corresponding one. For $n=|V|$, exactly $2j-1$ positive zeros
+of $\cos(2nt)$ lie below $(j-1/2)\pi/n$. This proves the last assertion
+of Theorem~\ref{t:main}.
+
+\section{An arbitrary number of sheets on one edge}
+
+Choose $e=uv$ and relabel so all other matchings are trivial. On $e$
+use one cycle of length $m\ge2$ and call the lift $H_m$. A permutation
+with several cycles is handled component by component.
+
+\begin{theorem}\label{t:seam}
+Every such $H_m$ satisfies $\LT$ and (12) at every root. When it
+is connected, the numbers of its positive zeros strictly below and
+at or below $t_{G,j}$ are, respectively,
+\[
+ m(j-1)+\lfloor m/2\rfloor,\qquad
+ m(j-1)+\lceil m/2\rceil . \tag{16}
+\]
+In particular $\psi_{H_m,x}(t_G)>\pi$ if $m\ge3$.
+\end{theorem}
+
+\begin{proof}
+In $G-e$ let $A_{\sigma,\tau}$ be the partition sum with spins at
+$u,v$ fixed to $\sigma,\tau$. Let $K_{\tau,\sigma'}=\exp(J_e\tau\sigma')$
+and $T=AK$. For arbitrary base fields, cyclic gluing gives
+$Z_{H_m}=\tr(T^m)$ and $Z_G=\tr T$. With $R=\det T/Z_G^2$ we have
+\[
+ \frac{Z_{H_m}}{Z_G^m}
+  =\prod_{j=1}^{\lfloor m/2\rfloor}(1-\alpha_j R),\qquad
+ \alpha_j=4\cos^2\frac{(2j-1)\pi}{2m}. \tag{17}
+\]
+Indeed the normalized traces satisfy $L_m=L_{m-1}-R L_{m-2}$,
+$L_0=2$, $L_1=1$. At $R=1/\alpha_j$ the two normalized eigenvalues
+are $\exp(\pm\ii\theta)/(2\cos\theta)$ with
+$\theta=(2j-1)\pi/(2m)$, and their $m$th powers cancel.
+The degree bound and constant term finish the factorization.
+
+\newpage
+
+In particular $Z_{H_2}/Z_G^2=Q=1-2R$. Here all negative cycles use
+$e$, so (10) holds. Let $f$ denote either $g$ or $M$ and put
+$\Delta_m=f_{H_m,x}-f_{G,a}$. Use the differential operator
+$\mathcal D=s^{-1}\del_{h_a}$ followed by uniform specialization in
+the first case, and $\mathcal D=-\del_{y_a}$ in the second.
+The cyclic symmetry gives
+$\mathcal D\log(Z_{H_m}/Z_G^m)=m\Delta_m$.
+In particular $-\mathcal D R=Q\Delta_2$, whence
+\[
+ \Delta_m=\frac{1}{m}\sum_{j=1}^{\lfloor m/2\rfloor}
+               \frac{\alpha_j\,Q\Delta_2}{1-\alpha_j R}. \tag{18}
+\]
+By (10), both $R$ and $Q\Delta_2$ have nonnegative coefficients.
+At high field $R(0)=0$ in the variable $w$. At zero field $T$ has
+strictly positive entries, so $(\tr T)^2-4\det T>0$ and $R(0)<1/4$.
+Every reciprocal in (18) therefore has nonnegative coefficients,
+as seen by separating its constant term and using the geometric series.
+This proves both comparisons, including repeated marks.
+
+For (16) suppose $H_m$ connected. Then $e$ lies on a cycle and $H_2$
+is connected too. On the imaginary diagonal,
+$2\det T=F_G^2-F_{H_2}>0$ by Section 6. Clearing denominators
+in (17) shows that $F_{H_m}$ vanishes at a base zero exactly when
+$m$ is odd. In that case the common zero is simple and persists
+as the couplings vary. No additional zero can cross it, by simplicity.
+The same strong-coupling argument as before reduces both counts to
+those of $\cos(mnt)$ at $(j-1/2)\pi/n$, giving (16).
+For $m=3$ the first base zero is the second cover zero, and for $m\ge4$
+it comes after at least two cover zeros. The phase assertion follows.
+\end{proof}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(404,97)
+\footnotesize
+\color{accent}
+\multiput(110,6)(120,0){3}{\line(0,1){70}}
+\put(110,86){\makebox(0,0){$t_{G,1}$}}\put(230,86){\makebox(0,0){$t_{G,2}$}}
+\put(350,86){\makebox(0,0){$t_{G,3}$}}
+\color{ink}
+\linethickness{.4pt}
+\multiput(50,14)(0,25){3}{\line(1,0){353}}
+\put(0,64){\makebox(0,0)[l]{$m=2$}}
+\put(0,39){\makebox(0,0)[l]{$m=3$}}
+\put(0,14){\makebox(0,0)[l]{$m=4$}}
+\multiput(80,64)(60,0){6}{\circle*{5}}
+\multiput(70,39)(40,0){9}{\circle*{5}}
+\multiput(65,14)(30,0){12}{\circle*{5}}
+\end{picture}
+
+\small The cover zeros at strong coupling. Their order relative to the
+base zeros persists for every positive finite choice of couplings.
+\end{center}
+
+\caphead{Consequence for Problem 12.14.}
+Write $N_X(t)$ for the number of positive zeros up to $t$.
+For the covers in Theorem~\ref{t:seam},
+$N_{H_m}(t)\ge mN_G(t)-\lfloor m/2\rfloor$.
+The bound also applies under $\mathrm I$ for $m=2$, by Theorem~\ref{t:main}.
+Both imply $N_H(t)\ge N_G(t)$ for all $t>0$. This last inequality
+is preserved by composition. The rooted inequalities $\LT$ and (12)
+also compose, for (12) by the substitution of pulled-back variables.
+
+\newpage
+
+\section{Two extensions beyond cyclic permutations}
+
+\begin{proposition}\label{p:fibre}
+If a connected $m$-cover, $m\ge2$, is trivial above $G-v$, then
+\[
+ m(j-1)+1\ \le\ N_H(t_{G,j}^-)\ \le\ N_H(t_{G,j})\ \le\ mj-1 .
+ \tag{19}
+\]
+In particular Problem 12.14 has a positive answer in this class.
+\end{proposition}
+
+\begin{proof}
+For any nonempty pin set $B$ and $z\notin B$ in a connected graph $X$,
+the ratio of the two partial sums with $B$ fixed positive and $z$
+fixed negative or positive, in that order, has modulus strictly less
+than $1$. Indeed the affine polynomial in the activity at $z$ with
+these coefficients cannot vanish at modulus at least $1$, by the
+strict multivariate Lee--Yang theorem with the pins fixed positive
+\cite[Section 2]{W}. Equivalently, flip all spins and set the pin
+activities to zero in its closed-disc version.
+Adding the two sums now gives
+$|\Psi_{X,B}-\Psi_{X,B\cup\{z\}}|<\pi/2$, since $1$ plus the ratio
+stays in the open right half-plane and starts positive.
+For the full fibre $S$ over $v$, pinning gives
+$A_{H,S}=A_{G,\{v\}}^m$ by triviality off $v$. Hence for $x\in S$
+\[
+ |\psi_{H,x}(t)-m\psi_{G,v}(t)|<(m-1)\pi/2 .
+\]
+At $t_{G,j}$ compare with the half-integer multiples of $\pi$.
+This proves (19).
+\end{proof}
+
+\begin{proposition}\label{p:leaf}
+Suppose (12) holds for a cover of a core at all roots and all lists.
+Attach any number of new leaves, each joined to one core vertex by
+one or two edges. Arbitrary permutations on these edges preserve
+(12) for lists in which each new leaf occurs at most once.
+\end{proposition}
+
+\begin{proof}
+Sum out each lifted leaf. With incident couplings $J,K$ (allow $K=0$)
+its factor is $2\cosh(h+J\sigma+K\tau)$ for two spins of one fibre,
+possibly identical. At $h=0$ this adds a ferromagnetic interaction,
+since $\cosh(J+K)\ge\cosh(J-K)$. The logarithmic derivative is
+$A\sigma+B\tau$, where $A\pm B=\tanh(J\pm K)$, so $A,B\ge0$.
+Only the constant and linear terms in each leaf field matter.
+A fibre sum therefore becomes $(A+B)S_v$, and a root leaf becomes
+a nonnegative linear combination with total weight $A+B$.
+On the base the induced interaction is constant. On the cover first
+remove the added interactions by \cite[Theorem 1]{CJN}, then apply
+(12) on the core, using multilinearity. This proves the claim.
+\end{proof}
+
+\newpage
+
+\section{The first coefficient changed by any cover}
+
+We now allow arbitrary monodromy and any number of sheets.
+At a root $x$ over $a$, say that a connected edge set $D$ incident
+to $a$ \emph{admits a section} if one can choose one lift over every
+vertex of $V_D$, choosing $x$ over $a$, so every edge in $D$ joins
+the chosen lifts. This is equivalent to consistency of propagation
+from $x$ along paths. Let $d$ be the minimum $|V_D|$ over edge sets
+with no such section, or $\infty$ if there are none. A section on
+the entire connected base is a one-sheet component. Thus $d$ is
+finite exactly when the component of $x$ has more than one sheet.
+
+\begin{theorem}\label{t:first}
+Write $b_v=\prod_{e\ni v}e^{-2J_e}$ and $\tau_e=e^{4J_e}-1$.
+Then $q_k(H,x)=q_k(G,a)$ for $k<d$. For finite $d$,
+\[
+ 4^d\bigl(q_d(H,x)-q_d(G,a)\bigr)=
+ 2\!\!\sum_{\substack{D\ {\rm connected},\ a\in V_D,\ |V_D|=d\\
+                         D\ {\rm has\ no\ section\ at}\ x}}
+ \ \prod_{v\in V_D} b_v \prod_{e\in D}\tau_e\ >0 . \tag{20}
+\]
+\end{theorem}
+
+\begin{proof}
+Use a minus-spin variable $z_v=e^{-2h_v}$. The partition function
+relative to the all-plus configuration is
+\[
+ \Xi_X(z)=\sum_{S\subseteq V(X)}\prod_{v\in S}b_vz_v
+                 \prod_{e\ {\rm internal\ to}\ S}(1+\tau_e).
+\]
+Equivalently, writing $f(v_i,v_j)$ for the pair weights below, the
+connected graph formula is
+\[
+ \log\Xi_X=\sum_{r\ge1}\frac{1}{r!}
+       \sum_{v_1,\ldots,v_r}\prod_i b_{v_i} z_{v_i}
+       \sum_{\Gamma\ {\rm connected\ on}\ [r]}
+       \prod_{ij\in E(\Gamma)} f(v_i,v_j).
+\]
+Here the outer vertex sum is over ordered tuples $(v_1,\ldots,v_r)$,
+$r\ge1$, and the index graphs are simple.
+For equal labels use $-1$. For unequal labels use
+$\prod_{e:v_i v_j}(1+\tau_e)-1$, expanded as a sum over nonempty
+subsets of the parallel edges. To see the logarithm formula, exponentiate:
+splitting a graph into its connected components gives all index graphs.
+Their sum is the product over pairs of one plus the pair weight. It
+annihilates repeated labels and gives exactly the displayed polynomial
+on distinct labels after division by $r!$.
+
+Apply $z_a\del_{z_a}$ on the base, or $z_x\del_{z_x}$ on the lift, and
+then set all variables to $z$. By symmetry this fixes the first label
+and replaces $r!$ by $(r-1)!$. In the lift, projecting a contributing
+diagram gives a base diagram of the same weight.
+
+\newpage
+
+Here an index pair of distinct lifted vertices in the same fibre cannot
+carry a bond, since the base has no loops. A chosen subset of parallel
+bonds projects injectively by the matching property. Conversely a
+base diagram with first lift fixed has at most one lift. Propagate
+the chosen lifts along the connected index graph, imposing
+equality on a hard-core pair and the given matching on every selected
+edge.
+
+Collapse repeated vertex labels in the base diagram and keep the
+union of all selected ordinary edges. A section on this smaller graph
+would lift the diagram, by assigning the same lift to repeated labels.
+Thus any failed lift has at least $d$ distinct labels. When $r=d$
+they are all different, and failure is precisely the lack of a
+section on the selected edge set. All its factors are then positive.
+The $(d-1)!$ orders of the other vertices cancel the factorial.
+
+The magnetization is $1-2z_x\del_{z_x}\log\Xi_X$ before specialization.
+Thus the coefficient of $z^d$ in the lift minus base magnetization is
+the right side of (20), with all earlier coefficients zero. Finally
+$s=(1-z)/(1+z)=1+O(z)$ and $w=4z/(1+z)^2=4z+O(z^2)$, proving (20).
+\end{proof}
+
+\caphead{Finding the order.}
+It is enough to minimize over a simple cycle and a simple path from
+$a$ meeting it only at its endpoint, allowing a path of length zero.
+Transport $x$ along this path. Traversal of the cycle must move the
+resulting lift. Indeed, in a set without a section, choose a spanning
+tree, propagate from $a$, and select one remaining edge on which
+the assignments conflict. Its fundamental cycle and the tree path
+to that cycle already witness the failure. In particular every cover
+of a graph of girth $g$ satisfies $\LT$ through order $g$.
+
+\caphead{A small example.}
+Take an edge $au$ and two parallel edges $uv$, all with $e^{-2J_e}=1/2$.
+Cross exactly one of the parallel edges in a double cover. The first
+discrepancy is at order two over $u,v$ and order three over $a$.
+The two lifts of $a$ are shown at the ends of the following rearranged
+picture of the cover. The middle four vertices form a four-cycle.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(250,64)
+\color{ink}\small
+\linethickness{.8pt}
+\put(10,32){\line(1,0){68}}\put(166,32){\line(1,0){68}}
+\put(78,32){\line(2,1){44}}\put(166,32){\line(-2,-1){44}}
+{\color{accent}\linethickness{1.2pt}
+\put(78,32){\line(2,-1){44}}\put(166,32){\line(-2,1){44}}}
+\put(10,32){\circle*{5}}\put(234,32){\circle*{5}}
+\put(78,32){\circle*{5}}\put(166,32){\circle*{5}}
+\put(122,54){\circle*{5}}\put(122,10){\circle*{5}}
+\put(10,43){\makebox(0,0){$a_1$}}\put(234,43){\makebox(0,0){$a_2$}}
+\put(72,43){\makebox(0,0){$u_1$}}\put(172,43){\makebox(0,0){$u_2$}}
+\put(136,56){\makebox(0,0){$v_1$}}\put(108,8){\makebox(0,0){$v_2$}}
+\end{picture}
+\end{center}
+For a root over $a$ all three edges are necessary, so (20) gives
+\[
+ q_3(H,x)-q_3(G,a)
+ =\frac{2}{4^3}\left(\frac12\cdot\frac18\cdot\frac14\right)3^3
+ =\frac{27}{2048}.
+\]
+Thus even on one connected cover the first distinguishing moment need
+not be the same throughout the graph. Theorem~\ref{t:first} gives the
+sign at this first order only. It imposes no sign condition at later
+orders outside the classes treated above.
+
+\newpage
+
+\section{Verification and scope}
+
+The \href{\base/tree/main/problems/ising-cover-responses}{electronic
+supplement} contains Lean 4.19 sources, rebuild instructions and
+independent tests. Its formal model uses finite vertex types, finite
+sets of edge labels, arbitrary endpoints and real parameters
+$0\le b_e\le1$. In the formal definitions $Z$ is the normalized $P$
+of this paper. The variable is $w$, with $s$ given by the binomial
+series for $\sqrt{1-w}$.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \src{Ising/Bounds.lean}{\texttt{Bounds}} and
+\src{Ising/Couplings.lean}{\texttt{Couplings}} prove
+Theorem~\ref{t:single}. They do not use a zero-location theorem.
+\item \src{Ising/Ratio.lean}{\texttt{Ratio}},
+\src{Ising/Pin.lean}{\texttt{Pin}} and
+\src{Ising/Root.lean}{\texttt{Root}} prove the double-cover expansion
+and (11). The formal $\mathrm I_a$ says that of any two vertex-disjoint
+edge sets avoiding $a$, at least one admits a switching to all positive
+signs. The equivalence with the cycle condition is the spanning-forest
+argument on page 2.
+\item \src{Ising/Tower.lean}{\texttt{Tower}} proves composition for
+$\LT'$. The files \src{Ising/Normalized.lean}{\texttt{Normalized}}
+and \src{Ising/Transfer.lean}{\texttt{Transfer}} verify (10) at high
+field and positivity of each formal-series term in (18).
+\end{itemize}
+
+Sections 5--9, including the transfer-matrix identity and its application
+to cyclic lifts, use the written proofs. The Lean audit covers 340 theorem
+declarations. A second kernel replay checks 476 declarations in 23 modules.
+The numerical checks use exact rational arithmetic. For instance
+\src{tests/spins.py}{\texttt{spins.py}} compares (20) with cut sums
+at 7,584 roots in 848 covers. Separate scripts test the polynomial
+identities, cumulants and root counts. These checks serve as examples.
+
+\begin{thebibliography}{9}
+\bibitem{W}
+Yusuke Watanabe, \emph{A Covering Conjecture for the First Lee--Yang
+Zero of the Ferromagnetic Ising Model},
+\href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1},
+1 December 2026. See especially Sections 2, 4 and 12.
+\bibitem{CJN}
+Federico Camia, Jianping Jiang and Charles M. Newman,
+\emph{Erratum to: Monotonicity of Ursell functions in the Ising model},
+\href{https://arxiv.org/abs/2611.09151v1}{arXiv:2611.09151v1},
+6 November 2026, Theorem~1 and Remark~1.
+\end{thebibliography}
+
+\noindent\small
+Prepared with OpenAI Codex for the Solved problems collection.
+No claim of priority or independent peer review is intended.
+\end{document}

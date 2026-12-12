@@ -1,0 +1,40 @@
+Ising.Data.q_mono.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] {F B : Finset A} (G : Data V A)
+  (h : F ⊆ B) (x : V) (k : ℕ) : G.q F x k ≤ G.q B x k
+Ising.Data.q_couplings.{u_1, u_2} {V : Type u_1} {A : Type u_2} (G H : Data V A) [Fintype V] [DecidableEq V]
+  (h : G.Stronger H) (F : Finset A) (x : V) (k : ℕ) : G.q F x k ≤ H.q F x k
+Ising.Data.q_nonneg.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] (G : Data V A) (F : Finset A)
+  (x : V) (k : ℕ) : 0 ≤ G.q F x k
+Ising.Data.ratio_nonneg.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] {F B : Finset A}
+  (G : Data V A) (h : F ⊆ B) (k : ℕ) : 0 ≤ (atN k) (G.ratio F B)
+Ising.Data.mass.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] (G : Data V A) [DecidableEq A]
+  (t : A → Bool) (F : Finset A) :
+  G.Z F ^ 2 =
+    (G.lift t).Z (Data.both F) + ∑ D ∈ F.powerset.erase ∅, G.cost t F D * (G.lift t).Z (Data.both (G.contact.far F D))
+Ising.Data.LT'_difference.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A]
+  (G : Data V A) (t : A → Bool) (F : Finset A) (k : ℕ) : Good k (G.Z F ^ 2 * ((G.lift t).Z (Data.both F))⁻¹ - 1)
+Ising.Tower.LT'.{u_1, u_2} {p q : S} {m : ℕ} (h : Tower p q m) (k : ℕ) : Good k (p ^ m * q⁻¹ - 1)
+Ising.Data.response_expansion.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A]
+  (G : Data V A) (t : A → Bool) (F : Finset A) (x : V) (i : Bool) :
+  (G.lift t).g (Data.both F) (x, i) - G.g F x =
+    ∑ D ∈ F.powerset.erase ∅, G.defectRatio t F D * (G.g F x - G.remaining t F D x i)
+Ising.Data.LT.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A] (G : Data V A)
+  (t : A → Bool) (F : Finset A) (x : V) (i : Bool) (h : G.Intersecting t F) (k : ℕ) :
+  G.q F x k ≤ (G.lift t).q (Data.both F) (x, i) k
+Ising.Data.LocalIntersection.{u_1, u_2} {V : Type u_1} {A : Type u_2} (G : Data V A) (t : A → Bool) (F : Finset A)
+  (x : V) : Prop
+Ising.Data.LT_local.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A] (G : Data V A)
+  (t : A → Bool) (F : Finset A) (x : V) (i : Bool) (h : G.LocalIntersection t F x) (k : ℕ) :
+  G.q F x k ≤ (G.lift t).q (Data.both F) (x, i) k
+Ising.Data.loss_good.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A] (G : Data V A)
+  (t : A → Bool) (F : Finset A) (h : G.Intersecting t F) (k : ℕ) : Good k (1 - G.relative t F)
+Ising.Data.scaled_response.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A]
+  (G : Data V A) (t : A → Bool) (F : Finset A) (x : V) (i : Bool) (h : G.Intersecting t F) (k : ℕ) :
+  Good k (G.relative t F * ((G.lift t).g (Data.both F) (x, i) - G.g F x))
+Ising.Data.transfer_term.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq A]
+  (G : Data V A) (t : A → Bool) (F : Finset A) (x : V) (i : Bool) (h : G.Intersecting t F) (a b : ℝ) (ha : 0 ≤ a)
+  (hb : 0 ≤ b) (k : ℕ) :
+  Good k (c b * (G.relative t F * ((G.lift t).g (Data.both F) (x, i) - G.g F x)) * (1 - c a * (1 - G.relative t F))⁻¹)
+'Ising.Data.q_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Tower.LT'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Data.LT_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 340 theorems in Ising. Axioms used: [propext, Quot.sound, Classical.choice]

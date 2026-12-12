@@ -1,0 +1,25 @@
+Ising.Series: 48 declarations rechecked
+Ising.Components: 70 declarations rechecked
+Ising.Model: 65 declarations rechecked
+Ising.Replicas: 31 declarations rechecked
+Ising.Edges: 10 declarations rechecked
+Ising.Bounds: 28 declarations rechecked
+Ising.Lift: 35 declarations rechecked
+Ising.Marked: 36 declarations rechecked
+Ising.Decomposition: 18 declarations rechecked
+Ising.Average: 12 declarations rechecked
+Ising.Ratio: 13 declarations rechecked
+Ising.Switch: 19 declarations rechecked
+Ising.Balanced: 1 declarations rechecked
+Ising.Pin: 7 declarations rechecked
+Ising.Regroup: 10 declarations rechecked
+Ising.Product: 6 declarations rechecked
+Ising.Local: 9 declarations rechecked
+Ising.Root: 10 declarations rechecked
+Ising.Tower: 15 declarations rechecked
+Ising.Normalized: 7 declarations rechecked
+Ising.Transfer: 5 declarations rechecked
+Ising.Couplings: 21 declarations rechecked
+Ising: 0 declarations rechecked
+Kernel replay succeeded for 476 declarations across 23 project modules.
+Compiler-generated staging helpers outside the logic: 87.
