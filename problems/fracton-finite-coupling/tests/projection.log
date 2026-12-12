@@ -1,0 +1,9 @@
+2 by 2. Terms 2, paired blocks 1, 3 free, 3 spectators. All 8 residual states checked. Grades [0, 1, 1, 2].
+2 by 3. Terms 6, paired blocks 2, 4 free, 4 spectators. All 16 residual states checked. Grades [0, 1, 2, 3].
+2 by 4. Terms 12, paired blocks 3, 5 free, 5 spectators. All 32 residual states checked. Grades [0, 1, 3, 4].
+2 by 5. Terms 20, paired blocks 4, 6 free, 6 spectators. All 64 residual states checked. Grades [0, 1, 4, 5].
+3 by 2. Terms 6, paired blocks 2, 5 free, 3 spectators. All 32 residual states checked. Grades [0, 1, 2, 3].
+4 by 2. Terms 12, paired blocks 3, 6 free, 4 spectators. All 64 residual states checked. Grades [0, 1, 3, 4].
+5 by 2. Terms 20, paired blocks 4, 7 free, 5 spectators. All 128 residual states checked. Grades [0, 1, 4, 5].
+3 by 3. Terms 18, paired blocks 4, 7 free, 3 spectators. All 128 residual states checked. Grades [0, 1, 2, 3].
+4 by 3. Terms 36, paired blocks 6, 8 free, 4 spectators. All 256 residual states checked. Grades [0, 1, 3, 4].

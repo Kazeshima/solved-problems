@@ -1,0 +1,12 @@
+2 by 4. Target (4, 0, 1, '0+') has order 7 and index one on both paths.
+Verified the quadratic trial and 16 linear-path pieces, depth at most 2.
+Selected dimension 512, 46 representative blocks, maximum order 54.
+Certified 414 knot matrices, 230 Bernstein matrices and 9 determinant cross-checks.
+Exact coverage up to 40000, analytic threshold 8224.
+Full ground multiplicity 128 for every nonzero real g.
+2 by 5. Target (5, 0, 1, '0+') has order 16 and index one on both paths.
+Verified the quadratic trial and 45 linear-path pieces, depth at most 9.
+Selected dimension 4096, 40 representative blocks, maximum order 504.
+Certified 520 knot matrices, 200 Bernstein matrices and 13 determinant cross-checks.
+Exact coverage up to 40000, analytic threshold 31300.
+Full ground multiplicity 256 for every nonzero real g.

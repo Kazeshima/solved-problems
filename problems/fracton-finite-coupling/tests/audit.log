@@ -1,0 +1,131 @@
+FiniteCoupling.LocalDerivative.positive {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  [FiniteDimensional ℂ V] {q : FiniteCoupling.Op V} (s : FiniteCoupling.LocalDerivative q) (x : V) (hne : x ≠ 0) :
+  0 < FiniteCoupling.form (FiniteCoupling.ham q) x
+FiniteCoupling.doublets {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q : FiniteCoupling.Op V} (h : q * q = 0) {E : ℝ} (he : E ≠ 0) :
+  Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) E) =
+    2 * Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) E ⊓ LinearMap.ker q)
+FiniteCoupling.Symmetry.quartet {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {W : Type} [AddCommGroup W] [_root_.Module ℂ W] [FiniteDimensional ℂ W] {q D : FiniteCoupling.Op V}
+  (s : FiniteCoupling.Symmetry q D) {p : V →ₗ[ℂ] W} {t : ℝ} (h : FiniteCoupling.Window (FiniteCoupling.ham q) t p)
+  (hpos : ∀ (x : V), x ≠ 0 → 0 < FiniteCoupling.form (FiniteCoupling.ham q) x) (hneg : ∀ (x : V), D x = -x → p x = 0)
+  {z : V} (hn : z ≠ 0) (hd : D z = 0) (hz : FiniteCoupling.form (FiniteCoupling.ham q) z ≤ t * ‖z‖ ^ 2) :
+  ∃ E, 0 < E ∧ E ≤ t ∧ FiniteCoupling.Ground q E 4
+FiniteCoupling.Clifford.rigid_scalar {V I : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  (F : FiniteCoupling.Clifford V I) {T : FiniteCoupling.Op V} (ht : F.Rigid T) : ∃ t, T = ↑t • 1
+FiniteCoupling.Momentum.contract {V W I J : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
+  {F : FiniteCoupling.Clifford W (FiniteCoupling.Free I J)} {w : I → J → ℝ} {E : W →ₗ[ℂ] V} {q : FiniteCoupling.Op V}
+  (h : FiniteCoupling.Momentum F w E q) (u : ∀ (x : W), (LinearMap.adjoint E) (E x) = x) (a : I) (b : J) :
+  h.contraction a b = (2 * ↑(w a b)) • (F.f (FiniteCoupling.left a) * F.f (FiniteCoupling.right b))
+FiniteCoupling.Edges.extract {V W I J : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
+  {F : FiniteCoupling.Clifford W (FiniteCoupling.Free I J)} {w : I → J → ℝ} {E : W →ₗ[ℂ] V} {q : FiniteCoupling.Op V}
+  (h : FiniteCoupling.Edges F w E q) [Fintype I] [Fintype J] :
+  ∃ t, FiniteCoupling.cut E (FiniteCoupling.ham q) = ↑t • 1 + F.interaction w
+FiniteCoupling.weight_cut {n m : ℕ} {S : Type} [Fintype S] (hn : 0 < n) (hm : 0 < m) (σ : S → Fin m) (hs : S → 2 ≤ n) :
+  FiniteCoupling.Cut (FiniteCoupling.weight n σ) (FiniteCoupling.gapSize n m)
+FiniteCoupling.Split.count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] {W : Type}
+  [AddCommGroup W] [_root_.Module ℂ W] [FiniteDimensional ℂ W] {q D : FiniteCoupling.Op V} (s : FiniteCoupling.Split q)
+  (sym : FiniteCoupling.Symmetry q D) {p : V →ₗ[ℂ] W} (hw : Module.finrank ℂ W ≤ 4)
+  (hneg : ∀ (x : V), D x = -x → p x = 0) (hcut : s.a ^ 2 < s.w * (s.g * s.β - s.m))
+  (hmin : ∀ (x : V), p x = 0 → (s.m + s.w) * ‖s.P x‖ ^ 2 ≤ FiniteCoupling.form s.A (s.P x)) {z : V} (hn : z ≠ 0)
+  (hd : D z = 0) (hz : s.P z = z) (htrial : FiniteCoupling.form s.A z = s.m * ‖z‖ ^ 2) :
+  ∃ E, 0 < E ∧ E ≤ s.h + s.m ∧ FiniteCoupling.Ground q E 4
+FiniteCoupling.strong {V W I J : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [Fintype I] [Fintype J] [DecidableEq I]
+  [DecidableEq J] {F : FiniteCoupling.Clifford W (FiniteCoupling.Free I J)} {w : I → J → ℝ} {E : W →ₗ[ℂ] V}
+  {q q₀ D : FiniteCoupling.Op V} {h g β a δ : ℝ} [Nonempty J] (s : FiniteCoupling.Symmetry q D)
+  (fr : FiniteCoupling.FreePart q q₀ E h g β a) (O : FiniteCoupling.Occupations F) (d : FiniteCoupling.Graded O E s)
+  (r : FiniteCoupling.Edges F w E q₀) (cp : FiniteCoupling.Cut w δ) (hg : 0 < g) (hh : 0 < h) (hb : 0 < β) (hd : 0 < δ)
+  (hcut : a ^ 2 < δ * (g * β - a)) : ∃ e₀, 0 < e₀ ∧ e₀ ≤ h + a ∧ FiniteCoupling.Ground q e₀ 4
+FiniteCoupling.active_four {V W : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {n m : ℕ} {S : Type} [Fintype S]
+  [DecidableEq S] {u q₀ D : FiniteCoupling.Op V} {E : W →ₗ[ℂ] V} {g : ℝ} {σ : S → Fin m} (hn : 0 < n) (hm : 0 < m)
+  (hs : S → 2 ≤ n) (hg : FiniteCoupling.limitG n m < |g|) (L : FiniteCoupling.Fourier n σ g u q₀ D E) :
+  ∃ e,
+    0 < e ∧
+      e ≤ FiniteCoupling.freeMin n m |g| + 8 * FiniteCoupling.volume n m ∧
+        FiniteCoupling.Ground (FiniteCoupling.total u q₀ |g|) e 4
+FiniteCoupling.wide {V W H : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [FiniteDimensional ℂ H] {n m : ℕ} {u q₀ D : FiniteCoupling.Op V} {E : W →ₗ[ℂ] V} {Q : FiniteCoupling.Op H} {g : ℝ}
+  (hn : 2 ≤ n) (hm : 0 < m) (hg : FiniteCoupling.limitG n m < |g|) (L : FiniteCoupling.Fourier n id g u q₀ D E)
+  (t : FiniteCoupling.Spectators Q (FiniteCoupling.total u q₀ |g|) (n + 1)) :
+  ∃ e, 0 < e ∧ FiniteCoupling.Ground Q e (4 * 2 ^ (n + 1))
+FiniteCoupling.two {V W H : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [FiniteDimensional ℂ H] {m : ℕ} {u q₀ D : FiniteCoupling.Op V} {E : W →ₗ[ℂ] V} {Q : FiniteCoupling.Op H} {g : ℝ}
+  (hm : 0 < m) (hg : FiniteCoupling.limitG 1 m < |g|) (L : FiniteCoupling.Fourier 1 Empty.elim g u q₀ D E)
+  (t : FiniteCoupling.Spectators Q (FiniteCoupling.total u q₀ |g|) (m + 2)) :
+  ∃ e, 0 < e ∧ FiniteCoupling.Ground Q e (2 ^ (m + 1 + 3))
+FiniteCoupling.Kramers.divisible {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q : FiniteCoupling.Op V} (s : FiniteCoupling.Kramers q) (hn : q * q = 0) {e : ℝ} (he : 0 < e) :
+  4 ∣ Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) e)
+FiniteCoupling.Exchange.divisible {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q P C : FiniteCoupling.Op V} (s : FiniteCoupling.Exchange q P C) (hn : q * q = 0) {e : ℝ} (he : e ≠ 0) :
+  4 ∣ Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) e)
+FiniteCoupling.Halves.count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q P R C : FiniteCoupling.Op V} (s : FiniteCoupling.Halves q P R C) {E : ℝ} (he : E ≠ 0) :
+  Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) E) =
+    4 *
+      Module.finrank ℂ ↥(FiniteCoupling.Level (FiniteCoupling.ham q) E ⊓ FiniteCoupling.kept P ⊓ FiniteCoupling.kept R)
+FiniteCoupling.IndexOne.count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q P R C : FiniteCoupling.Op V} {t : ℝ} (a : FiniteCoupling.IndexOne q P R t) (s : FiniteCoupling.Halves q P R C)
+  (d : FiniteCoupling.LocalDerivative q) : ∃ E, 0 < E ∧ E ≤ t ∧ FiniteCoupling.Ground q E 4
+FiniteCoupling.RotatedTest.count {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {q D : FiniteCoupling.Op V} {t : ℝ} (a : FiniteCoupling.RotatedTest q D t) (s : FiniteCoupling.Symmetry q D)
+  (r : FiniteCoupling.Reflected q D) (d : FiniteCoupling.LocalDerivative q) :
+  ∃ e, 0 < e ∧ e ≤ t ∧ FiniteCoupling.Ground q e 4
+FiniteCoupling.Certificate.rounded {ι : Type} [Fintype ι] [DecidableEq ι] {A B Z e : ι → ι → ℝ}
+  (D P : (ι → ℝ) →ₗ[ℝ] ι → ℝ) (hs : ∀ (i j : ι), e i j = e j i) (h : ∀ (i j : ι), 0 ≤ e i j ∧ e i j < 1)
+  (lower :
+    ∀ (x : ι → ℝ),
+      FiniteCoupling.Certificate.quad A (D x) =
+        FiniteCoupling.Certificate.quad B x + FiniteCoupling.Certificate.quad (FiniteCoupling.Certificate.error e) x)
+  (change : ∀ (x : ι → ℝ), FiniteCoupling.Certificate.quad B (P x) = FiniteCoupling.Certificate.quad Z x)
+  (certificate : FiniteCoupling.Certificate.Check Z) :
+  FiniteCoupling.Certificate.Pos (FiniteCoupling.Certificate.quad A)
+FiniteCoupling.Certificate.bernstein {V : Type} [AddCommGroup V] [_root_.Module ℝ V] [FiniteDimensional ℝ V] {A : V → ℝ}
+  (hA : A 0 = 0) (X : V →ₗ[ℝ] V) (a b c d e : V → ℝ) {g : ℝ} (hg : 0 < g) (ht : 6 * g ≤ 1)
+  (hp : ∀ (x : V), A (X x) = a x + b x * g + c x * g ^ 2 + d x * g ^ 3 + e x * g ^ 4)
+  (h₀ : FiniteCoupling.Certificate.Pos fun x => 15552 * a x)
+  (h₁ : FiniteCoupling.Certificate.Pos fun x => 15552 * a x + 648 * b x)
+  (h₂ : FiniteCoupling.Certificate.Pos fun x => 15552 * a x + 1296 * b x + 72 * c x)
+  (h₃ : FiniteCoupling.Certificate.Pos fun x => 15552 * a x + 1944 * b x + 216 * c x + 18 * d x)
+  (h₄ : FiniteCoupling.Certificate.Pos fun x => 15552 * a x + 2592 * b x + 432 * c x + 72 * d x + 12 * e x) :
+  FiniteCoupling.Certificate.Pos A
+FiniteCoupling.Certificate.subinterval {p q r u v a b d g : ℝ} (hd : 0 < d) (hab : a < b) (hl : a ≤ d * g)
+  (hr : d * g ≤ b) (h₀ : 0 < FiniteCoupling.Certificate.first p q r u v a d)
+  (h₁ : 0 < FiniteCoupling.Certificate.next p q r u v a b d)
+  (h₂ : 0 < FiniteCoupling.Certificate.middle p q r u v a b d)
+  (h₃ : 0 < FiniteCoupling.Certificate.next p q r u v b a d) (h₄ : 0 < FiniteCoupling.Certificate.first p q r u v b d) :
+  0 < p + q * g + r * g ^ 2 + u * g ^ 3 + v * g ^ 4
+FiniteCoupling.Certificate.bisect {V : Type} {L R : V → ℝ}
+  (hl : FiniteCoupling.Certificate.NegativePath (fun x => 2 * L x) fun x => L x + R x)
+  (hr : FiniteCoupling.Certificate.NegativePath (fun x => L x + R x) fun x => 2 * R x) :
+  FiniteCoupling.Certificate.NegativePath L R
+FiniteCoupling.limits :
+  FiniteCoupling.limitG 1 3 = 8224 ∧
+    FiniteCoupling.limitG 1 4 = 31300 ∧ FiniteCoupling.limitG 3 1 = 8224 ∧ FiniteCoupling.limitG 4 1 = 31300
+FiniteCoupling.finite_width {V W H : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [FiniteDimensional ℂ H] {m : ℕ} {u q₀ D P R C : FiniteCoupling.Op V} {E : W →ₗ[ℂ] V} {Q : FiniteCoupling.Op H} {g : ℝ}
+  (hm : m = 3 ∨ m = 4) (hg : g ≠ 0) (L : FiniteCoupling.Fourier 1 Empty.elim g u q₀ D E)
+  (h : FiniteCoupling.Spectators Q (FiniteCoupling.total u q₀ |g|) (m + 2))
+  (d : FiniteCoupling.LocalDerivative (FiniteCoupling.total u q₀ |g|))
+  (s : FiniteCoupling.Halves (FiniteCoupling.total u q₀ |g|) P R C)
+  (check : 0 < |g| → |g| ≤ 40000 → ∃ t, Nonempty (FiniteCoupling.IndexOne (FiniteCoupling.total u q₀ |g|) P R t)) :
+  ∃ e, 0 < e ∧ FiniteCoupling.Ground Q e (2 ^ (m + 1 + 3))
+FiniteCoupling.finite_height {V W H : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [FiniteDimensional ℂ H] {n : ℕ} {u q₀ D D' : FiniteCoupling.Op V} {E : W →ₗ[ℂ] V} {Q : FiniteCoupling.Op H} {g : ℝ}
+  (hn : n = 3 ∨ n = 4) (hg : g ≠ 0) (L : FiniteCoupling.Fourier n id g u q₀ D E)
+  (h : FiniteCoupling.Spectators Q (FiniteCoupling.total u q₀ |g|) (n + 1))
+  (d : FiniteCoupling.LocalDerivative (FiniteCoupling.total u q₀ |g|))
+  (s : FiniteCoupling.Symmetry (FiniteCoupling.total u q₀ |g|) D')
+  (r : FiniteCoupling.Reflected (FiniteCoupling.total u q₀ |g|) D')
+  (check : 0 < |g| → |g| ≤ 40000 → ∃ t, Nonempty (FiniteCoupling.RotatedTest (FiniteCoupling.total u q₀ |g|) D' t)) :
+  ∃ e, 0 < e ∧ FiniteCoupling.Ground Q e (4 * 2 ^ (n + 1))
+Audited 502 theorem entries across 40 FiniteCoupling modules.
+Axioms used: [propext, Quot.sound, Classical.choice]

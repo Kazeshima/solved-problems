@@ -1,0 +1,1104 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\pdfinfo{/Title (Finite-coupling multiplicities on supersymmetric fracton lattices)
+ /Author (Automated contribution to solved-problems)
+ /Subject (A polynomial threshold in every box and exact finite strips)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Finite-coupling multiplicities\hfill\color{teal}MATHEMATICAL PHYSICS}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{17.2}{20.4}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ac}[2]{\{#1,#2\}}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ev}[1]{\langle #1\rangle}
+\renewcommand{\arraystretch}{1.1}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Finite-coupling multiplicities on\\supersymmetric fracton lattices\par}
+\vspace{4pt}
+{\sffamily\color{teal}A polynomial threshold in every box and exact finite strips\par}
+\vspace{7pt}
+\lead{Abstract.}
+Katsura and Nakayama proposed an exact ground-state count for a
+fermionic lattice model at nonzero coupling. We prove it in every
+periodic rectangle above an explicit threshold, and on six strips
+at every nonzero real coupling. Projecting the cubic contribution
+onto the lowest band of the free Hamiltonian gives a weighted
+bipartite occupation interaction. Its gap, a local norm bound and
+a charge argument isolate a quartet. For strips, integer certificates cover
+the entire interval down to the singular limit at zero.
+\thinrule
+\sub{Results}
+Write \(X=L_x\ge2,\ Y=L_y\ge2\), \(N=XY\), \(M=\max(X,Y)\).
+We count the entire ground space of the periodic square-lattice
+model defined by Eq.~(3.1) of~[1], with no parity restriction. Denote
+its dimension by \(G(g)\). The prediction on p.~7 of~[1] is
+\[
+  G_*(X,Y)=
+  \begin{cases}
+  4\,2^X & X>2,\\
+  2^{Y+3} & X=2.
+  \end{cases}
+  \eqtag{1}
+\]
+\lead{Theorem 1.}
+For all such rectangles,
+\[
+ |g|>\frac{N^2}{2}+\frac{N^3 M^3}{4}
+ \quad\Longrightarrow\quad G(g)=G_*(X,Y).
+ \eqtag{2}
+\]
+\lead{Theorem 2.}
+For \(X=2\) and \(Y=2,3,4,5\), equality holds for every
+\(g\in\R\setminus\{0\}\). The four multiplicities are \(32,64,128,256\).
+The latter two sizes are singled out in~[1]. For \(Y=2\) and
+\(X=4,5\), equality also holds at every nonzero real coupling,
+with multiplicities \(64,128\).
+
+\lead{Theorem 3.}
+At each fixed size, any failure of the conjecture forces a positive
+algebraic coupling at or below the threshold in~(2) with
+\(G(g)>G_*(X,Y)\). Except possibly when \(X\equiv1\pmod4\) and
+\(Y\) is odd, every level at \(g\ne0\) has multiplicity divisible
+by \(G_*(X,Y)\).
+
+The conjecture for all sizes and all finite nonzero \(g\) remains open.
+The growth of the threshold precludes a fixed-coupling thermodynamic
+conclusion from Theorem~1.
+\newpage
+\sect{1}{The finite system}
+
+Let \(i=(x,y)\) run over \(\Z/X\Z\times\Z/Y\Z\). Each site has
+two complex fermions \(c_i,d_i\). All modes obey the canonical
+anticommutation relations (CAR)
+\[
+ \ac{f_i}{f_j}=0,\qquad \ac{f_i}{f_j\ad}=\delta_{ij}\1 ,
+\]
+where the label here includes the species. In the full Fock
+representation put \(h_i=d_i-d_{i+\hat y}\) and
+\[
+ Q=gu+q_0,\qquad u=\sum_i c_i,\qquad
+ q_0=-\sum_i c_i c_{i+\hat x}h_i,\qquad H=\ac{Q}{Q\ad}.
+ \eqtag{3}
+\]
+We use the supercharge convention of~[1]. All directed summands
+are retained when a side has length two. An occupation vector is
+the ordered product of its occupied creation operators applied to
+the vacuum. Clearing or setting an allowed bit has the sign
+\((-1)^p\), where \(p\) counts the earlier occupied modes.
+The unitary \(d\mapsto-d\) sends \(Q(g)\) to \(-Q(-g)\), so in
+the proof take \(g>0\).
+
+\sub{Positive energy and the doublets}
+Since \(Q\) is an odd polynomial in annihilators, \(Q^2=0\).
+For \(g\ne0\) the local contraction of~[1, Eq.~(3.4)] proves
+strict positivity. Indeed \(\ac{Q}{c_i\ad}=g\1+K\), where \(K\)
+is quadratic in annihilators. It is nilpotent by particle number,
+and commutes with \(Q\). Thus \(s=c_i\ad(g\1+K)^{-1}\) satisfies
+\(Qs+sQ=\1\). A zero-energy vector would be killed by \(Q\) and
+\(Q\ad\), and taking the expectation of the identity rules this out.
+
+Both \(Q\) and \(Q\ad\) preserve each energy space \(V_e\).
+On \(V_e\) define the bottom space \(B_e=V_e\cap\ker Q\).
+For \(e>0\), \(Q\) maps \(V_e\) onto \(B_e\) because
+\(QQ\ad x=ex\) on \(B_e\). Hence
+\[
+ V_e=B_e\oplus Q\ad B_e,\qquad \dim V_e=2\dim B_e .
+ \eqtag{4}
+\]
+Orthogonality uses \((\im Q\ad)^\perp=\ker Q\). If a unitary change
+of modes leaves \(s_0\) modes absent from \(Q\), order these modes
+last. Each of their \(2^{s_0}\) occupation strings then carries the
+same active Hamiltonian. This accounts for a factor \(2^{s_0}\)
+at every energy. We call the absent modes spectators.
+\newpage
+\sect{2}{Fourier modes and spectators}
+
+Use \(\omega=\exp(2\pi i/X)\), \(\zeta=\exp(2\pi i/Y)\). On the
+right-hand side only, the mode labels in
+\[
+ c_{x,y}=N^{-1/2}\sum_{p,r}\omega^{px}\zeta^{ry}c_{p,r}
+\]
+are momenta. Use the same convention for \(d\). Both transforms
+are unitary by the geometric-sum identity. We obtain
+\(u=\sqrt N\,c_{0,0}\) and
+\[
+ \sqrt N\,q_0=\sum_{(p,r)<(q,s)}
+ (\omega^p-\omega^q)(1-\zeta^{-r-s})
+ c_{p,r} c_{q,s}d_{-p-q,-r-s}.
+ \eqtag{5}
+\]
+The order of the \(c\) labels is lexicographic. Indeed, summing over
+the base site imposes zero total momentum. The two orders in the
+horizontal bond have opposite fermionic signs. They give the
+difference of powers of \(\omega\) in~(5).
+
+\lead{Lemma 4.}
+The subspace of absent annihilation modes has dimension
+\[
+ s_0=\begin{cases}
+ X & X>2,\\
+ Y+1 & X=2.
+ \end{cases}
+\]
+For \(X>2\) it consists of all \(d_{p,0}\). For \(X=2\) it also
+contains the \(Y-1\) nonconstant modes \(d_{0,r}\), \(r\ne0\).
+
+\lead{Proof.}
+Only \(d_{k,t}\) with \(t\ne0\) can occur. For \(k\ne0\) take
+horizontal momenta \(0,-k\) in~(5). For \(k=0\) take \(1,-1\),
+which are distinct precisely when \(X>2\). Choose transverse momenta
+summing to \(-t\). If \(X=2\), distinct horizontal momenta always
+sum to \(1\), excluding \(k=0\). Every \(c_{p,r}\) occurs since one
+can choose \(q\ne p\) and \(s\ne-r\).
+
+To exclude cancellations in a change of basis, contract the cubic
+polynomial with a creation mode. Modes that occur have nonzero
+contractions by the independence of the ordered quadratic monomials.
+Different momenta give different total momenta in the output.
+Contractions in the two species yield \(cc\) and \(cd\), respectively.
+Thus the nonzero contractions are linearly independent. The linear
+term uses just \(c_{0,0}\), already present.\qed
+
+We now work on the active space with the spectators deleted.
+Lemma~4 counts absence from the supercharge under a linear change
+of annihilation modes. Additional degeneracy of the energy levels
+requires a separate argument.
+\newpage
+\sect{3}{When symmetry forces four}
+
+On a real orthonormal basis of the active modes let \(C\) be
+particle--hole conjugation with \(c\mapsto c\ad\), \(d\mapsto-d\ad\).
+It can be taken linear or antilinear. Send the vacuum to the completely
+filled state and extend by transforming each creation operator.
+This is isometric since it maps the occupation basis to its signed
+complement. The cubic sign from reversing three factors cancels the
+sign on \(d\), so \(CQC^{-1}=Q\ad\). The coefficients in the chosen
+basis are real. Hence \(C\) preserves the energy spaces.
+
+On \(B_e\) the operator \(J=QC\) is invertible, since \(C\) maps
+the bottoms onto the tops and \(Q\) gives an isomorphism back.
+In particular \(J^2=e C^2\) there. The issue for a factor of four
+is whether \(\dim B_e\) must be even. In general \(C\) can exchange
+the two members of a single doublet. For example, on one mode the
+relations hold for \(Q=c,\ C=c+c\ad,\ H=\1\), with just two states.
+We therefore check independence in the actual lattice model.
+
+\lead{Even \(X>2\).}
+Put \(D=N_c-N_d\), using active occupations. Then \(Q\) lowers
+\(D\) by one, \(H\) preserves it, and \(C\) takes charge \(j\) to
+\(X-j\). Thus \(J\) exchanges bottom charges \(j\) and \(X-1-j\).
+For even \(X\) these integral charges have no fixed point.
+
+\lead{\(X\equiv3\pmod4\).}
+Use antilinear \(C\). With \(d_*=X(Y-1)\) active \(d\) modes and
+\(n=X+2d_*\) active modes in all, complementing twice gives
+\[
+ C^2=(-1)^{n(n-1)/2+d_*}\1=(-1)^{X(X-1)/2}\1 .
+\]
+Indeed the first exponent counts the reversal of all modes and
+the signs on \(d\), as computed on the vacuum. The square commutes
+with every creation operator. Thus \(J^2=-e\1\).
+Writing \(Jv=A\bar v\) yields \(|\det A|^2=(-e)^{\dim B_e}\),
+which forces even dimension even in the middle charge.
+
+\lead{\(X=2\).}
+Section~12 uses \(m=N_b-N_f\) for the horizontally odd \(c,d\)
+modes with the uniform \(f\) removed. The active counts are \(Y\)
+and \(Y-1\). This charge commutes with \(Q\), and \(J\) exchanges
+\(m\) and \(1-m\), which are always distinct. Hence the same
+divisibility follows from~(4).
+\newpage
+\sect{4}{Reflection and the free band}
+
+\lead{\(X\equiv1\pmod4\), \(Y\) even, \(X>2\).}
+Use linear \(C\). There is a horizontal reflection \(R\) given by
+\[
+ c_{x,y}\longmapsto c_{-x,y},\qquad
+ d_{x,y}\longmapsto-d_{-x-1,y}.
+\]
+It fixes the vacuum, squares to the identity and commutes with
+\(Q\), as the minus sign cancels the reversal of the oriented bond.
+It preserves the active modes. On the active one-particle space the
+determinant is
+\[
+ (-1)^{(X-1)(2Y-1)/2+X(Y-1)}=-1.
+\]
+Indeed both permutations of \(x\) have \((X-1)/2\) transpositions,
+with \(Y\) copies for \(c\) and \(Y-1\) for \(d\). There is the
+extra minus sign on every active \(d\). Hence \(RC=-CR\), first
+on the vacuum by the determinant and then on every occupation vector,
+since the two induced transformations of the generators agree.
+Thus \(J\) exchanges the two reflection eigenspaces on \(B_e\).
+
+This proves the divisibility part of Theorem~3. For \(X\equiv1\)
+modulo four and odd \(Y\) the self-paired bottom charge remains
+possible. The argument for Theorem~1 works in that case as well.
+
+\sub{Diagonalizing the part linear in \(g\)}
+On the active space expand
+\[
+ H=Ng^2\1+gB_0+A,\quad A=\ac{q_0}{q_0\ad},\quad
+ B_0=\ac{u\ad}{q_0}+\ac{u}{q_0\ad}. \eqtag{6}
+\]
+Taking the \(c_{0,0}\) contraction in~(5) gives
+\[
+ B_0=\sum_{p,r\ne0}\left(\tau_{pr}\, c_{p,r}d_{-p,-r}
+                   +\text{adjoint}\right),\quad
+ \tau_{pr}=(1-\omega^p)(1-\zeta^{-r}).
+\]
+Here and below \(p,r\ne0\) means that both indices are nonzero.
+The pairs are disjoint, and the even summands commute.
+Put \(\lambda_{pr}=|\tau_{pr}|=4\sin(\pi p/X)\sin(\pi r/Y)\).
+In the order \(c,d\) the two-mode energies are
+\(-\lambda_{pr},0,0,\lambda_{pr}\), with unique lowest vector
+\[
+ \Omega_{pr}=\bigl(\ket{00}+(\overline{\tau}_{pr}/\lambda_{pr})
+                \ket{11}\bigr)/\sqrt2 .
+\]
+The sign follows from \(cd\ket{11}=-\ket{00}\).
+\newpage
+\sect{5}{The residual modes and the projection}
+
+Put
+\[
+  \Lambda=\sum_{p,r\ne0}\lambda_{pr},\quad
+  B=B_0+\Lambda\1,\qquad h=Ng^2-g\Lambda .
+\]
+Then \(H=h\1+gB+A\). Embed a smaller Fock space by an isometry
+\(E\) that tensors with the product of the pair states
+\(\Omega_{pr}\). Order the pairs first. Each pair vector has even
+parity, so the remaining modes act through this embedding with
+their original signs. Write \(P=EE\ad\) and \(\proj(T)=E\ad T E\).
+The range of \(E\) is \(\ker B\). The excited levels of a shifted
+pair are \(\lambda_{pr},\lambda_{pr},2\lambda_{pr}\).
+Using \(\sin(\pi j/L)\ge 2/L\) for \(1\le j<L\) gives
+\[
+ B\ \ge\ \beta(\1-P),\qquad \beta=16/N . \eqtag{7}
+\]
+The sine bound follows from concavity on the first half of the
+interval and symmetry on the other half. Also \(\Lambda\le4N\), so
+\(h>0\) for \(g>4\) as used by the variational bound in Lean.
+
+\sub{Which modes remain?}
+The residual modes are \(a=c_{0,0}\) and the two families
+\[
+ \begin{array}{c|l}
+ \text{left} & A_r=c_{0,r},\quad S_r=d_{0,-r}\quad (r\ne0)\\
+ \text{right} & B_p=c_{p,0}\quad (p\ne0).
+ \end{array}
+\]
+Omit the \(S_r\) when \(X=2\). The letter \(B_p\) with an index
+denotes an annihilator. For modes \(i,j\) define the projection
+\(\Pi_{ij}=n_i n_j+(1-n_i)(1-n_j)\), where \(n_i=f_i\ad f_i\)
+and \(f_i\) is the corresponding residual annihilator.
+Write \(a_p=|1-\omega^p|^2,\ b_r=|1-\zeta^r|^2\).
+
+\lead{Proposition 5.}
+For a real scalar \(m_0\),
+\[
+ \proj(A)=m_0\1+\sum_{p,r\ne0}
+    \left(\frac{a_p b_r}{2N}\Pi_{A_r B_p}
+          +\frac{a_{2p} b_r}{2N}\Pi_{S_r B_p}\right).
+ \eqtag{8}
+\]
+As throughout, the second term is omitted for \(X=2\). The index
+\(2p\) is taken modulo \(X\).
+
+The rest of the proof of Theorem~1 uses only the gap above the
+minimum of~(8) and the charges of its minimizers. The next three
+sections derive the identity directly from the CAR.
+\newpage
+\sect{6}{A rigidity lemma for the CAR}
+
+Use \([T,U]=TU-UT\) and \(\ac{T}{U}=TU+UT\). On the residual
+space let \(Z\) be fermion parity and write
+\[
+ \partial_{ij}T=\ac{[T,f_i\ad]}{f_j\ad},\qquad
+ M_{ij}(T)=\ac{[T,f_i\ad]}{f_j}.
+\]
+The second creation derivatives are antisymmetric by the CAR.
+An operator commuting with all annihilators and creators is scalar,
+since it preserves the one-dimensional common vacuum kernel and
+commutes with generation of the occupation basis.
+
+\lead{Lemma 6.}
+Suppose \(T\) commutes with \(Z\) and all \(\partial_{ij}T\) vanish.
+Then \(T\) is scalar in either of the following situations.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \(T\) commutes with every \(f_j\).
+\item \(T=T\ad\) and \(T\) is invariant under the antiunitary
+particle--hole operation \(\Theta f_i\Theta^{-1}=\mathrm{i} f_i\ad\),
+where the multiplier is the imaginary unit.
+\end{enumerate}
+
+\lead{Proof.}
+For the first case \(M_{ij}(T)=0\), by the identity
+\[
+ \ac{[T,U]}{V}+\ac{[T,V]}{U}=[T,\ac{U}{V}].
+ \eqtag{9}
+\]
+For the second, \(M_{ij}(T)\ad=M_{ji}(T)\) by~(9).
+Furthermore \([M_{ij}(T),f_k\ad]=0\), by expanding
+\([\,\ac{U}{V},W\,]=[U,\ac{V}{W}]+[V,\ac{U}{W}]\)
+and using \(\partial_{ik}T=0\). Adjointing proves commutation
+with the annihilators too. Thus \(M_{ij}(T)\) is scalar.
+But~(9) gives
+\[
+ \Theta M_{ij}(T)\Theta^{-1}=-M_{ji}(T)=-M_{ij}(T)\ad .
+\]
+An antiunitary sends a scalar to its adjoint, forcing zero.
+
+In either case \(L_i=[T,f_i\ad]\) anticommutes with all \(f_j\)
+and \(f_j\ad\). Hence \(L_i Z\) is scalar and \(L_i\) is a
+multiple of \(Z\). As \(L_i\) is odd, \(L_i=0\). Commutation with
+annihilators follows from the first hypothesis or by taking adjoints
+in the second case. This proves the claim.\qed
+\newpage
+\sect{7}{The edge contraction}
+
+Write \(\widehat f_i\) for the action of a residual mode on the active
+space. Both \(\widehat f_i E=E f_i\) and its creation counterpart
+hold. Therefore multiplication by these operators passes through
+\(\proj\) on either side. Define
+\[
+  L_{ij}=[\ac{q_0}{\widehat f_i\ad},\widehat f_j\ad].
+\]
+This antisymmetric derivative is zero unless \(i,j\) give a left
+and a right mode, in either order. To see it, each nonzero term
+of~(5) uses distinct horizontal momenta for its two \(c\)'s and
+nonzero transverse momentum on \(d\). Two residual \(c\)'s must
+be \(A_r,B_p\). If a residual \(d\) occurs, the two \(c\)'s have
+opposite, nonzero horizontal momenta. At most one is residual.
+
+For \(i\) left and \(j=B_p\) right, order the corresponding cubic
+term as \(\widehat f_i\widehat f_j t_{ij}\), including the scalar
+coefficient in \(t_{ij}\). Then \(L_{ij}=-t_{ij}\), and~(5) gives
+\[
+\begin{array}{c|c|c}
+ i &\text{mode in }t_{ij}&\ac{t_{ij}}{t_{ij}\ad}=2w_{ij}\1\\ \hline
+ A_r& d_{-p,-r}& (a_p b_r/N)\1\\
+ S_r& c_{-p,r}& (a_{2p} b_r/N)\1 .
+\end{array}
+\]
+A missing edge has \(t_{ij}=0\). Distinct edges use distinct
+partners, also distinct from every residual mode.
+
+\lead{Claim.}
+\(T_{ij}=\proj(\ac{q_0}{t_{ij}\ad})=2w_{ij}f_i f_j\).
+Both sides commute with all annihilators and parity. Expanding
+the derivatives using the CAR gives
+\[
+ \partial_{kl}T_{ij}=\proj(\ac{L_{kl}}{t_{ij}\ad}).
+\]
+Indeed \([\ac{q_0}{t\ad},\widehat f_k\ad]=
+[t\ad,\ac{q_0}{\widehat f_k\ad}]\). The next anticommutator
+passes through \(t\ad\) since the two creators anticommute.
+Thus the derivative is \(-2w_{ij}\1\) at \((k,l)=(i,j)\), its
+negative in reverse order, and zero otherwise. These are precisely
+the derivatives of \(2w_{ij} f_i f_j\). By Lemma~6 the difference
+is scalar. Horizontal translation acts on both expressions by
+\(\omega^p\ne1\), since the paired vacuum has zero total momentum
+and \(q_0\) is invariant. Thus the scalar vanishes.\qed
+\newpage
+\sect{8}{The projected interaction and its gap}
+
+The antiunitary \(\Theta\) of Lemma~6 can be defined on all active
+modes. It sends \(u\) and \(q_0\) to \(i u\ad\) and \(i q_0\ad\).
+This follows term by term, with complex conjugation of coefficients,
+\(i^3=-i\), and the minus sign from reversing three creators.
+Thus it preserves \(A,B_0\) and \(\ker B\). The induced operation
+on the residual space acts as in Lemma~6. The active parity similarly
+restricts to residual parity.
+
+Indeed \([A,\widehat f_i\ad]=
+[q_0\ad,\ac{q_0}{\widehat f_i\ad}]\) because \(q_0\) anticommutes
+with every residual annihilator. A second expansion gives
+\[
+ \partial_{ij}\proj(A)=\proj(\ac{q_0\ad}{L_{ij}}).
+\]
+The right side vanishes off the edges. On a left--right edge it is
+\(-T_{ij}\ad=2w_{ij} f_i\ad f_j\ad\) by Section~7.
+Meanwhile \([n_i,f_i\ad]=f_i\ad\), and distinct modes commute with
+\(n_i\). It follows that \(\partial_{ij}\Pi_{ij}=2f_i\ad f_j\ad\)
+for \(i\ne j\), with no other nonzero derivatives apart from reversal.
+All the equal-occupation projections are Hermitian, even and invariant
+under \(n_i\mapsto1-n_i\). Applying Lemma~6 to the difference gives
+Proposition~5, including reality of \(m_0\).
+
+\sub{Four minima}
+Every weight is nonnegative. For each fixed \(r\ne0\) the sum over
+\(p\ne0\) on either left row present is \(b_r/Y\). Indeed
+\(\sum_p a_p=2X\). For \(X>2\), \(\sum_p a_{2p}=2X\) as well.
+These are geometric sums, including the zero term.
+
+If the right occupations are constant and every left bit is opposite,
+all penalties vanish. The free bit \(a\) doubles the two orientations.
+Any error on a left bit with constant right occupations costs at
+least \(16/Y^3\) by the sine bound in Section~5. If two right bits
+\(p,q\) differ, the \(A_r\) rows alone cost at least
+\[
+ \sum_{r\ne0}\frac{\min(a_p,a_q)b_r}{2N}\ \ge\ \frac{16}{X^3}.
+\]
+Thus \(\proj(A)\) has exactly four minimizers among the occupation
+vectors, and on their orthogonal complement its quadratic form
+is at least \(m_0+\delta\) per unit norm squared, with
+\(\delta=16/M^3\).
+\newpage
+\sect{9}{A local estimate and the energy window}
+
+\lead{Lemma 7.}
+The active operator \(A\) in~(6) satisfies \(0\le A\le8N\1\).
+
+\lead{Proof.}
+For \(X>2\) take the local terms \(t_i=-c_i c_{i+\hat x}h_i\).
+They involve only active modes. The norm of \(h_i\) is \(\sqrt2\)
+by the CAR. The self-anticommutator \(\ac{t_i}{t_i\ad}\) has norm
+two since \(t_i/\sqrt2\) annihilates three orthonormal modes. The
+two terms in its normalized anticommutator project onto the fully
+occupied and empty configurations of those three modes.
+
+At disjoint supports the odd terms anticommute. Two horizontal
+neighbors share one \(c\). Moving the other operators past one another
+leaves this single contraction, with remaining norm at most two.
+The two vertical neighbors have only the \(h\) contraction, of
+modulus one each, leaving norm at most one. For \(Y=2\) this gives
+one neighbor of modulus two. Thus
+\(\sum_j\norm{\ac{t_i}{t_j\ad}}\le2+4+2=8\).
+
+For \(X=2\) first remove spectators. Put
+\(f_y=(d_{0,y}-d_{1,y})/\sqrt2\) in site labels. The active parts of
+the two directed terms at fixed \(y\) coincide and equal
+\(-c_{0,y}c_{1,y}(f_y-f_{y+1})/\sqrt2\). The sum is unchanged.
+Both same-row anticommutators now have norm one. The \(f\)
+contractions with adjacent rows have modulus \(1/2\) per term,
+or one at \(Y=2\), totaling two. This again suffices. Sum over
+\(i\) and use positivity of \(A\).\qed
+
+\sub{Excluding a fifth low eigenvector}
+Put \(a_*=8N\), so \(m_0\le a_*\). For \(\psi\) orthogonal to the
+four embedded minimizers of~(8), take
+\(x=\norm{P\psi}\), \(y=\norm{(\1-P)\psi}\). Equations~(6)--(8)
+and \(\norm{A}\le a_*\) bound the cross term by \(2a_*xy\) in modulus.
+Using positivity of \(A\) on the component orthogonal to the band gives
+\[
+ \ev{\psi,(H-(h+m_0)\1)\psi}
+ \ \ge\ \delta x^2-2a_*xy+(g\beta-m_0)y^2 .
+ \eqtag{10}
+\]
+The right side is strictly positive on nonzero vectors if
+\(g>(a_*+a_*^2/\delta)/\beta\), precisely~(2). Any spectral
+subspace of dimension at least five meets the indicated orthogonal
+complement. Thus at most four states, counting multiplicity, have
+energy at most \(h+m_0\).
+\newpage
+\sect{10}{Forcing the quartet}
+
+For \(X>2\) use the charge \(D=N_c-N_d\) of Section~3 and put
+\(k=X\). For \(X=2\), let \(D\) count just the \(c\) modes with
+horizontal momentum zero, and put \(k=Y\). The latter choice uses
+the fact that distinct horizontal momenta in~(5) are \(0,1\).
+In both cases
+\[
+ [D,Q]=-Q,\qquad [D,Q\ad]=Q\ad,\qquad [D,H]=0,\qquad
+ C D C^{-1}=k\1-D .
+\]
+The paired vacuum carries zero charge. For \(X>2\), empty right
+bits with occupied left bits have cancelling \(A_r,S_r\) charges.
+The reverse orientation has charge \(X-1\). For \(X=2\), occupied
+right bits and empty left bits have zero charge, and the reverse
+orientation has charge \(Y-1\). The mode \(a\) adds zero or one.
+Consequently the four orthogonal trial states have charges
+\[
+  0,\quad 1,\quad k-1,\quad k .
+\]
+
+\lead{Proof of Theorem 1.}
+There is a normalized charge-zero trial state of energy expectation
+\(h+m_0\). Minimizing in that charge gives a nonzero eigenvector
+\(v\) of \(H\) at some \(0<e\le h+m_0\).
+If \(Qv\ne0\), it has charge \(-1\), hence is orthogonal to every
+trial state. This contradicts~(10) because \(Qv\) has energy \(e\).
+Thus \(v\in B_e\).
+
+The two bottoms \(v\) and \(QCv\) are nonzero and have charges
+\(0\) and \(k-1\). They are independent since \(k\ge2\). By~(4)
+this forces at least four states at \(e\), exhausting the entire
+window of Section~9. In particular there can be no lower energy.
+This works also when \(k=2\), where the two middle trial charges
+coincide. Restoring the \(2^{s_0}\) copies of the active space
+gives~(1).\qed
+
+\sub{Why finite coupling matters}
+Dropping \(A\) from~(6) would leave all residual occupation strings
+at the same energy. Their splitting in~(8) is essential even when
+\(g\) is arbitrarily large. The proof uses a strict inequality at a
+finite \(g\) and makes no multiplicity claim for the limiting free
+Hamiltonian.
+\newpage
+\sect{11}{A finite algebraic obstruction}
+
+\lead{Proof of the rest of Theorem 3.}
+Fix \(X,Y\). In the site occupation basis the characteristic polynomial
+of the full Hamiltonian lies in \(\Z[g,t]\), monic in energy \(t\).
+Factor it over \(\Q(g)\) into distinct monic irreducibles with their
+exponents. Delete the finitely many positive roots of denominators,
+discriminants and pairwise resultants, taking numerators of the
+nonzero rational functions as needed. These exceptional points are
+algebraic. On each remaining interval all distinct roots stay
+separated, and multiplicities are constant by continuity. Equivalently
+one can use the discriminant of the square-free part after clearing
+denominators.
+
+Let \(\mathcal U\) be the set of positive \(g\) such that the active
+ground level has dimension four and a bottom vector of charge zero,
+with \(D,k\) as in Section~10. Its two bottoms must then have
+charges \(0,k-1\). It contains the entire ray in~(2).
+
+We show \(\mathcal U\) is open. At \(g_0\in\mathcal U\), isolate the
+lowest four states by a spectral cut strictly below the next level.
+For nearby \(g\) this spectral projection \(P_g\) has rank four
+and varies continuously, for instance by a contour integral of the
+resolvent. The projection onto its bottoms is
+\[
+              P_g QQ\ad H^{-1}.
+\]
+It is continuous by strict positivity. It commutes with the fixed
+charge, and its intersection ranks with the charge spaces are
+continuous integer traces. Thus there remains a charge-zero bottom,
+and one may take it to be an energy eigenvector by commutation.
+The argument with \(QC\) in Section~10 forces four states at this
+one energy. They exhaust the cut, proving openness.
+
+If the conjecture fails anywhere, the connected component of
+\(\mathcal U\) containing the ray has a positive left endpoint
+\(g_*\) at or below the threshold. At \(g_*\) at least four active ground
+states persist by continuity of the ordered eigenvalues. Taking a
+convergent subsequence of unit charge-zero bottoms from the right
+also supplies a charge-zero bottom there. If the dimension were four,
+openness would contradict the choice of endpoint. Hence it exceeds
+four. By the constant-multiplicity argument the endpoint must be
+among the exceptional algebraic points. Lemma~4 transfers the result
+to the full Hamiltonian.\qed
+\newpage
+\sect{12}{Two orientations of a strip}
+
+The model is anisotropic. Let \(L\) denote the long side, allowing
+\(L=2\). Form normalized sums and differences of \(c\) across the
+two-site direction, denoted \(a_i,b_i\), and the difference \(f_i\)
+of \(d\), where \(i\in\Z/L\Z\). In each pair the difference takes
+site zero minus site one. With \(q=Q/\sqrt2\) and
+\(\mathfrak h=\ac{q}{q\ad}=H/2\), expansion gives
+\[
+\begin{aligned}
+ q&=\sum_i\bigl[g a_i+a_i b_i(f_i-f_{i+1})\bigr] &&(X=2),\\
+ q&=\sum_i\bigl[g a_i-
+                 (a_i b_{i+1}+b_i a_{i+1}) f_i\bigr] &&(Y=2,\ X>2).
+\end{aligned} \eqtag{11}
+\]
+The first sign comes from \(c_{0,i}c_{1,i}=-a_i b_i\).
+The \(L\) sums of \(d\) drop out in both cases. In the first,
+the uniform \(f\) also drops out. Write \(k=N_a,\ m=N_b-N_f\).
+The charge \(k\) is lowered by one by \(q\), whereas \(m\)
+is preserved. Hence \(\mathfrak h\) preserves both.
+
+\lead{Width two.}
+Remove the uniform \(f\) for the larger computations. Linear \(C\)
+exchanges \(m\) and \(1-m\). At every positive level of
+\(\mathfrak h\), \(q+q\ad\) is invertible, preserves \(m\) and
+exchanges even and odd \(k\). Therefore the full active multiplicity
+is four times that in the selected sectors
+\[
+            k\ \text{even},\qquad m\ge1. \eqtag{12}
+\]
+This also proves the width-two assertion of Section~3.
+
+\lead{Height two and \(X=4,5\).}
+Keep all \(f\) modes. Select \(k=0,2\) with all \(m\).
+On any positive energy level let \(b_j\) be the number of bottoms
+at \(k=j\), summed over \(m\). By~(4), charge \(j\) has dimension
+\(b_{j-1}+b_j\), with \(b_{-1}=b_L=0\). The partner \(qC\)
+gives \(b_j=b_{L-1-j}\). If there is exactly one state below
+a cut in the selection and it has \(k=0\), then the corresponding
+level has \(b_0=b_{L-1}=1,\ b_1=b_2=0\). This forces all other
+bottom counts to vanish for these \(L\), including the self-paired
+\(j=2\) at \(L=5\). Any lower level would also have to appear in
+the selection. Thus the active ground multiplicity is four.
+\newpage
+\sect{13}{Explicit energies for the two smallest strips}
+
+On the \(2\times Y\) strips with \(Y=2,3\) the physical energy is
+\[
+ E_0(g)=2\left[Yg^2+(Y-1)\bigl(1-\sqrt{1+(6-Y)g^2}\bigr)\right].
+ \eqtag{13}
+\]
+We give the finite exact proof implemented in \file{tiny.py}.
+In this section retain the uniform \(f\) as well, so only \(Y\)
+spectators have been removed. The occupation order is \(a,b,f\),
+each family in increasing index order. Within each \((k,m)\) sector
+write \(\mathfrak h=Yg^2\1+A+gB\), with the matrices here local
+to the sector. Their entries are integers from~(11).
+The cubic--cubic term \(A\) preserves the parity of \(N_b\).
+The cross term \(B\) reverses it.
+
+Let \(\alpha=6-Y,\ z=\sqrt{1+\alpha g^2}-1,\ t=\alpha g\).
+Then \(z>0\) runs through the whole positive axis,
+\(t^2=\alpha z(z+2)\), and subtracting half of~(13) from
+\(\mathfrak h\) and multiplying by \(\alpha\) gives
+\[
+        M=\alpha(A+(Y-1)z\1)+tB.
+\]
+Conjugate by the diagonal matrix with entries \(t^{N_b\bmod 2}\),
+multiplying on the left and by its inverse on the right. The factor
+on \(B\) becomes \(t^2\) on odd rows and one on even rows. The
+result has integer entries at integer \(z\). Every principal minor
+of order \(r\) has degree at most \(r\) in \(z\). Indeed in the
+original symmetric form a determinant term has an even number of
+parity reversals, so every two occurrences of \(t\) cost degree two.
+
+For a block of size \(n\), the program applies fraction-free Gaussian
+elimination at \(z=1,\ldots,n+1\), in the same order, skipping only
+zero residual rows and columns. Positive pivots give a positive
+semidefinite matrix at these points by successive Schur complements,
+since diagonal similarity is inherited by the complements.
+The pivot indices are checked to be constant. The selected minor
+is obtained by the Bareiss update
+\[
+         a'_{ij}=(a_{kk}a_{ij}-a_{ik}a_{kj})/p ,
+\]
+where \(p\) is the previous nonzero pivot, initially one. This follows
+by expressing the current residual matrix as the preceding selected
+minor times the corresponding Schur complement.
+\newpage
+\sect{14}{From finite tests to the continuum}
+
+\lead{Completing the proof of (13).}
+If \(r\) pivots were selected, all larger principal minors vanish
+at the \(n+1\) sample points and hence identically. Thus the original
+symmetric matrix has rank at most \(r\), as is also seen by expanding
+its characteristic polynomial in principal minors. Interpolate
+the selected minor by the forward-difference formula
+\[
+  p(z)=\sum_{j=0}^n \Delta^j p(1)
+      \frac{(z-1)(z-2)\cdots(z-j)}{j!}.
+\]
+In each block the monomial coefficients are nonnegative and at least
+one is positive. Thus the rank is constant on \(z>0\). The symmetric
+matrix remains positive semidefinite by continuity of its ordered
+eigenvalues. Summing the sector nullities gives eight in either case.
+\[
+\begin{array}{c|c|c|c|c}
+ Y &\#\text{ blocks}&\text{maximum order}&
+     \text{nullities by }k\text{ summed over }m & G\\ \hline
+ 2&15&12&(2,4,2)&32\\
+ 3&28&60&(2,2,2,2)&64
+\end{array}
+\]
+The last column restores the factor \(2^Y\). The calculation uses
+only exact integer operations with all divisions checked.
+
+\sub{Longer strips}
+For \(L=4,5\) we certify a separating energy, which need not equal
+an eigenvalue. Write \(\mathfrak h=Lg^2\1+A+gB\) within each
+sector of Section~12. In any real basis with column matrix \(W\) put
+\[
+  G_W=W\tr W,\qquad A_W=W\tr A W,\qquad B_W=W\tr B W .
+\]
+At a proposed cut \(Lg^2+\ell\), the form to test is
+\[
+       M(g,\ell)=A_W+gB_W-\ell G_W. \eqtag{14}
+\]
+Our checks prove that one specified block, with multiplicity one,
+has a negative direction and a positive definite restriction to a
+fixed hyperplane. Every other selected block is positive definite.
+Because the basis columns are independent, this gives exactly one
+state below the cut and none on it. The conclusion follows by
+diagonalizing a real symmetric form, or by changing to orthonormal
+coordinates in each block. All statements apply over \(\C\) as
+well by separating real and imaginary parts.
+\newpage
+\sect{15}{The integer bases}
+
+Use the real occupation order of Section~13. For \(X=2\), represent
+the \(L-1\) active \(f\) creation modes by the differences
+\(f_i\ad-f_{L-1}\ad\) for \(0\le i<L-1\). These span the orthogonal
+complement of the uniform mode, and their exterior products have
+integer entries. With the uniform mode empty the represented
+subspace is invariant under \(\mathfrak h\), as is clear after an
+orthogonal change of modes. For \(Y=2,\ X>2\) take all \(L\) original
+\(f\)'s. Put \(F=L-1\) or \(L\), respectively. The dimension in
+a selected \((k,m)\) sector is
+\[
+          \binom Lk\binom{L+F}{F+m}.
+\]
+The second binomial chooses occupied \(b\)'s and unoccupied \(f\)'s
+in the active space.
+
+\sub{The dihedral action}
+Let \(T\) translate each family by one. The reflection \(R\) on
+\(a_i,b_i\) takes \(i\) to \(-i\), and on the remaining modes is
+\[
+ R f_i R^{-1}=
+ \begin{cases}
+ -f_{1-i}&X=2,\\
+ -f_{-1-i}&Y=2,\ X>2 .
+ \end{cases}
+\]
+Both operations fix the vacuum. Substitution in~(11), with the
+fermion signs, gives invariance of \(q\). In the second orientation
+the two cross terms are interchanged with a minus sign, cancelled by
+the one on \(f\). The relations are \(T^L=R^2=1,\ RTR=T^{-1}\).
+
+We omit positive normalization factors in projection formulas.
+At rotation eigenvalue \(1\), project with \(\sum T^i\), then use
+\(1\pm R\) to obtain the labels \(0\pm\). For \(L=4\), do the
+same with \(\sum(-1)^i T^i\) for \(2\pm\). The sums use
+\(0\le i<L\). On the remaining part, called \(E\) in the scripts,
+project with \(1-T^2\) for \(L=4\) or \(5-\sum T^i\) for \(L=5\).
+Keep only reflection sign \(+\), with multiplicity two. Indeed
+\(T-T^{-1}\) interchanges the signs and is invertible there, since
+the eigenvalues \(\pm1\) of \(T\) are absent.
+
+The program selects independent columns by elimination modulo
+\(65537\), so they are independent over \(\Q\). Summing their counts
+with the indicated multiplicities recovers the required sector
+dimension in every case. The mutually orthogonal summands
+therefore exhaust the selected sectors.
+\newpage
+\sect{16}{Separating the target block}
+
+The basis order used for the matrices is deterministic. For each
+\((k,m)\) enumerate \(N_f\) in increasing order before removing the
+uniform mode if necessary. Within each number triple enumerate the
+three occupied subsets lexicographically in \(a,b,f\) order.
+Project their exterior products as in Section~15. Divide each
+accepted column by the positive greatest common divisor of its
+entries. The script \file{reduction.py} implements these rules.
+
+For \(0<g\le1/6\) take the cut \(c g^4\) for \(\mathfrak h\),
+so \(\ell=cg^4-Lg^2\). The target block has \(k=0\) in
+each case. The table gives its remaining labels, order \(n\),
+and the three coefficients of a negative trial value
+\(g^4(\alpha+\beta g^2+\gamma g^4)\).
+\[
+\begin{array}{c|c|c|r|r|rrr}
+ X\times Y&m&\text{label}&n&c&\alpha&\beta&\gamma\\ \hline
+ 2\times4&1&0+&7&4&-480&-992&-2336\\
+ 2\times5&1&0+&16&4&-6480&28725&-120900\\
+ 4\times2&0&0-&10&2&-120&768&-592\\
+ 5\times2&0&0-&26&2&-8&155&-70
+\end{array}
+\]
+Indeed \(36\alpha+\max(\beta,0)<0\) and \(\gamma<0\) in all rows.
+The vector is \(v_0+gv_1+g^2v_2\). With \(e_j\) denoting basis
+coordinates starting at zero, its three coefficient columns, in
+the order of the table, are
+\[
+\begin{array}{c|l|l}
+ v_0&v_1&v_2\\ \hline
+ 10e_6&e_4-5e_5&-4e_1+8e_2+5e_3\\
+ 48e_{15}&-6e_{13}-24e_{14}&
+  -15e_5+21e_6-4e_7-39e_8\\
+ &&\quad +3e_9+9e_{10}-3e_{11}-24e_{12}\\
+ 10e_9&-5e_7+e_8&-3e_2-2e_3+e_4-5e_5-5e_6\\
+ 2e_{25}&e_{23}&-e_{11}-e_{14}-e_{18}-e_{19}
+\end{array}
+\]
+The verifier multiplies out \(v\tr M v\) and checks every coefficient
+through degree eight. The hyperplane used in each target block is
+the vanishing of the last coordinate. The same choice works on
+the longer interval considered below.
+
+Sections~17--18 certify positivity on this hyperplane and in every
+competing block as \(g\) approaches zero.
+\newpage
+\sect{17}{A change of basis at small coupling}
+
+For a restriction to be tested for positivity, denote the restricted
+matrices by \(A,B,G\), respectively. We must control the polynomial
+\[
+          M(g)=A+gB+(Lg^2-cg^4)G .
+\]
+The difficulty is that \(A\) can be singular. Choose square integer
+matrices \(U,V\) and integers \(d_i\in\{0,1,2\}\). The program checks
+the Laurent identity
+\[
+  Z(g)\tr M(g) Z(g)=\sum_{j=0}^4 H_j g^j,\qquad
+  Z(g)=(U+gV)\diag(g^{-d_i}) . \eqtag{15}
+\]
+Specifically, it computes all seven coefficient matrices before the
+diagonal scaling, then shifts entry \((i,k)\) down by \(d_i+d_k\).
+Each entry outside degrees zero through four must vanish exactly.
+
+\sub{How the proposals are obtained}
+Take a basis \(K\) of \(\ker A\), and let \(S\) consist of coordinate
+columns at the pivot indices of \(A\). Put \(D=S\tr B K\) and
+\[
+  J=L K\tr G K-D\tr(S\tr A S)^{-1}D.
+\]
+Use any basis \(T\) of \(\ker J\). Degree-two columns of \(U\)
+come from \(KT\), with first-order corrections in \(V\) from
+\(-S(S\tr A S)^{-1}DT\). Denominators are cleared on each column
+pair together. Degree-one columns fill out \(\ker A\), and degree-zero
+columns fill the ambient space. These prescriptions arise from
+successively cancelling the constant and quadratic terms of the
+energy. When \(A=0\) one can try only degree one. For invertible
+\(A\) use the identity in degree zero.
+
+For conditioning, one may add integer combinations of \(K\) to
+the corrections and choose nearly \(G\)-orthogonal complements by
+rounding a numerical proposal. The proposal stage can fail. The
+verification stage requires only~(15) and the inequalities on the
+next page. In particular no accuracy assumption on numerical
+singular vectors enters the proof.
+
+If the right side of~(15) is positive definite for a given \(g>0\),
+then \(Z(g)\) is injective, hence invertible by its square shape.
+It follows by congruence that \(M(g)\) is positive definite.
+No limit of \(Z(g)\) at zero is needed.
+\newpage
+\sect{18}{Positive certificates over the integers}
+
+\lead{Bernstein test.}
+To cover \([a/d,b/d]\), \(a<b,\ d>0\), use \(s,t\ge0\),
+\(s+t=1\), and \(g=(as+bt)/d\). Expand the homogeneous polynomial
+\[
+  \sum_{i=0}^4 H_i d^{4-i}(as+bt)^i(s+t)^{4-i}
+    =\sum_{j=0}^4 C_j s^{4-j} t^j .
+\]
+This is \(d^4\) times the right side of~(15) when \(s+t=1\).
+The verifier checks positive definiteness of
+\(12 C_j/\binom4j\), integral positive multiples of the \(C_j\).
+Hence the polynomial is positive definite everywhere on the closed
+interval. The change of basis is used only for \(g>0\).
+Usually \((a,b,d)=(0,1,6)\) suffices. For \(5\times2\) two blocks
+are subdivided. In \((k,m,\text{label})=(2,-2,E)\) use endpoints
+\(0,1/24,1/12,1/6\). In \((2,0,E)\) use \(0,1/12,1/6\).
+
+\sub{A short exact positive-definiteness test}
+For a symmetric integer test matrix \(Z\) of order \(n\), check the
+diagonal entries are positive. Choose a diagonal matrix \(D\) with
+entries \(2^{e_i}\) where
+\[
+ e_i=\left\lfloor(56-\operatorname{bitlength}(Z_{ii}))/2\right\rfloor.
+\]
+Using signed integer shifts, form \(B=\lfloor DZD\rfloor-n\1\)
+with entrywise floors. The symmetric matrix \(DZD-B\) is positive
+definite. Its diagonal is at least \(n\), and each off-diagonal entry
+is in \([0,1)\). A strictly diagonally dominant symmetric matrix
+with positive diagonal is positive definite by
+\(2|x_i x_j|\le |x_i|^2+|x_j|^2\).
+
+Propose a square integer matrix \(P\) by scaling and rounding an
+approximate inverse Cholesky factor of \(B\). Test \(U=P\tr BP\)
+by the integer inequalities
+\[
+                 2 U_{ii}>\sum_j |U_{ij}|\qquad(1\le i\le n).
+\]
+They imply positive definiteness of \(U\), hence invertibility of
+\(P\), positivity of \(B\), and finally positivity of \(Z\).
+Rounding at the proposal stage thus cannot cause a false acceptance.
+The program verifies symmetry before using this argument.
+\newpage
+\sect{19}{Piecewise affine separation}
+
+For \(1/6\le g\le40000\), the lists \file{KNOTS} in the two strip
+scripts specify increasing rational \(g_i\) and rational values
+\(\ell_i\). A triple \((a,b,c)\) represents
+\((g_i,\ell_i)=(a/b,c/2^{27})\). Interpolate \(\ell\) linearly.
+The two cuts at \(1/6\) need not coincide, since each proof there
+is independent.
+
+The form \(M(g,\ell)\) of~(14) is affine on each segment.
+All required positive restrictions are tested at every knot after
+clearing denominators by a positive factor. Convexity extends the
+result to the entire path. This includes the hyperplane in the
+target block.
+
+\sub{Constructive negative directions}
+Let \(L,R\) denote the two integer matrices at the ends of a
+segment of the target path. It suffices that \(aL+bR\) admit a negative direction for
+every \(a,b\ge0\) with \(a+b>0\). This absorbs the possibly different clearing factors.
+
+For a proposed integer vector \(w\) the verifier checks directly
+\(w\tr Lw<0,\ w\tr Rw<0\). To find such a vector, first minimize
+the form of \(L+R\) on the affine hyperplane where the last
+coordinate is one. The leading block is positive definite, so a
+linear solve gives a rational proposal with denominators to clear.
+If the two inequalities fail, split into the two pairs
+\[
+                (2L,L+R),\qquad (L+R,2R).
+\]
+Their line segments cover the original one after scaling by two.
+Repeat until both inequalities hold on every piece. The verifier
+rejects an exhausted depth bound.
+
+\sub{An independent target check}
+The target path also passes a determinant test. On a segment,
+interpolate \(\det(L+tR)\) from \(n+1\) successive integer values
+starting at zero, with \(n\) the target order. Every coefficient
+is negative. Near zero substitute \(g=t/(6(1+t))\) into the
+quartic form and multiply by \((6(1+t))^4\) before taking the
+determinant. Its degree is at most \(4n\), all coefficients are
+nonpositive, and the degree-\(4n\) coefficient is negative.
+Thus neither path meets singularity for \(g>0\), including the
+shared endpoint. At a test point on each path the leading principal minors are all
+nonzero and have one sign change starting at the empty minor.
+Continuity gives index one throughout.
+\newpage
+\sect{20}{Verification totals}
+
+\lead{Completing the proof of Theorem 2.}
+The computations in \file{strips.py} and \file{rotated.py} give the
+following checks. Dimensions refer to the selected spaces of
+Section~12, after removal of all spectators. Block counts use only
+the computed representatives of Section~15. Orders in the last
+column are the maxima among the representatives.
+\[
+\begin{array}{c|r|r|r|r}
+ X\times Y&\dim&\#\text{ blocks}&\#\text{ knots}&\max n\\\hline
+ 2\times4&512&46&9&54\\
+ 2\times5&4096&40&13&504\\
+ 4\times2&1792&76&7&108\\
+ 5\times2&11264&60&7&1008
+\end{array}
+\]
+The following counts include the positive hyperplane of the target.
+The first two columns after the size count positive definite matrices.
+The last two count subsegments with a common negative vector and
+the deepest bisection needed.
+\[
+\begin{array}{c|r|r|r|r}
+ X\times Y&\text{knots}&\text{Bernstein}&\text{pieces}&\text{depth}\\\hline
+ 2\times4&414&230&16&2\\
+ 2\times5&520&200&45&9\\
+ 4\times2&532&380&20&8\\
+ 5\times2&420&315&23&4
+\end{array}
+\]
+Each target has multiplicity one and \(k=0\). By Sections~12 and~14
+the active multiplicity is four on \(0<g\le40000\). For longer
+side four or five the respective thresholds in Theorem~1 are
+\(8224\) and \(31300\), so no interval remains. Restoring spectators
+and using the unitary sign change proves the claimed counts.\qed
+
+\sub{Reproducibility}
+No stored eigenvalue or output log is used as input. The code
+regenerates the sparse occupation matrices, checks the degree and
+symmetry identities, and bounds the absolute sums of every sparse
+product before using signed 64-bit arithmetic. Dense certificates
+use arbitrary-precision integers. The separate \file{projection.py}
+checks~(5) and~(8) in nine small rectangles over exact roots of unity.
+It also checks the spectator labels and the charges of the four
+minimizers. This last calculation is a diagnostic independent of the
+general proof.
+\newpage
+\sect{21}{What is formalized}
+
+\lead{General boxes.}
+The Lean 4 development uses finite-dimensional complex Hilbert
+spaces. The theorems \file{wide} and \file{two} take the Fourier data
+and a spectator decomposition as input. The lengths in Lean are
+\(n+1,m+1\). The structure \file{Fourier} specifies the band basis,
+the local row bound, cubic derivatives, CAR of their partners,
+translation action, residual occupation representation, and symmetry
+and charge data. These are identified with the site model by the
+written proof.
+
+From these data Lean derives the edge contraction, scalar ambiguity,
+operator formula~(8), sine and gap estimates, extensive norm bound
+from the local rows, finite threshold, isolation of the quartet and
+multiplication by spectator dimensions. The local contraction argument,
+doublet identities, Kramers determinant proof and exchange arguments
+are checked under their stated operator hypotheses. The continuity
+and algebraic argument of Section~11 is a written proof.
+
+\lead{Finite strips.}
+Lean verifies the spectral implications of the sector tests, including
+the middle charge at \(5\times2\). It proves the small trial polynomial
+signs and the general validity of the linear bisections, the Bernstein
+tests, invertibility from positive congruence and the diagonal-dominance
+criterion with one-sided rounding. The theorems \file{finite\_width}
+and \file{finite\_height} combine the variational conditions on the
+bounded interval with Theorem~1. The passage from site operators to
+the integer blocks and the computations of their particular certificates
+are external to Lean. The two smallest strips use the written argument
+and the integer calculation of Sections~13--14.
+
+\sub{Reference}
+[1] H. Katsura and Y. Nakayama.
+\emph{Spontaneously broken supersymmetric fracton phases with
+fermionic subsystem symmetries}.
+\source{https://doi.org/10.1007/JHEP08(2022)072}{JHEP 08 (2022) 072},
+Sec.~3, pp.~5--7, especially the conjecture following Eq.~(3.6)
+and footnote~5. \refarxiv{2204.01924}, Eq.~(15).
+
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+These finite-size results await independent peer review.
+The general nonzero-coupling conjecture remains open.}
+\end{document}
