@@ -1,0 +1,59 @@
+SingularTrace.singularValues.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (X : TraceSchur.Mat ι) : ι → ℝ
+SingularTrace.singularSum.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (M : TraceSchur.Mat ι) (k : ℕ) : ℝ
+SingularTrace.nuclear_eq.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (X : TraceSchur.Mat ι) :
+  nuclear X = TraceSchur.tr (modulus X)
+SingularTrace.singular_nonneg.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (X : TraceSchur.Mat ι) (i : ι) :
+  0 ≤ singularValues X i
+SingularTrace.attains.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  ∃ W, TraceSchur.tr (prodM A B C * ↑W) = nuclear (prodM A B C)
+SingularTrace.gap_nonneg.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (W : ↥(Uni ι)) {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) : 0 ≤ gap W A B C
+SingularTrace.stability.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  0 ≤ TraceSchur.tr (lhs A B C) - 5 * TraceSchur.tr (prodM A B C) ∧
+    TraceSchur.tr (lhs A B C) - 5 * TraceSchur.tr (prodM A B C) ≤ 5 * (nuclear (lhs A B C) - nuclear (rhs A B C))
+SingularTrace.first_order.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  ∑ i, singularValues (rhs A B C) i ≤ ∑ i, singularValues (lhs A B C) i
+SingularTrace.equality.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  nuclear (lhs A B C) = nuclear (rhs A B C) ↔ SchurBlocks A B C
+SingularTrace.matrix_equality.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  nuclear (lhs A B C) = nuclear (rhs A B C) ↔ lhs A B C = rhs A B C
+SingularTrace.sharp {r : ℝ}
+  (h :
+    ∀ (A B C : TraceSchur.Mat (Fin 1)),
+      Matrix.PosDef A → Matrix.PosDef B → Matrix.PosDef C → r * nuclear (prodM A B C) ≤ nuclear (lhs A B C)) :
+  r ≤ 5
+SingularTrace.unrestricted.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) :
+  singularSum (rhs A B C) 1 ≤ singularSum (lhs A B C) 1
+SingularTrace.projections.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A B C : TraceSchur.Mat ι}
+  (a : Matrix.PosSemidef A) (b : Matrix.PosSemidef B) (c : Matrix.PosSemidef C) (ha : A ^ 2 = A) (hb : B ^ 2 = B)
+  (hc : C ^ 2 = C) (k : ℕ) : singularSum (rhs A B C) k ≤ singularSum (lhs A B C) k
+SingularTrace.Coeff.crossing.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {f g : ι → ℝ} (hf : ∀ (i : ι), 0 ≤ f i)
+  (hg : ∀ (i : ι), 0 ≤ g i) (hs : ∑ i, g i ≤ ∑ i, f i) (hc : ∀ (i j : ι), g i < f i → f j < g j → f i ≤ f j) (k : ℕ) :
+  MirrorSchur.esymm g k ≤ MirrorSchur.esymm f k
+SingularTrace.Obstruction.concrete :
+  Matrix.PosDef Obstruction.A ∧
+    Matrix.PosDef Obstruction.B ∧
+      Matrix.PosDef Obstruction.C ∧
+        sumM Obstruction.A Obstruction.B Obstruction.C = 7 ∧
+          lhs Obstruction.A Obstruction.B Obstruction.C = Matrix.diagonal ![1153, 661] ∧
+            rhs Obstruction.A Obstruction.B Obstruction.C = Matrix.diagonal ![1015, 665]
+'SingularTrace.expansion_check' depends on axioms: [propext, Quot.sound]
+'SingularTrace.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.matrix_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingularTrace.Obstruction.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 391 theorems in SingularTrace and the imported MirrorSchur and TraceSchur modules. Axioms used: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,0 +1,9 @@
+A: 17 positive leading minors, determinant 177874919946271872730095027262350235917202505262638755741696
+N: 16 positive leading minors, determinant 453539329793615930769249634275488703218244343587799040
+N: 5 positive leading minors, determinant 497432937652083168016
+P: 9 positive leading minors, determinant 23909272725647204976640
+47 terms killed by N P = 0
+941 real trace classes checked, 19 nonzero
+Identity verified with total multiplier 1440000.
+632 projection triples, 440 noncommuting, 3274 order checks
+Positive definite example, smaller singular values 661 < 665

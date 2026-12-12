@@ -1,0 +1,19 @@
+name = "malkoun_singular_trace"
+version = "0.1.0"
+defaultTargets = ["SingularTrace"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[require]]
+name = "masoumi_trace_schur"
+path = "../masoumi-trace-schur"
+
+[[require]]
+name = "malkoun_symmetric_schur"
+path = "../malkoun-symmetric-schur"
+
+[[lean_lib]]
+name = "SingularTrace"

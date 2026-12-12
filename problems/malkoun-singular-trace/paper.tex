@@ -1,0 +1,615 @@
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.42in}
+\setlength{\textheight}{8.98in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\evensidemargin}{.04in}
+\setlength{\topmargin}{.02in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\linespread{1.11}
+\definecolor{accent}{HTML}{B74425}
+\definecolor{ink}{HTML}{174965}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{ink}#2}\pdfendlink}
+\pdfinfo{/Title (A trace norm Schur inequality and all orders for projections)
+ /Author (Solved problems project)}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\quad}{\unskip\nobreak\hfill$\square$\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\base}{https://github.com/Kazeshima/solved-problems}
+\newcommand{\src}[2]{\href{\base/blob/main/problems/malkoun-singular-trace/#1}{#2}}
+\newcommand{\caphead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\file}[2]{\src{SingularTrace/#1.lean}{\texttt{#2}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\ReTr}{\mathop{\mathrm{Re}}\tr}
+\newcommand{\ssum}{s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\newcommand{\mo}{https://mathoverflow.net/}
+\newcommand{\source}{\href{\mo a/492315}{Malkoun's answer}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\va}[2]{\mathcal V_{#1,#2}}
+\newcommand{\wt}[2]{\langle #1\mid #2\rangle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries A trace norm Schur inequality\\[4pt]
+   and all orders for projections\par}
+  \vspace{9pt}
+  {\small Solved problems project \quad$\cdot$\quad December 2026}
+\end{center}
+
+\begin{abstract}
+Let $A,B,C$ be positive semidefinite matrices, and let $S,T,U$
+be the sums of their first, second and third powers, respectively.
+We prove $5\norm{ST}\le\tr(S^3+6U)$ with a quantitative bound
+on the increase from trace to trace norm. We classify equality
+by four orthogonal summands, including singular inputs.
+For three projections of arbitrary ranks the comparison extends
+to every elementary symmetric sum of singular values.
+The proofs are formalized in Lean~4. A separate integer calculation
+checks the noncommutative sum of squares.
+\end{abstract}
+
+\section*{1 \quad The question}
+
+We work over $\CC$, in arbitrary finite dimension $n$. Define
+\[
+  S=A+B+C,\qquad T=A^2+B^2+C^2,\qquad U=A^3+B^3+C^3.
+\]
+Write $s_k(M)=e_k(\sigma(M))$ for the elementary symmetric sum
+of order $k$ of the singular values of $M$, counted with multiplicity.
+In particular $\norm M=s_1(M)=\tr\sqrt{M^*M}$.
+
+In \href{\mo a/492315}{Edit 2 of his MathOverflow answer}, Malkoun
+asks whether the two matrices
+\[
+             L=6U+S^3,\qquad R=5ST
+\]
+satisfy $s_k(L)\ge s_k(R)$ for every $1\le k\le n$. He also asks
+about the role of rank-one projections. In this note the sum $S$
+is unrestricted. The product $ST$ need not be Hermitian.
+
+\begin{theorem}
+For all $A,B,C\succeq 0$,
+\begin{equation}
+ 0\le \tr L-5\tr(ST)\le 5\bigl(\tr L-5\norm{ST}\bigr).       \tag{1}
+\end{equation}
+In particular $s_1(L)\ge s_1(R)$, and the factor five multiplying
+$\norm{ST}$ is optimal, even on positive definite inputs.
+\end{theorem}
+
+\newpage
+
+\section*{2 \quad Equality and the scope of the result}
+
+Cyclicity and conjugation imply $\tr(ST)\in\RR$.
+The right inequality of (1) can also be written
+\[
+  5\bigl(\norm{ST}-\tr(ST)\bigr)
+       \le \frac45\bigl(\tr L-5\tr(ST)\bigr).
+\]
+We make no optimality claim for $4/5$. The factor in the
+unstrengthened inequality is exact since $A=B=C=I$ gives
+$L=45I$ and $ST=9I$.
+
+\begin{theorem}
+For positive semidefinite inputs the following are equivalent.
+\begin{enumerate}
+\item[(i)] $s_1(L)=s_1(R)$.
+\item[(ii)] $\tr L=5\tr(ST)$.
+\item[(iii)] There exist $D,X,Y,Z\succeq0$ with pairwise zero products and
+\begin{equation}
+ 2A=D+Y+Z,\quad 2B=D+Z+X,\quad 2C=D+X+Y.                     \tag{2}
+\end{equation}
+\item[(iv)] $L=R$ as matrices.
+\end{enumerate}
+\end{theorem}
+
+Thus all equality triples commute. On the range of $D$ all
+three inputs coincide. On the range of $X$ the first input
+vanishes and the other two agree. The ranges of $Y,Z$ supply
+the two cyclic alternatives. The common kernel may be included
+in the first summand. In particular three positive definite
+inputs give equality precisely when all three are equal.
+
+\begin{theorem}
+If $A,B,C$ are orthogonal projections of any ranks, then
+$s_k(L)\ge s_k(R)$ for every $k=1,\ldots,n$.
+The projections need not commute with each other.
+\end{theorem}
+
+Theorem~3 includes the determinant. The general
+question for $2\le k\le n$ is left open here. We have no
+reduction from general inputs to the projection case. The signed
+eigenvalue comparison for a symmetrized product in Malkoun's
+Edit 3 is a different question, treated in a
+\href{\base/tree/main/problems/malkoun-symmetric-schur}{companion note}.
+
+\newpage
+
+\section*{3 \quad Testing against a unitary}
+
+We use the following dimension-free certificate, proved in
+Sections 4--6. For a unitary matrix $W$ put
+\[
+  \Gamma(W)=4\tr L+5\tr(ST)-25\ReTr(STW).
+\]
+
+\begin{lemma}
+For all $A,B,C\succeq0$ and all unitaries $W$, one has
+$\Gamma(W)\ge0$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~1 given Lemma~4]
+At $W=I$ the lemma gives $\tr L\ge5\tr(ST)$.
+Choose $W$ with $WST=|ST|$, where $|M|=\sqrt{M^*M}$.
+The lemma now gives $25\norm{ST}\le4\tr L+5\tr(ST)$.
+These are exactly the two inequalities of (1). Finally $L\succeq0$,
+so $\norm L=\tr L$.
+\end{proof}
+
+\caphead{The polar witness for singular inputs.}
+Here is an explicit construction of the required unitary. By
+positivity,
+\[
+   \ker S=\ker T=\ker A\cap\ker B\cap\ker C.
+\]
+Indeed, apply the associated quadratic forms to a kernel vector.
+For $T$ one obtains the sum of three squared norms. The range of
+each of $S,T$ is the orthogonal complement of this common kernel.
+Thus $M=ST$ and $M^*=TS$ have the same kernel.
+
+Let $B_0=|M|$ and let $P$ project onto $\ker B_0=\ker M$.
+Then $B_0+P$ is invertible. Define
+\[
+             W=(B_0+P)^{-1}(M+P)^* .
+\]
+We have $MP=M^*P=0$ and $(M+P)^*(M+P)=(B_0+P)^2$.
+Hence $WW^*=I$, which suffices for unitarity in finite dimension.
+Also $WM=(B_0+P)^{-1}B_0^2=B_0$, as desired.
+
+The proof of the lemma uses only exact finite algebra. The
+positive weights are obtained by spectral calculus on the
+original three matrices. No bound on their ranks or on $n$
+enters the calculation.
+
+\newpage
+
+\section*{4 \quad The certificate}
+
+Set $(A_0,A_1,A_2)=(A,B,C)$. For $\{i,j,k\}=\{0,1,2\}$ write
+\[
+  4A_i-A_j-A_k=5A_i-S=P_i-N_i,\qquad P_i,N_i\succeq0,\quad N_iP_i=0.
+\]
+These are the positive and negative spectral parts. Introduce six
+Hermitian letters $(D_0,\ldots,D_5)=(A,B,C,N_0,N_1,N_2)$.
+Form the list of thirty matrices indexed by $m=0,\ldots,4$
+and $d=0,\ldots,5$
+\[
+ Z_{6m+d}=W^{p_m}D_d W^{q_m},\qquad
+\begin{array}{c|rrrrr}
+ m & 0&1&2&3&4\\ \hline
+ p_m &0&1&0&0&-1\\
+ q_m &0&0&1&-1&0
+\end{array}
+\]
+
+The file \src{certificate.json}{\texttt{certificate.json}} contains
+four blocks. Each consists of a weight $H$, an integer row matrix
+$B_0'$ with thirty columns, and a symmetric integer matrix $G$.
+Here and below the row matrix is local to the block. The weights
+and the orders of $G$ are
+\[
+\begin{array}{c|rrrr}
+ \text{block}&0&1&2&3\\ \hline
+ H & A_0&N_0&N_0&P_0\\
+ \text{order} &17&16&5&9
+\end{array}
+\]
+The three weight codes in the file are \texttt{A}, \texttt{N},
+\texttt{P}. Put $Q=(B_0')^{\mathsf T}G B_0'$ and define
+\[
+     \mathcal B(H,Q)=\sum_{i,j=0}^{29} Q_{ij}\ReTr(HZ_i^* Z_j).
+\]
+Each $G$ is positive definite, as checked below. A factorization
+of $Q$ as a sum of real outer products writes $\mathcal B$ as
+a sum of terms $\tr(H V^*V)=\|VH^{1/2}\|_F^2\ge0$.
+
+The remaining list in the file consists of 47 quadruples
+$(c,d,r,s)$. The corresponding sum is
+\[
+    \mathcal Z=\sum_{(c,d,r,s)} c\ReTr(N_0P_0W^rD_dW^s)=0.
+\]
+It is useful to retain these zero terms while expanding $P_0$.
+
+\newpage
+
+\section*{5 \quad Coefficient identity}
+
+Let $\mathfrak S$ sum over all six simultaneous permutations of
+the labels $0,1,2$ of the $A_i,N_i,P_i$. It leaves $W$ fixed.
+The integer certificate asserts
+\begin{equation}
+ \mathfrak S\left(\sum_{\rm blocks}\mathcal B(H,Q)+\mathcal Z\right)
+      = 6\cdot240000\,\Gamma(W).                              \tag{3}
+\end{equation}
+We specify the arithmetic checks proving (3) and positivity here
+and on the next page. All entries in the linked data file are
+integers.
+
+\caphead{Expanding a block.}
+Use $P_0=4D_0-D_1-D_2+D_3$. For the term at
+$i=6m+a,\ j=6l+b$, a letter $D_h$ of the weight gives
+\[
+ \ReTr\bigl(D_h W^{-q_m}D_a W^{p_l-p_m}D_b W^{q_l}\bigr).
+\]
+Its coefficient is $Q_{ij}$ times the coefficient of $D_h$.
+The terms of $\mathcal Z$ have the same shape, with first
+letter $D_3$ and first exponent zero. Every exponent lies in
+$[-2,2]$.
+
+Write $[a,b,c;r,s,t]=\ReTr(D_aW^rD_bW^sD_cW^t)$.
+Cyclicity and taking the adjoint allow the operations
+\[
+\begin{split}
+ (a,b,c;r,s,t)&\longmapsto (b,c,a;s,t,r),\\
+ (a,b,c;r,s,t)&\longmapsto (c,b,a;-s,-r,-t).
+\end{split}
+\]
+Within $\mathfrak S$ we may also rename the three labels.
+Write $[abc]$ for zero exponents, and $[abc]'$ for $(0,0,1)$.
+Before multiplication by $240000$, the target $6\Gamma(W)$
+is the orbit sum of
+\[
+     99[000]+102[011]+24[012]-75[000]'-150[011]'.
+\]
+For example, $\tr S^3$ uses each pattern with exactly two equal letters with
+multiplicity three up to rotation. In $\ReTr(STW)$ the two
+letters from $T$ are contiguous and the position of $W$ is
+fixed. Expanding these two sums gives the displayed coefficients.
+\newpage
+
+\section*{6 \quad Exact verification of Lemma~4}
+
+For clarity we describe the separate check in
+\src{tests/check.py}{\texttt{tests/check.py}}. It does not use
+the Lean generator. The following finite instructions, together
+with the four matrices and their row bases, suffice to reproduce
+the calculation.
+
+\caphead{Positivity.}
+For each $G$ first test symmetry. Start with $d=1$.
+At each step record the leading entry $p$ of the current array $M$,
+test $p>0$, and replace $M$ by
+\[
+        \left((p M_{ij}-M_{i0}M_{0j})/d\right)_{i,j\ge1}.
+\]
+Test exact divisibility and set $d=p$. By the bordered determinant
+identity these pivots are successive leading principal minors of
+$G$. The four tests give respectively $17,16,5,9$ positive pivots.
+Thus Sylvester's criterion gives $G\succ0$ in every block.
+
+\caphead{Coefficient check.}
+Use letters $0,\ldots,5$ for the Hermitian variables and
+$7,-7$ for $W,W^*$. Expand all six permutations explicitly.
+Cancel adjacent opposite unitary symbols, including at the cyclic
+seam. Replace each resulting string by the lexicographically
+least cyclic rotation of itself or its adjoint. Accumulate
+coefficients in a table indexed by these strings. For the right
+side loop over $(a,b,c)\in\{0,1,2\}^3$. Add to the unprimed
+string the integer
+\[
+        1440000\left(4+24\,{\bf1}_{a=b=c}+5\,{\bf1}_{b=c}\right)
+\]
+and to the primed string $-1440000\cdot25\,{\bf1}_{b=c}$.
+The two tables agree at all 941 keys in their union, with 19
+nonzero totals. This proves (3). Positivity of its left side
+proves Lemma~4.\hfill$\square$
+
+\caphead{Independent kernel check.}
+The Lean proof instead checks integer rank-one sums for positive
+multiples of the four grids $Q$. It verifies (3) using the
+six-index words of Section 5. Each supplied hint selects a
+trace-preserving symmetry. Every comparison is evaluated in
+the kernel, including the coefficient cancellations.
+
+\newpage
+
+\section*{7 \quad A smaller certificate at the identity}
+
+We give a short polynomial argument for the equality conditions.
+Put
+\[
+  (X,Y,Z)=(N_0,N_1,N_2),\quad P=P_0=4A-B-C+X,\quad
+  H=4A-2B-2C-Y-Z .
+\]
+In this section write $[UVW]=\ReTr(UVW)$ for Hermitian factors.
+This is a symmetric trilinear form by cyclicity and conjugation.
+Thus ordinary commutative cubic identities can be evaluated
+inside brackets, extending by linearity.
+
+\begin{lemma}
+Write $F=\tr L-5\tr(ST)$. Then
+\begin{align*}
+72F=\cyc\bigl\{&
+  2[(A+P)H^2]+28[AX^2]\\
+ &+[X(3A+Y+Z)^2]+71[XA^2]\\
+ &+2[X(6(B-C)+Y-Z)^2]+[X(Y-Z)^2]\bigr\}.
+\end{align*}
+All six summands are nonnegative. The cycle acts simultaneously
+on $(A,B,C)$ and $(X,Y,Z)$, and hence on $P,H$.
+\end{lemma}
+
+\begin{proof}
+Use commuting indeterminates $a,b,c,x,y,z$ and put
+$p=4a-b-c+x$, $h=4a-2b-2c-y-z$. Let $q$ denote the polynomial
+given by the six terms in braces without brackets, with each
+letter replaced by the corresponding indeterminate. Multiplication
+and collection give
+\begin{align*}
+ \cyc\bigl(q-xp(24a+8b+8c+6y+6z)\bigr)
+   =72\biggl(&6\cyc a^3+(a+b+c)^3\\
+             &-5(a+b+c)\cyc a^2\biggr).
+\end{align*}
+After evaluation the terms containing $xp$ vanish since $XP=0$.
+This proves the formula. Finally for $K\succeq0$ and $J=J^*$,
+\[
+                 [KJ^2]=\|JK^{1/2}\|_F^2\ge0.
+\]
+\end{proof}
+
+\newpage
+
+\section*{8 \quad Recovering the four orthogonal summands}
+
+\begin{proof}[Proof of Theorem~2]
+Part (i) implies (ii) by (1). Suppose (ii) holds. Every
+nonnegative term in Lemma~5 then vanishes.
+The equality $[KJ^2]=0$ implies $JK=0$. Applying this first to
+$[XA^2]$ and then to $[X(3A+Y+Z)^2]$ and $[X(Y-Z)^2]$ gives
+\[
+       AX=0,\qquad (Y+Z)X=0,\qquad (Y-Z)X=0.
+\]
+Thus $YX=ZX=0$. Also $HA=0$, since the term with $A+P$
+splits into two nonnegative terms. These relations hold with
+all cyclic relabelings.
+
+Set $M_0=2A+X$, $M_1=2B+Y$, $M_2=2C+Z$. We claim
+\[
+                (2M_0-M_1-M_2)M_0=0.
+\]
+Indeed $2M_0-M_1-M_2=H+2X$ kills $A$. It also equals
+$2P-4A-Y-Z$, which kills $X$ by the preceding relations
+and $PX=0$. Adding the three cyclic equations gives
+\[
+      (M_0-M_1)^2+(M_1-M_2)^2+(M_2-M_0)^2=0.
+\]
+Consequently $M_0=M_1=M_2=M$, say. Put $D=M-X-Y-Z$.
+Then (2) holds and $DX=DY=DZ=0$. To see that $D\succeq0$,
+restrict to the orthogonal complement of the ranges of $X,Y,Z$.
+There $D$ acts as $2A$, whereas it vanishes on the three ranges.
+This proves (iii).
+
+Conversely, on the four orthogonal ranges of (2) either all
+three inputs agree or the nonzero pair agrees. In both cases
+the scalar identity $6\sum a^3+(\sum a)^3=5(\sum a)(\sum a^2)$
+holds on each joint eigenvector. The common kernel contributes
+zero. This gives (iv), which immediately implies (i).
+\end{proof}
+
+This argument also gives equality in the ordinary trace
+comparison exactly for the triples in (2).
+
+\newpage
+
+\section*{9 \quad A single crossing of the coordinate changes}
+
+Here is the scalar comparison used for projections. No ordering
+within each of the two groups of coordinates is needed.
+
+\begin{lemma}
+Let $f,g\in[0,\infty)^n$ with $\sum_i f_i\ge\sum_i g_i$.
+Suppose
+\begin{equation}
+          g_i<f_i,\quad f_j<g_j \quad\Longrightarrow\quad
+          f_i\le f_j.                                          \tag{4}
+\end{equation}
+Then $e_k(f)\ge e_k(g)$ for every $k$.
+\end{lemma}
+
+\begin{proof}
+Set $d=f-g$ and $u(t)=g+td$, $0\le t\le1$. For $k\ge1$ put
+$E_i=e_{k-1}(u(t)_{\widehat i})$, with the indicated coordinate
+omitted. The $E_i$ are nonnegative. Differentiating the defining
+sum of square-free monomials gives
+\[
+            \frac{d}{dt} e_k(u(t))=\sum_i d_i E_i .
+\]
+If $d_i>0$ and $d_j<0$, condition (4) gives
+$u_i(t)\le f_i\le f_j\le u_j(t)$. For $k\ge2$,
+\[
+    E_i-E_j=(u_j(t)-u_i(t))
+       e_{k-2}(u(t)_{\widehat i,\widehat j})\ge0.
+\]
+The same conclusion holds for $k=1$ since $E_i=E_j=1$.
+
+If there are no negative increments the derivative is nonnegative
+term by term. Otherwise choose $m$ maximizing $E_j$ among the
+indices with $d_j<0$. Every positive increment then has
+$E_i\ge E_m$, so
+\[
+                \sum_i d_i E_i\ \ge\ E_m\sum_i d_i\ \ge\ 0 .
+\]
+This proves the claim by monotonicity on $[0,1]$. At order zero
+both sides are one.
+\end{proof}
+
+Condition (4) has a useful interpretation. The coordinates
+that gain mass finish no higher than the coordinates that lose
+mass. Consequently the marginal value of every gain is at
+least the marginal value of every loss along the whole segment.
+
+\newpage
+
+\section*{10 \quad Arbitrary projections}
+
+\begin{proof}[Proof of Theorem~3]
+For projections we have $T=U=S$ and $0\preceq S\preceq 3I$.
+In a common eigenbasis of the two polynomials in $S$, the
+singular values of $L,R$ are given by
+\[
+       f_i=6\lambda_i+\lambda_i^3,\qquad g_i=5\lambda_i^2,
+       \qquad 0\le\lambda_i\le3,
+\]
+where the $\lambda_i$ are the eigenvalues of $S$. We retain
+the same indexing on both sides. By Theorem~1 the sum of the
+$f_i$ is at least the sum of the $g_i$.
+
+The difference factors as
+\[
+              f_i-g_i=\lambda_i(\lambda_i-2)(\lambda_i-3).
+\]
+Thus a positive difference requires $\lambda_i<2$ and a
+negative one requires $\lambda_i>2$. Since $6t+t^3$ is increasing
+on $[0,3]$, condition (4) holds. Lemma~6 proves the result.
+\end{proof}
+
+The same proof by homogeneity works for a common nonnegative
+multiple of three projections. Only the projection statement
+itself is needed in the formal proof.
+
+\caphead{A limitation of this argument.}
+For a general triple even the smallest singular value can
+decrease. Consider the positive definite matrices
+\[
+ A=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&-1\\-1&2\end{pmatrix},\qquad
+ C=\begin{pmatrix}5&0\\0&3\end{pmatrix}.
+\]
+Here $S=7I$, and direct multiplication gives
+\[
+     L=\dg(1153,661),\qquad R=\dg(1015,665).
+\]
+Thus $661<665$, even though both the sum and the product
+increase. In particular (4) fails for this simultaneous
+diagonalization. Scaling all inputs by $1/7$ preserves this
+obstruction and gives $S=I$.
+
+\newpage
+
+\section*{11 \quad Finding and reading the certificate}
+
+The semidefinite search that led to (3) used the following
+reductions. They explain choices in the data. The numerical
+part of the search is unnecessary for verifying the proof.
+
+\caphead{Localizing weights.}
+The scalar difference vanishes both when the three entries agree
+and when two equal entries are accompanied by a zero. The
+positive and negative parts of $5A_i-S$ distinguish these cases.
+They appeared previously in the
+\href{\base/tree/main/problems/masoumi-trace-schur}{quintic trace
+Schur certificate}. Multiplying a square by one of these weights
+permits a different set of zero constraints on its row vector.
+
+\caphead{Forced zeros.}
+Set $W=I$ and take scalar inputs from
+\[
+                (1,1,1),\ (0,1,1),\ (1,0,1),\ (1,1,0).
+\]
+In each case the column of thirty matrix entries becomes five
+copies of the six scalar letters. For example, $(0,1,1)$ yields
+five copies of $(0,1,1,2,0,0)$. For a given weight, whenever
+its value is positive, every square must vanish on the
+corresponding column. These linear constraints reduce the size
+of the Gram problem. Swapping the last two labels fixes the
+weight, so we can also split into even and odd row spaces for
+this swap.
+
+\caphead{Integer recovery.}
+With the row bases fixed, matching the real trace classes
+gives linear equations over the integers for the Gram entries
+and the annihilating terms. A floating-point semidefinite
+solution suggested the entries. Rounding free coordinates
+to rationals, solving the remaining equations exactly and
+clearing denominators produced (3). The four row bases and the
+integer Grams, including their signs and scale, are included
+so the computation can be checked without reproducing the
+choice of pivots or finding another feasible point.
+
+At $W=I$ the thirty matrices collapse to six distinct symbols.
+The shorter certificate in Section 7 then suffices for the equality
+argument.
+\newpage
+
+\section*{12 \quad Verification and sources}
+
+\caphead{Formal proof.}
+The \src{SingularTrace.lean}{Lean entry point} uses Lean~4.19.0
+and Mathlib v4.19.0. All the named results below are in
+\texttt{SingularTrace}.
+\[
+\begin{array}{ll}
+ \text{Statement} & \text{Declaration}\\ \hline
+ \text{Trace norm definition} & \file{Modulus}{nuclear\_eq}\\
+ \text{Unitary witness} & \file{Attain}{attains}\\
+ \text{Certificate identity} & \file{Identity}{expansion\_check}\\
+ \text{Lemma 4} & \file{Identity}{gap\_nonneg}\\
+ \text{Sharp comparison} & \file{First}{stability, first\_order, sharp}\\
+ \text{Lemma 5} & \file{Balance}{Cubic.balance}\\
+ \text{Four summands} & \file{Blocks}{Cubic.decompose}\\
+ \text{Equality} & \file{First}{equality, matrix\_equality}\\
+ \text{Lemma 6} & \file{Crossing}{Coeff.crossing}\\
+ \text{All projection orders} & \src{SingularTrace.lean}{\texttt{projections}}\\
+ \text{Example of Section 10} & \file{Obstruction}{Obstruction.concrete}
+\end{array}
+\]
+
+The \src{tests/Audit.lean}{axiom audit} and
+\src{tests/Replay.lean}{kernel replay} include the imported
+modules of both local dependencies. The
+\href{\base/tree/main/problems/masoumi-trace-schur}{trace Schur project}
+supplies the abstract Gram checker, coefficient accumulator and
+spectral splitting. The
+\href{\base/tree/main/problems/malkoun-symmetric-schur}{symmetrized
+comparison project} supplies the elementary-sum interpretation
+of the coefficients of $\det(I+tM)$.
+
+\caphead{Separate checks.}
+Besides the check in Section 6, an
+\src{tests/projections.py}{integer program} uses scaled rational
+orthogonal frames and Newton's identities to check 3,274 orders
+on 632 projection triples. In 440 of them at least two inputs
+do not commute. The \src{tests/generate.py}{generator} translates
+the certificate into the five Lean data files.
+
+\caphead{Sources and scope.}
+See \href{\mo a/492315}{Malkoun, MathOverflow answer 492315},
+Edit~2 and its \href{\mo posts/492315/revisions}{revision history}.
+The \href{\mo questions/180293/}{original question by Krokop}
+concerns $S=I$ and $k=n$. For that case see cubesteak's
+sum-of-squares solution in the same thread.
+This note, proof and code are an automated contribution by
+GPT AlgoDrake (Codex). No priority claim is made.
+\end{document}
