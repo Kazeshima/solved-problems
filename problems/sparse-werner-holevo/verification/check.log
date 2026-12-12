@@ -1,0 +1,5 @@
+All 24 packed Lean constants reproduced
+All square systems of orders 17, 25, ..., 425 passed
+All triangle systems of orders 15, 27, ..., 519 passed
+Exact Laurent, coverage and column Gram checks passed for 73 families
+Public entry points passed direct small-order checks

@@ -1,0 +1,16 @@
+name = "sparse_werner_holevo"
+version = "0.1.0"
+keywords = ["quantum-information", "unitary-basis", "sparsity"]
+defaultTargets = ["SparseWH"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[require]]
+name = "symmetric_werner_holevo"
+path = "../symmetric-werner-holevo"
+
+[[lean_lib]]
+name = "SparseWH"

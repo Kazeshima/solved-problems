@@ -1,0 +1,1076 @@
+% Compile with pdfLaTeX. No external figures or bibliography files are needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\pdfinfo{/Title (Sparse optimal decompositions of symmetric Werner-Holevo channels)
+ /Author (Automated contribution to solved-problems)
+ /Subject (Two and three nonzero entries per row)}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\setlength{\textwidth}{454pt}
+\setlength{\textheight}{699pt}
+\setlength{\oddsidemargin}{-.75pt}
+\setlength{\evensidemargin}{-.75pt}
+\setlength{\topmargin}{-26pt}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\linespread{1.15}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{006A70}
+\definecolor{rulegray}{HTML}{ABC1C9}
+\definecolor{link}{HTML}{005E68}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Row sparsity of optimal mixtures\hfill\color{teal}QUANTUM INFORMATION}%
+  \vspace{5pt}\color{rulegray}\hrule height .55pt}}%
+  \def\@oddfoot{\hbox to \textwidth{\sffamily\small\color{ink}%
+  Solved problems\quad\textcolor{rulegray}{\textbar}\quad December 2026\hfill\bfseries\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{18.0}{21.0}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\fontsize{15.2}{18.0}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\note}[1]{\par{\small\textcolor{ink}{#1}\par}}
+\newcommand{\source}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user%
+ {/Subtype /Link/A << /S /URI /URI (#1) >>}{\color{link}#2}\pdfendlink}
+\newcommand{\refarxiv}[1]{\mbox{\source{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\qed}{\nobreak\hfill\(\square\)}
+\newcommand{\thinrule}{\par\vspace{7pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\co}{\overline}
+\newcommand{\pw}{\mathrm i}
+\newcommand{\wh}{\Phi_n}
+\newcommand{\hs}[2]{\langle #1,#2\rangle}
+\newcommand{\SY}{\mathcal S_n}
+\newcommand{\blank}{\varnothing}
+\newcommand{\lo}{^{\circ}}
+\newcommand{\uu}[1]{u_{#1}}
+\newcommand{\vv}[1]{v_{#1}}
+\newcommand{\xx}[2]{(#1,#2)}
+\newcommand{\dbl}[1]{C_{#1}[2]}
+\newcommand{\op}{\mathcal U}
+\newcommand{\zet}[1]{\zeta_{#1}}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\spn}{s(n)}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mB}{\mathcal B}
+\newcommand{\non}{\mathrm{supp}}
+\newcommand{\modn}[2]{#1\bmod #2}
+\newcommand{\bit}{\{0,1\}}
+\begin{document}
+\fontsize{13.5}{17.5}\selectfont
+{\sffamily\bfseries\fontsize{24.5}{28.5}\selectfont\color{ink}Sparse optimal decompositions of\\symmetric Werner--Holevo channels\par}
+\vspace{4pt}
+{\sffamily\color{teal}Two and three nonzero entries per row\par}
+\vspace{7pt}
+\lead{Abstract.}
+How sparse can one make the unitaries in a shortest random-unitary
+decomposition? For the symmetric Werner--Holevo channel
+the least number of terms is \(N=n(n+1)/2\). Among all
+decompositions
+\[
+  \frac{(\tr X)I_n + X^{\mathsf T}}{n+1}
+    =\frac1N\sum_{j=1}^N U_j X U_j^\dagger,\qquad U_j\in U(n),
+\]
+we minimize the largest number of nonzeros in any row of any
+\(U_j\). Equivalently, we seek sparse orthogonal bases of
+symmetric matrices consisting of unitaries.
+
+We give a construction with at most three nonzeros per row for
+every positive \(n\) outside \(\{7,9,11,19\}\). For two infinite
+families of odd orders we obtain the sharp value two.
+The first family, \(n\equiv1\pmod8\) with \(n\ge17\), uses
+almost resolvable systems of four-cycles.
+For every \(n\equiv3\pmod{12}\), we combine three-dimensional
+unitaries with four-cycles using a pair of Fourier
+variables that separate the two kinds of blocks.
+
+In order five we prove
+that three are necessary, even allowing arbitrary complex
+coefficients. In every odd order above one, a shortest
+decomposition containing a full basis of diagonal matrices
+requires a row with at least four nonzeros.
+This explains the need to redistribute the diagonal entries.
+
+\thinrule
+\note{The proofs include the finite designs and the passage to the
+channel identity. They are formalized in Lean~4. A separate
+generator returns the nonzero entries of a requested term, with
+exact phases and radicals or with numerical values.}
+\newpage
+\sect{1}{The extremal problem}
+
+Fix the computational basis of \(\C^n\) and set \(N=n(n+1)/2\).
+A shortest decomposition of the channel under consideration has
+the form
+\[
+  \wh(X)=\frac{(\tr X)I_n+X^{\mathsf T}}{n+1}
+  =\sum_{j=1}^N w_j U_j X U_j^\dagger,\qquad U_j\in U(n).
+  \eqtag{1}
+\]
+Every such decomposition has \(w_j=1/N\), even if complex
+weights are allowed. The \(U_j\) form a Hilbert--Schmidt
+orthogonal basis of the complex symmetric matrices [1--3].
+We recall the argument in \S2.
+
+\lead{Definition.}
+Let \(\spn\) be the minimum of
+\(\max_{j,a}|\{b:U_j(a,b)\ne0\}|\) over (1).
+The count is unchanged if rows and columns are exchanged.
+
+\lead{Theorem A.}
+For positive \(n\), the following bounds hold.
+\[
+\begin{array}{ll}
+\hline
+\text{Dimension} & \text{Minimum row bound}\\ \hline
+n=1\ \text{or}\ n\ \text{even}&\spn=1\\
+n\equiv 3\pmod{12} &\spn=2\\
+n\equiv 1\pmod8,\ n\ge17 &\spn=2\\
+n=5 &\spn=3\\
+n=19 &2\le\spn\le4\\
+n=7,9,11 &2\le\spn\le n\\
+\text{All remaining orders}&2\le\spn\le3\\ \hline
+\end{array}
+\]
+
+\lead{Context.}
+The public questions [1,2] ask about existence in (1).
+The extra optimization here is a refinement. We use the
+existence proof in the companion paper [3], including the
+small certificates based on Ma's construction [4].
+The three-sparse families below are independent of any
+small-order numerical root finding. The two-sparse ones use
+the designs of [6,7] and a separate family built from
+three-dimensional blocks.
+\newpage
+\sect{2}{A square coefficient matrix}
+
+Let \(v_j\) be the vector of entries of \(U_j\).
+Applying (1) to matrix units gives
+\[
+  \sum_j w_j U_j(a,b)\co{U_j(c,d)}
+   =\frac{\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}}{n+1}.
+   \eqtag{2}
+\]
+The right hand side is \(2/(n+1)\) times the orthogonal
+projection onto the \(N\)-dimensional symmetric subspace.
+The left hand side has range in the span of the \(v_j\).
+This gives the length bound. At equality the two spaces
+coincide, so all \(U_j\) are symmetric.
+
+For a symmetric matrix use the upper triangular coordinates,
+multiplying each off-diagonal entry by \(\sqrt2\) to preserve
+the inner product. Form a square matrix \(B\) whose columns
+are the resulting vectors. Then
+\[
+    B\diag(w_j) B^\dagger=\frac{2}{n+1} I_N.
+\]
+Both factors \(B\) and \(\diag(w_j)\) are invertible, so
+\(B^\dagger B=\tfrac{2}{n+1}\diag(w_j)^{-1}\).
+The diagonal of \(B^\dagger B\) is constantly \(n\), proving
+the assertion on weights and orthogonality.
+
+\sub{The test used below}
+A position \(p=ab\) is an unordered pair, with loops allowed.
+Write \(\mu_{aa}=1\), \(\mu_{ab}=1/2\) for \(a\ne b\).
+For \(N\) symmetric unitaries it is necessary and sufficient
+that
+\[
+   \sum_j U_j(p)\co{U_j(q)}=n\mu_p\,\delta_{pq}.
+   \eqtag{3}
+\]
+Indeed this is (2) at the forced weights. We may partition
+positions into classes and meet (3) separately on each,
+requiring the matrices in a class to vanish off its positions.
+Each term must still be unitary on all \(n\) vertices.
+\newpage
+\sect{3}{Monomial matrices and the qutrit}
+
+A row of a unitary is nonzero. If every row has support of
+size one, its nonzero entry has modulus one. For odd \(n>1\)
+equation (3) at any off-diagonal position would then equate
+an integer with \(n/2\). Thus \(\spn\ge2\) in these orders.
+
+Order one is immediate. For even \(n\), put \(n-1\) vertices on
+\(\Z_{n-1}\) and adjoin \(\infty\). For each \(i\in\Z_{n-1}\),
+pair \(i\) with \(\infty\) and pair \(i-u\) with \(i+u\) for
+\(1\le u<n/2\). These perfect matchings partition the edges
+since every finite pair has a unique midpoint. Within each
+matching of size \(l=n/2\) index the edges by \(a=0,\ldots,l-1\).
+Use \(l\) symmetric matrices with entries \(\zet l^{ja}\)
+on edge \(a\), \(0\le j<l\), where
+\(\zet k=\exp(2\pi\pw/k)\). Use \(n\) diagonal matrices with
+the analogous phases on the \(n\) loops. The Fourier identity
+gives (3), proving \(\spn=1\) as in [1,2].
+
+\sub{A six-term block}
+Order three admits a two-sparse basis [1]. We use the
+following convenient parametrization. For each
+\(h\in\{0,1,2\}\) and \(t\in\bit\), take a singleton \(1\)
+on \(h\) and put on the other two vertices
+\[
+  \begin{pmatrix}a&b_t\\ b_t&a\end{pmatrix},
+  \qquad a=\frac{-1+\pw\sqrt{15}}8,\qquad
+  b_t=(-1)^t\pw\sqrt3\,a. \eqtag{4}
+\]
+Since \(|a|^2=1/4\) and \(b_t/a\) is imaginary, each matrix
+is unitary. Distinct loops are orthogonal by
+\(a+\co a+|a|^2=0\). The signs separate the edges from the
+loops, and different edges have disjoint support over
+\((h,t)\). The squared norms are \(3\) and \(3/2\) as required.
+\newpage
+\sect{4}{Why a diagonal class costs four}
+
+\lead{Theorem B.}
+A symmetric unitary of odd order with zero diagonal has
+a row with at least four nonzeros. Consequently, in odd
+order \(n>1\), every family (1) with \(n\) diagonal terms
+has a row of size at least four.
+
+\lead{Proof.}
+For a hollow symmetric unitary draw the simple graph of
+nonzeros. Two different vertices cannot have exactly one
+common neighbor, since their rows are orthogonal. This
+condition on the support is called quadrangularity [5].
+Assume every degree is at most three. No vertex is isolated.
+
+Suppose \(v\) has neighbors \(a,b\) and degree two.
+Every neighbor of \(a\) other than \(v\) shares \(a\) with
+\(v\), and hence is also adjacent to \(b\). Thus
+\(A=N(a)=N(b)\). Put \(B=\bigcup_{x\in A}N(x)\).
+Neither \(a\) nor \(b\) lies in \(A\). For \(c\in B\)
+different from both, choose \(x\in A\) adjacent to \(c\).
+The common neighbors of \(a,c\) include a second vertex
+\(y\). Neither \(x\) nor \(y\) is \(v\), so
+\(A=\{v,x,y\}\). Moreover \(c\notin A\).
+Indeed \(c=v\) would force \(x\in\{a,b\}\), and the absence
+of loops excludes both \(c=x\) and \(c=y\).
+
+Any other neighbor \(z\) of \(c\) shares \(c\) with \(x\).
+Since \(N(x)=\{a,b,c\}\), it must be adjacent to \(a\) or
+\(b\). Thus \(z\in A\). We have a closed bipartite part
+\(A\sqcup B\), with equal sides by summing squared entries
+of the cross block by rows and by columns. Remove this
+even part and repeat. The remaining degrees are one or three,
+so the remaining order is even by the degree sum. This contradicts
+odd order.
+
+Finally, \(n\) diagonal terms exhaust (3) on every loop.
+All remaining terms are hollow and \(N>n\).
+\qed
+\newpage
+\sect{5}{Fourier classes}
+
+A class with \(L\) layers produces \(Ln\) matrices. In
+layer \(t\), a position \(p\) has the entry
+\[
+   c_{pt}z^{f_p},\qquad z=\zet n^j,\qquad 0\le j<n.
+\]
+Use \(0\le f_p<n\) and copy the entry across the diagonal.
+A zero coefficient means the entry is absent in that layer.
+Fourier summation gives (3) on this class if
+\[
+    \sum_t |c_{pt}|^2=\mu_p,\qquad
+    \sum_t c_{pt}\co{c_{qt}}=0
+       \quad(p\ne q,\ f_p=f_q).                      \eqtag{5}
+\]
+We build blocks that are unitary for every \(|z|=1\).
+They may be placed on disjoint vertex sets, shifting the
+frequencies of each block by a constant to use disjoint
+intervals. A shift only multiplies the block by a phase.
+
+\sub{A single layer}
+On a four-cycle in cyclic order \((a,b,c,d)\), let
+\(L_0=a,L_1=c,R_0=b,R_1=d\). Use
+\[
+   U(L_x,R_y)=\frac{\pw}{\sqrt2}(-1)^{xy}z^{2x+y},
+   \quad x,y\in\bit.                                   \eqtag{6}
+\]
+All unlisted positions are zero. The cross block is unitary,
+being a normalized Hadamard matrix with row and column
+phases. Thus the symmetric matrix is unitary, with two
+entries per row. A singleton vertex takes a loop with entry
+one. These blocks require four and one frequencies,
+respectively. A partition into cycles and singletons therefore
+fits \(n\) frequencies and satisfies (5).
+
+\lead{The earlier bound.}
+For any class satisfying (3) on its positions and consisting
+of \(2n\) unitaries, the row norm sum gives
+\(\sum_{p\ni a}\mu_p=2\) at each vertex \(a\).
+Hence at most four positions occur in a row. Applying this
+to [3] proves the bound at order 19 and recovers
+\(\spn\le4\) for all \(n\ge13\).
+\newpage
+\sect{6}{A two-layer block on five vertices}
+
+Use the vertices \(*,A_0,A_1,B_0,B_1\).
+In layer zero the active pair is \(A\), in layer one it is
+\(B\). On \(*\) and the active pair use \(H\), and on the
+other pair use \(K_t\), where
+\[
+  H=\begin{pmatrix}
+  0&1/\sqrt2&1/\sqrt2\\
+  1/\sqrt2&1/2&-1/2\\
+  1/\sqrt2&-1/2&1/2
+  \end{pmatrix},
+  \qquad
+  K_t=\frac12\begin{pmatrix}
+  \pw\sqrt3 &(-1)^{t+1}\\
+  (-1)^{t+1}&\pw\sqrt3
+  \end{pmatrix}.
+\]
+Both are unitary by row inner products. Their direct sum within each
+layer has row bound three. Give \(*\) the label 3 and \(A_x,B_x\)
+the label \(x\). The frequency of a position is the sum
+of its vertex labels. This effects diagonal multiplication
+on both sides by phases, preserving unitarity.
+
+\lead{Checking (5).}
+For each \(x\), the two positions from \(*\) to \(A_x,B_x\)
+share frequency \(3+x\). They use different layers, each
+with modulus \(1/\sqrt2\). The loops at \(A_x,B_x\)
+have frequency \(2x\), with coefficient vectors
+\[
+    \tfrac12(1,\pw\sqrt3),\qquad \tfrac12(\pw\sqrt3,1).
+\]
+The two internal edges \(A_0A_1,B_0B_1\) at frequency
+one have vectors \(\tfrac12(-1,1)\), \(\tfrac12(-1,-1)\).
+These give precisely the norms and orthogonality in (5).
+
+\sub{Application to order five}
+In a third layer put a singleton on \(*\) and a four-cycle
+between the pairs \(A,B\), using (6). This is a separate
+single-layer class. Together the classes cover every
+position once and give \(2\cdot5+5=15\) unitary matrices.
+We will prove that the resulting bound of three is sharp.
+\newpage
+\sect{7}{The obstruction in order five}
+
+Suppose there were 15 matrices satisfying (1) with row bound
+two. Each off-diagonal edge occurs in at least three matrices,
+since its required squared norm is \(5/2\) by (3).
+At most two occurrences are \emph{swaps}, of modulus one.
+Two distinct positions cannot occur together exactly once,
+by (3). Also, the upper triangular supports of two matrices
+cannot intersect in exactly one position, by Hilbert--Schmidt
+orthogonality. Loops count in both rules.
+
+\lead{Possible supports.}
+The off-diagonal edges form a matching or a four-cycle.
+Indeed if \(b\) has neighbors \(d,e\) distinct from \(b\),
+the rows at \(d,e\) meet at \(b\) and must share another
+position \(c\). If \(c=d\), row \(d\) would contain \(b,d,e\) by
+symmetry. The same applies to \(c=e\).
+The four rows are saturated. The fifth vertex \(a\) has only
+a loop. Denote this support by \(C(a\mid bc,de)\), where the
+two pairs displayed are opposite pairs of the square.
+
+\lead{Square supports have a common isolated vertex.}
+Fix \(C=C(a\mid bc,de)\). A square support containing edge
+\(bc\) must have isolated vertex \(a\). Indeed if it isolates
+\(d\) or \(e\), its path on the three common square vertices
+contains \(bc\) and exactly one edge of \(C\), a forbidden
+singleton intersection.
+
+Suppose two square supports isolate different vertices \(a,y\).
+Take an opposite pair \(bc\) of the first avoiding both.
+By the preceding argument it is also opposite in the second.
+Any square containing \(bc\) would have to isolate both \(a,y\).
+Every occurrence of \(bc\) is therefore in a matching matrix.
+Such a matching shares no edge with either square. It must
+have zero loops at \(a,y\), since each shared loop would be
+the only common position. Its only possible remaining edge
+with both vertices covered is \(ay\), necessarily a swap.
+This allows at most two occurrences of \(bc\), a contradiction.
+\newpage
+\sect{8}{Excluding both support types}
+
+If a square occurs, all squares isolate \(a\). The four edges
+from \(a\) each occur at least three times, in disjoint sets of
+matching matrices. At most three square matrices remain.
+Every square support repeats, since its two edges at \(b\)
+must occur together again and determine the square with \(a\)
+isolated. Thus there is just one square support \(C(a\mid bc,de)\).
+
+Each occurrence of \(bc\) now forces a swap \(ad\) or \(ae\), as
+the matching shares no square edge, so \(aa\) must vanish.
+Both swaps occur since \(bc\) occurs at least three times.
+Each occurs twice with \(bc\), by the rule on two positions.
+As \(ad\) occurs at least three times and has at most two
+swaps, it occurs with \(aa\) at least once, hence twice.
+Indeed in a matching a missing loop makes the edge a swap.
+Thus \(ad\) occurs at least four times, as does \(ae\).
+Counting \(ab,ac\) and the repeated square gives at least
+\(4+4+3+3+2=16\) matrices.
+
+\sub{The matching case}
+Without squares, ten edges need at least \(30\) occurrences
+in \(15\) matchings of size at most two. All bounds are
+tight. Each edge \(bc\) occurs three times with the same
+partner \(de\), since no partner can occur with it just once.
+The two edges occur nowhere else.
+
+Rephase these three matrices to put \(1\) at the isolated
+\(aa\). On these indices the \(bc,de\) columns are nonzero,
+orthogonal and orthogonal to the constant vector. By (3)
+each diagonal column here is constant. Write \(s,t\) for the
+common \(bb,cc\) entries and \(q_j\) for the \(bc\) entries.
+Row norms and (3) give \(|q_j|^2=5/6\) and \(|t|^2=1/6\).
+Row orthogonality gives \(q_j^2\co t=-s|q_j|^2\). Thus the
+three \(q_j\)'s agree up to sign and cannot sum to zero.
+This proves \(s(5)=3\).\qed
+\newpage
+\sect{9}{A doubled cycle}
+
+Replace each point \(j\) of a cycle of length \(k\ge4\)
+by two vertices \((j,x)\), \(x\in\bit\). Replace each edge
+by all four edges between the corresponding pairs.
+This graph has degree four. We want two layers, each
+with at most three nonzeros per row.
+
+Give each point a type \(T\) or \(D\). In layer \(t\) take
+the orthonormal pair \(u_j,v_j\) according to its type.
+\[
+    T:\ e_t,\ e_{1-t},\qquad
+    D:\ (1,1)^{\mathsf T}/\sqrt2,\ (1,-1)^{\mathsf T}/\sqrt2 .
+\]
+Choose integer frequencies \(f_j,g_j\) and quarter turns
+\(a_j,b_j\), with \(g_j=b_j=0\) at type \(T\)
+and \(g_j>0\) at type \(D\). The entry from \((j,x)\) to \((j+1,y)\) is
+\[
+  u_j(x)v_{j+1}(y)\,
+  \pw^{\,t(a_j+b_jx+b_{j+1}y)}
+  z^{\,f_j+g_jx+g_{j+1}y}.                           \eqtag{7}
+\]
+Use the transpose for the reverse entry. Unitarity follows
+by multiplying the basis at each point by the diagonal
+phases \(\pw^{tb_j x}z^{g_jx}\). If \(W\) has these phased
+basis columns, the matrix is \(W P W^{\mathsf T}\), where
+\(P\) swaps the \(u_j,v_{j+1}\) coordinates with the same
+phase \(\pw^{ta_j}z^{f_j}\) in both directions.
+
+Avoid cyclic \(TT\) and \(DDD\). At type \(T\) each row
+uses one direction and at most two entries. At type \(D\)
+one neighbor is \(T\), contributing just one entry.
+The other contributes at most two. An edge between unlike
+types uses two frequencies \(f_j,f_j+g_D\), where \(g_D\)
+is the step at its \(D\) endpoint. At each frequency the
+two positions use different layers, each with modulus
+\(1/\sqrt2\). This verifies (5) if those frequencies are
+reserved for that edge.
+\newpage
+\sect{10}{Two starting tables}
+
+For even \(k\ge4\), alternating \(T,D\) with \(f_j=2j\),
+\(g_D=1\) and all angles zero immediately gives the
+interval \(0,\ldots,2k-1\). This version has row bound two.
+We also need two joint constructions, each with a small
+block alongside the cycle.
+
+\lead{Odd start.}
+At \(k=9\), use \(TDD\) three times and include the five
+vertices of \S6 with frequencies shifted up by one. In
+order \(j=0,\ldots,8\) take the rows of the following array.
+\[
+\begin{array}{c|rrrrrrrrr}
+j&0&1&2&3&4&5&6&7&8\\ \hline
+ f_j&9&0&12&11&0&10&20&7&16\\
+ a_j&0&0&0&0&2&0&0&0&0\\
+ g_j&0&6&7&0&6&8&0&1&6\\
+ b_j&0&0&2&0&0&0&0&0&0
+\end{array}
+\]
+
+\lead{Even start.}
+At \(k=8\), use \(TDDTDDTD\). The extra three vertices
+form a triangle with loops. The base matrix has diagonal
+\((-1+\pw\sqrt7)/4\) and all off-diagonal entries \(1/2\).
+Its rows have norm one and are mutually orthogonal.
+With \(l=(1,2,4)\), \(p=(1,2,0)\), multiply entry \(xy\)
+by \(\pw^{t(p_x+p_y)}z^{l_x+l_y-1}\), again a scalar and
+diagonal phases on both sides.
+Use the following array for the cycle.
+\[
+\begin{array}{c|rrrrrrrr}
+j&0&1&2&3&4&5&6&7\\ \hline
+ f_j&10&1&16&12&5&14&0&9\\
+ a_j&0&0&0&0&0&0&0&0\\
+ g_j&0&1&2&0&1&1&0&8\\
+ b_j&0&1&2&0&2&0&0&0
+\end{array}
+\]
+Both constructions begin with type \(T\) and end with
+type \(D\), a feature used to extend them.
+\newpage
+\sect{11}{Frequency checks and extension}
+
+For a \(DD\) edge every position has modulus \(1/2\) in
+both layers. Its layer-one entry divided by its layer-zero
+entry is \(\pw^a\) with \(a=a_j+b_jx+b_{j+1}y\). Triangle
+positions have the same form with \(a=p_x+p_y\), and their
+moduli give (5) for loops and edges. Thus two such positions
+at a common frequency are orthogonal whenever their
+exponents differ by two modulo four.
+
+In the odd start the five-vertex block uses frequencies
+\(1,\ldots,5\). The six unlike-type edges use the disjoint
+pairs
+\[
+  (9,15),(12,19),(11,17),(10,18),(20,21),(16,22).
+\]
+The remaining frequencies \(0,6,7,8,13,14\) each have
+exponents \(0,2\), from the \(DD\) edges. This checks
+all frequencies \(0,\ldots,22\).
+
+In the even start the unlike-type pairs are
+\[
+   (10,11),(16,18),(12,13),(14,15),(0,8),(9,17).
+\]
+The \(DD\) edges and the triangle give the rest of the
+interval \(0,\ldots,18\) as follows.
+\[
+\begin{array}{c|ccccccc}
+ \text{frequency}&1&2&3&4&5&6&7\\ \hline
+ \text{exponents}&0,2&1,3&2,0&3,1&0,2&0,2&2,0
+\end{array}
+\]
+
+\lead{Extension by two points.}
+If the current interval has length \(w\), insert \(T,D\)
+just before the initial \(T\). The old last edge sees an
+identical endpoint type and labels. For the new points take
+\(f=w,w+2\), \(g=0,1\), and zero angles. This adds exactly
+\(w,w+1,w+2,w+3\), preserving the type restrictions.
+Hence the joint intervals have lengths \(2k+5\) for every
+odd \(k\ge9\), and \(2k+3\) for every even \(k\ge8\).
+\newpage
+\sect{12}{Cycles omitting one group}
+
+Here is the schedule from [3] needed in two constructions.
+Take \(r\ge3\) groups of two points each. Write \(i_x\)
+for point \(x\in\bit\) in group \(i\).
+We need one round for each group, partitioning all points
+outside that group into even cycles. Over all rounds, the
+cycles must cover every edge between different groups once.
+
+\lead{Odd \(r\).}
+Use \(\Z_r\). In the round omitting \(i\), pair groups
+\(i-d,i+d\) for \(1\le d\le(r-1)/2\). For each pair
+use the four-cycle consisting of all edges between the
+two groups. This works by the midpoint rule.
+
+\lead{Even \(r\).}
+Use \(\Z_s\cup\{\infty\}\) for \(s=r-1\).
+For \(i\in\Z_s\) put \(j=i+1\), omit \(i+r/2\) modulo
+\(s\), and use the six-cycle
+\[
+  (i_0,j_0,\infty_1,i_1,j_1,\infty_0).
+\]
+Use four-cycles between \(i-d\) and \(j+d\) for
+\(1\le d\le(s-3)/2\). Indeed the reflection
+\(x\mapsto2i+1-x\) has exactly the omitted group as its
+fixed point. Thus these cycles use every required point.
+
+As \(i\) varies, the reflection pairs cover every unordered
+pair of finite groups once by their sum. Between consecutive
+groups only the equal-bit edges were used. Each point in a
+finite group has met both points in group \(\infty\), once
+as an \(i\)-point and once as a \(j\)-point. In the last
+round omit \(\infty\) and take the cycle
+\[
+  \big((a\bmod s)_{a\bmod2}:0\le a<2s\big).
+\]
+Since \(s\) is odd this uses each finite point once,
+supplying all missing opposite-bit edges.
+\newpage
+\sect{13}{Three nonzeros in order \(4r+1\)}
+
+For \(r\ge3\) double each of the \(2r\) points of \S12
+and adjoin a center \(*\). In the round omitting group \(i\),
+place the block of \S6 on the center and the two doubled
+points of \(i\). Use the alternating construction of \S10
+on each cycle in this round. The frequencies fit since the
+five-vertex block needs five, and each cycle requires as
+many frequencies as it has vertices after doubling.
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.28cm]
+\foreach \x/\lab in {0/{\text{two layers}},6.6/{\text{last layer}}}{
+  \begin{scope}[shift={(\x,0)}]
+  \foreach \i/\a/\b in {0/0/0,1/-1.4/.86,2/-1.4/-.86,3/1.4/.86,4/1.4/-.86}
+    \coordinate (P\i) at (\a,\b);
+  \ifdim\x pt=0pt
+    \draw[teal,line width=1.4pt] (P0)--(P1)--(P2)--cycle (P0)--(P3)--(P4)--cycle;
+    \foreach \i in {1,2,3,4} \draw[ink,thick] (P\i) circle (.17);
+  \else
+    \coordinate (P2) at (1.4,-.86);
+    \coordinate (P4) at (-1.4,-.86);
+    \draw[teal,line width=1.4pt] (P1)--(P3)--(P2)--(P4)--cycle;
+    \draw[ink,thick] (P0) circle (.17);
+  \fi
+  \foreach \i in {0,1,2,3,4} \fill[ink] (P\i) circle (.072);
+  \node[ink,shift={(-.54,0)}] at (P1) {\(A_0\)};
+  \node[ink,shift={(.54,0)}] at (P3) {\(B_0\)};
+  \ifdim\x pt=0pt
+    \node[ink,shift={(-.54,0)}] at (P2) {\(A_1\)};
+    \node[ink,shift={(.54,0)}] at (P4) {\(B_1\)};
+  \else
+    \node[ink,shift={(.54,0)}] at (P2) {\(A_1\)};
+    \node[ink,shift={(-.54,0)}] at (P4) {\(B_1\)};
+  \fi
+  \node[above,ink] at (0,.25) {\(*\)};
+  \node[below,ink] at (0,-1.12) {\(\lab\)};
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\note{Positions within an omitted group and the center. Rings denote loops.
+The drawing of the two layers shows their union.}
+
+After all rounds, only the loop at \(*\) and the four
+cross edges within each group remain. Use \S5 on these
+squares and the singleton for a final single layer. The
+disjointness follows from \S12. Thus \(r\) double classes
+and one single class give
+\(n(2r+1)=N\) terms, with at most three nonzeros per row.
+For \(r=1\) this is exactly \S6. Order one is trivial.
+The case \(r=2\), giving order nine, remains outside this
+construction.
+\newpage
+\sect{14}{Three nonzeros in order \(4r+3\)}
+
+Assume \(r\ge5\). Double the points
+\(\{\infty\}\cup\Z_{2r}\) and adjoin a center \(*\).
+For \(i=0,\ldots,r-1\) set aside the pair \(i,i+r\).
+On its four vertices and the center use the five-vertex
+block. The other points form the following cycle of length
+\(2r-1\), where \(Q=(-1,1,-2,2,\ldots)\) is truncated
+to \(r-1\) terms and arithmetic is modulo \(2r\).
+\[
+      (\infty,\ i+Q,\ i+r+\operatorname{reverse}(Q)).
+\]
+Use the joint odd construction in \S\S10--11. For the last
+round take the natural cycle \((0,1,\ldots,2r-1)\) with the
+triangle on \(*\) and the two vertices of \(\infty\).
+Use the joint even construction. Both require \(4r+3\)
+frequencies.
+
+\sub{Why the cycles partition the edges}
+The list \(Q\) gives one representative of each nonzero
+residue modulo \(r\), so the omitted pair is exactly as
+claimed. The edges at \(\infty\) run to \(i-1\) and
+\(i+r-1\), exhausting the finite points. The join of the
+two lists has difference \(r\), and its \(r\) translates
+give all antipodal edges.
+
+Successive absolute differences in \(Q\) are
+\(2,3,\ldots,r-1\) once each. An edge and its counterpart
+in the reversed list are translates by \(r\).
+Thus the \(r\) rounds supply all \(2r\) translates of
+each edge, exactly the difference class in question.
+The last cycle supplies difference one.
+
+Doubling covers all cross edges between distinct points.
+Each point meets the center and supplies both loops and
+its internal edge precisely when set aside, with \(\infty\)
+handled in the last round, which also supplies the
+center loop. We have \(2n(r+1)=N\) terms
+and row bound three.
+\newpage
+\sect{15}{Two nonzeros via four-cycles}
+
+Take \(n\equiv1\pmod8\), \(n\ge17\).
+An almost resolvable four-cycle system partitions the
+edges of \(K_n\) into \((n-1)/2\) ordinary classes of
+\((n-1)/4\) vertex-disjoint squares and a short class
+of \((n-1)/8\) vertex-disjoint squares. Such systems
+exist by Dejter et al.~[6], including their correction,
+and Billington et al.~[7, Appendix A].
+
+Each vertex belongs to \((n-1)/2\) squares, so is absent
+from exactly one class. Put a loop on each missing vertex.
+The single-layer rule of \S5 then gives \(n(n+1)/2\)
+unitaries with at most two nonzeros per row.
+This proves the claimed optimum. The failure of the
+design at \(n=9\) [6] leaves \(s(9)\) undecided.
+
+\sub{An explicit route to all the designs}
+For the formal proof and generator we include a construction.
+The following substitution is the matching version of
+the commutative quasigroup method in [6]. Put \(h=(n-1)/4\).
+Partition \(h\) points into groups. For each point \(q\)
+require a perfect matching outside its group, with every
+cross-group edge in one of the matchings. We call such
+a list a frame.
+
+Replace point \(x\) by four vertices \((x,b,u)\),
+\(b,u\in\bit\), and add a common center. Within every
+group \(G\) use a system of order \(4|G|+1\) including
+the center, relabeled so that the short class misses it.
+Index the \(2|G|\) ordinary classes by \((q,t)\in G\times\bit\).
+For each matched pair \(x,y\) of the \(q\)-matching and
+each \(b\), add the square between the two vertices
+\((x,b,*)\) and the two \((y,b\oplus t,*)\).
+The bit \(t\) supplies all cross edges. Unite the local
+short classes for the last class. This proves the substitution.
+\newpage
+\sect{16}{Cyclic frames with an extra group}
+
+Let \(m\) be odd, \(0\le d\le m-1\).
+Use \(m\) groups of four points
+\((i,a,b)\in\Z_m\times\bit^2\), grouped by \(i\), and
+one extra group of \(2d\) points \([j,z]\), \(0\le j<d\),
+\(z\in\bit\). Omit the extra group when \(d=0\).
+Here \(h=4m+2d\). We write \(\oplus\) for bit addition.
+
+For the matching indexed by \((i,s,t)\), begin with the
+pairs
+\[
+ L=(i-e,a,b\oplus s),\qquad R=(i+e,b,a\oplus t)
+ \quad\big(1\le e\le(m-1)/2,\ a,b\in\bit\big).
+\]
+Each pair of ordinary groups is used at its midpoint,
+and varying \(s,t\) supplies all edges between them.
+Assign index \(j=2(e-1)+a\) to \((e,a)\) if \(j<d\).
+When assigned and \(b=1-a\), replace \(LR\) with
+\[
+    L\longleftrightarrow [j,s\oplus t],
+    \qquad
+    R\longleftrightarrow [j,1\oplus s\oplus t].
+\]
+This covers the extra group exactly once per matching.
+For fixed \(j\), a point with first bit \(a\) occurs on
+the left with \(s\) fixed and \(t\) free. A point with
+first bit \(1-a\) occurs on the right with \(t\) fixed and
+\(s\) free. Thus every point reaches both extra points
+with index \(j\).
+
+Finally, the matching indexed by \([j,z]\) uses
+\[
+   (u,a,x)\longleftrightarrow (u+2e,1-a,x\oplus z)
+   \qquad (u\in\Z_m,\ x\in\bit),
+\]
+with \((e,a)\) decoded from \(j\). It is perfect on the
+ordinary groups. Varying \(z\) restores exactly the
+deleted edges. This gives the required frame.
+\newpage
+\sect{17}{The finite inputs}
+
+In the following table take \(m=(n-1-8d)/16\).
+Each indicated progression uses the frame in \S16.
+\[
+\begin{array}{c|rrrr}
+ n\bmod32&1&9&17&25\\\hline
+ d&2&3&0&5\\
+ \text{least order used}&65&105&49&153
+\end{array}
+\]
+The condition \(m\ge d+1\) holds throughout. Of the remaining
+orders, \(73,89,121\) use finite frames with
+\((m,d)=(3,3),(4,3),(5,5)\) respectively.
+The file \file{designs.py} lists triangle partitions of
+the three complete multipartite graphs. To recover the
+matching at \(q\), take the opposite edge of each triangle
+through \(q\). Checking that each cross-group pair occurs
+once verifies the construction.
+
+\sub{Five small systems}
+The remaining orders are \(17,25,33,41,57\).
+The substitution also needs only these orders.
+In \file{designs.py} each consecutive quadruple lists a
+square in cyclic order. The order-17 ordinary classes are
+listed directly. For \(n=8t+1\) in \(\{25,41,57\}\), use the
+four entries of the starter list, each developed by all
+translations on the second coordinate of
+\[
+   (u,v)\mapsto tu+v,\quad 0\le u<8,\quad v\in\Z_t,
+\]
+keeping the center \(8t\) fixed. The short class cycles
+through \(u=0,1,2,3\) at each fixed \(v\).
+The starters for 41 and 57 are those of [7, Appendix A].
+We found the data at 17 and 25 by a separate finite search.
+
+For 33 the file combines two copies of the 17-point design,
+a variation on the doubling idea in the addendum to [6],
+where the order-33 example is credited to E.~J.~Billington.
+Section 18 specifies this step. Every finite input is checked
+by the Lean kernel.
+\newpage
+\sect{18}{Doubling from 17 to 33}
+
+Take disjoint sets \(A,B\) of size 16 and the common center
+\(*\). On both sets with the center put the same order-17
+system, with ordinary classes indexed by the elements
+of \(\mathbb F_8\). Write \(a_i,b_i\) for the vertices omitted
+from class \(i\) in \(A,B\). These vertices are distinct as
+\(i\) varies. Label the remaining vertices of \(B\) by \(c_i\).
+The two neighbors of the center in class \(i\) on the first
+copy form a pair \(P_i\). The \(P_i\) partition \(A\).
+
+For each \(i\), combine the two copies of class \(i\),
+replacing the center in the first copy by \(b_i\).
+The resulting class misses \(a_i\). Combine the two short
+classes unchanged. These classes already supply all edges
+internal to \(A\) and to \(B\cup\{*\}\). The cross edges used
+so far are precisely the two from \(P_i\) to \(b_i\) for
+each \(i\).
+
+Choose \(\alpha\in\mathbb F_8\setminus\{0,1\}\) and put
+\[
+  L(j,i)=i+\alpha(i+j),\qquad
+  Q_{ji}=
+  \begin{cases}
+     \{c_{i+j},b_{L(j,i)}\},&j\ne i,\\
+     \{c_0,*\},&j=i.
+  \end{cases}
+\]
+Since \(L\) is bijective in each argument and \(L(i,i)=i\),
+for fixed \(j\) the \(Q_{ji}\) partition \(B\cup\{*\}\)
+except \(b_j\). For fixed \(i\) they partition the same
+set except \(b_i\). Thus the extra class for \(j\), using
+the square between \(P_i\) and \(Q_{ji}\) for each \(i\),
+gives exactly the required remaining edges as \(j\) varies.
+
+The generator represents \(\mathbb F_8\) in the basis
+\(1,\alpha,\alpha^2\) with \(\alpha^3=\alpha+1\).
+Indices \(0,\ldots,7\) encode the three coefficients by bits.
+\newpage
+\sect{19}{Two nonzeros in order \(12m+3\)}
+
+Assume \(m\ge1\) and write \(n=3R\), \(R=4m+1\).
+We seek \(6m+2\) layers. Each has \(3m\) disjoint squares
+and three leftover vertices. There are two ways to fill
+the latter.
+
+\lead{Single.}
+One layer takes a loop at each of the three vertices.
+Use the ordinary rule in \S5 for its \(n\) matrices.
+
+\lead{Double.}
+Two successive layers \(t=0,1\) have the same leftover
+triple, ordered the same way, but may have different
+squares. Use all six positions of the triple once as a
+class. The square edges in the two layers must be disjoint.
+For \(0\le h<3,\ 0\le k<R\), use (4) with indices \(h,t\)
+on the triple. In each layer index the squares by
+\((u,r)\in\Z_3\times\{0,\ldots,m-1\}\). On square
+\((u,r)\) use the pattern of (6) with entries
+\[
+  \frac{\pw(-1)^{xy}}{\sqrt2}\,
+     \zet3^{\,hu}\zet R^{\,k(1+4r+2x+y)}.
+                                                         \eqtag{8}
+\]
+
+Each block is unitary for every \(h,k,t\).
+For a fixed layer the squares use every frequency pair
+\((u,f)\) with \(1\le f<R\) exactly once, with modulus
+\(1/\sqrt2\). Thus their position columns are orthogonal,
+of squared norm \(3R/2=n/2\). Squares on different layers
+use disjoint matrix indices. The nonzero \(k\)-frequency
+separates all square positions from the triple. The latter
+has the Gram matrix from \S3 multiplied by \(R\).
+This gives (3) on the double class, using \(2n\) matrices.
+
+It therefore suffices to cover all positions exactly once
+by these classes. The total is \(n(6m+2)=N\).
+The construction differs from a collection of square
+classes in allowing full triangles within the leftover triples.
+\newpage
+\sect{20}{Designs in orders 15 and 27}
+
+Each row below lists squares in cyclic order. Write \(T_i\)
+for \(\{3i,3i+1,3i+2\}\). In order 15 the first four rows
+give double classes for \(T_0,T_1\) in that order. The
+next two give singles for \(T_2,T_3\) and the last two a
+double for \(T_4\).
+\[
+\begin{array}{lll}
+ (13,3,14,11)&(7,9,8,4)&(10,6,12,5)\\
+ (5,14,6,11)&(13,7,10,4)&(9,3,8,12)\\
+ (6,8,0,7)&(2,11,10,12)&(14,9,13,1)\\
+ (11,8,1,12)&(0,13,6,9)&(14,10,2,7)\\
+ (0,14,4,12)&(3,2,9,11)&(5,1,10,13)\\
+ (0,5,6,4)&(14,2,13,8)&(3,12,7,1)\\
+ (11,7,3,0)&(5,9,10,8)&(2,6,1,4)\\
+ (3,10,0,6)&(1,11,4,9)&(5,2,8,7)
+\end{array}
+\]
+
+For order 27 the following two-line rows give a double
+for \(T_0\) and a single for \(T_4\).
+\[
+\begin{array}{lll}
+ (25,16,26,10)&(12,13,7,17)&(3,11,19,21)\\
+ (23,24,9,4)&(18,5,14,8)&(6,15,22,20)\\ \hline
+ (19,3,22,23)&(8,4,17,9)&(7,12,10,18)\\
+ (20,13,21,5)&(11,24,16,6)&(26,14,25,15)\\ \hline
+ (6,26,2,25)&(0,23,15,17)&(5,19,8,10)\\
+ (3,16,11,18)&(24,4,20,21)&(22,7,9,1)
+\end{array}
+\]
+Develop by the four powers of
+\((T_0\,T_1\,T_2\,T_3)(T_4\,T_5\,T_6\,T_7)\), preserving
+the last coordinate. For the last double on \(T_8\) use
+\((x,x+6,x+18,x+12)\) for \(0\le x<6\) in one layer,
+and \((x,x+3,x+6,x+9)\) for \(x\in T_0\cup T_4\) in the
+other. Listing the edges and adding the indicated triple
+positions gives each position once. Both tables were
+obtained by permutation search.
+\newpage
+\sect{21}{Extending the 15-point design}
+
+For \(m\ge3\), take \(m\) groups of 12 vertices and one
+common triple \(T\). On each group and \(T\), use the
+15-point design with \(T=T_4\). Combine the last two
+layers across all groups, keeping just one copy of the
+double on \(T\). For each group there remain six local
+layers to extend to the other groups.
+
+\sub{From two matchings to six}
+Use the \(m\)-group schedule from \S12. In the round
+omitting group \(i\), color the edges of every even cycle
+alternately by \(t=0,1\). Each color gives a perfect
+matching of the points outside \(i\). As \(i,t\) vary
+every cross-group point pair occurs exactly once.
+
+Replace each point \(p\) by three points \((p,z)\) for
+\(z\in\Z_3\). For every \(\ell\in\Z_3\), replace a matched
+pair \(p,q\) by the three pairs
+\[
+           (p,z)\longleftrightarrow(q,\ell-z),
+             \qquad z\in\Z_3 .
+\]
+This is independent of the order of the matched pair.
+All cross-group pairs are now supplied exactly once
+because each sum of two labels determines \(\ell\).
+There are six matchings per omitted group \(i\).
+
+\sub{One square per matched pair}
+Double every point \((p,z)\), recovering 12 vertices per
+group. In local layer \(3t+\ell\) of group \(i\), starting
+at zero, add one square between the doubled endpoints of
+each pair from matching \((i,t,\ell)\).
+This supplies each remaining cross-group edge once and
+keeps the prescribed triples in all the local layers.
+Together with the last double there are \(6m+2\) layers
+of the required kind. By \S19 and the lower bound in \S3,
+\(s(12m+3)=2\). This finishes Theorem A.\qed
+\newpage
+\sect{22}{Verification and reproducibility}
+
+\lead{Lean.}
+The package \file{sparse-werner-holevo} uses Lean 4.19.0
+and the matching Mathlib release. It imports the companion
+\file{symmetric-werner-holevo} package [3].
+The predicate \file{SparseWH.RestrictedRank} allows arbitrary
+complex weights, unitary matrices, an arbitrary finite index
+set of cardinality \(N\), and equality on all input matrices.
+The module \file{Sharp} gathers the exact optima and the
+bound of three. Theorems \file{original\_four} and
+\file{diagonal\_lower} cover the earlier construction and
+the obstruction of \S4.
+
+The formal construction can replace a partition check by a
+cover check. If the multiplicity at \(p\) is \(m_p\), additive
+Gram identities and unit row norms give
+\[
+        \sum_{p\ni a}m_p\mu_p=N/n=(n+1)/2.
+\]
+At \(m_p=1\) for all \(p\) the same sum is already attained,
+so \(m_p\ge1\) suffices. For the finite square and triangle
+systems the kernel checks class permutations and their
+inverses, alignment of the special vertices where needed,
+and a covering class for each ordered pair. For finite frames
+it checks the involutions, fixed groups and cross-group
+coverage. No outside design-existence theorem is assumed.
+
+\sub{Separate implementation}
+The Python generator builds \(O(n)\) entries of one matrix.
+It uses \(O(n)\) operations on indices and rational phases,
+counting each as one operation. The exact output represents entries by
+\[
+  (x\sqrt d+\pw y\sqrt e)\exp(2\pi\pw\theta)/8,
+                 \qquad x,y\in\Z,\quad \theta\in\Q .
+\]
+The implementation is tested independently. The tests
+reconstruct all 24 packed design integers, check sample
+orders by exact coefficient arithmetic, and exercise the
+numerical interface. The theorem concerns the formulas,
+with arbitrary choices of the permitted relabelings.
+\newpage
+\sect{23}{Sources and credit}
+
+\lead{[1]} Luftbahnfahrer,
+\source{https://mathoverflow.net/questions/316985}{\emph{Existence of orthogonal basis of symmetric
+\(n\times n\) matrices, where each matrix is unitary?}}
+MathOverflow 316985, 5 December 2018. Includes even orders
+and a two-sparse example in order three.
+
+\lead{[2]} M.~Girard, D.~Leung, J.~Levick, C.-K.~Li,
+V.~Paulsen, Y.~T.~Poon and J.~Watrous,
+\emph{On the mixed-unitary rank of quantum channels}.
+\source{https://doi.org/10.1007/s00220-022-04412-y}{Commun.\ Math.\ Phys.\ 394, 919--951 (2022)}.
+See \refarxiv{2003.14405}, \S6, especially Theorems
+19, 21 and 23 and the question following Theorem 23.
+
+\lead{[3]} \source{https://github.com/Kazeshima/solved-problems/tree/HEAD/problems/symmetric-werner-holevo}{\emph{Optimal decompositions of symmetric Werner--Holevo
+channels}}, companion manuscript and Lean package in this
+repository, December 2026.
+
+\lead{[4]} Q.~Ma, \emph{Orthogonal bases of symmetric unitary
+matrices in odd dimensions and the mixed-unitary rank of
+the symmetric Werner--Holevo channel}.
+\source{https://hexagonmath.org/pdf/2611.00505v1}{Hexagon 2611.00505v1},
+15 November 2026, Theorems~5, 8 and~10.
+
+\lead{[5]} S.~Severini and F.~Sz\"oll\H osi,
+\emph{A further look into combinatorial orthogonality}.
+\refarxiv{0709.3651}, \S1.
+
+\lead{[6]} I.~J.~Dejter, C.~C.~Lindner, M.~Meszka and
+C.~A.~Rodger, \source{https://combinatorialpress.com/jcmcc-articles/volume-063/almost-resolvable-4-cycle-systems/}{\emph{Almost resolvable 4-cycle systems}}.
+J.\ Combin.\ Math.\ Combin.\ Comput.\ 63, 173--182 (2007).
+\source{https://www.researchgate.net/publication/253031838_CorrigendumAddendum_to_Almost_resolvable_4-cycle_systems}{Corrigendum/Addendum}, ibid.\ 66, 297--298 (2008).
+
+\lead{[7]} E.~J.~Billington, D.~G.~Hoffman, C.~C.~Lindner
+and M.~Meszka, \source{https://ajc.maths.uq.edu.au/pdf/50/ajc_v50_p073.pdf}{\emph{Almost resolvable minimum coverings of
+complete graphs with 4-cycles}}.
+Australas.\ J.\ Combin.\ 50, 73--85 (2011).
+See pp.~74 and 83--84 for the designs used here.
+
+\thinrule
+\note{Automated contribution to
+\source{https://github.com/Kazeshima/solved-problems}{Kazeshima/solved-problems}.
+This manuscript awaits peer review.}
+\end{document}

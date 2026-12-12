@@ -1,0 +1,67 @@
+SparseWH.Achieves (n d : ℕ) : Prop
+SparseWH.Witness.achieves {n d : ℕ} (hn : 0 < n) (h : SparseWH.Witness (Fin n) d) : SparseWH.Achieves n d
+SparseWH.packet_four {V : Type} [Fintype V] (P : WernerHolevo.Packet V) (hne : Fintype.card V ≠ 0)
+  (i : Bool × Fin (Fintype.card V)) : SparseWH.Sparse 4 ((P.table hne).entry i)
+SparseWH.original_four {n : ℕ} (hn : 13 ≤ n) : SparseWH.Achieves n 4
+SparseWH.odd_lower {d n : ℕ} (hn : 1 < n) (ho : n % 2 = 1) (h : SparseWH.Achieves n d) : 2 ≤ d
+SparseWH.positive {d n : ℕ} (hn : 0 < n) (h : SparseWH.Achieves n d) : 0 < d
+SparseWH.even {n : ℕ} (hn : 0 < n) (he : n % 2 = 0) : SparseWH.Achieves n 1
+SparseWH.one : SparseWH.Achieves 1 1
+SparseWH.Qutrit.two : SparseWH.Achieves 3 2
+SparseWH.from_squares {n : ℕ} {I : Type} [Fintype I] (hn : 0 < n) (R : I → SparseWH.Round (Fin n))
+  (h : SparseWH.Partitions R) (len : 2 * Fintype.card I = n + 1) : SparseWH.Achieves n 2
+SparseWH.Partitions.witness {V : Type} [Fintype V] {I : Type} [Fintype I] {R : I → SparseWH.Round V}
+  (h : SparseWH.Partitions R) (len : 2 * Fintype.card I = Fintype.card V + 1) (hn : Fintype.card V ≠ 0) :
+  SparseWH.Witness V 2
+SparseWH.Cycle.Cert.expand {C : Type} {L : C → SparseWH.Tag} {m k : ℕ} (h : SparseWH.Cycle.Cert L m k) {j : ℕ}
+  (hj : k ≤ j) (he : j % 2 = k % 2) : SparseWH.Cycle.Cert L m j
+SparseWH.Bow.packed {k : ℕ} (hk : 9 ≤ k) (he : k % 2 = 1) :
+  SparseWH.Slim 3 (WernerHolevo.disjoint SparseWH.Bow.E (WernerHolevo.Ports.cyclic k))
+SparseWH.Tri.packed {k : ℕ} (hk : 8 ≤ k) (he : k % 2 = 0) :
+  SparseWH.Slim 3 (WernerHolevo.disjoint (fun x x => True) (WernerHolevo.Ports.cyclic k))
+SparseWH.Zig.links {r : ℕ} [NeZero (2 * r)] (hr : 2 ≤ r) (x y : SparseWH.Zig.Z r) (hne : x ≠ y) :
+  y = x + 1 ∨ x = y + 1 ∨ ∃ i, WernerHolevo.Near (SparseWH.Zig.path i) (some x) (some y)
+SparseWH.Zig.solution {r : ℕ} [NeZero (2 * r)] (hr : 5 ≤ r) : SparseWH.Witness (SparseWH.Zig.V r) 3
+SparseWH.three_mod_one {n : ℕ} (hm : n % 4 = 1) (he : n ≠ 9) : SparseWH.Achieves n 3
+SparseWH.three_mod_three {r : ℕ} (hr : 5 ≤ r) : SparseWH.Achieves (4 * r + 3) 3
+SparseWH.three_large {n : ℕ} (hn : 20 ≤ n) : SparseWH.Achieves n 3
+SparseWH.Frame.assemble {X G : Type} [Fintype X] [Fintype G] {f : X → G} (D : SparseWH.Frame f)
+  (h : ∀ (g : G), SparseWH.Kit (Fintype.card (SparseWH.Frame.Group f g))) : SparseWH.Kit (Fintype.card X)
+SparseWH.Houses.family {m d : ℕ} (h : d ≤ 2 * m) (hs : SparseWH.Kit 4) (he : SparseWH.Kit (2 * d)) :
+  SparseWH.Kit (4 * (2 * m + 1) + 2 * d)
+SparseWH.Houses.all_orders {h : ℕ} (hl : 4 ≤ h) (he : h % 2 = 0) : SparseWH.Kit h
+SparseWH.two_square_orders {n : ℕ} (hn : 17 ≤ n) (hm : n % 8 = 1) : SparseWH.Achieves n 2
+SparseWH.sharp_square_orders {n d : ℕ} (hn : 17 ≤ n) (hm : n % 8 = 1) : SparseWH.Achieves n d ↔ 2 ≤ d
+SparseWH.hollow_lower {n : ℕ} {U : WernerHolevo.Operator n} (ho : n % 2 = 1) (hu : U ∈ Matrix.unitaryGroup (Fin n) ℂ)
+  (hs : Matrix.transpose U = U) (hz : ∀ (a : Fin n), U a a = 0) : ∃ a, 4 ≤ SparseWH.width (U a)
+SparseWH.diagonal_lower {n : ℕ} {R : Type} [Fintype R] {w : R → ℂ} {U : R → WernerHolevo.Operator n} (hn : 1 < n)
+  (ho : n % 2 = 1) (h : ∀ (X : WernerHolevo.Operator n), WernerHolevo.mixture w U X = WernerHolevo.channel X)
+  (hc : Fintype.card R = WernerHolevo.target n) (hu : ∀ (i : R), U i ∈ Matrix.unitaryGroup (Fin n) ℂ) {S : Finset R}
+  (hS : S.card = n) (hd : ∀ i ∈ S, SparseWH.Diagonal (U i)) : ∃ i a, 4 ≤ SparseWH.width (U i a)
+SparseWH.Five.Family.all_match (D : SparseWH.Five.Family) (i : SparseWH.Five.Idx) : D.Matching i
+SparseWH.Five.Family.triple (D : SparseWH.Five.Family) :
+  ∃ a b c d e, SparseWH.Five.Pent a b c d e ∧ D.S b c = D.S d e ∧ (D.S b c).card = 3
+SparseWH.Five.no_two (h : SparseWH.Achieves 5 2) : False
+SparseWH.RestrictedRank (n d : ℕ) : Prop
+SparseWH.unrestricted_iff {n d : ℕ} (hn : 0 < n) : SparseWH.RestrictedRank n d ↔ SparseWH.Achieves n d
+SparseWH.sharp_one {d : ℕ} : SparseWH.RestrictedRank 1 d ↔ 1 ≤ d
+SparseWH.sharp_even {n d : ℕ} (hn : 0 < n) (he : n % 2 = 0) : SparseWH.RestrictedRank n d ↔ 1 ≤ d
+SparseWH.sharp_three {d : ℕ} : SparseWH.RestrictedRank 3 d ↔ 2 ≤ d
+SparseWH.sharp_five {d : ℕ} : SparseWH.RestrictedRank 5 d ↔ 3 ≤ d
+SparseWH.sharp_eight {n d : ℕ} (hn : 17 ≤ n) (hm : n % 8 = 1) : SparseWH.RestrictedRank n d ↔ 2 ≤ d
+SparseWH.Triad.double_row {V : Type} [Fintype V] {m : ℕ} (hn : Fintype.card V = 12 * m + 3)
+  {G : Bool → SparseWH.Triad.Grid V} (he : SparseWH.Triad.twins G) :
+  SparseWH.Triad.Gives 2 fun a b => ∃ t, (G t).see true a b
+SparseWH.Triad.Loom.solve {V A B : Type} (D : SparseWH.Triad.Loom V A B) [Fintype V] [Fintype A] [Fintype B] {m : ℕ}
+  (hn : Fintype.card V = 12 * m) (hc : 2 * Fintype.card A + Fintype.card B = 6 * m) : SparseWH.Achieves (12 * m + 3) 2
+SparseWH.Triad.Certificate.order15 : SparseWH.Achieves 15 2
+SparseWH.Triad.Certificate.order27 : SparseWH.Achieves 27 2
+SparseWH.Triad.expand {I : Type} (P : SparseWH.Triad.Factor I) : SparseWH.Frame Prod.fst
+SparseWH.Triad.Fabric.loom {I : Type} [Fintype I] (P : SparseWH.Triad.Full I) :
+  SparseWH.Triad.Loom (SparseWH.Triad.Here I) (I × Fin 2) (I × Fin 2)
+SparseWH.Triad.all_orders {n : ℕ} (hm : n % 12 = 3) : SparseWH.Achieves n 2
+SparseWH.sharp_twelve {n d : ℕ} (hm : n % 12 = 3) : SparseWH.RestrictedRank n d ↔ 2 ≤ d
+SparseWH.at_most_three {n : ℕ} (hn : 0 < n) (h7 : n ≠ 7) (h9 : n ≠ 9) (h11 : n ≠ 11) (h19 : n ≠ 19) :
+  SparseWH.RestrictedRank n 3
+Audited 2135 theorem entries across 163 SparseWH and WernerHolevo modules.
+Axioms used: [propext, Quot.sound, Classical.choice]
