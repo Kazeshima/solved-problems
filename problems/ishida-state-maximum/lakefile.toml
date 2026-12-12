@@ -1,0 +1,10 @@
+name = "ishida_state_maximum"
+version = "1.0.0"
+defaultTargets = ["StateMaximum"]
+
+[[require]]
+name = "ishida_stable_matching"
+path = "../ishida-stable-matching"
+
+[[lean_lib]]
+name = "StateMaximum"
